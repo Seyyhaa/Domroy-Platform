@@ -59,6 +59,20 @@ One row per de-duplicated facility inside Phnom Penh. UTF-8, names in Khmer and/
 | `status` | string | `open`, `closed` or `unknown`. Currently all `unknown`: no source in use publishes status for these places | Overture `operating_status` / OSM lifecycle tags |
 | `sangkat_id` | string | Sangkat containing the point | spatial join |
 
+## `places.csv` (context layer)
+
+Every Overture place inside Phnom Penh with confidence 0.5 or more: 36,824 places in 14 groups (food, shops, services, transport, government, lodging and so on). It is a **context layer only**: the clinic and school gap scores never read it. Use it for map overlays, "what is nearby" panels and listing context.
+
+| Column | Type | Meaning | Source |
+|---|---|---|---|
+| `place_id` | string | Stable id `p-<10 hex chars>`, hash of the Overture id | derived |
+| `name` | string | Name as published | Overture Places |
+| `group` | string | Top level of the Overture taxonomy: `food_and_drink`, `shopping`, `services_and_business`, `lifestyle_services`, `education`, `health_care`, `travel_and_transportation`, `lodging`, `community_and_government`, `cultural_and_historic`, `sports_and_recreation`, `arts_and_entertainment`, `geographic_entities`, or `other` when Overture gives no taxonomy | Overture `taxonomy.hierarchy[0]` |
+| `category` | string | Overture basic category, e.g. `restaurant`, `coffee_shop`, `gas_station`, `financial_service`, `hotel` (215 values; `unknown` when missing) | Overture `basic_category` |
+| `lat`, `lon` | number | WGS84, 6 decimals | Overture geometry |
+| `sangkat_id` | string | Sangkat containing the place | spatial join |
+| `facility_id` | string | Set when this place is one of the scored facilities in `facilities.csv` (after de-duplication); empty otherwise | derived |
+
 ## `sangkats.json` and `sangkats.geojson`
 
 One record per Sangkat: 96 Sangkats from the 2015 ODC commune layer, inside 12 Khans (2015 boundaries, before the 2019 splits that created Boeng Keng Kang and Kamboul Khans). `sangkats.geojson` adds simplified boundaries. Eight English names that ODC cut short with `*` are rebuilt from the Khmer number (e.g. `Boeng Keng Kang Ti *` + `បឹងកេងកងទី ១` → `Boeng Keng Kang Ti Muoy`).
@@ -75,6 +89,7 @@ One record per Sangkat: 96 Sangkats from the 2015 ODC commune layer, inside 12 K
 | `hex_count` | integer | Hexes whose centre is in the Sangkat. 18 small central Sangkats have 0 because they are smaller than one hex |
 | `clinic_count` | integer | Clinic-vertical facilities in the unit |
 | `school_count` | integer | School-vertical facilities in the unit |
+| `place_counts` | object | Number of `places.csv` places per `group` in the Sangkat, e.g. `{"food_and_drink": 120, "shopping": 95}` |
 | `label_lat` | number | Latitude of a point inside the unit, for map labels |
 | `label_lon` | number | Longitude of that point |
 
@@ -86,7 +101,7 @@ Counts from the last build (filters, de-duplication, totals, distributions). It 
 
 | Source | Used for | Licence | Attribution to show |
 |---|---|---|---|
-| Overture Maps Places, release 2026-12-16.0 | clinics, hospitals, pharmacies, schools | CDLA Permissive 2.0 | "© Overture Maps Foundation" (places include Meta, Microsoft, Foursquare and other contributors) |
+| Overture Maps Places, release 2026-12-16.0 | clinics, hospitals, pharmacies, schools; all other places in `places.csv` | CDLA Permissive 2.0 | "© Overture Maps Foundation" (places include Meta, Microsoft, Foursquare and other contributors) |
 | OpenStreetMap, via Overture base (land use) and transportation themes | school and hospital grounds, roads, Phnom Penh boundary | ODbL 1.0 | "© OpenStreetMap contributors" |
 | Open Development Cambodia, commune boundaries 2015 (GeoServer layer `VI_com_2015`) | Sangkat boundaries, names, codes | CC BY-SA 4.0 | "Open Development Cambodia" |
 | geoBoundaries ADM2 Cambodia, via Overture divisions | Khan name for each Sangkat | CC BY 4.0 (geoBoundaries); Overture divisions theme is ODbL | "geoBoundaries (Runfola et al. 2020)" |
@@ -94,4 +109,4 @@ Counts from the last build (filters, de-duplication, totals, distributions). It 
 | Meta / CIESIN High Resolution Settlement Layer | population (fallback, also downloaded for comparison) | CC BY 4.0 | "Data for Good at Meta and CIESIN" |
 | Not yet used: OSM Overpass export (ODbL) | see `data/README.md` | | |
 
-**Licence notes:** `hexes.json`, `hexes.geojson` and `facilities.csv` mix OSM-derived data with other sources, so they are a derived database under ODbL: keep them public under ODbL and show "© OpenStreetMap contributors" wherever the data is displayed. `sangkats.geojson` redistributes ODC boundaries, so it stays under CC BY-SA 4.0 with credit to Open Development Cambodia. The app footer must credit OpenStreetMap, Overture Maps Foundation, WorldPop, Open Development Cambodia and geoBoundaries.
+**Licence notes:** `hexes.json`, `hexes.geojson`, `facilities.csv` and `places.csv` (via `sangkat_id`) mix OSM-derived data with other sources, so they are a derived database under ODbL: keep them public under ODbL and show "© OpenStreetMap contributors" wherever the data is displayed. `sangkats.geojson` redistributes ODC boundaries, so it stays under CC BY-SA 4.0 with credit to Open Development Cambodia. The app footer must credit OpenStreetMap, Overture Maps Foundation, WorldPop, Open Development Cambodia and geoBoundaries.

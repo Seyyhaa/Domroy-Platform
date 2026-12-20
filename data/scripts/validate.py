@@ -33,7 +33,7 @@ HEX_CONTRACT = {
 }
 FACILITY_COLUMNS = ["facility_id", "name", "type", "vertical", "lat", "lon", "source", "status", "sangkat_id"]
 FACILITY_TYPES = set(config.VERTICAL)
-OUTPUTS = ["hexes.json", "hexes.geojson", "facilities.csv", "sangkats.json", "sangkats.geojson",
+OUTPUTS = ["hexes.json", "hexes.geojson", "facilities.csv", "places.csv", "sangkats.json", "sangkats.geojson",
            "build_report.json"]
 MAX_BYTES = 10 * 1024 * 1024
 
@@ -126,16 +126,28 @@ def main() -> None:
     outside_fac = [f["facility_id"] for f in facs if not geom.contains(Point(float(f["lon"]), float(f["lat"])))]
     check(not outside_fac, "every facility is inside Phnom Penh", str(outside_fac[:5]))
 
+    with (clean / "places.csv").open(encoding="utf-8") as fh:
+        places = list(csv.DictReader(fh))
+    pids = [p["place_id"] for p in places]
+    check(len(pids) == len(set(pids)), "no duplicate place_id")
+    fid_set = set(fids)
+    check(all(p["facility_id"] in fid_set for p in places if p["facility_id"]),
+          "every places.csv facility_id exists in facilities.csv")
+    outside_pl = [p["place_id"] for p in places if not geom.contains(Point(float(p["lon"]), float(p["lat"])))]
+    check(not outside_pl, "every place is inside Phnom Penh", str(outside_pl[:5]))
+    place_columns = set(places[0]) if places else set()
+
     sk = json.loads((clean / "sangkats.json").read_text())["sangkats"]
     skids = {s["sangkat_id"] for s in sk}
     check(len(skids) == len(sk), "no duplicate sangkat_id")
     check(all(h["sangkat_id"] in skids for h in hexes), "every hex sangkat_id exists in sangkats.json")
     check(all(f["sangkat_id"] in skids for f in facs), "every facility sangkat_id exists in sangkats.json")
+    check(all(p["sangkat_id"] in skids for p in places), "every place sangkat_id exists in sangkats.json")
 
     # Data dictionary covers every column.
     dd = (config.REPO / "docs" / "data_dictionary.md").read_text(encoding="utf-8")
     documented = set(re.findall(r"`([a-z0-9_]+)`", dd))
-    columns = set(HEX_CONTRACT) | set(FACILITY_COLUMNS) | set(sk[0]) | {"lat", "lon"}
+    columns = set(HEX_CONTRACT) | set(FACILITY_COLUMNS) | set(sk[0]) | place_columns | {"lat", "lon"}
     missing = sorted(columns - documented)
     check(not missing, "docs/data_dictionary.md documents every column", str(missing))
 

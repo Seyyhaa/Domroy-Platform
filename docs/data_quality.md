@@ -55,6 +55,8 @@ The centre (Chamkar Mon, Prampir Meakkakra, Sen Sok, Tuol Kouk, Doun Penh) has o
 
 241 hexes (about 165,000 people) are more than 2 km from any clinic-vertical facility; 39 hexes (about 6,900 people) are more than 2 km from a school.
 
+**Context layer (`places.csv`, not scored):** 36,824 places. Largest groups: food and drink 8,301, shopping 8,042, services and business 7,997, lifestyle services 2,092, education 1,843, health care 1,768, travel and transportation 1,597 (including 168 fuel stations and 34 airport-related places), lodging 998, community and government 984 (353 government offices). 1,955 of these places are also scored facilities and carry their `facility_id`. 1,221 places (3%) have no Overture category and are grouped as `other`. Overture coverage of markets and informal shops is thin, so treat counts as "mapped online", not complete.
+
 **Missing values:** `name` 2.5%, every other column 0%. No null population.
 
 **Filtering:** 3,228 Overture places matched a health or school category; 109 were dropped as out of scope by name (dental, cosmetic, spa, tutoring, language and driving schools), 1,002 dropped for Overture confidence below 0.5.

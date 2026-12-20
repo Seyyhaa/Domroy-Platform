@@ -29,8 +29,20 @@ The build takes a few seconds. `validate.py` exits with code 1 if any check fail
 | `fetch_population.py` | WorldPop (with `--worldpop`) and Meta/CIESIN HRSL on AWS | `data/raw/population/worldpop/*.tif`, `data/raw/population/hrsl_phnom_penh.tif` |
 | `fetch_odc.py` | Open Development Cambodia GeoServer (WFS) | `data/raw/odc/communes.geojson` |
 | `fetch_osm.py` | Overpass API (optional) | `data/raw/osm/overpass_facilities.json` |
-| `build.py` | `data/raw/**` | `data/clean/*` |
+| `build.py` | `data/raw/**` | `data/clean/*` (including `places.csv`, every place type as a context layer) |
 | `validate.py` | `data/clean/*`, `docs/data_dictionary.md` | pass/fail report |
+
+## Adding OpenStreetMap from a laptop (teammates)
+
+The cloud build machine cannot reach the OSM servers, so one teammate runs this once on a normal internet connection:
+
+1. Clone the repo and check out the data branch (or `main` once merged): `git clone https://github.com/Seyyhaa/Domroy-Platform && cd Domroy-Platform`
+2. Install Python 3.11+ and the packages: `python -m venv .venv`, then `source .venv/bin/activate` (Windows: `.venv\Scripts\activate`), then `pip install -r data/requirements.txt`
+3. Download the base data: `python data/scripts/fetch_overture.py`, `python data/scripts/fetch_population.py --worldpop`, `python data/scripts/fetch_odc.py`
+4. Download OSM: `python data/scripts/fetch_osm.py`. It saves `data/raw/osm/overpass_facilities.json` (about 1 minute). If it times out or returns an error 429/504, wait a minute and run it again (Overpass is a shared free server).
+   - Browser alternative: run `python data/scripts/fetch_osm.py --print`, paste the query into https://overpass-turbo.eu, press Run, then Export → "raw OSM data", and save the file as `data/raw/osm/overpass_facilities.json`.
+5. Rebuild and check: `python data/scripts/build.py`, then `python data/scripts/validate.py --rebuild`. `build_report.json` should show `"osm_overpass": true`, and `facilities.csv` gets rows with `osm` in `source`. OSM points that match an Overture place are merged, not doubled.
+6. Commit only `data/clean/` (raw stays local, Git ignores it), push a branch and open a pull request. Mention the OSM download date in the PR.
 
 ## Optional files
 

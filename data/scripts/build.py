@@ -227,6 +227,44 @@ def load_places() -> gpd.GeoDataFrame:
     }, geometry=gdf.geometry, crs=config.CRS_STORE)
 
 
+def load_context_places(boundary: gpd.GeoDataFrame, units: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Every Overture place in Phnom Penh (food, shops, banks, transport, ...), as a context
+    layer. Never used in the gap scores. Places that are scored facilities carry facility_id."""
+    gdf = read_overture("place")
+    gdf = gdf[gdf["confidence"].fillna(0) >= config.PLACE_MIN_CONFIDENCE]
+    gdf = gdf[gdf.within(boundary.geometry.iloc[0])].copy()
+
+    def top(t):
+        h = t.get("hierarchy") if isinstance(t, dict) else None
+        return h[0] if h is not None and len(h) else "other"
+
+    def category(row):
+        if isinstance(row.basic_category, str) and row.basic_category:
+            return row.basic_category
+        t = row.taxonomy
+        return (t.get("primary") if isinstance(t, dict) else None) or "unknown"
+
+    record = "overture:" + gdf["id"]
+    out = gpd.GeoDataFrame({
+        "place_id": record.map(lambda r: "p-" + short_hash(r)),
+        "name": gdf["names"].map(primary_name),
+        "group": gdf["taxonomy"].map(top),
+        "category": [category(r) for r in gdf.itertuples(index=False)],
+        "facility_id": record.map(MEMBER_OF).fillna(""),
+    }, geometry=gdf.geometry, crs=config.CRS_STORE)
+    out["sangkat_id"] = out["place_id"].map(assign_units(out, units, "place_id"))
+    out["lat"] = out.geometry.y.round(6)
+    out["lon"] = out.geometry.x.round(6)
+    out = out.sort_values("place_id").reset_index(drop=True)
+    REPORT["context_places"] = {
+        "count": int(len(out)),
+        "linked_to_facilities": int((out["facility_id"] != "").sum()),
+        "by_group": {k: int(v) for k, v in out["group"].value_counts().sort_index().items()},
+        "top_categories": {k: int(v) for k, v in out["category"].value_counts().head(25).items()},
+    }
+    return out
+
+
 def load_landuse() -> tuple[gpd.GeoDataFrame, gpd.GeoDataFrame]:
     """OSM school/hospital land-use polygons (published in the Overture base theme)."""
     gdf = read_overture("land_use")
@@ -273,6 +311,8 @@ def load_osm_overpass() -> gpd.GeoDataFrame | None:
     return gpd.GeoDataFrame(df.drop(columns=["lon", "lat"]),
                             geometry=gpd.points_from_xy(df["lon"], df["lat"]), crs=config.CRS_STORE)
 
+
+MEMBER_OF: dict[str, str] = {}  # every source record id -> facility_id it was merged into
 
 SOURCE_PRIORITY = {"osm": 0, "osm_landuse": 1, "overture_places": 2}
 
@@ -324,6 +364,8 @@ def dedupe(fac: gpd.GeoDataFrame, polys: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     status = fac.groupby("group")["status"].agg(
         lambda s: "open" if "open" in set(s) else ("closed" if "closed" in set(s) else "unknown"))
     keep = fac.drop_duplicates("group").copy()
+    rep = dict(zip(keep["group"], keep["record_id"]))
+    MEMBER_OF.update({rid: "f-" + short_hash(rep[g]) for rid, g in zip(fac["record_id"], fac["group"])})
     keep["source"] = keep["group"].map(sources)
     keep["status"] = keep["group"].map(status)
     REPORT["dedupe"] = {"input_points": int(len(fac)), "output_points": int(len(keep)),
@@ -635,6 +677,16 @@ def main() -> None:
     write_json(out / "hexes.geojson", {"type": "FeatureCollection", "features": features})
 
     # facilities.csv
+    # places.csv (context layer, all place types)
+    places = load_context_places(boundary, units)
+    pcols = ["place_id", "name", "group", "category", "lat", "lon", "sangkat_id", "facility_id"]
+    with (out / "places.csv").open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh, lineterminator="\n")
+        writer.writerow(pcols)
+        for row in places[pcols].itertuples(index=False):
+            writer.writerow([f"{v:.6f}" if isinstance(v, float) else v for v in row])
+    place_counts = places.groupby(["sangkat_id", "group"]).size()
+
     cols = ["facility_id", "name", "type", "vertical", "lat", "lon", "source", "status", "sangkat_id"]
     with (out / "facilities.csv").open("w", newline="", encoding="utf-8") as fh:
         writer = csv.writer(fh, lineterminator="\n")
@@ -658,6 +710,8 @@ def main() -> None:
             "population": int(round(unit_pop[sid])), "hex_count": int(len(grp)),
             "clinic_count": int(fac_by_unit.get((sid, "clinic"), 0)),
             "school_count": int(fac_by_unit.get((sid, "school"), 0)),
+            "place_counts": {g: int(n) for g, n in place_counts.loc[sid].sort_index().items()}
+            if sid in place_counts.index.get_level_values(0) else {},
             "label_lat": r(c.y, 6), "label_lon": r(c.x, 6),
         }
         unit_recs.append(rec)

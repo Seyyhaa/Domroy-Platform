@@ -60,6 +60,53 @@
       "high": 51
     }
   },
+  "context_places": {
+    "count": 36824,
+    "linked_to_facilities": 1955,
+    "by_group": {
+      "arts_and_entertainment": 407,
+      "community_and_government": 984,
+      "cultural_and_historic": 868,
+      "education": 1843,
+      "food_and_drink": 8301,
+      "geographic_entities": 49,
+      "health_care": 1768,
+      "lifestyle_services": 2092,
+      "lodging": 998,
+      "other": 1221,
+      "services_and_business": 7997,
+      "shopping": 8042,
+      "sports_and_recreation": 657,
+      "travel_and_transportation": 1597
+    },
+    "top_categories": {
+      "restaurant": 3723,
+      "real_estate_service": 1975,
+      "coffee_shop": 1929,
+      "fashion_and_apparel_store": 1484,
+      "personal_or_beauty_service": 1377,
+      "electronics_store": 1298,
+      "professional_service": 1248,
+      "unknown": 1221,
+      "hardware_home_and_garden_store": 946,
+      "cafe": 937,
+      "automotive_service": 846,
+      "auto_dealer": 758,
+      "hotel": 718,
+      "place_of_learning": 714,
+      "food_and_beverage_store": 688,
+      "shopping": 646,
+      "wellness_service": 572,
+      "technical_service": 536,
+      "bar": 517,
+      "hospital": 510,
+      "dental_clinic": 492,
+      "historic_site": 482,
+      "home_service": 476,
+      "casual_eatery": 437,
+      "event_or_party_service": 395
+    }
+  },
   "hexes": {
     "count": 804,
     "population_total": 2553217,
