@@ -1,0 +1,67 @@
+# 05_playbook_pitch.md: Playbook, slides, pitch, validation (child of PARENT.md)
+
+**Owner:** Kruy Seyha (everyone writes their own section) · **Delivers by:** Playbook mostly done 24 Dec, slides 25 Dec 17:00
+
+## Goal
+Meet submission requirements and score well: digital Playbook, pitching slides, 3-minute pitch, plus real evidence for the problem and the business.
+
+## Playbook outline (organizer's required format)
+| Section | Content | Writer |
+|---|---|---|
+| Introduction | Team, project | Kruy Seyha |
+| 1. Problem identification | Problem, root causes, users, evidence | Kruy Seyha |
+| 2. Solution development | Brainstorm, existing solutions and gaps, UVP, features, prototype and flow | Kruy Seyha + Sophat Panhaseth |
+| 3. Business model | Customers, TAM/SAM/SOM, competitors, revenue, costs, canvas | Kruy Seyha |
+| 4. Open data and processing | Sources, quality, ETL, privacy | Lean Sokkong |
+| 5. MVP and vibe coding | Stack, tools, AI assistants, prompts, testing, Git, deploy | Eang Lang |
+| 6. Pitching | Structure and demo approach | Kruy Seyha |
+| 7. Challenges and lessons | Real problems and fixes | everyone |
+| 8. Conclusion | Achievements and future | Kruy Seyha |
+
+Keep a running log (decisions, problems, screenshots) so the Playbook is not written on the last night.
+
+## Evidence to collect (to replace mock stats)
+- 3 short conversations: a clinic or school owner, a broker, an NGO staff member. Record the date, role and one quote each (with permission).
+- 3–5 sourced numbers (population, access, facility counts) with links. Anything illustrative must be labelled.
+- A competitor table: existing tools (real-estate listing sites, generic maps) and what they lack. Do not name or attack other teams.
+- Market sizing as a simple, honest estimate: number of clinics, schools and NGOs in Phnom Penh from OSM/ODC (SAM), and a realistic first-year share (SOM).
+
+## Business canvas (one page)
+See PARENT.md and v3 plan. Free explorer, pay-per-report, Pro subscription, featured listings (later), NGO contracts. Show the break-even sentence: `price × customers > monthly cost`.
+
+## 3-minute pitch skeleton (about 2:45)
+| Time | Beat |
+|---|---|
+| 0:00 | **Hook:** one real story or number about choosing a site badly |
+| 0:20 | **Problem:** scattered data, guesswork, cost of a wrong site |
+| 0:45 | **Solution:** Explore, Analyze, Recommend, Listings in one line each |
+| 1:05 | **Live demo (about 80 seconds):** Sen Sok, gap map, Top-5 with reasons, a zone's listings |
+| 2:25 | **Open data and AI:** four sources, explainable scoring, honest limits |
+| 2:35 | **Business and scale:** who pays, two sides, Phnom Penh then provinces |
+| 2:45 | **Close:** one-sentence ask or vision |
+
+Rules: one story, one demo path, no jargon, say "demo data" out loud, have a backup video.
+
+## Slide list (6–8 slides)
+1. Title and one-liner · 2. Problem with evidence · 3. Solution and flow · 4. Demo (screens) · 5. Open data and how scoring works · 6. Business model and market · 7. Roadmap and impact · 8. Team and thank you
+
+## Likely judge questions (prepare answers)
+- Where does your data come from and how fresh is it?
+- Why is this site number one? (show factor breakdown)
+- How do you make money, and why will landlords and operators pay?
+- Are the listings real? (answer honestly: demo data now, real ones after launch)
+- How is this different from a normal property site or map?
+- What are the data's limits and how do you handle errors?
+- What happens when the free data is wrong?
+
+## Acceptance tests
+- [ ] Playbook has all 8 sections in the required order
+- [ ] 3 interview quotes recorded with dates
+- [ ] Every statistic has a source or an "illustrative" label
+- [ ] Pitch rehearsed out loud at 2:45 or less, twice
+- [ ] Backup demo video recorded (45 seconds)
+- [ ] Slides submitted before 25 Dec 17:00
+- [ ] AI invoice printed, signed, and submitted
+
+## Agent prompt template
+> Draft Playbook section `<n>` from the facts in `PARENT.md` and the child file `<file>`. Use only facts in those files and mark any gap as TODO. Keep it plain, under 400 words.
