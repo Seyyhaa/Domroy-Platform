@@ -9,8 +9,8 @@ Every file in `data/clean/` is built by `data/scripts/build.py` from `data/raw/`
 | Column | Type | Meaning | Source |
 |---|---|---|---|
 | `hex_id` | string | H3 cell index, resolution 8. Draw it with `h3-js` `cellToBoundary`, or use `hexes.geojson` | H3 grid over the Phnom Penh boundary (OSM via Overture divisions) |
-| `sangkat_id` | string | Admin unit that contains the hex centre. **Currently Khan level** (`khan-<name>`) because no Sangkat boundary file was available; becomes `sk-<code>` when an ODC Sangkat file is added | geoBoundaries ADM2 via Overture divisions |
-| `population` | integer | Estimated people in the hex (sum of ~30 m cells whose centre is in the hex) | Meta/CIESIN HRSL |
+| `sangkat_id` | string | Sangkat that contains the hex centre: `sk-<6-digit commune code>`, e.g. `sk-120101` = Tonle Basak. Falls back to `khan-<name>` only if the ODC file is missing | Open Development Cambodia commune boundaries (2015) |
+| `population` | integer | Estimated people in the hex in 2025 (sum of 100 m cells whose centre is in the hex) | WorldPop 2025, constrained, R2025A |
 | `nearest_clinic_km` | number | Straight-line km from the hex centre to the nearest clinic-vertical facility (hospital, clinic, pharmacy), including facilities up to 3 km outside the city | `facilities.csv` + 3 km ring |
 | `nearest_school_km` | number | Same for the school vertical (school, kindergarten) | same |
 | `clinic_count_1km` | integer | Clinic-vertical facilities within 1 km of the hex centre | same |
@@ -29,7 +29,7 @@ Factor definitions used for the gap scores: demand = population of the hex plus 
 | `is_sample` | `false`: this file is built from real open data. A sample file would say `true` |
 | `data_updated` | date the raw data was downloaded; show it as "Data updated" in the app |
 | `hex_system` | grid used (`H3 resolution 8`) |
-| `admin_unit_level` | `khan` or `sangkat`: what `sangkat_id` really refers to |
+| `admin_unit_level` | `sangkat` (or `khan` in the fallback): what `sangkat_id` refers to |
 | `proxy_fields` | fields that are approximations, with the method used |
 | `scoring` | the weights the gap scores were built with |
 | `sources` | each source with release, licence and attribution |
@@ -57,22 +57,22 @@ One row per de-duplicated facility inside Phnom Penh. UTF-8, names in Khmer and/
 | `lon` | number | Longitude, WGS84, 6 decimals | same |
 | `source` | string | Sources that list this facility, `;`-separated: `overture_places`, `osm_landuse` (OSM school/hospital grounds), `osm` (Overpass export) | derived |
 | `status` | string | `open`, `closed` or `unknown`. Currently all `unknown`: no source in use publishes status for these places | Overture `operating_status` / OSM lifecycle tags |
-| `sangkat_id` | string | Admin unit containing the point (Khan level for now, see above) | spatial join |
+| `sangkat_id` | string | Sangkat containing the point | spatial join |
 
 ## `sangkats.json` and `sangkats.geojson`
 
-One record per admin unit. While `level` is `khan`, these are the 12 Khans of the geoBoundaries ADM2 layer (older boundaries: Boeng Keng Kang is inside Chamkar Mon, Kamboul inside Pur SenChey). `sangkats.geojson` adds simplified boundaries.
+One record per Sangkat: 96 Sangkats from the 2015 ODC commune layer, inside 12 Khans (2015 boundaries, before the 2019 splits that created Boeng Keng Kang and Kamboul Khans). `sangkats.geojson` adds simplified boundaries. Eight English names that ODC cut short with `*` are rebuilt from the Khmer number (e.g. `Boeng Keng Kang Ti *` + `បឹងកេងកងទី ១` → `Boeng Keng Kang Ti Muoy`).
 
 | Column | Type | Meaning |
 |---|---|---|
 | `sangkat_id` | string | Id used in hexes and facilities |
 | `name` | string | English / romanised name |
-| `name_km` | string | Khmer name (empty for Khan fallback) |
-| `khan` | string | Khan name |
+| `name_km` | string | Khmer name |
+| `khan` | string | Khan that contains the Sangkat (geoBoundaries ADM2 names, by location) |
 | `level` | string | `khan` or `sangkat` |
 | `area_km2` | number | Area inside the Phnom Penh boundary |
-| `population` | integer | Sum of hex populations assigned to the unit |
-| `hex_count` | integer | Hexes assigned to the unit |
+| `population` | integer | People in the Sangkat, summed straight from the population raster (so Sangkats smaller than a hex still get a value) |
+| `hex_count` | integer | Hexes whose centre is in the Sangkat. 18 small central Sangkats have 0 because they are smaller than one hex |
 | `clinic_count` | integer | Clinic-vertical facilities in the unit |
 | `school_count` | integer | School-vertical facilities in the unit |
 | `label_lat` | number | Latitude of a point inside the unit, for map labels |
@@ -88,8 +88,10 @@ Counts from the last build (filters, de-duplication, totals, distributions). It 
 |---|---|---|---|
 | Overture Maps Places, release 2026-12-16.0 | clinics, hospitals, pharmacies, schools | CDLA Permissive 2.0 | "© Overture Maps Foundation" (places include Meta, Microsoft, Foursquare and other contributors) |
 | OpenStreetMap, via Overture base (land use) and transportation themes | school and hospital grounds, roads, Phnom Penh boundary | ODbL 1.0 | "© OpenStreetMap contributors" |
-| geoBoundaries ADM2 Cambodia, via Overture divisions | Khan boundaries | CC BY 4.0 (geoBoundaries); Overture divisions theme is ODbL | "geoBoundaries (Runfola et al. 2020)" |
-| Meta / CIESIN High Resolution Settlement Layer | population | CC BY 4.0 | "Data for Good at Meta and CIESIN, Columbia University: High Resolution Settlement Layer" |
-| Not yet used: WorldPop (CC BY 4.0), Open Development Cambodia boundaries (licence per dataset, often CC BY-SA 4.0), OSM Overpass export (ODbL) | see `data/README.md` | | |
+| Open Development Cambodia, commune boundaries 2015 (GeoServer layer `VI_com_2015`) | Sangkat boundaries, names, codes | CC BY-SA 4.0 | "Open Development Cambodia" |
+| geoBoundaries ADM2 Cambodia, via Overture divisions | Khan name for each Sangkat | CC BY 4.0 (geoBoundaries); Overture divisions theme is ODbL | "geoBoundaries (Runfola et al. 2020)" |
+| WorldPop Cambodia 2025, 100 m, constrained, release R2025A | population (used) | CC BY 4.0 | "WorldPop (www.worldpop.org)" |
+| Meta / CIESIN High Resolution Settlement Layer | population (fallback, also downloaded for comparison) | CC BY 4.0 | "Data for Good at Meta and CIESIN" |
+| Not yet used: OSM Overpass export (ODbL) | see `data/README.md` | | |
 
-**ODbL note:** `hexes.json`, `hexes.geojson`, `facilities.csv` and `sangkats.*` mix OSM-derived data with other sources, so they are a derived database under ODbL. Keep them public and under ODbL, and show "© OpenStreetMap contributors" wherever the data is displayed. The app footer must credit OpenStreetMap, Overture Maps Foundation, Meta/CIESIN HRSL and geoBoundaries.
+**Licence notes:** `hexes.json`, `hexes.geojson` and `facilities.csv` mix OSM-derived data with other sources, so they are a derived database under ODbL: keep them public under ODbL and show "© OpenStreetMap contributors" wherever the data is displayed. `sangkats.geojson` redistributes ODC boundaries, so it stays under CC BY-SA 4.0 with credit to Open Development Cambodia. The app footer must credit OpenStreetMap, Overture Maps Foundation, WorldPop, Open Development Cambodia and geoBoundaries.

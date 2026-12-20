@@ -2,9 +2,9 @@
 
 Inputs (see data/README.md for how to get them):
     data/raw/overture/*.parquet          fetch_overture.py   (required)
-    data/raw/population/*.tif            fetch_population.py (required: HRSL, or WorldPop if present)
+    data/raw/population/                 fetch_population.py (HRSL; WorldPop preferred with --worldpop)
     data/raw/osm/overpass_facilities.json fetch_osm.py        (optional)
-    data/raw/odc/<sangkat boundaries>    manual download      (optional, else Khan fallback)
+    data/raw/odc/communes.geojson        fetch_odc.py        (optional, else Khan fallback)
     data/raw/land_price/land_price_bands.csv manual           (optional, else distance proxy)
 
 Outputs (data/clean/ by default, or --out DIR):
@@ -32,6 +32,7 @@ import h3
 import numpy as np
 import pandas as pd
 import rasterio
+import rasterio.windows
 from scipy.spatial import cKDTree
 from shapely.geometry import Polygon, mapping
 
@@ -104,17 +105,6 @@ def load_boundary() -> gpd.GeoDataFrame:
     return gdf
 
 
-def find_odc_file() -> Path | None:
-    folder = config.RAW / "odc"
-    if not folder.exists():
-        return None
-    for ext in ("*.geojson", "*.json", "*.gpkg", "*.shp"):
-        files = sorted(folder.glob(ext))
-        if files:
-            return files[0]
-    return None
-
-
 def pick_column(df: pd.DataFrame, candidates: list[str]) -> str | None:
     lower = {c.lower(): c for c in df.columns}
     for cand in candidates:
@@ -123,29 +113,62 @@ def pick_column(df: pd.DataFrame, candidates: list[str]) -> str | None:
     return None
 
 
+KHMER_ORDINAL = {"១": "Muoy", "២": "Pir", "៣": "Bei", "៤": "Buon", "៥": "Pram", "៦": "Prammuoy",
+                 "៧": "Prampir", "៨": "Prambei", "៩": "Prambuon"}
+
+
+def fix_truncated_name(name: str, name_km: str) -> str:
+    """ODC cuts some English names to 20 characters with '*' (e.g. 'Boeng Keng Kang Ti *').
+    Rebuild the number word from the Khmer name ('បឹងកេងកងទី ១' -> 'Boeng Keng Kang Ti Muoy')."""
+    if not name.endswith("*"):
+        return name
+    m = re.match(r"^(.*?\b(?:Ti|Lekh))\b", name)
+    digit = re.search(r"([១-៩])\s*$", name_km)
+    if not m or not digit:
+        return name.rstrip("* ")
+    REPORT["sangkat_names_repaired"] = REPORT.get("sangkat_names_repaired", 0) + 1
+    return f"{m.group(1)} {KHMER_ORDINAL[digit.group(1)]}"
+
+
 def load_admin_units(boundary: gpd.GeoDataFrame) -> tuple[gpd.GeoDataFrame, str, str]:
     """Return (units, level, source). Units have sangkat_id, name, name_km, khan, geometry."""
     pp_geom = boundary.geometry.iloc[0]
-    odc = find_odc_file()
-    if odc is not None:
-        src = gpd.read_file(odc).to_crs(config.CRS_STORE)
-        name_col = pick_column(src, ["sangkat", "sangkat_en", "name_en", "adm3_en", "name_3",
-                                     "commune", "com_name", "name"])
-        khan_col = pick_column(src, ["khan", "khan_en", "district", "adm2_en", "name_2", "dis_name"])
-        code_col = pick_column(src, ["sangkat_code", "com_code", "adm3_pcode", "code", "pcode"])
-        km_col = pick_column(src, ["sangkat_kh", "name_kh", "adm3_km", "name_km"])
-        if name_col is None:
-            raise SystemExit(f"{odc.name}: cannot find a sangkat name column in {list(src.columns)}")
+    communes = config.RAW / "odc" / "communes.geojson"
+    if communes.exists():
+        src = gpd.read_file(communes)  # ODC serves UTM 48N; the file says so in its "crs" member
+        src = src.set_crs(config.CRS_STORE) if src.crs is None else src.to_crs(config.CRS_STORE)
+        name_col = pick_column(src, ["com_en", "comm_name", "commune", "name_en", "name"])
+        km_col = pick_column(src, ["com_kh", "commune_k", "khmer", "name_km"])
+        code_col = pick_column(src, ["com_code", "comm_code", "ccode", "code"])
+        prov_col = pick_column(src, ["pro_code", "pcode"])
+        dis_col = pick_column(src, ["dis_code", "dcode"])
+        if name_col is None or code_col is None:
+            raise SystemExit(f"communes.geojson: name/code columns not found in {list(src.columns)}")
+        if prov_col is not None:
+            src = src[src[prov_col].astype(int) == 12]  # 12 = Phnom Penh province code
         src = src[src.intersects(pp_geom)].copy()
+        codes = src[code_col].astype(int).astype(str).str.zfill(6)
+        names = [fix_truncated_name(clean_text(n), clean_text(k) if km_col else "")
+                 for n, k in zip(src[name_col], src[km_col] if km_col else [""] * len(src))]
         units = gpd.GeoDataFrame({
-            "name": src[name_col].map(clean_text),
-            "name_km": src[km_col].map(clean_text) if km_col else "",
-            "khan": src[khan_col].map(clean_text) if khan_col else "",
-            "code": src[code_col].astype(str) if code_col else "",
-        }, geometry=src.geometry.intersection(pp_geom), crs=config.CRS_STORE)
-        units["sangkat_id"] = [
-            f"sk-{c}" if c else f"sk-{slug(n)}" for c, n in zip(units["code"], units["name"])]
-        level, source = "sangkat", f"Open Development Cambodia ({odc.name})"
+            "name": names,
+            "name_km": (src[km_col].map(clean_text) if km_col else pd.Series("", index=src.index)).to_numpy(),
+            "khan": "",
+            "code": codes.to_numpy(),
+        }, geometry=src.geometry.intersection(pp_geom).to_numpy(), crs=config.CRS_STORE)
+        # Khan by location (ODC's district layer has inconsistent codes): the geoBoundaries
+        # Khan polygon that contains a point inside the Sangkat.
+        div = read_overture("division_area")
+        div = div[div["subtype"] == "county"]
+        khan_poly = gpd.GeoDataFrame({"khan": div["names"].map(lambda n: english_name(n) or primary_name(n))},
+                                     geometry=div.geometry, crs=config.CRS_STORE)
+        pts = gpd.GeoDataFrame({"code": units["code"]}, geometry=units.geometry.representative_point(),
+                               crs=config.CRS_STORE)
+        hit = gpd.sjoin(pts, khan_poly, predicate="within", how="left").drop_duplicates("code")
+        units["khan"] = units["code"].map(dict(zip(hit["code"], hit["khan"]))).fillna("")
+        units["sangkat_id"] = "sk-" + units["code"]
+        level = "sangkat"
+        source = "Open Development Cambodia, commune boundaries 2015 (layer VI_com_2015)"
     else:
         div = read_overture("division_area")
         div = div[(div["subtype"] == "county") & div.intersects(pp_geom)].copy()
@@ -366,7 +389,7 @@ def hex_polygons(cells) -> gpd.GeoSeries:
 def population_raster() -> tuple[Path, str]:
     worldpop = sorted((config.RAW / "population" / "worldpop").glob("*.tif"))
     if worldpop:
-        return worldpop[0], f"WorldPop ({worldpop[0].name})"
+        return worldpop[0], "WorldPop Cambodia 2025, 100 m, constrained (R2025A)"
     hrsl = config.RAW / "population" / "hrsl_phnom_penh.tif"
     if not hrsl.exists():
         raise SystemExit("No population raster. Run fetch_population.py or add WorldPop (see data/README.md).")
@@ -376,9 +399,12 @@ def population_raster() -> tuple[Path, str]:
 def hex_population(cells: list[str]) -> tuple[dict[str, float], str]:
     path, label = population_raster()
     with rasterio.open(path) as src:
-        data = src.read(1).astype("float64")
+        window = rasterio.windows.from_bounds(*config.BBOX, transform=src.transform)
+        window = window.round_offsets().round_lengths().intersection(
+            rasterio.windows.Window(0, 0, src.width, src.height))
+        data = src.read(1, window=window).astype("float64")
         nodata = src.nodata
-        transform = src.transform
+        transform = src.window_transform(window)
     valid = np.isfinite(data) & (data > 0)
     if nodata is not None and np.isfinite(nodata):
         valid &= data != nodata
@@ -393,6 +419,25 @@ def hex_population(cells: list[str]) -> tuple[dict[str, float], str]:
     REPORT["population"] = {"source": label, "raster_window_total": round(float(data[valid].sum())),
                             "inside_city_hexes_total": round(sum(totals.values()))}
     return totals, label
+
+
+def unit_population(units: gpd.GeoDataFrame) -> dict[str, float]:
+    """People per admin unit straight from the raster (pixel centres), so units smaller
+    than one hex still get their population."""
+    from rasterio.features import rasterize  # noqa: PLC0415
+    path, _ = population_raster()
+    with rasterio.open(path) as src:
+        window = rasterio.windows.from_bounds(*config.BBOX, transform=src.transform)
+        window = window.round_offsets().round_lengths().intersection(
+            rasterio.windows.Window(0, 0, src.width, src.height))
+        data = src.read(1, window=window).astype("float64")
+        transform = src.window_transform(window)
+        crs = src.crs
+    shapes = zip(units.to_crs(crs).geometry, range(1, len(units) + 1))
+    labels = rasterize(shapes, out_shape=data.shape, transform=transform, fill=0, dtype="int32")
+    data = np.where(np.isfinite(data) & (data > 0), data, 0.0)
+    sums = np.bincount(labels.ravel(), weights=data.ravel(), minlength=len(units) + 1)
+    return {sid: float(sums[i + 1]) for i, sid in enumerate(units["sangkat_id"])}
 
 
 def road_scores(cells: list[str]) -> dict[str, float]:
@@ -512,6 +557,9 @@ def write_json(path: Path, obj) -> None:
 def build_meta(pop_label: str, admin_level: str, admin_source: str, land_method: str) -> dict:
     ov = read_json(config.RAW / "overture" / "manifest.json")
     hr = read_json(config.RAW / "population" / "hrsl_manifest.json")
+    wp = read_json(config.RAW / "population" / "worldpop" / "manifest.json")
+    odc = read_json(config.RAW / "odc" / "manifest.json")
+    pop_fetched = (wp if pop_label.startswith("WorldPop") else hr).get("fetched_at", "")[:10]
     osm = config.RAW / "osm" / "overpass_facilities.json"
     sources = [
         {"name": "Overture Maps Places", "release": config.OVERTURE_RELEASE,
@@ -521,8 +569,10 @@ def build_meta(pop_label: str, admin_level: str, admin_source: str, land_method:
          "attribution": "© OpenStreetMap contributors", "fetched": ov.get("fetched_at", "")[:10]},
         {"name": "Khan boundaries: geoBoundaries ADM2 (via Overture divisions)",
          "release": config.OVERTURE_RELEASE, "licence": "CC-BY-4.0 (geoBoundaries)"}
-        if admin_level == "khan" else {"name": admin_source, "licence": "see docs/data_dictionary.md"},
-        {"name": pop_label, "licence": "CC-BY-4.0", "fetched": hr.get("fetched_at", "")[:10]},
+        if admin_level == "khan" else {"name": admin_source, "licence": "CC-BY-SA-4.0",
+                                       "attribution": "Open Development Cambodia",
+                                       "fetched": odc.get("fetched_at", "")[:10]},
+        {"name": pop_label, "licence": "CC-BY-4.0", "fetched": pop_fetched},
     ]
     if osm.exists():
         sources.append({"name": "OpenStreetMap (Overpass export)", "licence": "ODbL-1.0",
@@ -595,6 +645,7 @@ def main() -> None:
     # sangkats.json / sangkats.geojson
     units_m = units.to_crs(config.CRS_METRIC)
     hex_by_unit = hexdf.groupby("sangkat_id")
+    unit_pop = unit_population(units)
     fac_by_unit = fac_inside.groupby(["sangkat_id", "vertical"]).size()
     unit_recs, unit_feats = [], []
     for row, geom_m in zip(units.itertuples(index=False), units_m.geometry):
@@ -604,7 +655,7 @@ def main() -> None:
         rec = {
             "sangkat_id": sid, "name": row.name, "name_km": row.name_km, "khan": row.khan,
             "level": admin_level, "area_km2": r(geom_m.area / 1e6, 2),
-            "population": int(round(grp["population"].sum())), "hex_count": int(len(grp)),
+            "population": int(round(unit_pop[sid])), "hex_count": int(len(grp)),
             "clinic_count": int(fac_by_unit.get((sid, "clinic"), 0)),
             "school_count": int(fac_by_unit.get((sid, "school"), 0)),
             "label_lat": r(c.y, 6), "label_lon": r(c.x, 6),

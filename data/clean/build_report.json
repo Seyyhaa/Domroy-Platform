@@ -1,9 +1,10 @@
 {
   "boundary_area_km2": 688.5,
+  "sangkat_names_repaired": 8,
   "admin_units": {
-    "level": "khan",
-    "count": 12,
-    "source": "geoBoundaries ADM2 via Overture Maps divisions (Khan level; Sangkat file not supplied)"
+    "level": "sangkat",
+    "count": 96,
+    "source": "Open Development Cambodia, commune boundaries 2015 (layer VI_com_2015)"
   },
   "facility_filter": {
     "overture_matching_category": 3228,
@@ -43,9 +44,9 @@
     }
   },
   "population": {
-    "source": "Meta/CIESIN High Resolution Settlement Layer (HRSL)",
-    "raster_window_total": 3146223,
-    "inside_city_hexes_total": 2200001
+    "source": "WorldPop Cambodia 2025, 100 m, constrained (R2025A)",
+    "raster_window_total": 3661526,
+    "inside_city_hexes_total": 2553202
   },
   "roads": {
     "segments_used": 105486,
@@ -61,8 +62,8 @@
   },
   "hexes": {
     "count": 804,
-    "population_total": 2200013,
-    "zero_population_hexes": 40,
+    "population_total": 2553217,
+    "zero_population_hexes": 5,
     "nearest_clinic_km": {
       "min": 0.03,
       "p25": 0.494,
@@ -80,82 +81,502 @@
       "max": 3.113
     },
     "gap_score_clinic": {
-      "min": 0.068,
-      "p25": 0.243,
+      "min": 0.076,
+      "p25": 0.246,
       "median": 0.29,
-      "p75": 0.347,
-      "p95": 0.46,
-      "max": 0.639
+      "p75": 0.345,
+      "p95": 0.433,
+      "max": 0.607
     },
     "gap_score_school": {
-      "min": 0.089,
-      "p25": 0.205,
-      "median": 0.244,
-      "p75": 0.292,
-      "p95": 0.449,
-      "max": 0.637
+      "min": 0.097,
+      "p25": 0.209,
+      "median": 0.247,
+      "p75": 0.291,
+      "p95": 0.403,
+      "max": 0.608
     }
   },
   "facilities_per_unit": {
-    "Chamkar Mon": {
-      "clinic": 174,
-      "school": 180,
-      "population": 257705
+    "Tonle Basak": {
+      "clinic": 21,
+      "school": 24,
+      "population": 35054
     },
-    "Chbar Ampov": {
-      "clinic": 30,
-      "school": 81,
-      "population": 151942
+    "Boeng Keng Kang Ti Muoy": {
+      "clinic": 14,
+      "school": 24,
+      "population": 9568
     },
-    "Chraoy Chongvar": {
-      "clinic": 24,
-      "school": 40,
-      "population": 86514
+    "Boeng Keng Kang Ti Pir": {
+      "clinic": 10,
+      "school": 8,
+      "population": 11541
+    },
+    "Boeng Keng Kang Ti Bei": {
+      "clinic": 38,
+      "school": 25,
+      "population": 18432
+    },
+    "Olympic": {
+      "clinic": 8,
+      "school": 8,
+      "population": 7066
+    },
+    "Tuol Svay Prey Ti Muoy": {
+      "clinic": 12,
+      "school": 11,
+      "population": 11226
+    },
+    "Tuol Svay Prey Ti Pir": {
+      "clinic": 13,
+      "school": 13,
+      "population": 8861
+    },
+    "Tumnob Tuek": {
+      "clinic": 20,
+      "school": 9,
+      "population": 11192
+    },
+    "Tuol Tumpung Ti Pir": {
+      "clinic": 11,
+      "school": 8,
+      "population": 5556
+    },
+    "Tuol Tumpung Ti Muoy": {
+      "clinic": 6,
+      "school": 23,
+      "population": 11666
+    },
+    "Boeng Trabaek": {
+      "clinic": 7,
+      "school": 14,
+      "population": 10111
+    },
+    "Phsar Daeum Thkov": {
+      "clinic": 14,
+      "school": 13,
+      "population": 20313
+    },
+    "Phsar Thmei Ti Muoy": {
+      "clinic": 8,
+      "school": 1,
+      "population": 9397
+    },
+    "Phsar Thmei Ti Pir": {
+      "clinic": 1,
+      "school": 0,
+      "population": 10661
+    },
+    "Phsar Thmei Ti Bei": {
+      "clinic": 20,
+      "school": 10,
+      "population": 16258
+    },
+    "Boeng Reang": {
+      "clinic": 12,
+      "school": 10,
+      "population": 10408
+    },
+    "Phsar Kandal Ti Muoy": {
+      "clinic": 3,
+      "school": 2,
+      "population": 17149
+    },
+    "Phsar Kandal Ti Pir": {
+      "clinic": 4,
+      "school": 1,
+      "population": 14291
+    },
+    "Chakto Mukh": {
+      "clinic": 16,
+      "school": 7,
+      "population": 14224
+    },
+    "Chey Chummeah": {
+      "clinic": 2,
+      "school": 3,
+      "population": 11698
+    },
+    "Phsar Chas": {
+      "clinic": 3,
+      "school": 4,
+      "population": 13645
+    },
+    "Srah Chak": {
+      "clinic": 31,
+      "school": 14,
+      "population": 50856
+    },
+    "Voat Phnum": {
+      "clinic": 11,
+      "school": 7,
+      "population": 12566
+    },
+    "Ou Ruessei Ti Muoy": {
+      "clinic": 2,
+      "school": 0,
+      "population": 7566
+    },
+    "Ou Ruessei Ti Pir": {
+      "clinic": 0,
+      "school": 3,
+      "population": 9473
+    },
+    "Ou Ruessei Ti Bei": {
+      "clinic": 7,
+      "school": 0,
+      "population": 7118
+    },
+    "Ou Ruessei Ti Buon": {
+      "clinic": 3,
+      "school": 0,
+      "population": 6101
+    },
+    "Monourom": {
+      "clinic": 2,
+      "school": 0,
+      "population": 10976
+    },
+    "Mittapheap": {
+      "clinic": 9,
+      "school": 0,
+      "population": 9532
+    },
+    "Veal Vong": {
+      "clinic": 25,
+      "school": 16,
+      "population": 24899
+    },
+    "Boeng Proluet": {
+      "clinic": 18,
+      "school": 8,
+      "population": 7389
+    },
+    "Phsar Depou Ti Muoy": {
+      "clinic": 5,
+      "school": 2,
+      "population": 9968
+    },
+    "Phsar Depou Ti Pir": {
+      "clinic": 4,
+      "school": 5,
+      "population": 10905
+    },
+    "Phsar Depou Ti Bei": {
+      "clinic": 11,
+      "school": 2,
+      "population": 7577
+    },
+    "Tuek L'ak Ti Muoy": {
+      "clinic": 10,
+      "school": 12,
+      "population": 10668
+    },
+    "Tuek L'ak Ti Pir": {
+      "clinic": 5,
+      "school": 11,
+      "population": 12236
+    },
+    "Tuek L'ak Ti Bei": {
+      "clinic": 14,
+      "school": 12,
+      "population": 31083
+    },
+    "Boeng Kak Ti Muoy": {
+      "clinic": 16,
+      "school": 25,
+      "population": 16195
+    },
+    "Boeng Kak Ti Pir": {
+      "clinic": 26,
+      "school": 39,
+      "population": 29135
+    },
+    "Phsar Daeum Kor": {
+      "clinic": 4,
+      "school": 9,
+      "population": 13907
+    },
+    "Boeng Salang": {
+      "clinic": 11,
+      "school": 6,
+      "population": 28403
     },
     "Dangkao": {
-      "clinic": 37,
-      "school": 67,
-      "population": 144685
+      "clinic": 22,
+      "school": 26,
+      "population": 75518
     },
-    "Doun Penh": {
-      "clinic": 111,
-      "school": 59,
-      "population": 116095
+    "Pong Tuek": {
+      "clinic": 3,
+      "school": 7,
+      "population": 18770
     },
-    "Mean Chey": {
-      "clinic": 99,
-      "school": 95,
-      "population": 391030
+    "Prey Veaeng": {
+      "clinic": 0,
+      "school": 4,
+      "population": 9496
     },
-    "Praek Pnov": {
-      "clinic": 14,
-      "school": 35,
-      "population": 58630
+    "Prey Sa": {
+      "clinic": 4,
+      "school": 8,
+      "population": 19523
     },
-    "Prampir Meakkakra": {
-      "clinic": 66,
-      "school": 27,
-      "population": 79754
+    "Krang Pongro": {
+      "clinic": 0,
+      "school": 0,
+      "population": 5061
     },
-    "Pur SenChey": {
+    "Prateah Lang": {
+      "clinic": 0,
+      "school": 3,
+      "population": 7849
+    },
+    "Sak Sampov": {
+      "clinic": 0,
+      "school": 1,
+      "population": 4017
+    },
+    "Cheung Aek": {
+      "clinic": 2,
+      "school": 3,
+      "population": 14790
+    },
+    "Kong Noy": {
+      "clinic": 0,
+      "school": 1,
+      "population": 2499
+    },
+    "Preaek Kampues": {
+      "clinic": 4,
+      "school": 9,
+      "population": 11208
+    },
+    "Roluos": {
+      "clinic": 1,
+      "school": 2,
+      "population": 4137
+    },
+    "Spean Thma": {
+      "clinic": 1,
+      "school": 2,
+      "population": 4263
+    },
+    "Tien": {
+      "clinic": 0,
+      "school": 1,
+      "population": 3406
+    },
+    "Stueng Mean chey": {
+      "clinic": 60,
+      "school": 43,
+      "population": 173754
+    },
+    "Boeng Tumpun": {
+      "clinic": 27,
+      "school": 33,
+      "population": 76774
+    },
+    "Chak Angrae Leu": {
+      "clinic": 6,
+      "school": 3,
+      "population": 26801
+    },
+    "Chak Angrae Kraom": {
+      "clinic": 6,
+      "school": 16,
+      "population": 39554
+    },
+    "Tuol Sangke": {
+      "clinic": 24,
+      "school": 15,
+      "population": 103511
+    },
+    "Svay Pak": {
+      "clinic": 2,
+      "school": 5,
+      "population": 22250
+    },
+    "Kilomaetr Lekh Prammuoy": {
+      "clinic": 9,
+      "school": 10,
+      "population": 30284
+    },
+    "Ruessei Kaev": {
+      "clinic": 18,
+      "school": 23,
+      "population": 93356
+    },
+    "Chrang Chamreh Ti Muoy": {
+      "clinic": 6,
+      "school": 6,
+      "population": 26771
+    },
+    "Chrang Chamreh Ti Pir": {
+      "clinic": 9,
+      "school": 8,
+      "population": 29564
+    },
+    "Phnom Penh Thmei": {
       "clinic": 82,
-      "school": 140,
-      "population": 376260
+      "school": 94,
+      "population": 99121
     },
-    "Russey Keo": {
-      "clinic": 68,
-      "school": 67,
-      "population": 162237
+    "Tuek Thla": {
+      "clinic": 55,
+      "school": 66,
+      "population": 74828
     },
-    "Saensokh": {
-      "clinic": 148,
-      "school": 182,
-      "population": 251122
+    "Khmuonh": {
+      "clinic": 4,
+      "school": 14,
+      "population": 24666
     },
-    "Tuol Kouk": {
-      "clinic": 106,
-      "school": 123,
-      "population": 124029
+    "Krang Thnong": {
+      "clinic": 7,
+      "school": 8,
+      "population": 22871
+    },
+    "Trapeang Krasang": {
+      "clinic": 0,
+      "school": 5,
+      "population": 24806
+    },
+    "Phleung Chheh Roteh": {
+      "clinic": 2,
+      "school": 9,
+      "population": 7186
+    },
+    "Chaom Chau": {
+      "clinic": 39,
+      "school": 60,
+      "population": 162216
+    },
+    "Kakab": {
+      "clinic": 26,
+      "school": 27,
+      "population": 60407
+    },
+    "Samraong Kraom": {
+      "clinic": 4,
+      "school": 14,
+      "population": 11952
+    },
+    "Boeng Thum": {
+      "clinic": 0,
+      "school": 3,
+      "population": 11077
+    },
+    "Kamboul": {
+      "clinic": 1,
+      "school": 7,
+      "population": 16867
+    },
+    "Kantaok": {
+      "clinic": 10,
+      "school": 11,
+      "population": 32001
+    },
+    "Ovlaok": {
+      "clinic": 0,
+      "school": 2,
+      "population": 5628
+    },
+    "Snaor": {
+      "clinic": 0,
+      "school": 2,
+      "population": 7399
+    },
+    "Chrouy Changvar": {
+      "clinic": 16,
+      "school": 15,
+      "population": 38955
+    },
+    "Preaek Lieb": {
+      "clinic": 5,
+      "school": 13,
+      "population": 50185
+    },
+    "Preaek Ta Sek": {
+      "clinic": 1,
+      "school": 3,
+      "population": 36339
+    },
+    "Kaoh Dach": {
+      "clinic": 1,
+      "school": 7,
+      "population": 36590
+    },
+    "Bak Kaeng": {
+      "clinic": 1,
+      "school": 2,
+      "population": 22075
+    },
+    "Preaek Phnov": {
+      "clinic": 5,
+      "school": 7,
+      "population": 35383
+    },
+    "Ponhea Pon": {
+      "clinic": 3,
+      "school": 7,
+      "population": 41411
+    },
+    "Samraong": {
+      "clinic": 1,
+      "school": 4,
+      "population": 21560
+    },
+    "Kouk Roka": {
+      "clinic": 4,
+      "school": 11,
+      "population": 71945
+    },
+    "Ponsang": {
+      "clinic": 1,
+      "school": 6,
+      "population": 48308
+    },
+    "Chhbar Ampov Ti Muoy": {
+      "clinic": 5,
+      "school": 7,
+      "population": 9366
+    },
+    "Chbar Ampov Ti Pir": {
+      "clinic": 0,
+      "school": 6,
+      "population": 25018
+    },
+    "Nirouth": {
+      "clinic": 15,
+      "school": 27,
+      "population": 41173
+    },
+    "Preaek Pra": {
+      "clinic": 6,
+      "school": 11,
+      "population": 27989
+    },
+    "Veal Sbov": {
+      "clinic": 0,
+      "school": 4,
+      "population": 16920
+    },
+    "Preaek Aeng": {
+      "clinic": 0,
+      "school": 5,
+      "population": 20484
+    },
+    "Kbal Kaoh": {
+      "clinic": 1,
+      "school": 13,
+      "population": 21848
+    },
+    "Preaek Thmei": {
+      "clinic": 3,
+      "school": 8,
+      "population": 26243
     }
   }
 }

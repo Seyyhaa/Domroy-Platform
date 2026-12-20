@@ -7,7 +7,7 @@ Cleaned output files that the backend and frontend use. These **are** committed.
 | `hexes.json` | `{meta, hexes}`: Hex objects (contract in `docs/PARENT.md`), H3 resolution 8 |
 | `hexes.geojson` | same hexes as polygons for the map |
 | `facilities.csv` | de-duplicated clinics, hospitals, pharmacies, schools, kindergartens |
-| `sangkats.json` / `sangkats.geojson` | admin units (Khan level until a Sangkat file is added) |
+| `sangkats.json` / `sangkats.geojson` | 96 Sangkats (ODC 2015 boundaries) with population and facility counts |
 | `build_report.json` | counts used in `docs/data_quality.md` |
 
 Do not edit by hand. `meta.is_sample` says whether a file is sample data; `meta.proxy_fields` lists approximated fields. Run `python data/scripts/validate.py` after every rebuild.

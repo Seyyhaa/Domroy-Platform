@@ -27,6 +27,10 @@ PHNOM_PENH_OSM_RELATION = "r2199033"  # OSM relation id of the Phnom Penh bounda
 # Meta / CIESIN High Resolution Settlement Layer (population per ~30 m cell).
 HRSL_URL = "https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_general/hrsl_general-latest.vrt"
 
+# WorldPop Cambodia 2025, 100 m, constrained, release R2025A (CC BY 4.0).
+WORLDPOP_URL = ("https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/KHM/v1/"
+                "100m/constrained/khm_pop_2025_CN_100m_R2025A_v1.tif")
+
 # Hex grid: H3 resolution 8 = average edge ~0.53 km, area ~0.74 km2 ("about 500 m cells").
 H3_RES = 8
 
