@@ -61,7 +61,7 @@ One row per de-duplicated facility inside Phnom Penh. UTF-8, names in Khmer and/
 
 ## `places.csv` (context layer)
 
-Every Overture place inside Phnom Penh with confidence 0.5 or more: 36,824 places in 14 groups (food, shops, services, transport, government, lodging and so on). It is a **context layer only**: the clinic and school gap scores never read it. Use it for map overlays, "what is nearby" panels and listing context.
+Every Overture place inside Phnom Penh with confidence 0.5 or more (see `docs/business_location_signals.md` for how to use it for small-business scoring): 36,824 places in 14 groups (food, shops, services, transport, government, lodging and so on). It is a **context layer only**: the clinic and school gap scores never read it. Use it for map overlays, "what is nearby" panels and listing context.
 
 | Column | Type | Meaning | Source |
 |---|---|---|---|
@@ -73,6 +73,12 @@ Every Overture place inside Phnom Penh with confidence 0.5 or more: 36,824 place
 | `lat`, `lon` | number | WGS84, 6 decimals | Overture geometry |
 | `sangkat_id` | string | Sangkat containing the place | spatial join |
 | `facility_id` | string | Set when this place is one of the scored facilities in `facilities.csv` (after de-duplication); empty otherwise | derived |
+| `confidence` | number 0–1 | Overture's confidence that the place exists (all rows ≥ 0.5; median about 0.68) | Overture `confidence` |
+| `brand` | string | Brand name when Overture has one (4% of places, e.g. Starbucks, BROWN Coffee and Bakery, Café Amazon) | Overture `brand.names.primary` |
+| `chain_size` | integer | Places in Phnom Penh with the same brand, or the same normalised name when there is no brand. 1 = independent. Branch names that differ ("Brown Coffee Preah Norodom") are not merged | derived from `places.csv` |
+| `has_website` | true/false | Listing has a website (39%) | Overture `websites` |
+| `has_phone` | true/false | Listing has a phone number (90%) | Overture `phones` |
+| `has_social` | true/false | Listing has a social media link (99%) | Overture `socials` |
 
 ## `place_types.json`
 

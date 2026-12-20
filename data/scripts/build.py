@@ -244,14 +244,35 @@ def load_context_places(boundary: gpd.GeoDataFrame, units: gpd.GeoDataFrame) -> 
         t = row.taxonomy
         return (t.get("primary") if isinstance(t, dict) else None) or "unknown"
 
+    def filled(x) -> bool:
+        return x is not None and not isinstance(x, float) and len(x) > 0
+
+    def brand_name(b) -> str:
+        names = b.get("names") if isinstance(b, dict) else None
+        return clean_text(names.get("primary") or "") if isinstance(names, dict) else ""
+
+    names = gdf["names"].map(primary_name)
+    brands = gdf["brand"].map(brand_name)
+    # Chain size: how many places in the city share the same brand (or, without a brand,
+    # the same normalised name). 1 = independent. Derived only from the listed places.
+    chain_key = [norm_for_match(b) or norm_for_match(n) for b, n in zip(brands, names)]
+    key_counts = pd.Series(chain_key).value_counts()
+    chain_size = [int(key_counts[k]) if k else 1 for k in chain_key]
+
     record = "overture:" + gdf["id"]
     out = gpd.GeoDataFrame({
         "place_id": record.map(lambda r: "p-" + short_hash(r)),
-        "name": gdf["names"].map(primary_name),
+        "name": names,
         "group": gdf["taxonomy"].map(top),
         "category": [category(r) for r in gdf.itertuples(index=False)],
         "type": gdf["taxonomy"].map(lambda t: (t.get("primary") if isinstance(t, dict) else None) or "unknown"),
         "facility_id": record.map(MEMBER_OF).fillna(""),
+        "confidence": gdf["confidence"].round(3),
+        "brand": brands,
+        "chain_size": chain_size,
+        "has_website": gdf["websites"].map(filled),
+        "has_phone": gdf["phones"].map(filled),
+        "has_social": gdf["socials"].map(filled),
     }, geometry=gdf.geometry, crs=config.CRS_STORE)
     out["sangkat_id"] = out["place_id"].map(assign_units(out, units, "place_id"))
     out["lat"] = out.geometry.y.round(6)
@@ -262,6 +283,14 @@ def load_context_places(boundary: gpd.GeoDataFrame, units: gpd.GeoDataFrame) -> 
         "linked_to_facilities": int((out["facility_id"] != "").sum()),
         "by_group": {k: int(v) for k, v in out["group"].value_counts().sort_index().items()},
         "type_count": int(out["type"].nunique()),
+        "field_fill_pct": {
+            "brand": r(100 * (out["brand"] != "").mean(), 1),
+            "chain_size_gt_1": r(100 * (out["chain_size"] > 1).mean(), 1),
+            "has_website": r(100 * out["has_website"].mean(), 1),
+            "has_phone": r(100 * out["has_phone"].mean(), 1),
+            "has_social": r(100 * out["has_social"].mean(), 1),
+            "operating_status": r(100 * gdf["operating_status"].notna().mean(), 1),
+        },
         "top_types": {k: int(v) for k, v in out["type"].value_counts().head(30).items()},
     }
     return out
@@ -594,6 +623,14 @@ def hex_records(hexdf: pd.DataFrame) -> list[dict]:
     return recs
 
 
+def csv_value(v):
+    if isinstance(v, (bool, np.bool_)):
+        return "true" if v else "false"
+    if isinstance(v, (float, np.floating)):
+        return f"{float(v):.6f}".rstrip("0").rstrip(".") if not float(v).is_integer() else f"{float(v):.1f}"
+    return v
+
+
 def write_json(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n")
 
@@ -681,12 +718,13 @@ def main() -> None:
     # facilities.csv
     # places.csv (context layer, all place types)
     places = load_context_places(boundary, units)
-    pcols = ["place_id", "name", "type", "category", "group", "lat", "lon", "sangkat_id", "facility_id"]
+    pcols = ["place_id", "name", "type", "category", "group", "lat", "lon", "sangkat_id", "facility_id",
+             "confidence", "brand", "chain_size", "has_website", "has_phone", "has_social"]
     with (out / "places.csv").open("w", newline="", encoding="utf-8") as fh:
         writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(pcols)
         for row in places[pcols].itertuples(index=False):
-            writer.writerow([f"{v:.6f}" if isinstance(v, float) else v for v in row])
+            writer.writerow([csv_value(v) for v in row])
     place_counts = places.groupby(["sangkat_id", "group"]).size()
 
     # place_types.json: every specific type with its count; hex_place_counts.json: sparse

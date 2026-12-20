@@ -80,6 +80,14 @@
       "travel_and_transportation": 1597
     },
     "type_count": 745,
+    "field_fill_pct": {
+      "brand": 4.3,
+      "chain_size_gt_1": 22.1,
+      "has_website": 39.5,
+      "has_phone": 89.7,
+      "has_social": 98.7,
+      "operating_status": 0.6
+    },
     "top_types": {
       "coffee_shop": 1929,
       "restaurant": 1669,
