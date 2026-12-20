@@ -6,20 +6,24 @@
 A clear, fast, mobile-friendly map app that makes the demo story obvious to a non-technical judge.
 
 ## Demo story the UI must support
-Search an underserved Khan (for example Praek Pnov or Chbar Ampov; final choice after the formula decision) → see gap map → click a spot for metrics → open Top-5 → open the top zone → see listings with labels → contact or add a listing.
+Open the map → switch between Education and Healthcare gap layers → click a spot in an outer Khan for metrics → open Top-5 → open the top area and read its explanation → in a **separate listings panel**, see active listings there with "Demo data" labels → open one listing → add a listing.
 
-Second audience (proposed, SHOULD): small business owner picks a type such as Cafe → sees opportunity hexes → each shows its reasons (people nearby, anchors, road proxy, competitors within 1 km).
+Second engine (SHOULD): pick Cafe → see suitability hexes → each shows customers, demand generators, commercial-activity proxy and the **direct competitor count**.
+
+## The one rule for layout
+Scores and listings answer different questions. Show them in **visibly separate panels** with their own headings (for example "Area analysis" and "Places for rent or sale here"). Never put a listing inside a score card, and never suggest a high score means a place is available.
 
 ## Screens (MUST)
-1. **Map** (CARTO Positron basemap): hex layer coloured by gap score, vertical toggle (Clinic / School), legend, "Data updated" stamp, data attribution.
-2. **Analyze panel:** residents, nearest clinic/school, facility counts at 1/2/3 km, gap score.
-3. **Top-5 panel:** ranked zones, each with a short "why" (factor bars: demand, distance, access, affordability).
-4. **Listings panel:** cards in the selected zone: price, size, usage, contact, "Demo data" badge when sample.
-5. **Add listing form:** location pin, type, price, size, contact. Basic validation.
+1. **Map** (CARTO Positron basemap): hex layer coloured by gap score, category toggle (Education / Healthcare), legend, "Data updated" stamp, data attribution.
+2. **Analyze panel:** residents, nearest school / health facility, facility counts at 1/2/3 km, gap score with factor values.
+3. **Top-5 panel:** ranked areas, each with factor bars and a short explanation (LLM text or deterministic template). Label "potential service-gap indicator".
+4. **Listings panel (separate):** active listings in the selected H3 cell or Sangkat. The panel says which one ("Listings in this hexagon" / "Listings in Sangkat X"). Filters: rent or sale, property type, budget, size. Cards: price, size, property type, transaction type, contact, last updated, **"Demo data" badge** when sample. Empty state: "No matching active listings in Domroy".
+5. **Add listing form (no login):** drop a pin at the actual property location, transaction type, property type, price, size, contact. Basic validation. Owner can mark a listing inactive.
+6. **Methodology and limitations page:** the caveats in PARENT section 1b, in plain language.
 
-SHOULD: **Business finder** (type picker, opportunity layer, reasons panel; proposed), Simulate pin, report facility, Khmer/English toggle. COULD: login, photos.
+SHOULD: Business suitability for cafe (type picker, suitability layer, reasons panel with competitor count), Simulate pin, report facility, Khmer/English toggle. After the hackathon: login, photos, moderation, verification badges.
 
-**Wording rules for data:** label `land_price_band` as an estimate. Never show or imply ratings, reviews or foot traffic; call road score a "road traffic proxy". AI text, if shown, is an explanation of the numbers, not the source of them.
+**Wording rules for data:** label `land_price_band` as an estimate. Never show or imply ratings, reviews, traffic or footfall; call road score a "road proxy" or "commercial activity proxy". Call 1 km a proximity, not walking distance. Never show "verified". AI text is an explanation of the numbers, not their source. Business score is "relative suitability", never "chance of success".
 
 ## Design rules
 - Plain language, no GIS jargon.
@@ -37,6 +41,9 @@ MapLibre or Leaflet, pulls from the API in PARENT.md. Use a mock API until check
 - [ ] Click gives metrics within 1 second
 - [ ] Top-5 shows reasons for each zone
 - [ ] Listings show a visible "Demo data" label when `is_demo`
+- [ ] Listings sit in their own panel, separate from scores, and say which search area is used
+- [ ] Empty listing search shows "No matching active listings"
+- [ ] Methodology and limitations page reachable from the map
 - [ ] Add-listing saves and appears after refresh
 - [ ] No console errors in the smoke test (PARENT section 10)
 

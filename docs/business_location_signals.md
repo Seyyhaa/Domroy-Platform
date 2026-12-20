@@ -38,6 +38,8 @@ Each can be computed per hex from files we already have, and each is easy to exp
 
 ## Suggested first version: opportunity score for any type
 
+*20 Dec: the plan now calls this the **business suitability score** (`04_scoring_ai.md` section 2). Same weights: potential customers 35, commercial activity proxy 20 (road score and/or all places nearby), demand generators 25 (anchors), competition opportunity 20. The direct competitor count is always shown next to the score.*
+
 ```
 opportunity(type) = 0.35·people_nearby + 0.25·anchors + 0.20·road_score
                   + 0.20·(1 − competition_share)

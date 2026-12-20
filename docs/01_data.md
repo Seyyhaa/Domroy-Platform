@@ -53,8 +53,10 @@ Download everything on day 1 into `data/raw/` (never edit). No live API calls in
 |---|---|---|
 | Fetch OSM points from a laptop and rebuild (`data/README.md`, "Adding OpenStreetMap") | a teammate with a normal connection (to assign) | checkpoint B, 22 Dec |
 | Find public Sangkat land-price ranges, save as `data/raw/land_price/land_price_bands.csv`, rebuild | to assign | checkpoint B, 22 Dec |
-| If the underserved formula is chosen, add the per-hex fields it needs and rebuild | Lean Sokkong | checkpoint A, 21 Dec |
-| Add type groups for the Business finder (`cafe` + `coffee_shop` counted as one type and as competitors) | Lean Sokkong | after checkpoint C |
+| Verify the six input files (`hexes.json`, `sangkats.json`, `facilities.csv`, `places.csv`, `place_types.json`, `hex_place_counts.json`): schema, types, null rates, CRS, unique ids, H3 resolution 8 (checklist below) | Lean Sokkong | 21–22 Dec |
+| Add a combined health count (clinic + hospital, pharmacies excluded) per hex for the formula comparison | Lean Sokkong | 22 Dec |
+| Add fields the chosen gap formula needs (`04_scoring_ai.md`) and rebuild | Lean Sokkong | 23 Dec |
+| Category mapping from the 745 place types to analytical categories (cafe = `cafe` + `coffee_shop`, schools and universities, offices, markets, hotels, other demand generators), in one config file, original type kept | Lean Sokkong | 22–23 Dec |
 | Merge PR 2 into `main` | Kruy Seyha | 21 Dec |
 
 ## Quality checks (from training)
@@ -64,6 +66,16 @@ Download everything on day 1 into `data/raw/` (never edit). No live API calls in
 | Accuracy | any point outside Phnom Penh; implausible coordinates |
 | Consistency | name spellings, duplicate points |
 | Timeliness | record the date of each source; show "Data updated" in the app |
+
+## Verification checklist (refined scope, 21–22 Dec)
+If an expected file is missing, record its exact filename and stop dependent work.
+- [ ] All six files exist; column names, types, null rates and sample rows inspected
+- [ ] Coordinate fields and CRS checked before every spatial join
+- [ ] H3 ids valid, resolution 8, no duplicates; population aggregation aligns with the grid
+- [ ] Each facility in the right H3 cell; Sangkat assignment spatially consistent
+- [ ] Points near Sangkat boundaries and rivers inspected for wrong assignment
+- [ ] Duplicate-risk check across Overture and OSM using several signals (near-identical coordinates, similar names, compatible categories, phone, website or social link, brand). Mark as *suspected* until there is evidence; keep source ids and provenance
+- [ ] Results written to `docs/data_quality.md`
 
 ## EDA to report
 Facilities per Khan, population total vs expectations, distance-to-nearest distribution, missing-value rate, top 5 data problems found and how fixed.
