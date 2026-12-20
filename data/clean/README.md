@@ -1,11 +1,13 @@
 # data/clean
 
-Cleaned output files that the backend and frontend use. These **are** committed.
+Cleaned output files that the backend and frontend use. These **are** committed. Built by `data/scripts/build.py`; see `data/README.md` to rebuild and `docs/data_dictionary.md` for every column.
 
-Expected files (see `docs/01_data.md` and the Hex object contract in `docs/PARENT.md`):
+| File | What |
+|---|---|
+| `hexes.json` | `{meta, hexes}`: Hex objects (contract in `docs/PARENT.md`), H3 resolution 8 |
+| `hexes.geojson` | same hexes as polygons for the map |
+| `facilities.csv` | de-duplicated clinics, hospitals, pharmacies, schools, kindergartens |
+| `sangkats.json` / `sangkats.geojson` | admin units (Khan level until a Sangkat file is added) |
+| `build_report.json` | counts used in `docs/data_quality.md` |
 
-- `hexes.json`
-- `facilities.csv`
-- `sangkats.json`
-
-Every file here must be reproducible from `data/raw/` with the scripts in the repo. Mark any sample or made-up data as demo.
+Do not edit by hand. `meta.is_sample` says whether a file is sample data; `meta.proxy_fields` lists approximated fields. Run `python data/scripts/validate.py` after every rebuild.

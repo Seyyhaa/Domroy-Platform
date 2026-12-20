@@ -1,9 +1,10 @@
 # data/raw
 
-Downloaded source datasets go here (WorldPop, OpenStreetMap extracts, boundaries, and so on).
+Downloaded source datasets go here. Fill it with the fetch scripts (see `data/README.md`):
 
-- Everything in this folder except this README is ignored by Git. Raw files are large and some licences do not allow redistribution.
-- Never edit raw files. Cleaning scripts read from here and write to `data/clean/`.
-- Write down where each file came from (URL, date, licence) in `docs/data_dictionary.md`.
+- `overture/` from `fetch_overture.py`
+- `population/` from `fetch_population.py` (optional `population/worldpop/*.tif` added by hand)
+- `osm/` from `fetch_osm.py` (optional)
+- `odc/` and `land_price/` added by hand (optional)
 
-See `docs/01_data.md` for the list of sources.
+Everything in this folder except this README is ignored by Git. Never edit raw files. Sources, licences and dates are in `docs/data_dictionary.md`.
