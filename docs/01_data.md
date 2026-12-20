@@ -2,37 +2,60 @@
 
 **Owner:** Lean Sokkong · **Delivers by:** checkpoint A (sample hex file, 21 Dec), full file by checkpoint B (22 Dec)
 
+**Status (20 Dec): mostly done, ahead of checkpoint A.** The full real hex file is built and validated (PR 2). Remaining: OSM points (laptop fetch), real land-price bands, and the scoring follow-ups in `04_scoring_ai.md`.
+
+| Built | Value |
+|---|---|
+| Hexes | 804 (H3 resolution 8), population 2.55 million (WorldPop 2025) |
+| Sangkats | 96 real Sangkats in 12 Khans (Open Development Cambodia, 2015 boundaries) |
+| Facilities inside the city | 2,055: 1,034 schools, 62 kindergartens, 458 hospitals, 204 clinics, 297 pharmacies |
+| Places (Business finder) | 36,824 places, 745 specific types |
+
 ## Goal
 Turn open data into one clean hex-grid file for Phnom Penh that matches the **Hex object** contract in PARENT.md, plus a data dictionary and a quality note.
 
 ## Inputs
-| Source | Use | Notes |
+| Source | Use | Status |
 |---|---|---|
-| WorldPop 100 m grid (Cambodia) | population | check licence, credit |
-| OpenStreetMap extract | clinics, hospitals, pharmacies, schools, roads | ODbL, credit |
-| Overture Maps Places | extra venues, status | check licence |
-| Open Development Cambodia | Khan/Sangkat boundaries | credit |
-| Sangkat land-price ranges | affordability band | public ranges, mark source/date |
+| WorldPop 100 m grid (Cambodia, 2025, R2025A) | population | **in use**, CC BY 4.0 |
+| Overture Maps Places (release 2026-12-16.0, pinned) | facilities and all places | **in use**, CDLA-Permissive-2.0. Main facility source |
+| OpenStreetMap land use and roads (via Overture) | school/hospital grounds, road score | **in use**, ODbL, "© OpenStreetMap contributors" |
+| OpenStreetMap points (Overpass) | extra clinics, schools | **missing**: OSM servers refuse the cloud machine. A teammate fetches from a laptop (`data/README.md`) |
+| Open Development Cambodia | Sangkat boundaries (2015) | **in use**, CC BY-SA 4.0 |
+| Sangkat land-price ranges | affordability band | **missing**: a distance-from-centre estimate is used and flagged in `meta.proxy_fields` |
 
 Download everything on day 1 into `data/raw/` (never edit). No live API calls in production.
 
 ## Outputs
-- `data/clean/facilities.csv` (facility_id, name, type, lat, lon, source, status, sangkat_id)
-- `data/clean/hexes.json` (Hex object contract)
-- `data/clean/sangkats.json`
-- `docs/data_dictionary.md` (column, type, meaning, source)
-- `docs/data_quality.md` (EDA findings and known limits)
-- `notebooks/` or `scripts/` that reproduce everything from raw
+- [x] `data/clean/facilities.csv` (facility_id, name, type, lat, lon, source, status, sangkat_id)
+- [x] `data/clean/hexes.json` (Hex object contract) and `hexes.geojson` for the map
+- [x] `data/clean/sangkats.json` and `sangkats.geojson`
+- [x] `data/clean/places.csv`: every place with its specific type, brand, chain size and contact flags (for the Business finder)
+- [x] `data/clean/place_types.json` (type list with counts) and `hex_place_counts.json` (count of each type per hex)
+- [x] `docs/data_dictionary.md` (column, type, meaning, source)
+- [x] `docs/data_quality.md` (EDA findings and known limits)
+- [x] `docs/business_location_signals.md` (what open data can and cannot say for small businesses)
+- [x] `data/scripts/` reproduce everything from raw (`build.py`, `validate.py`)
 
 ## Steps
-1. Clip all data to Phnom Penh; one CRS (EPSG:4326 for storage, metric CRS such as UTM 48N for distances).
-2. Keep only clinics, hospitals, pharmacies, schools, kindergartens. Map to two verticals: `clinic`, `school`.
-3. De-duplicate OSM vs Overture (distance under ~50 m and similar name). Keep a `source` column.
-4. Assign each facility and hex to a Sangkat.
-5. Build hex grid (start with about 500 m cells; adjust for file size).
-6. Per hex: population sum, nearest clinic/school distance, counts within 1/2/3 km, road score, land price band.
-7. Hand off to `04_scoring_ai.md` for gap scores.
-8. Write the data dictionary and quality note.
+1. [x] Clip all data to Phnom Penh; one CRS (EPSG:4326 for storage, metric CRS such as UTM 48N for distances).
+2. [x] Keep only clinics, hospitals, pharmacies, schools, kindergartens. Map to two verticals: `clinic`, `school`.
+3. [x] De-duplicate OSM land use vs Overture (231 pairs merged). Keep a `source` column. Repeat when OSM points arrive.
+4. [x] Assign each facility and hex to a Sangkat.
+5. [x] Build hex grid (H3 resolution 8, about 0.7 km² per cell).
+6. [x] Per hex: population sum, nearest clinic/school distance, counts within 1 km, road score, land price band (estimate).
+7. [x] Hand off to `04_scoring_ai.md`: current gap scores are computed in the build. Formula choice still pending.
+8. [x] Write the data dictionary and quality note.
+9. [x] Keep every place type for the Business finder (`places.csv`, `place_types.json`, `hex_place_counts.json`).
+
+## Remaining work
+| Task | Who | By |
+|---|---|---|
+| Fetch OSM points from a laptop and rebuild (`data/README.md`, "Adding OpenStreetMap") | a teammate with a normal connection (to assign) | checkpoint B, 22 Dec |
+| Find public Sangkat land-price ranges, save as `data/raw/land_price/land_price_bands.csv`, rebuild | to assign | checkpoint B, 22 Dec |
+| If the underserved formula is chosen, add the per-hex fields it needs and rebuild | Lean Sokkong | checkpoint A, 21 Dec |
+| Add type groups for the Business finder (`cafe` + `coffee_shop` counted as one type and as competitors) | Lean Sokkong | after checkpoint C |
+| Merge PR 2 into `main` | Kruy Seyha | 21 Dec |
 
 ## Quality checks (from training)
 | Check | Test |
@@ -46,15 +69,16 @@ Download everything on day 1 into `data/raw/` (never edit). No live API calls in
 Facilities per Khan, population total vs expectations, distance-to-nearest distribution, missing-value rate, top 5 data problems found and how fixed.
 
 ## Acceptance tests
-- [ ] `hexes.json` validates against the contract (script checks every field and type)
-- [ ] No facility or hex outside the Phnom Penh boundary
-- [ ] No duplicate `hex_id`; no null population
-- [ ] Rebuilding from `data/raw` reproduces the same output
-- [ ] File size under 10 MB (or split by Khan)
-- [ ] Data dictionary covers every column
+All pass in `validate.py --rebuild` (20 Dec build).
+- [x] `hexes.json` validates against the contract (script checks every field and type)
+- [x] No facility or hex outside the Phnom Penh boundary
+- [x] No duplicate `hex_id`; no null population
+- [x] Rebuilding from `data/raw` reproduces the same output
+- [x] File size under 10 MB (`hexes.json` is about 0.2 MB; `places.csv` is 5.7 MB and is not loaded by the map)
+- [x] Data dictionary covers every column
 
 ## Agent prompt template
 > Goal: <one step above>. Inputs: <files>. Output: <file and schema from PARENT.md>. Constraints: do not modify `data/raw`; do not invent data; list assumptions. Acceptance tests: <copy list>. Make one small change and show the diff.
 
 ## Risks
-Sparse or duplicate OSM tags in Cambodia; WorldPop is an estimate. Mitigation: two facility types only, document limits, allow community reports later.
+Facility coverage is what the internet has mapped, so informal clinics and small public schools may be missing and outer Khans may look more underserved than they are. WorldPop is a model estimate; Sangkat boundaries are from 2015; land price is an estimate. No open source has ratings or foot traffic. Mitigation: two facility types only, add OSM points, document limits in `docs/data_quality.md`, allow community reports later.

@@ -20,8 +20,18 @@ Meet submission requirements and score well: digital Playbook, pitching slides, 
 
 Keep a running log (decisions, problems, screenshots) so the Playbook is not written on the last night.
 
+## Facts we can already use (real open data, 20 Dec build)
+- 2.55 million people in Phnom Penh (WorldPop 2025), 804 hexes, 96 Sangkats (ODC 2015 boundaries).
+- 2,055 schools, clinics, hospitals and pharmacies mapped. 14 of 96 Sangkats have no clinic-vertical facility, and 7 have no school.
+- Praek Pnov has about one clinic-vertical facility per 15,600 people; Chamkar Mon has one per 900 (`docs/data_quality.md`).
+- 36,824 places of 745 types, including 2,847 cafes and coffee shops (for the small-business story).
+- Say out loud: land price is an estimate; OSM points are still being added; there is no open rating or foot-traffic data.
+
+## Two audiences in the pitch (proposed)
+Lead with clinics and schools (problem, impact, open data). Mention the Business finder in one line as the second market ("the same engine answers 'should I open a cafe here?'"). Confirm this order with the team lead.
+
 ## Evidence to collect (to replace mock stats)
-- 3 short conversations: a clinic or school owner, a broker, an NGO staff member. Record the date, role and one quote each (with permission).
+- 3 short conversations: a clinic or school owner, a broker, an NGO staff member. Record the date, role and one quote each (with permission). If time allows, add one small business owner (for example a cafe owner).
 - 3–5 sourced numbers (population, access, facility counts) with links. Anything illustrative must be labelled.
 - A competitor table: existing tools (real-estate listing sites, generic maps) and what they lack. Do not name or attack other teams.
 - Market sizing as a simple, honest estimate: number of clinics, schools and NGOs in Phnom Penh from OSM/ODC (SAM), and a realistic first-year share (SOM).
@@ -35,8 +45,8 @@ See PARENT.md and v3 plan. Free explorer, pay-per-report, Pro subscription, feat
 | 0:00 | **Hook:** one real story or number about choosing a site badly |
 | 0:20 | **Problem:** scattered data, guesswork, cost of a wrong site |
 | 0:45 | **Solution:** Explore, Analyze, Recommend, Listings in one line each |
-| 1:05 | **Live demo (about 80 seconds):** Sen Sok, gap map, Top-5 with reasons, a zone's listings |
-| 2:25 | **Open data and AI:** four sources, explainable scoring, honest limits |
+| 1:05 | **Live demo (about 80 seconds):** an underserved Khan, gap map, Top-5 with reasons, a zone's listings (optional 10 s: Business finder for cafes) |
+| 2:25 | **Open data and AI:** four sources, explainable scoring, AI explains but does not decide, honest limits |
 | 2:35 | **Business and scale:** who pays, two sides, Phnom Penh then provinces |
 | 2:45 | **Close:** one-sentence ask or vision |
 
@@ -48,6 +58,9 @@ Rules: one story, one demo path, no jargon, say "demo data" out loud, have a bac
 ## Likely judge questions (prepare answers)
 - Where does your data come from and how fresh is it?
 - Why is this site number one? (show factor breakdown)
+- Why does the centre not rank top when it has the most people? (supply per person: it already has the most facilities)
+- Do you know which cafes are popular? (no: no open rating or foot-traffic data exists; we use open proxies and say so)
+- What does the AI actually do? (explains the score in plain language; the score is a transparent formula)
 - How do you make money, and why will landlords and operators pay?
 - Are the listings real? (answer honestly: demo data now, real ones after launch)
 - How is this different from a normal property site or map?
