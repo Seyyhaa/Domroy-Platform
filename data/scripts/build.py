@@ -250,6 +250,7 @@ def load_context_places(boundary: gpd.GeoDataFrame, units: gpd.GeoDataFrame) -> 
         "name": gdf["names"].map(primary_name),
         "group": gdf["taxonomy"].map(top),
         "category": [category(r) for r in gdf.itertuples(index=False)],
+        "type": gdf["taxonomy"].map(lambda t: (t.get("primary") if isinstance(t, dict) else None) or "unknown"),
         "facility_id": record.map(MEMBER_OF).fillna(""),
     }, geometry=gdf.geometry, crs=config.CRS_STORE)
     out["sangkat_id"] = out["place_id"].map(assign_units(out, units, "place_id"))
@@ -260,7 +261,8 @@ def load_context_places(boundary: gpd.GeoDataFrame, units: gpd.GeoDataFrame) -> 
         "count": int(len(out)),
         "linked_to_facilities": int((out["facility_id"] != "").sum()),
         "by_group": {k: int(v) for k, v in out["group"].value_counts().sort_index().items()},
-        "top_categories": {k: int(v) for k, v in out["category"].value_counts().head(25).items()},
+        "type_count": int(out["type"].nunique()),
+        "top_types": {k: int(v) for k, v in out["type"].value_counts().head(30).items()},
     }
     return out
 
@@ -679,13 +681,35 @@ def main() -> None:
     # facilities.csv
     # places.csv (context layer, all place types)
     places = load_context_places(boundary, units)
-    pcols = ["place_id", "name", "group", "category", "lat", "lon", "sangkat_id", "facility_id"]
+    pcols = ["place_id", "name", "type", "category", "group", "lat", "lon", "sangkat_id", "facility_id"]
     with (out / "places.csv").open("w", newline="", encoding="utf-8") as fh:
         writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(pcols)
         for row in places[pcols].itertuples(index=False):
             writer.writerow([f"{v:.6f}" if isinstance(v, float) else v for v in row])
     place_counts = places.groupby(["sangkat_id", "group"]).size()
+
+    # place_types.json: every specific type with its count; hex_place_counts.json: sparse
+    # per-hex counts of every type, so any type can get a gap score later.
+    cell_set = set(cells)
+    places["hex_id"] = [h3.latlng_to_cell(la, lo, config.H3_RES) for la, lo in zip(places["lat"], places["lon"])]
+    types = (places.groupby("type").agg(count=("place_id", "size"), group=("group", "first"),
+                                        category=("category", "first"))
+             .reset_index().sort_values(["count", "type"], ascending=[False, True]))
+    write_json(out / "place_types.json", {
+        "meta": {"source": "Overture Maps Places", "release": config.OVERTURE_RELEASE,
+                 "data_updated": meta["data_updated"], "is_sample": False},
+        "types": [{"type": t.type, "count": int(t.count), "group": t.group, "category": t.category}
+                  for t in types.itertuples(index=False)]})
+    in_grid = places[places["hex_id"].isin(cell_set)]
+    by_hex: dict[str, dict[str, int]] = {}
+    for (hid, typ), n in in_grid.groupby(["hex_id", "type"]).size().sort_index().items():
+        by_hex.setdefault(hid, {})[typ] = int(n)
+    write_json(out / "hex_place_counts.json", {
+        "meta": {"hex_system": f"H3 resolution {config.H3_RES}", "data_updated": meta["data_updated"],
+                 "is_sample": False, "note": "Context only; clinic/school gap scores do not use it."},
+        "hexes": by_hex})
+    places = places.drop(columns=["hex_id"])
 
     cols = ["facility_id", "name", "type", "vertical", "lat", "lon", "source", "status", "sangkat_id"]
     with (out / "facilities.csv").open("w", newline="", encoding="utf-8") as fh:

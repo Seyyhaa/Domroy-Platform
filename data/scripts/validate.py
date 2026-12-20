@@ -33,7 +33,8 @@ HEX_CONTRACT = {
 }
 FACILITY_COLUMNS = ["facility_id", "name", "type", "vertical", "lat", "lon", "source", "status", "sangkat_id"]
 FACILITY_TYPES = set(config.VERTICAL)
-OUTPUTS = ["hexes.json", "hexes.geojson", "facilities.csv", "places.csv", "sangkats.json", "sangkats.geojson",
+OUTPUTS = ["hexes.json", "hexes.geojson", "facilities.csv", "places.csv", "place_types.json",
+           "hex_place_counts.json", "sangkats.json", "sangkats.geojson",
            "build_report.json"]
 MAX_BYTES = 10 * 1024 * 1024
 
@@ -136,6 +137,13 @@ def main() -> None:
     outside_pl = [p["place_id"] for p in places if not geom.contains(Point(float(p["lon"]), float(p["lat"])))]
     check(not outside_pl, "every place is inside Phnom Penh", str(outside_pl[:5]))
     place_columns = set(places[0]) if places else set()
+    check(all(p["type"] for p in places), "every place has a specific type")
+    ptypes = json.loads((clean / "place_types.json").read_text())["types"]
+    check(sum(t["count"] for t in ptypes) == len(places), "place_types.json counts add up to places.csv")
+    hpc = json.loads((clean / "hex_place_counts.json").read_text())["hexes"]
+    hex_ids = set(ids)
+    check(all(h in hex_ids for h in hpc), "hex_place_counts.json uses only hexes from hexes.json")
+    check(sum(sum(v.values()) for v in hpc.values()) <= len(places), "hex place counts never exceed places")
 
     sk = json.loads((clean / "sangkats.json").read_text())["sangkats"]
     skids = {s["sangkat_id"] for s in sk}

@@ -68,10 +68,19 @@ Every Overture place inside Phnom Penh with confidence 0.5 or more: 36,824 place
 | `place_id` | string | Stable id `p-<10 hex chars>`, hash of the Overture id | derived |
 | `name` | string | Name as published | Overture Places |
 | `group` | string | Top level of the Overture taxonomy: `food_and_drink`, `shopping`, `services_and_business`, `lifestyle_services`, `education`, `health_care`, `travel_and_transportation`, `lodging`, `community_and_government`, `cultural_and_historic`, `sports_and_recreation`, `arts_and_entertainment`, `geographic_entities`, or `other` when Overture gives no taxonomy | Overture `taxonomy.hierarchy[0]` |
-| `category` | string | Overture basic category, e.g. `restaurant`, `coffee_shop`, `gas_station`, `financial_service`, `hotel` (215 values; `unknown` when missing) | Overture `basic_category` |
+| `type` | string | **Specific place type**, the finest level Overture has: `coffee_shop`, `cafe`, `restaurant`, `pharmacy`, `grocery_store`, `bank_or_credit_union`, `gym`, `bakery` and so on (745 values; `unknown` when missing). Use this for "should I open a cafe here?" | Overture `taxonomy.primary` |
+| `category` | string | Overture basic category, one level up from `type` (e.g. `type` `chinese_restaurant` → `category` `restaurant`; 215 values) | Overture `basic_category` |
 | `lat`, `lon` | number | WGS84, 6 decimals | Overture geometry |
 | `sangkat_id` | string | Sangkat containing the place | spatial join |
 | `facility_id` | string | Set when this place is one of the scored facilities in `facilities.csv` (after de-duplication); empty otherwise | derived |
+
+## `place_types.json`
+
+`{"meta": {...}, "types": [{"type", "count", "group", "category"}, ...]}`: every specific type in `places.csv` with its count, largest first. Use it to fill the "choose a business type" list in the UI.
+
+## `hex_place_counts.json`
+
+`{"meta": {...}, "hexes": {"<hex_id>": {"<type>": <count>, ...}, ...}}`: how many places of each specific type are in each hex (sparse: types with 0 are left out). With `hexes.json` population and H3 neighbours, the backend can score any type later, for example demand = population within 1 km, competition = same-type places within 1 km. Context only; the clinic and school gap scores do not use it.
 
 ## `sangkats.json` and `sangkats.geojson`
 
