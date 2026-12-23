@@ -1,0 +1,22 @@
+{
+  "_note": "Overture categories and names used for each business type. drop removes names that clearly say something else.",
+  "coffee_shop": {
+    "category": "^(coffee_shop|cafe|bubble_tea_shop|tea_room)$",
+    "name": "coffee|caf[eé]\\b|កាហ្វេ",
+    "name_only_in": "restaurant|bakery|food|dessert|breakfast|juice",
+    "drop": "internet|coffee machine|ម៉ាស៊ីន|\\bauto\\b|motor|secondhand|hemming|kebab|អាហារដ្ឋាន|ភោជនីយដ្ឋាន|clinic|hotel|guesthouse|phone|real estate"
+  },
+  "restaurant": {
+    "category": "restaurant|^(food_court|eatery|diner|bistro)$",
+    "name": "restaurant|អាហារដ្ឋាន|ភោជនីយដ្ឋាន",
+    "name_only_in": "cafe|coffee|bar|pub|food|dining",
+    "drop": "coffee|កាហ្វេ|garage sale|clinic|\\bauto\\b|motor|phone|real estate"
+  },
+  "pharmacy": {
+    "no_score": "Too many pharmacies are missing from the open data to score this type.",
+    "category": "^(pharmacy|drugstore)$",
+    "name": "pharmac|ឱសថ(ស្ថាន|្ថាន)",
+    "name_only_in": "health|hospital|shopping|medical",
+    "drop": "electronic|medical supply|clinic|hospital|medical cent|co\\.?,? ?ltd|zuellig|mindray|distribut|បុរាណ|គ្រាប់ម្សៅ|supplement"
+  }
+}

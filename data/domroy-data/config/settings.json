@@ -1,0 +1,13 @@
+{
+  "city": "Phnom Penh",
+  "bbox": [104.62, 11.33, 105.10, 11.82],
+  "crs_storage": "EPSG:4326",
+  "crs_metric": "EPSG:32648",
+  "overture_release": "2026-12-16.0",
+  "population_year": 2025,
+  "h3_resolution": 8,
+  "radii_m": [500, 1000, 2000],
+  "main_radius_m": 1000,
+  "context_buffer_m": 3000,
+  "min_overture_confidence": 0.5
+}
