@@ -1,0 +1,170 @@
+{
+  "frozen_at": "2026-12-23T15:02:27+00:00",
+  "code_commit": "5229b8ed38c2ac4e92a52d5a2ae7525cb0dd4321",
+  "python": "3.13.18",
+  "packages": {
+    "geopandas": "1.2.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "h3": "4.5.1",
+    "rasterio": "1.5.2",
+    "rapidfuzz": "4.0.1"
+  },
+  "settings": {
+    "city": "Phnom Penh",
+    "bbox": [
+      104.62,
+      11.33,
+      105.1,
+      11.82
+    ],
+    "crs_storage": "EPSG:4326",
+    "crs_metric": "EPSG:32648",
+    "overture_release": "2026-12-16.0",
+    "population_year": 2025,
+    "h3_resolution": 8,
+    "radii_m": [
+      500,
+      1000,
+      2000
+    ],
+    "main_radius_m": 1000,
+    "context_buffer_m": 3000,
+    "min_overture_confidence": 0.5
+  },
+  "top5": {
+    "health": [
+      {
+        "rank": 1,
+        "sangkat": "Preaek Ta Sek",
+        "newly_reached": 14104,
+        "label": "strong"
+      },
+      {
+        "rank": 2,
+        "sangkat": "Kouk Roka",
+        "newly_reached": 11541,
+        "label": "strong"
+      },
+      {
+        "rank": 3,
+        "sangkat": "Ponhea Pon",
+        "newly_reached": 10802,
+        "label": "strong"
+      },
+      {
+        "rank": 4,
+        "sangkat": "Svay Pak",
+        "newly_reached": 10606,
+        "label": "strong"
+      },
+      {
+        "rank": 5,
+        "sangkat": "Preaek Lieb",
+        "newly_reached": 9379,
+        "label": "sensitive"
+      }
+    ],
+    "education": [
+      {
+        "rank": 1,
+        "sangkat": "Preaek Ta Sek",
+        "newly_reached": 3448,
+        "label": "sensitive"
+      },
+      {
+        "rank": 2,
+        "sangkat": "Ponsang",
+        "newly_reached": 1325,
+        "label": "strong"
+      },
+      {
+        "rank": 3,
+        "sangkat": "Bak Kaeng",
+        "newly_reached": 1258,
+        "label": "strong"
+      },
+      {
+        "rank": 4,
+        "sangkat": "Kaoh Dach",
+        "newly_reached": 1060,
+        "label": "sensitive"
+      },
+      {
+        "rank": 5,
+        "sangkat": "Kantaok",
+        "newly_reached": 1031,
+        "label": "sensitive"
+      }
+    ]
+  },
+  "open_questions": [
+    "School site 1 (Preaek Ta Sek) is unconfirmed: it is not known whether E-Growth Education Center, 249 m away, or the advertised international school teaches full-time grades."
+  ],
+  "sha256": {
+    "config/business_types.json": "7494cbaa1e901d99c1ed738ee46926810a25c1910fed90c96c5f8def55feaf80",
+    "config/census_2019.csv": "5feac4bbe8c8a1ddd3bc5f567ee38332ac5fc44ed7a6facf95170bea33410dfd",
+    "config/corrections.csv": "0bea28a93d0a9141877c5ed39844353bc9c32cfdd25e2a88049aeeb70129c111",
+    "config/settings.json": "0f673ae18bfc6552a0018ad147444aa8240b4534ec9f2330bf6e4e5ee70419af",
+    "config/site_review.csv": "a8b89d710d67787588c041a3263c6089354b31277f7cd27684129d0207174a8e",
+    "config/type_rules.json": "99a47a516fee8e31123961a5998be6a9051ff2a05490986d486589597f22c919",
+    "final/areas.json": "151e857b56bf00fe0c064bba9dbbeb647313e61d841913f841b721b642865a78",
+    "final/business_areas.json": "593d43ba413fea94c1641c021883a1e36f22690d60e236defd74c551305b43bb",
+    "final/businesses.csv": "d17e8b743fb5426e1b229b97301f422896e62325bce5c7b6578614c2e942b5ca",
+    "final/cells.geojson": "97522a599e14789bfa170f71ecfe7488e8b33a87e73ebe5b1972081a6c81a06b",
+    "final/facilities.csv": "6ccc8dca14d594c00e1bace8d174b5e62173dfad9c467e22df349749b2730fd0",
+    "final/facility_shapes.parquet": "b16a21a91d04ff2c276d1273937af25e892335d79633a8246dc4314312e66b6c",
+    "final/sources.json": "68d4e0accf19905fd8ac3d1f84cb22f5becd8be8161e1348865113f8e4d3bbc5",
+    "final/squares.parquet": "6b119e1e04e5ab1b3a0b658eed946103f8734bf5fac08209e5e621f99de5e67c",
+    "final/top5.json": "2a1318dd539896c788c334e84d032c1886101c048225a22aea4b4712fdb24dab",
+    "raw/hrsl_general.zip": "59c16aacbeb47928a5c250f4a2c6d441769541112b26fa70de0329cb577993f3",
+    "raw/inventory.json": "f0e956792c7d55483e869d07e418c70f069452401e3f9846bf6e2f8a3d44a68a",
+    "raw/odc_communes_2014.geojson": "0594e34a976ccfc662a8b4dd77d7f5582b2eba7e0aea33b43e0eda0f806a3b27",
+    "raw/odc_health_centres_2010.csv": "abf18849f40e080aa729db0502b9406a34d667375545fff2175b507acc3d2c33",
+    "raw/odc_land_price_2011.geojson": "4e5291bdb6ab23f1d5154a1065daafc13bc854602e1f18128790bc45d06d126b",
+    "raw/odc_lycees_2012.csv": "11857db92941fd1a706ffb01d9ad3465ece2270c6439e356ef22492e6d51c5fb",
+    "raw/odc_nssf_2019.csv": "0ca80022216becc1d407f71974df99ff5aa2746f461588a701cee7eb6a9a35f6",
+    "raw/osm_education_points.zip": "91745f11da77b8973dbc19545f843949b0887bd3b9d77fa09caed16b6b3ccc9d",
+    "raw/osm_education_polygons.zip": "c20e5f977f675f38681d2b1d82f9d55a22881c646ace9d3fa84c443a5276b722",
+    "raw/osm_health_points.zip": "cd3d4d1fe8f88569d4544c7adb0ef3d5921e874ded28066dd667b87310725891",
+    "raw/osm_health_polygons.zip": "afe60425cd0149aec5100c9cd5c56ba0e902c302426f45c0a73d7b947a1b358f",
+    "raw/overture_boundaries.parquet": "e3ad392b59be18d6e5644715db0be7279dcbdbb78b87ef4d9d294cfb7b8be5b9",
+    "raw/overture_places.parquet": "c08faac498caa9bd78f5a59e5e78686dac446de302a2d7f8617228bc6b9bc928",
+    "raw/overture_water.parquet": "e02bbe575e27119390be61b153f1ab513bba0a09401348d5c26435744e591071",
+    "raw/worldpop_age05_2025.tif": "620f08d27e89068d0b4be0cbc582e80eb125f856cf0fef25ddb0d71d26906f87",
+    "raw/worldpop_age10_2025.tif": "be4082bedee18d2f2d66032d7dfee08b08dd586c86b015dd2858f80739180a61",
+    "raw/worldpop_age15_2025.tif": "07fec9cf3207cb9cd825502c83f4b816d857901745092330cdc2426852d11db2",
+    "raw/worldpop_total_2025.tif": "0e96c5ef89995645f121d28a94799a34cc9df2cbb06a75cd177a2c21faf1676d",
+    "reports/audit.json": "5440d7ec602fb2928d46fcd0282e00aae180460b81c61bc1d7247ce05744a0cc",
+    "reports/business.json": "3b950e7804158e78950b6f712ef2a8bc7aef406de05cb37d92d13df3027152cc",
+    "reports/cells.json": "55dff03672d4643bf650e07067216b12d7b4fe959bc81e8c22a1fada7ac5e02f",
+    "reports/census_check.csv": "cf758a78ef3a5809138a083da5544ed88c2e40f63c866f8250bd2e6632407966",
+    "reports/census_check.json": "0d800c8db9258ef86abc3e044af8aeb639ab4d92a6368a1c59bd95bd226d1ae6",
+    "reports/clean.json": "14ab7c2f029c4ccd0230ecbd8dc5b3f87213a7109d55acc4fd454d90df3b2d32",
+    "reports/data_inventory.csv": "199e20cbe220f0b39a4f5a7b35345329566bf4e7ff8bff76ae232293aaa6d6b2",
+    "reports/gate1.json": "553601455d75a21cd80f0c182e9e805f4168ae6dd76c828cd05e95c195571ea4",
+    "reports/removed_out_of_scope.csv": "5a0dabaabc27f229456e36311429d04ef6fc1b1b9e9c7e2ac7f1d91769978db7",
+    "reports/review_placeholder_location.csv": "32a27eb3676d16caac8d3847d295dc899e2e71677cfeededab3885200732b400",
+    "reports/review_unsure_type.csv": "5b7be6a8fba91f1db398fea7f6ef2ad4b9b45f9acc19f70d8ba673630bf1dea8",
+    "reports/sample_check.md": "df2ec7960250e0a25c032a1a52ad9879d2832c5df297df6b75e7d97716e43358",
+    "reports/score.json": "fecb899ce1240e80e126c9f2c1ea17b47cd4d7cf7f1df5c0f4c432dcbe36f14e",
+    "reports/site_check.csv": "21215b2386a94b22bc5fae56056b1503655d4f2d4faa243da01789b56a6e9ed3",
+    "reports/verify.json": "58743401db816983407d08394e522b352fc579907c615174af0c37a8818ace3a",
+    "src/areas.py": "5fbc4f651784d1b9d2cbe9791507dc18c1441198aeba5793718922c2475c640b",
+    "src/audit.py": "19c438287638fa1e00eacd32ab90d0f104507cca4a599f4c19a639f0c89875cd",
+    "src/business.py": "525cb5a0fa1668504421edbfe9b09eeeed70226dc38e060397eb9b074eaaabde",
+    "src/cells.py": "4504f8682e7b0a35732c5e4844f7e6eb12609bb750ebfb557860ee10e54acd4d",
+    "src/census_check.py": "ebc0dffd6610c7b4955967b462f30fb9a4c00e770ddfab5726275a92ee58ad26",
+    "src/clean.py": "00d9873ca312dd247aba9df9fdac6634e8af53cda6dbcbd26702d8443bfd1a8e",
+    "src/fetch.py": "3131d50b3216be02d68bb99c2b8c558d5d5c062c3e6dc12d1f46412a5fcad6ff",
+    "src/freeze.py": "de1ac36658395f6cf2e56a2745a9ee674c0cbc67f98daba559771c9313bd9e69",
+    "src/gate1.py": "83bb0403287a01db09328ca1cf38c80883d2fbb034bd2a43be86fe49540e7272",
+    "src/geo.py": "1f13403d4ace04b740d8ea84d250e27c6fe0852bcf0291e5c06c90fce29e6633",
+    "src/score.py": "f07bfe087b5319b76e2bcec34bb7dd61d07add0141e9a911f7557856909ffd31",
+    "src/site_check.py": "fb8f2dc5b03a53f30dcc1419d55e0592e5096337ab348f8636e682a3910f08a4",
+    "src/sources.py": "fedebe897b7cfd949ff9904c6f64f9dfd59fe4d110b17c3df8f3ba222aa97103",
+    "src/verify.py": "6d1dacd02738c424437065056bc391ea6c569882ca868b9ce5f617fa105dd247"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "official_places_in_table": {
+    "health centres 2010": [
+      17,
+      17
+    ],
+    "insured health facilities 2019": [
+      32,
+      32
+    ],
+    "upper secondary schools 2012": [
+      33,
+      33
+    ]
+  },
+  "range_beyond_1000m": {
+    "health": {
+      "strict": {
+        "places": 242,
+        "count": 746652,
+        "pct": 29.2
+      },
+      "without_official_only": {
+        "places": 772,
+        "count": 396942,
+        "pct": 15.5
+      },
+      "main": {
+        "places": 800,
+        "count": 377798,
+        "pct": 14.8
+      },
+      "loose": {
+        "places": 1081,
+        "count": 359359,
+        "pct": 14.0
+      }
+    },
+    "education": {
+      "strict": {
+        "places": 489,
+        "count": 65519,
+        "pct": 10.2
+      },
+      "without_official_only": {
+        "places": 1200,
+        "count": 34672,
+        "pct": 5.4
+      },
+      "main": {
+        "places": 1217,
+        "count": 34672,
+        "pct": 5.4
+      },
+      "loose": {
+        "places": 1616,
+        "count": 29148,
+        "pct": 4.5
+      }
+    }
+  }
+}

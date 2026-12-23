@@ -1,0 +1,834 @@
+{
+  "health": {
+    "measure": "people newly within 1 km",
+    "radius_m": 1000,
+    "sites": [
+      {
+        "rank": 1,
+        "role": "top5",
+        "cell": "8865846999fffff",
+        "lat": 11.6491,
+        "lon": 104.896271,
+        "sangkat": "Preaek Ta Sek",
+        "khan": "Chraoy Chongvar",
+        "newly_reached": 14104,
+        "newly_reached_running_total": 14104,
+        "living_within_1km": 14996,
+        "nearest_now": {
+          "id": "h-5aa0e8d34c",
+          "name": "Santepheap Clinic",
+          "type": "clinic",
+          "distance_m": 1760
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 3,
+          "3000": 12
+        },
+        "land_band_2011": "no data",
+        "reached_on_its_own": {
+          "main": 14104,
+          "with_doubtful_places": 14104,
+          "osm_and_official_only": 14104,
+          "meta_population": 1158
+        },
+        "stability": {
+          "kept_when_10pct_removed": 1.0,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": true,
+            "meta_population": false
+          },
+          "label": "strong"
+        }
+      },
+      {
+        "rank": 2,
+        "role": "top5",
+        "cell": "8865846d5bfffff",
+        "lat": 11.588291,
+        "lon": 104.803145,
+        "sangkat": "Kouk Roka",
+        "khan": "Praek Pnov",
+        "newly_reached": 11541,
+        "newly_reached_running_total": 25644,
+        "living_within_1km": 12547,
+        "nearest_now": {
+          "id": "h-5cfe2137ce",
+          "name": "មន្ទីរសម្រាកព្យាបាល និងសម្ភព ចំប៉ីស - Champey Sor Clinic and Maternity",
+          "type": "clinic",
+          "distance_m": 1849
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 2,
+          "3000": 5
+        },
+        "land_band_2011": "low",
+        "reached_on_its_own": {
+          "main": 11541,
+          "with_doubtful_places": 11541,
+          "osm_and_official_only": 12547,
+          "meta_population": 4364
+        },
+        "stability": {
+          "kept_when_10pct_removed": 1.0,
+          "agrees": {
+            "radius_500m": true,
+            "radius_2000m": false,
+            "osm_and_official_only": true,
+            "with_doubtful_places": true,
+            "meta_population": false
+          },
+          "label": "strong"
+        }
+      },
+      {
+        "rank": 3,
+        "role": "top5",
+        "cell": "886580d2c7fffff",
+        "lat": 11.66681,
+        "lon": 104.80204,
+        "sangkat": "Ponhea Pon",
+        "khan": "Praek Pnov",
+        "newly_reached": 10802,
+        "newly_reached_running_total": 36447,
+        "living_within_1km": 10802,
+        "nearest_now": {
+          "id": "h-28d882067f",
+          "name": "មណ្ឌលសុខភាព ពញាពន់",
+          "type": "health centre",
+          "distance_m": 2043
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 0,
+          "3000": 2
+        },
+        "land_band_2011": "no data",
+        "reached_on_its_own": {
+          "main": 10802,
+          "with_doubtful_places": 10802,
+          "osm_and_official_only": 10802,
+          "meta_population": 2156
+        },
+        "stability": {
+          "kept_when_10pct_removed": 1.0,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": true,
+            "meta_population": false
+          },
+          "label": "strong"
+        }
+      },
+      {
+        "rank": 4,
+        "role": "top5",
+        "cell": "886580d249fffff",
+        "lat": 11.643717,
+        "lon": 104.872854,
+        "sangkat": "Svay Pak",
+        "khan": "Russey Keo",
+        "newly_reached": 10606,
+        "newly_reached_running_total": 47053,
+        "living_within_1km": 14958,
+        "nearest_now": {
+          "id": "h-5aa0e8d34c",
+          "name": "Santepheap Clinic",
+          "type": "clinic",
+          "distance_m": 1430
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 3,
+          "3000": 12
+        },
+        "land_band_2011": "mid",
+        "reached_on_its_own": {
+          "main": 10606,
+          "with_doubtful_places": 10570,
+          "osm_and_official_only": 10820,
+          "meta_population": 10680
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.99,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": true,
+            "meta_population": true
+          },
+          "label": "strong"
+        }
+      },
+      {
+        "rank": 5,
+        "role": "top5",
+        "cell": "8865846987fffff",
+        "lat": 11.67094,
+        "lon": 104.912232,
+        "sangkat": "Preaek Lieb",
+        "khan": "Chraoy Chongvar",
+        "newly_reached": 9379,
+        "newly_reached_running_total": 56432,
+        "living_within_1km": 9625,
+        "nearest_now": {
+          "id": "h-2008e38448",
+          "name": null,
+          "type": "clinic",
+          "distance_m": 1954
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 1,
+          "3000": 1
+        },
+        "land_band_2011": "low",
+        "reached_on_its_own": {
+          "main": 9379,
+          "with_doubtful_places": 9379,
+          "osm_and_official_only": 9379,
+          "meta_population": 4015
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.715,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": true,
+            "meta_population": false
+          },
+          "label": "sensitive"
+        }
+      },
+      {
+        "rank": 6,
+        "role": "reserve",
+        "cell": "8865846dddfffff",
+        "lat": 11.601244,
+        "lon": 104.754154,
+        "sangkat": "Ponsang",
+        "khan": "Praek Pnov",
+        "newly_reached": 7622,
+        "newly_reached_running_total": 64054,
+        "living_within_1km": 7622,
+        "nearest_now": {
+          "id": "h-03342fd21d",
+          "name": "មណ្ឌលសុខភាព ពន្សាំង",
+          "type": "health centre",
+          "distance_m": 2477
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 0,
+          "3000": 1
+        },
+        "land_band_2011": "no data",
+        "reached_on_its_own": {
+          "main": 7622,
+          "with_doubtful_places": 7622,
+          "osm_and_official_only": 7622,
+          "meta_population": 2012
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.0,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": false,
+            "meta_population": false
+          },
+          "label": "sensitive"
+        }
+      },
+      {
+        "rank": 7,
+        "role": "reserve",
+        "cell": "886580d231fffff",
+        "lat": 11.686763,
+        "lon": 104.836108,
+        "sangkat": "Samraong",
+        "khan": "Praek Pnov",
+        "newly_reached": 6865,
+        "newly_reached_running_total": 70919,
+        "living_within_1km": 7130,
+        "nearest_now": {
+          "id": "h-58bb8ca0e9",
+          "name": "Samrong Commune Health Centre",
+          "type": "health centre",
+          "distance_m": 1480
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 1,
+          "3000": 1
+        },
+        "land_band_2011": "no data",
+        "reached_on_its_own": {
+          "main": 6865,
+          "with_doubtful_places": 6432,
+          "osm_and_official_only": 6865,
+          "meta_population": 2931
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.0,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": false,
+            "meta_population": false
+          },
+          "label": "sensitive"
+        }
+      },
+      {
+        "rank": 8,
+        "role": "reserve",
+        "cell": "886586a699fffff",
+        "lat": 11.700055,
+        "lon": 104.933515,
+        "sangkat": "Bak Kaeng",
+        "khan": "Chraoy Chongvar",
+        "newly_reached": 6857,
+        "newly_reached_running_total": 77776,
+        "living_within_1km": 6857,
+        "nearest_now": {
+          "id": "h-da3adc212c",
+          "name": "មណ្ឌលសុខភាព កោះដាច់",
+          "type": "health centre",
+          "distance_m": 2783
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 0,
+          "3000": 1
+        },
+        "land_band_2011": "low",
+        "reached_on_its_own": {
+          "main": 6857,
+          "with_doubtful_places": 6857,
+          "osm_and_official_only": 6857,
+          "meta_population": 3145
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.0,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": false,
+            "meta_population": false
+          },
+          "label": "sensitive"
+        }
+      },
+      {
+        "rank": 9,
+        "role": "reserve",
+        "cell": "886584799bfffff",
+        "lat": 11.528198,
+        "lon": 105.002666,
+        "sangkat": "Kbal Kaoh",
+        "khan": "Chbar Ampov",
+        "newly_reached": 6491,
+        "newly_reached_running_total": 84267,
+        "living_within_1km": 7767,
+        "nearest_now": {
+          "id": "h-9a29650c14",
+          "name": "បន្ទប់ពិគ្រោះនិងព្យាបាលជំងឺនរាចុងព្រែក-Norea ChongPrek Clinic",
+          "type": "clinic",
+          "distance_m": 1459
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 1,
+          "3000": 2
+        },
+        "land_band_2011": "low",
+        "reached_on_its_own": {
+          "main": 6491,
+          "with_doubtful_places": 6491,
+          "osm_and_official_only": 7767,
+          "meta_population": 4768
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.09,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": false,
+            "meta_population": false
+          },
+          "label": "sensitive"
+        }
+      },
+      {
+        "rank": 10,
+        "role": "reserve",
+        "cell": "886580d207fffff",
+        "lat": 11.677585,
+        "lon": 104.848889,
+        "sangkat": "Preaek Phnov",
+        "khan": "Praek Pnov",
+        "newly_reached": 6142,
+        "newly_reached_running_total": 90409,
+        "living_within_1km": 6335,
+        "nearest_now": {
+          "id": "h-093a7327b0",
+          "name": "Prek Pnov Health Centre",
+          "type": "health centre",
+          "distance_m": 2178
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 0,
+          "3000": 3
+        },
+        "land_band_2011": "low",
+        "reached_on_its_own": {
+          "main": 6335,
+          "with_doubtful_places": 328,
+          "osm_and_official_only": 6335,
+          "meta_population": 2649
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.0,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": false,
+            "meta_population": false
+          },
+          "label": "sensitive"
+        }
+      }
+    ]
+  },
+  "education": {
+    "measure": "children aged 5 to 17 newly within 1 km",
+    "radius_m": 1000,
+    "sites": [
+      {
+        "rank": 1,
+        "role": "top5",
+        "cell": "88658469d7fffff",
+        "lat": 11.648151,
+        "lon": 104.905318,
+        "sangkat": "Preaek Ta Sek",
+        "khan": "Chraoy Chongvar",
+        "newly_reached": 3448,
+        "newly_reached_running_total": 3448,
+        "living_within_1km": 4704,
+        "nearest_now": {
+          "id": "e-8e07a69ea2",
+          "name": "Sovannaphumi School, Prek Leap Campus",
+          "type": "school",
+          "distance_m": 1329
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 6,
+          "3000": 23
+        },
+        "land_band_2011": "no data",
+        "reached_on_its_own": {
+          "main": 3448,
+          "with_doubtful_places": 32,
+          "osm_and_official_only": 3610,
+          "meta_population": 603
+        },
+        "stability": {
+          "kept_when_10pct_removed": 1.0,
+          "agrees": {
+            "radius_500m": true,
+            "radius_2000m": false,
+            "osm_and_official_only": true,
+            "with_doubtful_places": false,
+            "meta_population": true
+          },
+          "label": "sensitive"
+        }
+      },
+      {
+        "rank": 2,
+        "role": "top5",
+        "cell": "8865846c37fffff",
+        "lat": 11.593014,
+        "lon": 104.757887,
+        "sangkat": "Ponsang",
+        "khan": "Praek Pnov",
+        "newly_reached": 1325,
+        "newly_reached_running_total": 4773,
+        "living_within_1km": 1376,
+        "nearest_now": {
+          "id": "e-a5945e966b",
+          "name": null,
+          "type": "school",
+          "distance_m": 1716
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 2,
+          "3000": 3
+        },
+        "land_band_2011": "no data",
+        "reached_on_its_own": {
+          "main": 1325,
+          "with_doubtful_places": 1325,
+          "osm_and_official_only": 1325,
+          "meta_population": 354
+        },
+        "stability": {
+          "kept_when_10pct_removed": 1.0,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": true,
+            "meta_population": false
+          },
+          "label": "strong"
+        }
+      },
+      {
+        "rank": 3,
+        "role": "top5",
+        "cell": "88658469a1fffff",
+        "lat": 11.685498,
+        "lon": 104.922874,
+        "sangkat": "Bak Kaeng",
+        "khan": "Chraoy Chongvar",
+        "newly_reached": 1258,
+        "newly_reached_running_total": 6031,
+        "living_within_1km": 1540,
+        "nearest_now": {
+          "id": "e-dc9be1ce24",
+          "name": "សាលាបឋមសិក្សាអ្នកឱកញ៉ាមហាភក្ដី ហ៊ុន នាង ល្វា",
+          "type": "school",
+          "distance_m": 1440
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 7,
+          "3000": 7
+        },
+        "land_band_2011": "low",
+        "reached_on_its_own": {
+          "main": 1258,
+          "with_doubtful_places": 1258,
+          "osm_and_official_only": 1258,
+          "meta_population": 254
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.93,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": true,
+            "meta_population": false
+          },
+          "label": "strong"
+        }
+      },
+      {
+        "rank": 4,
+        "role": "top5",
+        "cell": "886586a6d5fffff",
+        "lat": 11.698151,
+        "lon": 104.951609,
+        "sangkat": "Kaoh Dach",
+        "khan": "Chraoy Chongvar",
+        "newly_reached": 1060,
+        "newly_reached_running_total": 7091,
+        "living_within_1km": 1679,
+        "nearest_now": {
+          "id": "e-21d2236e5d",
+          "name": null,
+          "type": "school",
+          "distance_m": 1142
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 7,
+          "3000": 11
+        },
+        "land_band_2011": "no data",
+        "reached_on_its_own": {
+          "main": 1060,
+          "with_doubtful_places": 1060,
+          "osm_and_official_only": 1060,
+          "meta_population": 415
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.575,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": true,
+            "meta_population": false
+          },
+          "label": "sensitive"
+        }
+      },
+      {
+        "rank": 5,
+        "role": "top5",
+        "cell": "8865846e19fffff",
+        "lat": 11.496135,
+        "lon": 104.784564,
+        "sangkat": "Kantaok",
+        "khan": "Pur SenChey",
+        "newly_reached": 1031,
+        "newly_reached_running_total": 8122,
+        "living_within_1km": 1315,
+        "nearest_now": {
+          "id": "e-6cebd1d0d2",
+          "name": "សាលាបឋមសិក្សា ភ្លើងឆេះរទេះ",
+          "type": "school",
+          "distance_m": 1328
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 5,
+          "3000": 15
+        },
+        "land_band_2011": "no data",
+        "reached_on_its_own": {
+          "main": 1031,
+          "with_doubtful_places": 934,
+          "osm_and_official_only": 1076,
+          "meta_population": 751
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.45,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": false,
+            "meta_population": true
+          },
+          "label": "sensitive"
+        }
+      },
+      {
+        "rank": 6,
+        "role": "reserve",
+        "cell": "88658461ddfffff",
+        "lat": 11.479413,
+        "lon": 104.86971,
+        "sangkat": "Prey Sa",
+        "khan": "Dangkao",
+        "newly_reached": 1026,
+        "newly_reached_running_total": 9148,
+        "living_within_1km": 1027,
+        "nearest_now": {
+          "id": "e-7b753add58",
+          "name": "សាលាបឋមសិក្សា ស្ពានថ្ម",
+          "type": "school",
+          "distance_m": 1945
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 1,
+          "3000": 13
+        },
+        "land_band_2011": "low",
+        "reached_on_its_own": {
+          "main": 1026,
+          "with_doubtful_places": 1026,
+          "osm_and_official_only": 1026,
+          "meta_population": 1001
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.0,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": true,
+            "meta_population": true
+          },
+          "label": "sensitive"
+        }
+      },
+      {
+        "rank": 7,
+        "role": "reserve",
+        "cell": "8865846093fffff",
+        "lat": 11.447696,
+        "lon": 104.797895,
+        "sangkat": "Krang Pongro",
+        "khan": "Dangkao",
+        "newly_reached": 970,
+        "newly_reached_running_total": 10117,
+        "living_within_1km": 970,
+        "nearest_now": {
+          "id": "e-82876d479b",
+          "name": "សាលារៀនវិសាលភាព-សាខាទី២-ពងទឹក",
+          "type": "school",
+          "distance_m": 2017
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 0,
+          "3000": 6
+        },
+        "land_band_2011": "no data",
+        "reached_on_its_own": {
+          "main": 970,
+          "with_doubtful_places": 912,
+          "osm_and_official_only": 970,
+          "meta_population": 822
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.0,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": false,
+            "meta_population": true
+          },
+          "label": "sensitive"
+        }
+      },
+      {
+        "rank": 8,
+        "role": "reserve",
+        "cell": "8865846da7fffff",
+        "lat": 11.656025,
+        "lon": 104.755183,
+        "sangkat": "Ponhea Pon",
+        "khan": "Praek Pnov",
+        "newly_reached": 947,
+        "newly_reached_running_total": 11064,
+        "living_within_1km": 1805,
+        "nearest_now": {
+          "id": "e-336d0cbd4a",
+          "name": "Great Britain International School",
+          "type": "school",
+          "distance_m": 1233
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 7,
+          "3000": 7
+        },
+        "land_band_2011": "no data",
+        "reached_on_its_own": {
+          "main": 947,
+          "with_doubtful_places": 947,
+          "osm_and_official_only": 1482,
+          "meta_population": 297
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.205,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": false,
+            "osm_and_official_only": false,
+            "with_doubtful_places": true,
+            "meta_population": false
+          },
+          "label": "sensitive"
+        }
+      },
+      {
+        "rank": 9,
+        "role": "reserve",
+        "cell": "8865846de1fffff",
+        "lat": 11.630388,
+        "lon": 104.775436,
+        "sangkat": "Ponsang",
+        "khan": "Praek Pnov",
+        "newly_reached": 898,
+        "newly_reached_running_total": 11963,
+        "living_within_1km": 1193,
+        "nearest_now": {
+          "id": "e-f1b8b66ce3",
+          "name": "សាលាបឋមសិក្សា ណុរិកុ",
+          "type": "school",
+          "distance_m": 1586
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 4,
+          "3000": 6
+        },
+        "land_band_2011": "no data",
+        "reached_on_its_own": {
+          "main": 898,
+          "with_doubtful_places": 898,
+          "osm_and_official_only": 898,
+          "meta_population": 178
+        },
+        "stability": {
+          "kept_when_10pct_removed": 0.075,
+          "agrees": {
+            "radius_500m": false,
+            "radius_2000m": true,
+            "osm_and_official_only": false,
+            "with_doubtful_places": false,
+            "meta_population": false
+          },
+          "label": "sensitive"
+        }
+      },
+      {
+        "rank": 10,
+        "role": "reserve",
+        "cell": "886584698bfffff",
+        "lat": 11.655431,
+        "lon": 104.910638,
+        "sangkat": "Preaek Lieb",
+        "khan": "Chraoy Chongvar",
+        "newly_reached": 837,
+        "newly_reached_running_total": 12799,
+        "living_within_1km": 2606,
+        "nearest_now": {
+          "id": "e-8e07a69ea2",
+          "name": "Sovannaphumi School, Prek Leap Campus",
+          "type": "school",
+          "distance_m": 1428
+        },
+        "facilities_within": {
+          "1000": 0,
+          "2000": 4,
+          "3000": 12
+        },
+        "land_band_2011": "low",
+        "reached_on_its_own": {
+          "main": 1323,
+          "with_doubtful_places": 866,
+          "osm_and_official_only": 1544,
+          "meta_population": 669
+        },
+        "stability": {
+          "kept_when_10pct_removed": 1.0,
+          "agrees": {
+            "radius_500m": true,
+            "radius_2000m": false,
+            "osm_and_official_only": true,
+            "with_doubtful_places": false,
+            "meta_population": true
+          },
+          "label": "sensitive"
+        }
+      }
+    ]
+  }
+}

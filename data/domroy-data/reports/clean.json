@@ -1,0 +1,60 @@
+{
+  "health": {
+    "candidate_records": 1387,
+    "removed_out_of_scope": {
+      "dental": 66,
+      "skin or beauty": 35,
+      "eye or ear only": 28,
+      "pharmacy": 25,
+      "laboratory or imaging": 23,
+      "office or business": 23,
+      "therapy or traditional": 13,
+      "animal": 5
+    },
+    "left_for_review": 268,
+    "kept_records": 901,
+    "places_after_merge": 813,
+    "places_in_city": 765,
+    "by_type": {
+      "clinic": 502,
+      "hospital": 151,
+      "doctor": 73,
+      "health centre": 39
+    },
+    "location": {
+      "listed": 524,
+      "mapped": 194,
+      "official list": 34,
+      "placeholder": 13
+    },
+    "count_for_coverage_in_city": 752,
+    "found_in_more_than_one_source": 49,
+    "official_only": 28
+  },
+  "education": {
+    "candidate_records": 1958,
+    "removed_out_of_scope": {
+      "higher education": 85,
+      "skills or hobby": 54,
+      "language or tutoring": 53,
+      "office, shop or group": 25
+    },
+    "left_for_review": 354,
+    "kept_records": 1387,
+    "places_after_merge": 1262,
+    "places_in_city": 1121,
+    "by_type": {
+      "school": 1070,
+      "kindergarten": 51
+    },
+    "location": {
+      "listed": 687,
+      "mapped": 363,
+      "placeholder": 42,
+      "official list": 29
+    },
+    "count_for_coverage_in_city": 1079,
+    "found_in_more_than_one_source": 64,
+    "official_only": 17
+  }
+}

@@ -1,0 +1,436 @@
+service,sid,name,category,rule,location,confidence,in_city,lat,lon
+health,osm:nodes/6191599285,អ៊ិនធើណេសិនណល ខាយរ៉ូព្រែកធីក គ្លីនិក,clinic,therapy or traditional,mapped,,True,11.558166,104.921099
+health,osm:nodes/8104184807,Chom Chao Eye Clinic,clinic,eye or ear only,mapped,,True,11.521614,104.821192
+health,osm:nodes/5748858421,DUMEX dental imaging center,clinic,dental,mapped,,True,11.567834,104.915544
+health,osm:nodes/4330629392,Meng Rutnin Eye Specialist,clinic,eye or ear only,mapped,,True,11.56554,104.924738
+health,osm:nodes/6349200107,Laboratory,clinic,laboratory or imaging,mapped,,True,11.562929,104.921872
+health,osm:nodes/4794328721,Botumvatey Eye Clinic,doctors,eye or ear only,mapped,,True,11.557905,104.930658
+health,osm:nodes/6393076185,Master Skin Clinic,clinic,skin or beauty,mapped,,True,11.587192,104.903672
+health,osm:nodes/6534990392,Derma Care Son Clinic,clinic,skin or beauty,mapped,,True,11.55284,104.92858
+health,osm:nodes/5371678321,Chhunly Dental Clinic,clinic,dental,mapped,,True,11.567316,104.904528
+health,osm:nodes/6349199113,Lab,clinic,laboratory or imaging,mapped,,True,11.5674,104.924123
+health,osm:nodes/5632131923,Dr OU Dom Oul (General Practice & Pharmacy),doctors,pharmacy,mapped,,True,11.52588,104.892073
+health,osm:nodes/4983978223,Praram 9 Hostpital Cambodia Office,hospital,office or business,mapped,,True,11.524939,104.880747
+health,osm:nodes/6125019654,AMED clinic anesthetic and anti-aging,clinic,skin or beauty,mapped,,True,11.55995,104.926909
+health,osm:nodes/5858995785,MasterLab medical analysis laboratory,clinic,laboratory or imaging,mapped,,True,11.561814,104.880321
+health,osm:nodes/4237035291,គ្លីនិកធ្មេញ រាជធានី,clinic,dental,mapped,,True,11.56816,104.906416
+health,osm:nodes/4118322389,Praram 9 Hospital Cambodia Office,hospital,office or business,mapped,,True,11.583237,104.91677
+health,osm:nodes/5268320821,Dermatology and Aesthetic Medical Clinic,clinic,skin or beauty,mapped,,True,11.560511,104.888332
+health,osm:nodes/9236518710,Princess Beauty Center,clinic,skin or beauty,mapped,,True,11.555708,104.886601
+health,osm:nodes/4237178599,Chan Reah Dental Clinic,clinic,dental,mapped,,True,11.554257,104.905161
+health,osm:nodes/5596062321,K1985 Va Vanthy Echo,clinic,laboratory or imaging,mapped,,True,11.552993,104.907191
+health,osm:nodes/6358318876,THE TEETH Clinic Phnom Penh Cambodia,hospital,dental,mapped,,True,11.534295,104.879518
+health,osm:nodes/4949282128,BC Skin Clinic,clinic,skin or beauty,mapped,,True,11.548687,104.924417
+health,osm:nodes/6917974586,Global Eye Clinic,clinic,eye or ear only,mapped,,True,11.583648,104.907343
+health,osm:nodes/4173895720,Praram 9 Hospital Cambodia Office,hospital,office or business,mapped,,True,11.554353,104.92906
+health,osm:nodes/6791381322,Angkor Skin Clinic & Laser,clinic,skin or beauty,mapped,,True,11.558136,104.888196
+health,osm:ways_poly/180202550,មជ្ឈមណ្ឌលស្តារនីតិសម្បទាជាតិ គៀនឃ្លាំង,hospital,therapy or traditional,mapped,,True,11.600034,104.932077
+health,overture:020a664d-f46e-42f2-9929-c83fe22d670e,Saing Chhaya Dental Clinic,doctors_office,dental,listed,0.5523539781570435,True,11.581809,104.897202
+health,overture:034fba41-f7f9-4054-8fff-205c6442d17f,D-Vet Animal Clinic,doctors_office,animal,placeholder,0.5333815813064575,True,11.55,104.917
+health,overture:0580546e-d066-437f-aaee-343e09094078,Crystal Esthetic Dermatology & Spa,doctors_office,skin or beauty,listed,0.6354464292526245,True,11.62552,104.90394
+health,overture:05b83352-5ad7-41de-ac11-e24ba4fe230d,Steung Meanchey Dentist,health_care,dental,listed,0.6688058972358704,True,11.544988,104.895016
+health,overture:060b414b-ebaf-431a-8c9a-a58d4c829a5b,Digital Dental Cabinet,health_care,dental,listed,0.6368126273155212,True,11.5507,104.90817
+health,overture:06e0ff36-3609-43fc-8114-f8e05c313378,R & E Dental Clinic,doctors_office,dental,listed,0.7030541300773621,True,11.53772,104.88241
+health,overture:0716d690-2b56-4161-92e3-20d4d0310b09,សានីនព្រីមៀរ SANINE Premier Diagnostic Center,doctors_office,laboratory or imaging,listed,0.6125229001045227,True,11.583984,104.837765
+health,overture:0ca4346a-d930-4768-8490-5bc1e5bc63be,Mony Skin and Laser Clinic,hospital,skin or beauty,listed,0.8457813262939453,True,11.56768,104.89878
+health,overture:0d3a74d2-c5fd-4431-85f7-c96b6ad04bb7,Maiya Skin & Lazer Center,reproductive_perinatal_and_womens_care,skin or beauty,listed,0.6195704340934753,True,11.58183,104.921402
+health,overture:1013a9a4-e111-49d3-baec-9a64ee319ad0,UDC - Ultrasound Diagnostic Center,doctors_office,laboratory or imaging,listed,0.9531131386756897,True,11.561364,104.895742
+health,overture:10b90f1d-c120-411d-af09-12259947a3f7,Independent Dental Clinic,hospital,dental,listed,0.9613956809043884,True,11.548687,104.897625
+health,overture:1179b567-1bfb-4673-9947-be9e13b95037,Sombathoudum sensok pharmacie,hospital,pharmacy,placeholder,0.5329822897911072,True,11.55,104.917
+health,overture:11e0d979-3244-431a-a565-a8775331a339,Chhin Sideth Dental Clinic,doctors_office,dental,listed,0.7241705656051636,True,11.562752,104.85582
+health,overture:146a1893-c2f3-41e9-951d-df5bca0d0a0e,Rose Cambodia Eye Clinic,hospital,eye or ear only,listed,0.5569899678230286,True,11.715882,104.954364
+health,overture:166d9d45-9697-4566-b55c-64600b4621e7,លោកគ្រូសំអានឯកទេសកៀបសរសៃ,doctors_office,therapy or traditional,listed,0.5847939252853394,True,11.530993,104.854374
+health,overture:17102c10-68a3-47f5-a57e-f43ceeb342bb,ឱសថបុរាណ រាជសីហ៏,hospital,therapy or traditional,listed,0.5371108651161194,True,11.610731,104.886592
+health,overture:1743336d-c01e-4457-9dad-f758825409c0,សុខភាពភ្នែក ប្រជាជនខ្ញុំ,health_care,eye or ear only,placeholder,0.6626479625701904,True,11.522094,104.854847
+health,overture:1883279e-e84d-4e66-b6e9-40ec9f58d880,Hay nann dental clinic,doctors_office,dental,listed,0.9675908088684082,True,11.53278,104.915123
+health,overture:19a629f8-1cd4-4dd1-8083-71ea2b55c3ea,គ្លីនិកសើស្បែក និង ឡាស៊ែរ អង្គរ,hospital,skin or beauty,listed,0.9733355641365051,True,11.558025,104.888227
+health,overture:1bf86eeb-265a-4671-a4c2-f78ff4e8a1f8,ពេទ្យភ្នែកចំការដូង Chamka Doung Eye Clinic,hospital,eye or ear only,listed,0.6273379921913147,True,11.521069,104.878649
+health,overture:1c1c2310-9158-41f4-a5a9-3035ff4ff9fd,Gold Dental Clinic,hospital,dental,listed,0.6865554451942444,True,11.572008,104.870413
+health,overture:201c5c83-6a14-45c3-84b9-edb2f0475229,Parkway Hospitals Singapore - Cambodia Office,hospital,office or business,placeholder,0.6818569302558899,True,11.55,104.917
+health,overture:206b2dc5-bfd2-4bad-900d-0a62943aafc9,Vey Makara Dental Clinic,outpatient_care_facility,dental,listed,0.969048798084259,False,11.484059,104.943909
+health,overture:20e61f0b-1e83-478e-be6a-6dea069231b1,HUOT SENG Echographie Foetale,health_care,laboratory or imaging,listed,0.5923231244087219,True,11.562111,104.91385
+health,overture:21164535-43cf-43c9-b068-f85e6daff60f,Chap Sarun Physiotherapy,doctors_office,therapy or traditional,listed,0.5949106812477112,True,11.588765,104.898957
+health,overture:23092f58-f882-4104-b674-47882407fb63,Viseth Pharmacy,outpatient_care_facility,pharmacy,placeholder,0.6577008962631226,True,11.56193,104.90741
+health,overture:24257757-0828-4d95-8e54-156c178da07b,"Saniswiss Distribution Cambodia CO., LTD.",health_care,office or business,listed,0.5581684112548828,True,11.559776,104.907845
+health,overture:24824fa4-583c-4b96-a251-8a8002bcf8b6,Yong Heng Herb Solution,doctors_office,therapy or traditional,listed,0.746117889881134,True,11.536708,104.886228
+health,overture:25c50fde-030e-4918-88f2-2169c85ae458,Keo Sophea Dental Clinic,hospital,dental,listed,0.8130379915237427,True,11.588207,104.913522
+health,overture:25f08e09-cdc8-471f-8bba-37c245341eb6,Chaktomuk Dental Clinic មន្ទីរព្យាបាលធ្មេញចតុមុខ,hospital,dental,listed,0.7130866050720215,True,11.558277,104.906706
+health,overture:28a9f9b1-71a0-4b30-a4ab-042b04e7e9eb,Pharmacy Rachna Pharma,health_care,pharmacy,listed,0.779965877532959,True,11.577257,104.832858
+health,overture:29a55ae1-34c1-4285-af7d-e61b0aad3871,GYNO CARE Obstetric Ultrasound,obstetrics_and_gynecology,laboratory or imaging,listed,0.6189225316047668,True,11.606061,104.901061
+health,overture:2a27508b-f4c6-4a05-8e36-c7683c065105,Ly Leapheng Dental Clinic,hospital,dental,listed,0.7350012063980103,True,11.501106,104.832382
+health,overture:2aa17b31-3a90-421b-9690-6596131073df,Qualitooth Dental Clinic,doctors_office,dental,listed,0.9411618113517761,True,11.571861,104.892203
+health,overture:2af3e588-3533-42e4-9266-3e17f0cd2055,"Rf3world - Cambodia Co.,Ltd",health_care,office or business,listed,0.592059314250946,True,11.547076,104.901639
+health,overture:3103ffc1-4528-4748-b78e-023b197949ee,Roomchang Dental Hospital,hospital,dental,listed,0.9907318949699402,True,11.515806,104.956294
+health,overture:3272a28e-530a-433b-94a2-e63a2fec2dd6,Nancy Dermatology Clinic and Laser,doctors_office,skin or beauty,listed,0.6890702843666077,True,11.550498,104.90876
+health,overture:32c50722-c0b7-47fa-a2da-7fcad129db11,Dr.Skin Beauty Spa,reproductive_perinatal_and_womens_care,skin or beauty,placeholder,0.5658966302871704,True,11.578043,104.871223
+health,overture:337c7eeb-515b-410c-8ce4-62bee4a0dadb,Physiocam Clinic-Medical Care & Rehabilitation,health_care,therapy or traditional,listed,0.8459419012069702,True,11.575242,104.906704
+health,overture:348eeafc-cc19-40a4-8f7a-90c67dbc1e1f,Pteas Pet Kok Kdav,health_care,animal,placeholder,0.5825467109680176,True,11.552339,104.878945
+health,overture:375cf1d5-d036-4676-948c-06ccc21f4a4d,QNano-X Health & Beauty,doctors_office,skin or beauty,placeholder,0.5571335554122925,True,11.5355,104.885933
+health,overture:389366b1-e476-4877-a726-a11e2d6869cd,LBL Construction,hospital,office or business,listed,0.6571140885353088,True,11.566181,104.931203
+health,overture:3aab0fbc-df55-4b4d-b860-841309faf559,ការិយាល័យតំណាងមន្ទីរពេទ្យ Ladprao General Hospital,hospital,office or business,listed,0.547829270362854,True,11.534061,104.915898
+health,overture:3b24b8bb-07e4-46b6-91dd-76a3ba44a6f7,បាំងឆ័ត្រ-Beauty Care&Salon,reproductive_perinatal_and_womens_care,skin or beauty,listed,0.5841673612594604,True,11.535634,104.885944
+health,overture:3cf849a0-747d-4035-af3b-bd7fb43ec131,International Specialist Eye Center,hospital,eye or ear only,listed,0.9554423689842224,True,11.550668,104.906479
+health,overture:3eabea60-1b11-4e66-be46-9422ef91548d,Oral Hospital,hospital,dental,listed,0.8359816670417786,True,11.556299,104.917704
+health,overture:3fa34182-c31e-409e-9284-714d7bcd3804,Dr.Kang Beauty Spa & Clinics,hospital,skin or beauty,listed,0.7955679297447205,True,11.5528,104.91631
+health,overture:41697773-b376-441c-9b31-eb42347c8b8c,Suorsdey dental clinic,health_care,dental,listed,0.8726016283035278,True,11.554997,104.923135
+health,overture:41f6db5b-9b21-4ea9-97a6-cf194c59f99a,Dr. Ath - Skin Care,reproductive_perinatal_and_womens_care,skin or beauty,listed,0.5460337400436401,True,11.525921,104.79634
+health,overture:4274fb66-89ae-4ec6-9959-277355b2c66c,HSP Pharmacy,hospital,pharmacy,placeholder,0.8181054592132568,True,11.55,104.917
+health,overture:44596c5b-084a-4569-a117-d1bed3ff7b5f,Phnom Penh Dental Care Clinic,health_care,dental,listed,0.6147953867912292,True,11.567477,104.904564
+health,overture:4677c0aa-0a2a-4c3e-a4ce-0105e7050a1e,CEC Centre Echographique du Cambodge,hospital,laboratory or imaging,listed,0.580483078956604,True,11.550925,104.918302
+health,overture:481b0dd9-d3cf-41da-a4a6-0ba4369d2cc3,Successmore being Cambodia co.Ltd,health_care,office or business,listed,0.5628011226654053,True,11.591104,104.928724
+health,overture:488242ba-d3db-4b4d-8b2f-d91da64a93b1,Seoul Implant Dental Clinic,health_care,dental,listed,0.7282450795173645,False,11.482036,104.945484
+health,overture:4a63cf6c-052e-44f9-ad41-bd1ff603a5bd,Charm dental clinic គ្លីនិកធ្មេញ ឆាម,health_care,dental,listed,0.7182689905166626,True,11.562732,104.893806
+health,overture:4ea2bfe1-dae3-4cf3-a4b1-2eb515499d51,Phyathai 3 Hospital Cambodia Office-មន្ទីរពេទ្យផាយ៉ាថៃ3,hospital,office or business,listed,0.7297868132591248,True,11.595286,104.887035
+health,overture:4ed50c29-aeda-41a2-9961-c0c6709990e6,Penh Vong Dental Clinic,health_care,dental,listed,0.9775221347808838,True,11.564103,104.910469
+health,overture:500ebd9e-4430-42fa-8676-abbb96b1bb58,Motita Laser and Skin Clinic,hospital,skin or beauty,listed,0.9716256856918335,True,11.562494,104.877227
+health,overture:51eff8df-787d-4787-abbf-d301ff95f4f6,Procare Aesthetic Center,outpatient_care_facility,skin or beauty,listed,0.5220497250556946,True,11.565336,104.921529
+health,overture:5310a544-79bf-46a7-9c90-8cc3b6b796da,Polyna Pharmacy,hospital,pharmacy,listed,0.7128719687461853,True,11.572139,104.870396
+health,overture:549dad5d-b006-43d7-9d28-22ebc802b60d,ឱសថស្ថានផ្សារតាប៉ាងចាស់,hospital,pharmacy,listed,0.5445266962051392,True,11.55058,104.92709
+health,overture:560015f2-58f5-4602-9ab5-7ce1dae58552,Pharmacy La Rose,health_care,pharmacy,placeholder,0.8188319802284241,True,11.55,104.917
+health,overture:56d22cfa-3511-4968-adec-273f3a5511fb,ពេទ្យភ្នែក បេសវីសិន,hospital,eye or ear only,listed,0.7349816560745239,True,11.600773,104.930488
+health,overture:59f70fd4-7a3a-40fe-8426-62ee365e2da7,Va Vanthy Echo,doctors_office,laboratory or imaging,listed,0.6792076230049133,True,11.553212,104.907114
+health,overture:5a31a9bd-09ac-4e91-a8a0-afa1ddfe52d6,ទឹកបន្តក់ភ្នែក Moon Eye,doctors_office,eye or ear only,placeholder,0.5416447520256042,True,11.550972,104.928774
+health,overture:5b2a3c7d-7fdd-4724-bbe5-83bf4759edc9,ឱសថស្ថានសុខភាពថ្មី,health_care,pharmacy,listed,0.7119983434677124,True,11.508979,104.88965
+health,overture:5c45831e-a771-40be-af20-85c84b696dbe,MD esthetic and laser,outpatient_care_facility,skin or beauty,listed,0.7775382995605469,True,11.564334,104.888546
+health,overture:5d8b985c-8bb5-481e-991b-5f0feb30266a,"Tsnd Co., Ltd",family_practice,office or business,placeholder,0.6611207723617554,True,11.548924,104.861739
+health,overture:5f742584-8439-4170-96d6-2c3c422c3651,ឱសថបុរាណសញ្ញាខ្លឹមច័ន្ទ,health_care,therapy or traditional,listed,0.5499328970909119,True,11.539328,104.83124
+health,overture:6011a81d-9752-461b-b069-dab9b986b5d5,Pharmacy La Rose,health_care,pharmacy,listed,0.8343857526779175,True,11.600275,104.910256
+health,overture:61134ee4-1277-493c-b466-023961c9bef6,Cozy Dental Aesthetic,health_care,dental,listed,0.6959066390991211,True,11.56853,104.84693
+health,overture:61e83585-c68c-471c-94f6-c604d43901c2,"Saraya Cambodia Co., Ltd.",health_care,office or business,listed,0.8063960075378418,True,11.543766,104.921523
+health,overture:61fdfd2b-a841-4df9-a4f4-104077250eca,Cyto Medical Laboratory,health_care,laboratory or imaging,listed,0.5652742385864258,True,11.63155,104.89826
+health,overture:62eac52a-1211-4c06-8b35-9185774801f1,General Directorate of Animal Health and Production,health_care,animal,listed,0.7975077629089355,True,11.536813,104.883497
+health,overture:641b1c06-7c0f-40d6-9f87-c0745584559d,Nhor Nhim Dental Clinic,hospital,dental,listed,0.5417286157608032,True,11.540098,104.916785
+health,overture:6641298f-31a7-49f7-9924-68183b698023,Physiocam Clinic-Medical Care & Rehabilitation,health_care,therapy or traditional,placeholder,0.8354605436325073,True,11.58434,104.91088
+health,overture:67eb81c0-5ab2-419a-b368-bab6caaec495,CamRad Diagnostic Center,doctors_office,laboratory or imaging,listed,0.9711548089981079,True,11.562467,104.89951
+health,overture:68a5c953-c853-45b7-9098-67db1ec8ea4e,RUI XIANG Medical Clinic 瑞祥中医馆,outpatient_care_facility,therapy or traditional,listed,0.5203220844268799,True,11.55281,104.91695
+health,overture:6a442ceb-e63a-49dc-a619-2354aee5c033,Chan Sina Dental Cabinet,hospital,dental,listed,0.817845344543457,True,11.584348,104.911217
+health,overture:6c2c27ba-7d41-41d2-aa3d-eccc16ed5e1c,Roomchang Dental Hospital,hospital,dental,listed,0.9920755624771118,True,11.544254,104.931897
+health,overture:6d01cdba-061a-4dbc-b1c9-e18f091371fd,លក់ឱសថឬសដូងបាត ក្រពះពោះវៀន,health_care,pharmacy,listed,0.6270506381988525,True,11.536799,104.90834
+health,overture:6e62f0d3-1214-4625-80d3-9a1f19b79957,龙华中医院,hospital,therapy or traditional,listed,0.8191338181495667,True,11.562338,104.907153
+health,overture:6f246efe-b359-4511-a472-40098267bb2f,ដំណោះស្រាយជំងឺភ្នែកកន្ទុយថ្លែន,health_care,eye or ear only,placeholder,0.5268271565437317,True,11.552813,104.890019
+health,overture:71b78f28-335f-4ee2-b5c4-e320d70a3421,Punleu keo eye clinic,health_care,eye or ear only,listed,0.5693374872207642,True,11.523303,104.88751
+health,overture:71c978eb-af2f-431e-b1e3-adcf1c8cea37,Seak Socheat Dental Clinic,doctors_office,dental,listed,0.5119497179985046,True,11.552599,104.911575
+health,overture:74781d42-adf5-409a-8827-e30a153ce5d1,Saing Chhaya Dental Clinic,doctors_office,dental,listed,0.5523539781570435,True,11.55072,104.90846
+health,overture:7594db5d-702b-4769-a96d-d3bed40d39cc,Dr.Skin Beauty Spa,reproductive_perinatal_and_womens_care,skin or beauty,listed,0.5302623510360718,True,11.592038,104.926855
+health,overture:770c08e4-14b9-4c57-bba7-f3085e0b0ff0,Angkor Dental Clinic,hospital,dental,listed,0.770871639251709,True,11.565598,104.916712
+health,overture:77109793-d4ca-4676-b655-a2bcd5e8907a,I-Smile Pochentong Dental Clinic,outpatient_care_facility,dental,listed,0.77,True,11.553359,104.833092
+health,overture:776592d4-ab41-46c6-a9f1-fe8a37e95d01,Meng Rutnin Eye Specialist,outpatient_care_facility,eye or ear only,listed,0.983730137348175,True,11.560436,104.917059
+health,overture:77e704cd-8e28-47ed-a2da-b2870c01f476,លោកគ្រូសំអានឯកទេសកៀបសរសៃ,doctors_office,therapy or traditional,placeholder,0.5905129313468933,True,11.55,104.917
+health,overture:78c20f8c-14e6-4d16-b252-fb7212e9f8c3,Pheary Dental Clinic,health_care,dental,listed,0.5785921216011047,True,11.53242,104.94054
+health,overture:7d2df5db-596b-44dd-89c1-338dc6ac5a9d,មន្ទីរពេទ្យភ្នែក ដុកទ័រ គង់ ពិសិដ្ឋ,hospital,eye or ear only,listed,0.7853714227676392,True,11.568434,104.895186
+health,overture:807c845b-7f91-415a-8aa2-03f43a8770bd,អស់កង្វល់បញ្ហាសុខភាពភ្នែកគ្រួសារលោកអ្នក,doctors_office,eye or ear only,listed,0.5448128581047058,True,11.536114,104.883597
+health,overture:83672c0f-24f1-44b6-9728-0429df7d1976,Lim soma dental clinic,hospital,dental,listed,0.7608337998390198,True,11.56489,104.91524
+health,overture:837e96c2-2eb6-4b3d-8baf-7b2957d006b2,ការិយាល័យនិយ័តកម្ម មន្ទីរសុខាភិបាលនៃរដ្ឋបាលរាជធានីភ្នំពេញ,health_care,office or business,listed,0.724679172039032,True,11.53849,104.84382
+health,overture:83c25680-0c63-4dc4-8a9d-2a2a7507d933,Master Pharma Group Ltd,health_care,pharmacy,listed,0.6992042064666748,True,11.547012,104.913955
+health,overture:851c5591-52a6-4734-8ae3-e210d73319ed,Sunshine Dental Laboratory,health_care,dental,listed,0.6217809915542603,True,11.611854,104.90811
+health,overture:86b9b27c-9e50-4e51-9b38-dfacabe234e3,Mr.dentist 855,doctors_office,dental,listed,0.7097648978233337,True,11.587265,104.891992
+health,overture:87a2d88a-ce93-45ab-9ae8-fecef430da0e,ដំណោះស្រាយជំងឺភ្នែកកន្ទុយថ្លែន,health_care,eye or ear only,listed,0.5268271565437317,True,11.568085,104.818626
+health,overture:8c3a812c-ab2a-49e4-b953-ecf72ae07f1a,សុខភាពភ្នែក ប្រជាជនខ្ញុំ,health_care,eye or ear only,listed,0.5370125770568848,True,11.532088,104.87571
+health,overture:8d99a4a9-6f46-47a8-9ff1-718feadc0735,ទឹកបន្តក់ភ្នែក Moon Eye,doctors_office,eye or ear only,listed,0.5410470366477966,True,11.579324,104.853451
+health,overture:8ee3c42d-a1d4-4b0e-998f-e16c63fa4e28,Tuol Sangke Diagnostics Center,hospital,laboratory or imaging,listed,0.9002134799957275,True,11.587663,104.915144
+health,overture:91f1dfa8-c18f-4bbe-bae6-6796dd7fc08c,Amatak - Medical Analysis Laboratory មន្ទីរពិសោធន៏វិភាគវេជ្ជសាស្រ្ត - អមតៈ,hospital,laboratory or imaging,listed,0.6118365526199341,True,11.565132,104.914972
+health,overture:923edba3-86b4-4c2f-aaa5-aa67c7fcd5c6,Doctor Care Dental Clinic,hospital,dental,listed,0.9580251574516296,True,11.585356,104.869822
+health,overture:92dff97f-6b7a-4e29-812a-a8be1f49b63a,Dr You Moline woman 's health and prof. Mey sithach dermatologist,doctors_office,skin or beauty,listed,0.6379996538162231,True,11.56714,104.91628
+health,overture:93113592-f5ce-4544-9c99-0fb52ca11ccf,DentCare Dental Clinic,doctors_office,dental,listed,0.5243200659751892,True,11.590846,104.894238
+health,overture:934d20b6-b5ca-4ab5-bd06-5c9b09847263,Parkway Hospitals Singapore - Cambodia Office,hospital,office or business,listed,0.6817547678947449,True,11.562498,104.86594
+health,overture:95671b41-a271-4e67-89fa-4ac5c1ec6b03,ឱសថធម្មជាតិ រីណូ ឯកទេសតម្រងនោម,health_care,pharmacy,listed,0.576736569404602,True,11.537871,104.910759
+health,overture:9953900b-e710-4687-a725-d88c70e452bc,Happy dental Clinic Cambodia,hospital,dental,listed,0.9045411348342896,True,11.553975,104.896444
+health,overture:9a624a1e-af27-47f2-8b95-981fbf8cedda,Anusara Beauty,reproductive_perinatal_and_womens_care,skin or beauty,listed,0.6633608937263489,True,11.592008,104.926922
+health,overture:9accd09c-32b9-44e0-ae7b-038451ad39e7,Chhin Sideth Dental Clinic - គ្លីនិកធ្មេញឈិនសុីដែត,doctors_office,dental,placeholder,0.6966848373413086,True,11.55,104.917
+health,overture:9b9e5f59-068b-404b-8bc7-f5d151d27e67,ឱសថស្ថាន សុខេមា - Sokhema Pharma,hospital,pharmacy,listed,0.5465764403343201,True,11.54955,104.91783
+health,overture:9d91605d-8933-4f9c-9b67-d9967320a7d5,M Care Pharmacy,hospital,pharmacy,listed,0.7293674945831299,True,11.587216,104.912994
+health,overture:a110776c-4036-417e-b6b2-4777d2c88966,Eye hospital,hospital,eye or ear only,listed,0.5215345621109009,True,11.567415,104.924872
+health,overture:a1304257-9212-44ae-9c59-ce004d46af0d,Mony Skin and Laser Clinic,hospital,skin or beauty,listed,0.8457813262939453,True,11.576663,104.899027
+health,overture:a36b22e9-877c-47d0-8216-be9a2b049b0f,ព្យាបាលដោយចលនា និង ថែទាំ ព្យាបាលគ្រោះថ្នាក់ដោយកីទ្បា,hospital,therapy or traditional,listed,0.7029473185539246,True,11.55585,104.908453
+health,overture:a4b1f7e4-a2c3-41cf-93f3-7cc86219a57a,Paramedica Diagnostics Center,doctors_office,laboratory or imaging,listed,0.680311918258667,False,11.474408,104.949603
+health,overture:a6063431-ab43-4a96-8daa-9b135495f61e,មជ្ឈមណ្ឌល រោគវិនិច្ឆ័យ អាយ ស្កេន i.Scan Diagnostic Center,outpatient_care_facility,laboratory or imaging,listed,0.7892816066741943,True,11.52058,104.923405
+health,overture:a7d9743c-667e-4462-a871-45b90c1fd3cc,RS Pharmacy,health_care,pharmacy,listed,0.7981324791908264,True,11.517708,104.776566
+health,overture:a83c1add-ca83-4e02-9951-856b2ab8908c,"Tsnd Co., Ltd",family_practice,office or business,listed,0.6611207723617554,True,11.53606,104.885809
+health,overture:aa2090aa-79d3-4fad-88ed-9648717ef424,Vuthik Dental Clinic,hospital,dental,listed,0.716264545917511,False,11.46387,104.95423
+health,overture:aae791e5-d62a-422a-aa27-7e892bd16a81,Representative Office of Mahkota Medical Centre,hospital,office or business,placeholder,0.7573479413986206,True,11.55,104.917
+health,overture:ab205b61-5bbe-4315-a7a4-e822dee221d2,"Medcom international co.,ltd",hospital,office or business,listed,0.6289543509483337,True,11.561143,104.905147
+health,overture:abe5fabd-a25a-4d6e-9092-c99cfcb33bb4,Pteas Pet Kok Kdav,health_care,animal,listed,0.5499287843704224,True,11.546509,104.811244
+health,overture:abfd508d-ed18-4bf3-b864-1703ff2eb398,Japan Eye Hospital Aeon Mall Sen Sok City,hospital,eye or ear only,listed,0.7420786619186401,True,11.599409,104.885456
+health,overture:ad538a9a-9b9e-4f83-97d2-8031d9782c57,Chheav Hok Dental Clinic,health_care,dental,placeholder,0.5768515467643738,True,11.54235,104.9196
+health,overture:ad89be3f-08cd-46b0-8c49-3a2bdec29af9,Cambodian Water Supply Association,health_care,office or business,listed,0.5940527319908142,True,11.552884,104.933893
+health,overture:ada36bd6-86f0-4ee0-ab35-f9ab924f8014,Melvin Dental Care,health_care,dental,listed,0.7301070690155029,True,11.55463,104.92532
+health,overture:b3531c6b-c061-4a21-a9e6-c36f59af0428,MRI and CT Radiology,health_care,laboratory or imaging,listed,0.5503836274147034,True,11.506371,104.89525
+health,overture:b561ec69-cd09-4761-8de1-111503e001b2,Century II Dental Clinic,hospital,dental,listed,0.6969853639602661,True,11.557961,104.908107
+health,overture:b9c0064a-1485-4d07-a104-8f5b2275bcd1,Queen Eye ទឹកបន្តក់ភ្នែកប្រទេសអាមេរិក,doctors_office,eye or ear only,listed,0.7224998474121094,True,11.489894,104.89194
+health,overture:babc2222-0449-4eec-b0d1-add113f887da,UP Dental Hospital,hospital,dental,listed,0.9885388016700745,True,11.562843,104.921191
+health,overture:bb9484c0-2905-43b7-960a-60fca653397e,KSV Dental Clinic,health_care,dental,listed,0.9473410248756409,True,11.557568,104.923184
+health,overture:bc77420d-2b56-4117-8d07-46751f3eb709,Thai Panha Dental Clinic,health_care,dental,listed,0.524715006351471,True,11.565615,104.898198
+health,overture:bca2d774-67d2-4600-86a9-f01970f77c1c,ឱសថស្ថាន ឧត្តមរង្សី-Pharmacy Udom Raingsey,health_care,pharmacy,listed,0.7311869859695435,True,11.577642,104.879456
+health,overture:bcb149c8-4a7b-4dce-b3f5-314ba7363e2a,TepMacha pharmacy-ឱសថស្ថាន ទេពមច្ឆា,health_care,pharmacy,listed,0.5092965364456177,True,11.630881,104.894963
+health,overture:bdd9676b-b670-4c14-bdc5-8244cdf95501,Real Teeth Dental Clinic,hospital,dental,listed,0.9879605174064636,True,11.587265,104.905679
+health,overture:beff8c98-35a5-4b38-a16d-d9d8959794a0,Japan Eye Hospital Cambodia,hospital,eye or ear only,listed,0.9773044586181641,True,11.567125,104.922441
+health,overture:c1ec92d0-ca96-4f54-b8c9-8b2801cafcfd,ការិយាល័យតំណាងមន្ទីរពេទ្យ Ladprao General Hospital,hospital,office or business,listed,0.565578043460846,True,11.55329,104.927595
+health,overture:c26e4817-47f9-48a3-9a9e-6a806b9fc5ec,គ្លីនិចធ្មេញ គិត សេដ្ឋ- Kith seth Dental clinic,hospital,dental,listed,0.5712313652038574,True,11.579736,104.900025
+health,overture:c336c436-3ee3-4d74-a8e8-e10d417c9671,Chhuong Meng Dental Clinic,doctors_office,dental,listed,0.5169674158096313,True,11.575692,104.853304
+health,overture:c48fc2ec-5da9-4dd6-b38b-785c88d52822,Angkor Phnom Penh Dental Clinic,outpatient_care_facility,dental,listed,0.8836030960083008,True,11.574501,104.898242
+health,overture:c4ad17ec-5df8-4a27-8243-26b430122d2c,National Center for HIV AIDS Dermatology and STD,hospital,skin or beauty,listed,0.6772429943084717,True,11.621571,104.923592
+health,overture:c5915025-93d5-459b-9d86-3b4173ec1f52,First Care Dental Clinic,health_care,dental,listed,0.7886430621147156,True,11.566363,104.892082
+health,overture:c8829a41-45f7-47fd-babf-573d646f526f,Ardmore Aesthetic Clinic Cambodia,outpatient_care_facility,skin or beauty,listed,0.8082488775253296,True,11.565544,104.922947
+health,overture:cb3ad587-2b8d-416f-80f9-c39896dfa431,TK Dental Clinic,doctors_office,dental,listed,0.9286677837371826,True,11.533178,104.987697
+health,overture:ce1d4d89-31a0-4105-aefd-129fa0b2bbf6,Tepy Clinic and Laser,hospital,skin or beauty,listed,0.9529009461402893,True,11.568285,104.9059
+health,overture:d0032612-7021-4f66-ac3e-a44eb1b51c5d,គ្លីនិកភ្នែក ភ្នំពេញ,hospital,eye or ear only,listed,0.8971679210662842,True,11.588366,104.903358
+health,overture:d1419d03-d940-434d-bfff-5965eb1e1af3,Ultrasound clinic Dr CHHEA Chariya,doctors_office,laboratory or imaging,listed,0.5909551382064819,True,11.545616,104.920177
+health,overture:d23a9b3d-669b-4b01-ac64-d31cb433ad54,ដុកទ័រធ្មេញ សុខហេង - Dokter Sok Heng,doctors_office,dental,listed,0.6565995812416077,True,11.553679,104.887429
+health,overture:d2f626e7-88d2-4d2e-8ebc-dedaaeb1f4d1,ឃ្វីន អាយ ទឹកថ្នាំព្យាបាលភ្នែក,family_practice,eye or ear only,placeholder,0.5225317478179932,True,11.5355,104.885933
+health,overture:d3328f80-9025-412d-86cc-952157a7668a,ពេទ្យដើមត្នោត Pet Doeum Thnoth,health_care,animal,listed,0.9459605813026428,True,11.529679,104.925527
+health,overture:d33e9b41-8c45-4060-8c80-9ceaaba549f7,TepMacha pharmacy-ឱសថស្ថាន ទេពមច្ឆា,health_care,pharmacy,placeholder,0.5092965364456177,True,11.6054,104.92953
+health,overture:d438def9-1571-402b-9ea6-1d5935bdf60a,ឱសថស្ថាន ដួងច័ន្ទហ្វាម៉ា,health_care,pharmacy,listed,0.6942818760871887,True,11.516118,104.947135
+health,overture:d55abc8e-489c-41ec-95f5-d5fb1cae8327,ពេទ្យភ្នែក គៀនឃ្លាំង,hospital,eye or ear only,listed,0.8196774125099182,True,11.601389,104.930446
+health,overture:d5e692f4-b7b0-4a31-be3b-1cb0eeb94593,Leang Heng Diagnostics Center,hospital,laboratory or imaging,listed,0.9370170831680298,True,11.590707,104.897376
+health,overture:d61ed2c5-4cf7-48e0-a7f9-6ac1d21afacf,Pharmacie bioplus pharma1,health_care,pharmacy,listed,0.6005474328994751,True,11.448646,104.881672
+health,overture:d65ae291-8e94-42cf-bb22-8781227c8ef6,មន្ទីរព្យាបាលធ្មេញឯកទេស,hospital,dental,listed,0.9694435000419617,True,11.553613,104.909385
+health,overture:d6c81f35-375f-4cfc-a47c-a956d1bc0ade,ឱសថស្ថាន ផ្សារតាប៉ាងថ្មី /Phamacy Phsar Tapang Thmey,health_care,pharmacy,listed,0.639214813709259,True,11.569125,104.923102
+health,overture:db29399c-536a-47b7-835e-32ee2f5fa692,Olympic Eyes Clinic,hospital,eye or ear only,listed,0.6422544717788696,True,11.554156,104.908729
+health,overture:db45399c-ce8d-47c3-988a-d547caebbd7c,Huot Seng Echo Doppler,doctors_office,laboratory or imaging,listed,0.6589173078536987,True,11.548048,104.908104
+health,overture:dd35f8d5-431e-4f56-82a4-2ede4e8eb6ff,មជ្ឈមណ្ឌលរូបភាពវេជ្ជសាស្ត្រ ខេមរេដ CamRad Diagnostic Center,doctors_office,laboratory or imaging,listed,0.9661797285079956,True,11.56246,104.899709
+health,overture:df55e86f-bb31-4ea3-9f64-402a68ed9213,Luxury Beauty Cambodia,health_care,skin or beauty,listed,0.5829976201057434,True,11.573395,104.926892
+health,overture:df5d9afa-402e-464b-9a86-2557545482bc,ព្យាបាលគ្រប់បញ្ហាភ្នែក,health_care,eye or ear only,listed,0.5628646016120911,True,11.570461,104.873351
+health,overture:dfdc8f23-3d7c-4bd5-8fb7-6cac654de25a,មន្ទីរព្យាបាលជំងឺសេីស្បែក ព្រីម៉ា PRIMA Skin&Allergy Clinic,hospital,skin or beauty,listed,0.9608291387557983,True,11.56763,104.914291
+health,overture:e07944ad-c749-4568-a2cb-d0cb26f113b9,Drchung Thẩm Mỹ,doctors_office,skin or beauty,listed,0.5285943746566772,True,11.53135,104.924819
+health,overture:e0d6ac68-c955-4783-a983-a14afdb6224c,"Saniswiss Distribution Cambodia CO., LTD.",health_care,office or business,listed,0.5581684112548828,True,11.563128,104.926085
+health,overture:e0e0af7c-203e-4412-bcad-42c91221b305,MRI and CT Radiology,health_care,laboratory or imaging,placeholder,0.5503836274147034,True,11.535639,104.81797
+health,overture:e1fe202a-07dc-46c5-8675-67228ccf1b27,Moon Dental clinic គ្លីនិកធ្មេញព្រះច័ន្ទ,hospital,dental,listed,0.5815858244895935,True,11.547818,104.886725
+health,overture:e2888159-8366-4044-9dc7-a1d7ece7d2a1,Luxury Beauty Cambodia,health_care,skin or beauty,listed,0.5829976201057434,True,11.56294,104.90782
+health,overture:e48959ab-b3f5-430b-9cd9-1d3f6b17f125,DAVIN Dental Clinic,health_care,dental,listed,0.7047280669212341,True,11.56739,104.90187
+health,overture:e4fceb8d-5042-4d4e-9057-b4f4cc50306b,Jasmine Dental,hospital,dental,listed,0.9732827544212341,True,11.547951,104.916645
+health,overture:e72a4b29-082a-411f-8ab6-b8846855c176,V.Rita Skincare Cambodia,health_care,skin or beauty,listed,0.5380875468254089,True,11.532013,104.924911
+health,overture:e781448c-a83b-4bb2-bb23-91fffad0b16d,ផ្នែកជំងឺសើស្បែកនិងកាមរោគ,hospital,skin or beauty,listed,0.6765692830085754,True,11.544797,104.904066
+health,overture:e9beed30-5933-4b15-b678-61806cf2187f,Amatak - Medical Analysis Laboratory មន្ទីរពិសោធន៏វិភាគវេជ្ជសាស្រ្ត - អមតៈ,hospital,laboratory or imaging,placeholder,0.6010675430297852,True,11.55,104.917
+health,overture:eb1dc61e-2af8-4452-8609-cb9b4323c2ec,សុខគឿន លក់ឱសថធម្មជាតិឬសដូងបាត,hospital,pharmacy,listed,0.5678059458732605,True,11.537849,104.910571
+health,overture:ec01c807-0fad-486b-9110-dd18d35ab650,Sombathoudum sensok pharmacie,hospital,pharmacy,listed,0.5329822897911072,True,11.556791,104.873246
+health,overture:ee2b2656-9ea1-43d5-8909-727cdb592f3d,Royal Olympic Dental Clinic,health_care,dental,listed,0.6691542267799377,True,11.574996,104.851062
+health,overture:ee2c86f3-9533-49c3-a897-9074b0871219,Representative Office of Mahkota Medical Centre,hospital,office or business,listed,0.6924415230751038,True,11.562189,104.915685
+health,overture:f0b362a7-a33a-4770-9d17-7f104f98ccd5,Chev Sam An Dental Specialist Center,health_care,dental,listed,0.7596849799156189,True,11.532966,104.879493
+health,overture:f1785935-c0cc-4f38-ba83-c83c644ec1d2,សុខគឿន លក់ឱសថធម្មជាតិឬសដូងបាត,hospital,pharmacy,listed,0.5958740711212158,True,11.54646,104.8992
+health,overture:f1ce37a6-3054-4b2a-8370-95035e617076,"BP Healthcare Cambodia Co., Ltd",hospital,office or business,listed,0.8232897520065308,True,11.566606,104.918833
+health,overture:f3ef4df1-66c9-4b0d-8e12-12ca77afe6d4,RAKSA Dental Clinic,hospital,dental,listed,0.6465036869049072,True,11.565452,104.905467
+health,overture:f4341f38-e6a4-4084-868c-1c21c5b8c8e9,LBL Construction,hospital,office or business,listed,0.6243119239807129,True,11.556118,104.923746
+health,overture:f778d1c5-5321-46ab-8e77-d589be4bb940,Mey Phoung Dental Clinic,hospital,dental,listed,0.8866317272186279,True,11.539642,104.913958
+health,overture:fb2252a8-3338-46d2-bc7c-2c749f13889d,Roomchang Dental Hospital,hospital,dental,listed,0.9724956154823303,True,11.59963,104.884844
+health,overture:fb2ce9df-b0d4-4f55-86d2-949511077d1f,បែកចានឯកទេសភ្នែក (Bek Chan Eye Specialist),hospital,eye or ear only,listed,0.7535963654518127,False,11.510534,104.747668
+health,overture:fb5cefc5-3486-424f-8dca-06f72fba5376,Airlee Beauty Center 柬埔寨愛爾麗旗艦店,health_care,skin or beauty,listed,0.9476799368858337,True,11.544395,104.927558
+health,overture:fc0d3519-30c5-4e05-926c-b7f42fa22730,មជ្ឈមណ្ឌលកែសម្ផស្ស អិន ឃែរ N CARE Cosmetics & academy,reproductive_perinatal_and_womens_care,skin or beauty,listed,0.727624237537384,True,11.580018,104.900293
+health,overture:fced2b95-acd1-48f7-b7f5-8aea246d95d1,BV Dental Clinic,doctors_office,dental,listed,0.5856071710586548,True,11.532845,104.966853
+health,overture:fd3b8f16-ab25-45d1-a94d-434261975b56,Denriche BKK Dental Clinic,hospital,dental,listed,0.9887474775314331,True,11.545529,104.925216
+education,osm:nodes/4193132496,វិទ្យាស្ថានវិជ្ជាសាស្រ្តអគ្គិសនី,school,higher education,mapped,,True,11.511924,104.890014
+education,osm:nodes/444678917,Cambodia Japan Friendship Skills Training Center,school,skills or hobby,mapped,,True,11.532969,104.924769
+education,osm:nodes/5597871928,មជ្ឍមណ្ឌលបណ្ដុះបណ្ដាលភាសាអង់គ្លេស,school,language or tutoring,mapped,,True,11.465145,104.97007
+education,osm:nodes/5469282158,វិទ្យាស្ថានហរិញ្ញវត្ថុ និងគណនេយ្យ,school,higher education,mapped,,True,11.551771,104.905003
+education,osm:nodes/5158203322,Yu Ai Language School,school,language or tutoring,mapped,,True,11.565465,104.87241
+education,osm:nodes/4579391793,Mengly J. Quach Computer Training Center,school,skills or hobby,mapped,,True,11.546777,104.907798
+education,osm:nodes/4939383321,Widey Institute,school,higher education,mapped,,True,11.561211,104.870522
+education,osm:nodes/4775917425,វិទ្យាស្ថាន ប៊ែលធី អន្ដរជាតិ,school,higher education,mapped,,True,11.590005,104.896949
+education,osm:nodes/442016456,Institut Français du Cambodge,school,higher education,mapped,,True,11.56198,104.920838
+education,osm:nodes/4622817089,American Intercon Institute at TK,school,higher education,mapped,,True,11.579137,104.900138
+education,osm:nodes/4183899090,SIU Shinawatra International University Cambodia Office,school,higher education,mapped,,True,11.554478,104.929014
+education,osm:nodes/1765738459,Pannasasstra University,school,higher education,mapped,,True,11.569615,104.903853
+education,osm:nodes/4208089491,Day Chamnan Driving School,school,skills or hobby,mapped,,True,11.567231,104.904049
+education,osm:nodes/4289857319,Linna Culinary School,school,skills or hobby,mapped,,True,11.555437,104.892142
+education,osm:nodes/5172834121,WiDcy Institute,school,higher education,mapped,,True,11.55625,104.869256
+education,osm:nodes/5403888621,Honey Rental Room,school,"office, shop or group",mapped,,True,11.537889,104.883626
+education,osm:nodes/4309441789,BELTEI International Institute,school,higher education,mapped,,True,11.534347,104.885347
+education,osm:nodes/4665592995,2 Thnou Driving School,school,skills or hobby,mapped,,True,11.529668,104.849847
+education,osm:nodes/8309562556,សាលាភាសាជប៉ុនអាកប្បកិរិយា,school,language or tutoring,mapped,,True,11.568565,104.817483
+education,osm:nodes/441989714,Phnom Penh Center University,school,higher education,mapped,,True,11.554159,104.93387
+education,osm:nodes/441989715,BBU University,school,higher education,mapped,,True,11.553263,104.933878
+education,osm:nodes/6337601439,Cambodian intl university,school,higher education,mapped,,True,11.569608,104.924158
+education,osm:nodes/2982300412,Western University,school,higher education,mapped,,True,11.581032,104.900772
+education,osm:nodes/7238179465,ព្រះវិហាររូតឺហោវតឺ,school,"office, shop or group",mapped,,True,11.578225,104.837653
+education,osm:nodes/12211051066,សាលាសិល្បៈចំរុះចំប៉ី,school,skills or hobby,mapped,,True,11.566692,104.926423
+education,osm:nodes/5811456653,"GALA Tokyo Manpower Co., Ltd",school,"office, shop or group",mapped,,True,11.502068,104.892181
+education,osm:nodes/5464006523,មជ្ឈមណ្ឌលភាសាចិនអន្តរជាតិ,school,language or tutoring,mapped,,True,11.564653,104.914182
+education,osm:nodes/7003742801,Pannasastra University of Cambodia,school,higher education,mapped,,True,11.541292,104.918222
+education,osm:nodes/6069814654,Phnom Penh International Institute of the Arts,school,higher education,mapped,,True,11.554572,104.926508
+education,osm:nodes/4248790605,Setec Institute,school,higher education,mapped,,True,11.568153,104.894645
+education,osm:nodes/4323135696,វិទ្យាស្ថាន ប៊ែលធី អន្ដរជាតិ,school,higher education,mapped,,True,11.562073,104.89145
+education,osm:ways_poly/223940013,វិទ្យាស្ថានជាតិអប់រំ,school,higher education,mapped,,True,11.557399,104.927135
+education,osm:ways_poly/311066070,សាលាមធ្យមសិក្សា គរុកោសល្យ មត្តេយ្យមជ្ឈិម,school,skills or hobby,mapped,,True,11.54572,104.927534
+education,osm:ways_poly/451032276,វិទ្យាស្ថានពហុបច្ចកនេព្រះកុសុមៈ,school,higher education,mapped,,True,11.565781,104.87842
+education,osm:ways_poly/450538011,មជ្ឈមណ្ឌលគរុកោសល្យភូមិភាគរដ្ឋធានីភ្នំពេញ,school,skills or hobby,mapped,,True,11.556107,104.891039
+education,osm:ways_poly/256926664,មជ្ឈមណ្ឌលអភិវឌ្ឍន៍មុខជំនាញកម្ពុជា-ថៃ,school,skills or hobby,mapped,,True,11.596558,104.800498
+education,osm:ways_poly/227283010,មជ្ឈមណ្ឌលគរុកោសល្យខេត្តកណ្ដាល,school,skills or hobby,mapped,,False,11.466901,104.954126
+education,osm:ways_poly/545379151,American Intercon Institute and School,school,higher education,mapped,,False,11.492588,104.944299
+education,osm:ways_poly/1085757889,Royal School of Administration (RSA),school,higher education,mapped,,True,11.554906,104.837209
+education,osm:ways_poly/240338635,Information Technology Scholarship Foundation (ITSF),school,"office, shop or group",mapped,,True,11.522387,104.884001
+education,osm:ways_poly/590948892,សាកលវិទ្យាល័យ វេស្ទើន,school,higher education,mapped,,True,11.550254,104.912084
+education,osm:ways_poly/225382518,វិទ្យាស្ថានជាតិបណ្តុះបណ្តាលបច្ចេកទេស (NTTI),school,higher education,mapped,,True,11.56772,104.877314
+education,osm:ways_poly/257723567,វិទ្យាស្ថានវិទ្យាសាស្រ្តសុខាភិបាល ខ.ភ.ម,school,higher education,mapped,,True,11.52046,104.828453
+education,osm:ways_poly/256926665,វិទ្យាស្ថានជាតិពហុបច្ចេកទេសកម្ពុជា,school,higher education,mapped,,True,11.598155,104.800714
+education,osm:ways_poly/225374421,សាលា បច្ចកទេស ដុន បូស្កូ,school,skills or hobby,mapped,,True,11.585487,104.859671
+education,osm:ways_poly/1016460880,Western University,school,higher education,mapped,,True,11.571645,104.889193
+education,overture:01055688-c61d-47be-91c4-2b156afa296b,សាលាភាសាជប៉ុនកីកី Keikei Japanese School,school,language or tutoring,placeholder,0.8346417546272278,True,11.55,104.917
+education,overture:02faf03e-6e22-4d47-b4f3-83afeb7b8f81,Cashflow Club Cambodia,education,"office, shop or group",listed,0.728110671043396,True,11.572074,104.864046
+education,overture:03ae081b-cc81-4ff6-bf1b-3163213a4ba9,សាលាបណ្តុះបណ្តាលជំនាញគូសប្លង់សំណង់ស៊ីវិល,school,skills or hobby,listed,0.5095765590667725,True,11.604037,104.909454
+education,overture:05da0c1e-3b06-4340-980c-12bb251765f5,Land development and construction federation association of Cambodia,education,"office, shop or group",listed,0.6091291904449463,True,11.600415,104.930899
+education,overture:066d9eac-78e5-48d1-ae57-c57be0a5aebb,Business School of Accountancy,school,higher education,placeholder,0.7144035696983337,True,11.54519,104.93985
+education,overture:0a75f36f-38d4-4f67-a0be-fde4c7282ffd,TW Training Center.,school,skills or hobby,listed,0.675281822681427,True,11.650343,104.85601
+education,overture:0e37d352-d350-4896-8d96-c4ade2f6276e,វិទ្យាស្ថានខ្មែរជំនាន់ថ្មី Ink,school,higher education,listed,0.821528434753418,True,11.567181,104.898201
+education,overture:0fac21e0-3621-4d0a-8021-f1f0f9fe72d6,Faculty of Prosthetic and Orthotic Engineering Phnom Penh Cambodia,public_school,higher education,listed,0.796845018863678,True,11.541068,104.868818
+education,overture:118c7638-ff2e-45b6-b590-e9744dc8a01d,Institute for Banking Studies,education,higher education,listed,0.8331680297851562,True,11.600785,104.861654
+education,overture:1211ef64-49b1-4015-9168-cc0c4b01bce2,ParagonU Department of Business Administration,education,"office, shop or group",listed,0.5864405035972595,True,11.582623,104.898047
+education,overture:1254b742-4a74-4c6b-b658-75f56526978f,Educational Training Center,education,skills or hobby,listed,0.8053663372993469,True,11.634411,104.888789
+education,overture:152d36c4-0432-417f-950c-5751fcc3c273,AG Training Centre,education,skills or hobby,listed,0.5160494446754456,True,11.563273,104.904712
+education,overture:15d5c190-91e5-4616-963b-de959a045254,"Science and Technology Advanced Development Co., Ltd.",education,"office, shop or group",listed,0.8543111681938171,True,11.58526,104.901402
+education,overture:16a99dfc-d609-40ec-bf4e-76cc34c92e7c,Institute of Banking and Finance,education,higher education,listed,0.9129537343978882,True,11.559004,104.924775
+education,overture:16aa6ddb-5851-4be5-8511-eb991506dbe3,International University - IU,education,higher education,listed,0.7474666833877563,True,11.55133,104.92036
+education,overture:1891755e-6e65-473a-b1da-989effc4e414,ELT International Training School,school,skills or hobby,listed,0.6698790788650513,True,11.569718,104.923544
+education,overture:191b8f6f-7da8-404d-98b6-29b59fb9e49a,"Vong Vattanak Manpower CO.,LTD.",education,"office, shop or group",listed,0.531593382358551,True,11.500739,104.882118
+education,overture:195583da-246e-4d64-9c1f-e4d7fba30cd1,Institute Of Automotive Technology,education,higher education,listed,0.8718695044517517,True,11.531658,104.911172
+education,overture:19ecedde-159e-41dd-8d73-e127b996419c,សាលាភាសាបរទេស វ៉ាស៊ីនតោន ឌី.ស៊ី-Washington D.C. School of Foreign Languages,school,language or tutoring,listed,0.5655645132064819,True,11.6614,104.79535
+education,overture:1ce3f5ff-a66e-4701-bdfe-1dbc3632c520,Art Angel Cambodia,education,skills or hobby,listed,0.6171354055404663,True,11.550948,104.917749
+education,overture:1cfd06ae-3975-4c97-a7f4-3633a8b4b541,សាលាបង្រៀនជំនាញថែរក្សាសម្ផស្សមេឌីហ្វីឡា MediFella Beauty School Cambodia,school,skills or hobby,listed,0.5129135847091675,True,11.553794,104.923494
+education,overture:1d6f0a19-c8e5-4617-8c26-6e8b39b692e2,Aim4Asia and University,education,higher education,listed,0.5158365964889526,True,11.57314,104.867322
+education,overture:1e566a00-2cc2-4a1d-9d56-bba6554991d1,Ohayo Japanese Languages School,school,language or tutoring,listed,0.760654091835022,True,11.501641,104.814012
+education,overture:1e6e5dd5-4462-4a03-83b7-d36467308a51,Faculty of Law and Political Science,education,higher education,placeholder,0.592075765132904,True,11.56261,104.87914
+education,overture:1ef84853-c84c-4e1a-80a5-d89f0bc4d2d2,National Institute of Business (NIB),education,higher education,listed,0.7991992831230164,True,11.53206,104.86414
+education,overture:1fb8d75c-d5fe-46d0-94c1-a263597432f1,សាលា ភាសាកូរ៉េ-ជប៉ុន តៃយ៉ូ,school,language or tutoring,listed,0.6797190308570862,True,11.527083,104.849743
+education,overture:20726dfd-34e5-4b91-955a-34ca2d8c6466,សាលារៀនគួរ The Learning Hub,school,language or tutoring,listed,0.5307209491729736,True,11.528663,104.93657
+education,overture:20d0fc1d-4876-40d2-8699-ed0002f751c0,សាលាភាសាកូរ៉េមិត្តភាពកម្ពុជាកូរ៉េ Cambodia-Korea Friendship School KIBI.,school,language or tutoring,listed,0.5015421509742737,True,11.590717,104.894625
+education,overture:225fd408-9db3-48c5-9b4f-5485b456a0fe,Académie Polyvalente សាលាភាសាបារាំង,school,language or tutoring,placeholder,0.5423241853713989,True,11.567784,104.920999
+education,overture:24a851cc-6f23-4e79-92ed-b8aa74dc0b86,សាលាហូមអេដ/ភាសាចិន-中文,private_school,language or tutoring,listed,0.5374439358711243,False,11.429689,104.883773
+education,overture:2724c666-1c50-4c8d-8d1c-4b90f16029e2,Agriculture and Food Laboratory Prek Leap National College of Agriculture,education,higher education,listed,0.5252553820610046,True,11.71255,104.94948
+education,overture:2786d001-ea21-400d-bc32-bd0042043caa,"Asakura Entrust Co.,Ltd.ក្រុមហ៊ុនបញ្ជូនសិក្ខាកាមពលករទៅប្រទេសជប៉ុន",school,"office, shop or group",listed,0.889482319355011,True,11.540403,104.92151
+education,overture:2a02f671-8ed3-4530-a21c-ed3d25e0aaad,Faculty of Agricultural Biosystems Engineering,education,higher education,listed,0.6765379905700684,True,11.514094,104.902961
+education,overture:2d48cd72-6d20-4aaf-ac1c-6df72b7f50ad,ជំនាញ រដ្ឋបាលសាធារណៈ នៃសាកលវិទ្យាល័យ អាស៊ី អឺរ៉ុប,school,higher education,placeholder,0.7242187261581421,True,11.55,104.917
+education,overture:2f281ebb-edf1-441e-9783-7ce7729cd9b6,Kizuna Training School,school,skills or hobby,listed,0.8275643587112427,True,11.560384,104.888105
+education,overture:3147fa81-a50f-4e6a-8a86-2e9f7cd2f757,មជ្ឈមណ្ឌលភាសាកូរ៉េថ្មគោលចោមចៅ២,education,language or tutoring,listed,0.5783896446228027,True,11.538694,104.84331
+education,overture:36f31c86-b53a-4751-aab5-47676115f19e,សាលាភាសាអង់គ្លេស អាយ វិន Ii,education,language or tutoring,listed,0.5049268007278442,True,11.53669,104.885587
+education,overture:36f9f8de-d1e7-468e-ba82-9f41640c2dbe,E-SAM Korean Language & Culture Center,school,language or tutoring,listed,0.5478701591491699,True,11.55931,104.9202
+education,overture:379ff520-a720-470f-a7c9-2a8580d05038,Discovery Language Academy,school,language or tutoring,listed,0.6772322654724121,True,11.552031,104.903757
+education,overture:38b75ad9-5d5e-4d61-8506-0f47446cc272,Teacher Training Department,education,skills or hobby,listed,0.8157156705856323,True,11.557921,104.927428
+education,overture:3b877cc8-55e3-413c-9c89-6b6453b6e0bc,Legacy Language School,private_school,language or tutoring,listed,0.8893512487411499,True,11.53547,104.90768
+education,overture:3c37defe-679c-48a5-b94f-c63321ae0aee,DAILY PLUS Training Center,school,skills or hobby,listed,0.5633094906806946,True,11.571312,104.889379
+education,overture:3ca09098-1024-4b9f-a90e-d1b90e1a0d59,"BELTEI IU Campus 1, Tuol Sleng - សាកលវិទ្យាល័យ ប៊ែលធី អន្តរជាតិទី១ ទួលស្លែង",school,higher education,listed,0.825178325176239,True,11.547686,104.916569
+education,overture:3f672e92-ad25-4df5-b9be-d8aa816a9574,"Vong Vattanak Manpower CO.,LTD.",education,"office, shop or group",placeholder,0.531593382358551,True,11.565476,104.916248
+education,overture:41f7ef02-6943-4d17-a476-aaff15224e49,"Chea Ry Co., Ltd.",education,"office, shop or group",listed,0.6332638263702393,True,11.515012,104.832056
+education,overture:4244fd06-2953-4e15-be18-83e2de13b815,Institute of Digital Governance - IDG,education,higher education,listed,0.6758037805557251,True,11.65362,104.911968
+education,overture:43cbd039-432d-4799-adbb-e61b7e83e13f,School of Architecture and Urban Planning,education,higher education,listed,0.6398735642433167,True,11.573081,104.89068
+education,overture:44f8d2ee-002e-4a96-a8e6-02d8aa0082da,Institute for International Studies and Public Policy,education,higher education,listed,0.9329092502593994,True,11.568859,104.892961
+education,overture:46fb1a27-c34b-4ad9-93fa-f224f9bb013f,Don Bosco Technical School,school,skills or hobby,listed,0.6530503034591675,True,11.567407,104.892198
+education,overture:477c2894-1dfc-482a-b8db-c67d60b3e9ea,National Tax School,education,higher education,listed,0.98630793094635,True,11.56927,104.901055
+education,overture:47e0b12c-8148-44bd-a4b8-e7131db94da1,Royal School of Administration,school,higher education,listed,0.9358437061309814,True,11.538085,104.925085
+education,overture:491bdbc0-7876-444f-9728-48ca6bca0842,gis training club,education,skills or hobby,listed,0.596280038356781,True,11.574608,104.849764
+education,overture:4a282685-d1d0-4c5f-9a58-89ca0cba068b,School of Architecture and Urban Planning,education,higher education,placeholder,0.6551725268363953,True,11.578901,104.916603
+education,overture:4a3cf469-16a1-4353-9fee-9b4a52157311,InterED Institute,education,higher education,listed,0.6509280204772949,True,11.553603,104.912468
+education,overture:4be01cbc-4798-40f9-9c6d-d78b9c6b198e,Aii Language Center,school,language or tutoring,listed,0.9489887356758118,True,11.532946,104.992226
+education,overture:4c5b4e98-273f-44a9-ae0a-15fc4fdbd713,Sarika Music School,education,skills or hobby,listed,0.8719553351402283,True,11.521559,104.960562
+education,overture:4e040411-b472-4a91-af7b-4afcee24c755,CMA Training and Resource Center,education,skills or hobby,listed,0.6797505021095276,True,11.5551,104.889399
+education,overture:532fc997-3e26-4bf0-a0d3-0c8082bab643,"Above and Beyond Co., Ltd.",education,"office, shop or group",listed,0.8366369605064392,True,11.552353,104.942743
+education,overture:5a63d778-a83c-4975-a3e1-789a965eb0b1,"P&D Tutoring Service Co.,LTD",education,language or tutoring,listed,0.5398076772689819,True,11.5548,104.907589
+education,overture:5c2238e8-1a61-48fa-93ef-27971b85288f,ក្រុងណានជីងស៊ុនហ័រ បង្រៀនភាសាចិនតាមផ្ទះ,school,language or tutoring,listed,0.6157504916191101,True,11.51112,104.934658
+education,overture:5e06a9ab-5648-4689-bfbd-9d15770ab61a,Corporate Training,school,skills or hobby,listed,0.6612705588340759,True,11.554687,104.90746
+education,overture:5ee015d3-4a9c-4558-905f-25df8f32ef51,The Flag Training Hub,education,skills or hobby,listed,0.7034590244293213,True,11.577268,104.903309
+education,overture:5f2c6cb4-3e58-4818-908d-fb258f9a7c48,CITO Computer Center មជ្ឈមណ្ឌលស៊ីតូកុំព្យូទ័រ ក្រុងតាខ្មៅ,education,skills or hobby,listed,0.713659405708313,False,11.473367,104.951806
+education,overture:60ce84af-119a-4ccd-8765-b98c0190cb6b,"JCHR Development Co.,Ltd. ការងារនៅប្រទេសជប៉ុន",education,"office, shop or group",listed,0.5322083830833435,True,11.67508,104.91675
+education,overture:61c663be-ff04-44e4-bd89-0b23f388bcf9,Compact Training Center,education,skills or hobby,listed,0.7231453657150269,True,11.582417,104.898055
+education,overture:645048f4-b447-4b63-aa8d-f354bbe807fd,អគ្គាធិការដ្ឋានពុទ្ធិកសិក្សាជាតិ នៃក្រសួងធម្មការ និងសាសនា,education,"office, shop or group",listed,0.728866457939148,True,11.561649,104.934676
+education,overture:648586ae-cb91-40ca-a4d6-fabebbf296f2,Professional Institution Of Cambodia,private_school,higher education,listed,0.934601902961731,True,11.549105,104.914744
+education,overture:65dcbe55-0fac-411f-917a-188aefcfe59a,សាលា ភាសាចិន មុីងហ្វា,elementary_school,language or tutoring,listed,0.8722292184829712,True,11.564816,104.914089
+education,overture:65e48ae2-ffc6-4403-8730-b7d2eb689f33,សាលាតន្ត្រី សំនៀងភ្លេង - 598 វិមានភ្នំពេញ,school,skills or hobby,listed,0.5387464761734009,True,11.630685,104.877128
+education,overture:677e6ac5-26df-40ee-9a8a-993f760efa69,Don Bosco Vocational Training Center - Toul Kork,education,skills or hobby,listed,0.6606870889663696,True,11.575322,104.890912
+education,overture:68ae92be-a19f-422d-9edc-9f303f036c4c,សាលារៀន អ.ប៊ី.អេស បង្រៀនគួរពិសេស,school,language or tutoring,listed,0.5512094497680664,True,11.54802,104.93023
+education,overture:69e8fe60-6258-4ae7-bdc7-377f0906badf,វិទ្យាស្ថានជាតិអាកាសចរណ៍ស៊ីវិល National Institute of Civil Aviation,high_school,higher education,listed,0.6010236144065857,True,11.54142,104.91414
+education,overture:6e1fbf37-4402-4803-bc0b-009457196827,OSO Japanese Business School,education,higher education,listed,0.6507353782653809,True,11.559614,104.933475
+education,overture:705d3676-3d1f-45a0-aaa9-1a23e5dd2216,សាលាដារ៉ុលគួរអាន - Darul Quran School,school,language or tutoring,listed,0.7338040471076965,True,11.622551,104.892369
+education,overture:7112f343-983e-4e47-8c99-d3c96067318c,ជំនាញ រដ្ឋបាលសាធារណៈ នៃសាកលវិទ្យាល័យ អាស៊ី អឺរ៉ុប,school,higher education,listed,0.7697048187255859,True,11.565206,104.895944
+education,overture:7172c793-d96b-4d19-95b0-ecfe97c2611a,វិទ្យាស្ថាន ប៊ែលតុន អន្តរជាតិ,education,higher education,listed,0.5464800000190735,True,11.563801,104.913176
+education,overture:7211ce8e-5727-47ff-8262-c3b9c3b977a0,Dee Education Bookstore,education,"office, shop or group",listed,0.6533765196800232,True,11.59545,104.86152
+education,overture:770456d6-7892-46f0-ad71-54773bb3506b,Faculty of Law and Political Science,education,higher education,placeholder,0.592075765132904,True,11.626563,104.87355
+education,overture:77a96515-16e0-49bc-a80b-85ada8573edc,សមាគមយុវនិស្សិតខេត្តបន្ទាយមានជ័យ,school,"office, shop or group",listed,0.7595143914222717,True,11.551761,104.884256
+education,overture:7888f5d1-243c-4709-af61-1af6b6ffc362,International barber school -IBA,school,skills or hobby,listed,0.534338116645813,True,11.53917,104.8959
+education,overture:7a4061af-fb8f-4ca5-b6f8-89de5358fb73,សាលាភាសាជប៉ុនកីកី Keikei Japanese School,school,language or tutoring,listed,0.8346417546272278,True,11.563022,104.856104
+education,overture:7c0ea939-e4f6-414e-a9f2-7edd3e730720,Santormok International Languages School,school,language or tutoring,placeholder,0.8723670244216919,True,11.54393,104.91494
+education,overture:7c263f45-2cda-468d-86a5-3f8dbd103a1a,Katy Dance Studio Olympia Mall,school,skills or hobby,listed,0.5180185437202454,True,11.57044,104.87045
+education,overture:7d11b293-da4e-4a83-8285-0cdc613ade13,សាលាភាសាកូរ៉េសេជុង,school,language or tutoring,listed,0.5417708158493042,True,11.525791,105.016182
+education,overture:7d9c54b5-9e05-402b-a571-3af6b3df9d3d,មជ្ឈមណ្ឌលភាសាអង់គ្លេស ខេមស៊ីខម Camseacom English Center,school,language or tutoring,placeholder,0.6983243227005005,True,11.58841,104.88191
+education,overture:7e2c720d-e72d-4038-8272-33b9d23a666b,"Faculty of Business and Economics, IU",education,higher education,placeholder,0.7320904731750488,True,11.573941,104.879149
+education,overture:7e2d0706-2625-4524-9882-e95c3b94d307,SRMG Institute,education,higher education,listed,0.7542644143104553,True,11.569321,104.848444
+education,overture:7ffb1025-9bf3-4ec4-af53-0bdae7419bba,TexBook School,education,"office, shop or group",listed,0.7125008702278137,True,11.603637,104.928325
+education,overture:8062cf72-b3d9-4c20-a3c4-0ba116dc4b79,"ក្រុមហ៊ុន Asakura Entrust Co., Ltd.",school,"office, shop or group",listed,0.5514708161354065,True,11.54053,104.921617
+education,overture:8156d179-68ba-4831-89b2-c4134cc56efa,VET Beauty Academy,school,skills or hobby,listed,0.6807327270507812,True,11.582259,104.92006
+education,overture:8213aa89-ff95-4a8a-8760-e040274fad36,Santormok International Languages School,school,language or tutoring,listed,0.809773862361908,True,11.529032,104.915051
+education,overture:82737d57-486a-40f4-80ab-8b94fcea7fb8,TESS English Academy,school,language or tutoring,listed,0.9427558779716492,True,11.5963,104.86938
+education,overture:835dbb00-ef47-41df-afa9-2046ba9fd007,TESS English Academy,school,language or tutoring,listed,0.9427558779716492,True,11.573563,104.919159
+education,overture:8587c444-9b2f-47da-a36e-8382b1af2d8f,School of Architecture and Urban Planning,education,higher education,placeholder,0.6555776000022888,True,11.558095,104.935584
+education,overture:858d9c0d-5e72-47b6-a565-cfde352ae7a2,CMA Training and Resource Center,education,skills or hobby,placeholder,0.6698827147483826,True,11.552339,104.878945
+education,overture:867ee592-f53f-464c-8caf-c69d56317cb6,មជ្ឈមណ្ឌលបណ្តុះបណ្តាលការងាររដ្ឋបាល នៃខភម,education,skills or hobby,listed,0.8355493545532227,True,11.553481,104.87937
+education,overture:86ede48e-e359-439e-9e9c-ffc9179bb296,Western University - Ta Khmau,school,higher education,listed,0.6797692179679871,False,11.479111,104.948672
+education,overture:87742ad6-f006-4bf5-baaf-d824e86a3195,វិទ្យាស្ថាន វិទ្យាសាស្ត្រអាស៊ី Asia Institute of Sciences,school,higher education,listed,0.8651852607727051,True,11.591993,104.873189
+education,overture:882da1ef-5e48-4e62-9686-281cf2427e2a,Alizstra Language Center - ALC,private_school,language or tutoring,listed,0.7908944487571716,True,11.56337,104.858512
+education,overture:8a918a36-6472-4da1-8d17-e51cd0bbce8a,សាលារៀន អ.ប៊ី.អេស បង្រៀនគួរពិសេស,school,language or tutoring,listed,0.5572640895843506,True,11.58523,104.91336
+education,overture:8b010ffb-3efa-4c0d-9eac-1e5a1a42de05,សាលាបង្រៀនគួរ រិទ្ធវិទ្យា-Rithvitia School,school,language or tutoring,listed,0.7022916078567505,True,11.50458,104.88288
+education,overture:8c61b8d8-e343-459c-9f5d-22449c7b3d34,Cashflow Club Cambodia,education,"office, shop or group",listed,0.728110671043396,True,11.56766,104.85456
+education,overture:8c7b4390-7cfe-47a1-a163-d8d1e2d05468,ELC Language Center,education,language or tutoring,listed,0.9179585576057434,True,11.531353,104.927431
+education,overture:8d9803eb-3586-4214-95c5-2dded8220ad6,សាលាភាសាកូរ៉េថូពីក,private_school,language or tutoring,listed,0.8250815868377686,True,11.55138,104.91873
+education,overture:8dd90da6-6558-4430-aa72-c8a085b4e9e1,Royal university of phnom penh,school,higher education,placeholder,0.5743672847747803,True,11.55,104.917
+education,overture:90863776-5aa4-42f0-8555-55b042259bff,National Institute of Business,school,higher education,placeholder,0.8651714324951172,True,11.54765,104.89807
+education,overture:91f535e8-cb56-4730-bd6b-86141c113088,សាលាភាសាបារាំង ប៊ួ បញ្ញា,school,language or tutoring,listed,0.5595970749855042,True,11.551327,104.883879
+education,overture:94662fd1-2a1d-42a3-9eed-b5553b11ee87,IU Faculty of Medicine and Pediatrics,education,higher education,listed,0.6565291285514832,True,11.574887,104.881715
+education,overture:957687b2-c99e-40f2-abfa-e658f54c288e,Cambodia Marine Human Resource Institute,school,higher education,listed,0.5434436202049255,True,11.544441,104.885197
+education,overture:9733cb7a-bd84-47c4-b3f9-1c550d10afef,Feel Good Cooking School,education,skills or hobby,listed,0.77,True,11.566882,104.914193
+education,overture:995436d3-9442-4596-ab56-796515a7be9d,Skills Training Center,education,skills or hobby,listed,0.8361517786979675,True,11.537635,104.886801
+education,overture:9ae69d67-9ac7-45b2-98e9-021a578a4581,WEG Admin & Operation Department,school,"office, shop or group",listed,0.5512094497680664,True,11.56378,104.89497
+education,overture:9ba7fb93-cdbd-40b4-aff4-2941e281f082,Aii Language Center,education,language or tutoring,listed,0.918040931224823,True,11.598468,104.906128
+education,overture:9d2467f9-e1ff-4e03-80d0-153b434a0dc8,ABA Training Center,education,skills or hobby,listed,0.95480877161026,True,11.554717,104.921951
+education,overture:9ea3d16a-1572-4ded-ac66-b487907464b9,ព្រះវិហារប៉ទ័រឫស្សីកែវ,education,"office, shop or group",listed,0.8268486857414246,True,11.610402,104.912695
+education,overture:9ec0643a-fb64-42b0-90e4-e11a564ca467,"Minami Cambodia International Services Co.,Ltd.",education,"office, shop or group",listed,0.5446340441703796,True,11.579832,104.887679
+education,overture:a02b3bc3-68fb-4170-89f7-53d325f25c61,Vanda University,school,higher education,listed,0.953965961933136,True,11.54724,104.907463
+education,overture:a1f9c3f0-0ff4-41b9-9bd5-5b1d2c0e71d4,NUDC (Norton University Debate Club),private_school,higher education,listed,0.6082723140716553,True,11.57162,104.92553
+education,overture:a4ec1a77-77aa-431c-931d-95ed3255ba0b,National Institute of Entrepreneurship and Innovation,education,higher education,listed,0.7380504012107849,True,11.565626,104.877678
+education,overture:a51e7bb4-fc28-4e46-a113-82f6baa6c23d,Fourmi Business Institute - FBI,education,higher education,listed,0.6598325371742249,True,11.54939,104.91459
+education,overture:a61c1def-6c9d-413b-8130-bc322229ac10,Mandarin Language Center,education,language or tutoring,listed,0.7182828187942505,False,11.477018,104.950501
+education,overture:a6a57995-92eb-42cf-bb8b-11a93bfa6714,Art of Khmer Angkor,preschool,skills or hobby,listed,0.5714021921157837,True,11.566652,104.930299
+education,overture:a6dd3dae-c633-44db-a02f-a52941083356,សាកលវិទ្យាល័យ អង្គរខេមរា,education,higher education,listed,0.6661782264709473,True,11.558614,104.893002
+education,overture:a712f237-eea5-468b-ac05-1335949a31de,City University,education,higher education,listed,0.6153523921966553,True,11.567375,104.911904
+education,overture:aae67711-f08d-4566-84e7-7626bdb303bf,KSK Cooking School,school,skills or hobby,listed,0.8592333197593689,True,11.567786,104.880969
+education,overture:abbab5ea-2f7f-4887-bb3c-788d07126bfb,សាលាភាសាជប៉ុនមិរ៉ៃ Mirai Japanese Language School-MRS,school,language or tutoring,listed,0.7119641304016113,True,11.555603,104.865322
+education,overture:ae63ccd5-3ed0-4fe1-bcc9-216f11d9e3fd,Faculty of Law and Political Science,education,higher education,placeholder,0.544376015663147,True,11.587027,104.919263
+education,overture:ae67fe47-0192-4e6f-b38d-075f48405af6,មជ្ឍមណ្ឌលបណ្តុះបណ្តាលភាសាបរទេស កម្ពុជា-ចិន,school,language or tutoring,placeholder,0.6565560698509216,True,11.56261,104.87914
+education,overture:b06bdd78-a1c4-4eec-bdc7-0c8eb5aa7e72,EEDO korean School អ៊ី អ៊ី ឌូ សាលាភាសាកូរ៉េ,school,language or tutoring,listed,0.6461893320083618,True,11.530235,104.911994
+education,overture:b283000b-36a4-4607-9f25-45c2f3436062,Académie Polyvalente សាលាភាសាបារាំង,school,language or tutoring,listed,0.5257288813591003,True,11.599196,104.905715
+education,overture:b296d07f-6080-43f6-a7bd-4ec1dd031901,សាលាបាល់ទាត់ពស់កេងកង,high_school,skills or hobby,placeholder,0.7542160153388977,True,11.59044,104.83684
+education,overture:b2fbeddb-a17e-4fd7-94c3-30ddec553f55,Carnegie Hill's Center of Mathematics & Languages ( Chamkarmon),education,language or tutoring,listed,0.6787850856781006,True,11.543913,104.912825
+education,overture:b9350515-8993-4607-bb15-9bd4f76b0cd3,Training Center Cambodia,education,skills or hobby,listed,0.5207479000091553,True,11.627416,104.878771
+education,overture:bac4c2c5-1fc6-49ed-967a-f897e6c295da,Tks មជ្ឈមណ្ឌលភាសាកូរ៉េតូតូ 010 273040 សាលាកូរ៉េតូតូ,education,language or tutoring,listed,0.6766231060028076,True,11.53904,104.816687
+education,overture:bb0d8bea-0b7d-40ad-9a7d-89e2c8e80cd3,Hope Vocational School - សាលាបណ្តុះបណ្តាលវិជ្ជាជីវៈ ហូប,school,skills or hobby,placeholder,0.6544455885887146,True,11.49317,104.94229
+education,overture:bbaa7cf0-d498-47b5-bd28-42a83a7d2f02,"프놈펜1 세종학당(King Sejong Institute Phnom Penh1, RUA)",education,higher education,listed,0.7431732416152954,True,11.512708,104.90036
+education,overture:bcaf6a4d-bbfb-45f2-b245-0e274b3abb9a,Proseth Institute,school,higher education,listed,0.9650335311889648,True,11.552349,104.884313
+education,overture:be7a6d9f-dab5-42fe-be25-ea86a200eeed,Académie Polyvalente សាលាភាសាបារាំង,school,language or tutoring,listed,0.5423241853713989,True,11.578086,104.918356
+education,overture:bf30f505-1044-487b-ab9b-f44d30eeda1c,Vanda Institute of Accounting,middle_school,higher education,listed,0.8666500449180603,True,11.546904,104.907552
+education,overture:c27caae2-872d-428f-bc29-820754347d55,ភាសាអង់គ្លេសសម្រាប់កុមារl,school,language or tutoring,listed,0.5436369180679321,True,11.490623,104.817982
+education,overture:c47627db-c539-4946-aa20-c09d67b780dc,Aii Language Center,school,language or tutoring,placeholder,0.9004360437393188,True,11.55,104.917
+education,overture:c741f670-5261-4edf-ab1d-c20ef3e85391,Leaderland English Academy,private_school,language or tutoring,listed,0.9459454417228699,True,11.528298,104.938804
+education,overture:c7685220-7fb8-44e9-b0e0-7d7db50c8b76,Educational Development Institute,education,higher education,listed,0.9138371348381042,True,11.548098,104.926201
+education,overture:c7a5c10a-d391-4c27-8106-d9b5b7c14f30,Art Education Class,education,skills or hobby,listed,0.5614355206489563,True,11.555594,104.889333
+education,overture:c7ea9dd7-4794-4a42-88a8-078f08690751,សាលាបង្រៀនបើកបរ 23តុលា,middle_school,skills or hobby,listed,0.5374528169631958,True,11.625426,104.925064
+education,overture:cb91baab-8c6d-4640-9a50-e9397bfe63f3,Faculty of Agronomy,education,higher education,listed,0.5632678866386414,True,11.512844,104.901204
+education,overture:cc732b60-11ea-41e9-bed2-5b507112bbbe,Intered Institute,education,higher education,listed,0.6124613881111145,True,11.54788,104.911171
+education,overture:cd615e07-ddd8-4f68-ad46-5e9bd2dde288,Institute of Finance and Accounting,school,higher education,listed,0.9554038047790527,True,11.551812,104.905182
+education,overture:ce3d83ed-73fe-4fdf-9d5b-926b7f2b6ba3,"Apollo Training & Recruitment Co., Ltd.",education,skills or hobby,listed,0.6592686176300049,True,11.598432,104.864502
+education,overture:d09d4bf0-c084-40ee-849e-18cd66adf05c,Katy Dance Studio Olympia Mall,school,skills or hobby,placeholder,0.5180185437202454,True,11.583334,104.898723
+education,overture:d48a89d8-c520-49d3-a896-911aca6feb2e,វិទ្យាស្ថានជាតិអប់រំ-ផ្លូវការ,education,higher education,placeholder,0.5543082356452942,True,11.569071,104.924132
+education,overture:dae2e8a7-518a-4843-b48e-3bdf57d6a2bb,សាលាភាសាចិនមីង គ័ង 明光中文学校,education,language or tutoring,listed,0.7608903646469116,True,11.53199,104.854825
+education,overture:dca1a051-293b-47b2-b55a-f261a7519695,NUDC (Norton University Debate Club),private_school,higher education,listed,0.6082723140716553,True,11.588163,104.93028
+education,overture:de853ded-0d66-4e8f-ad7d-6efbc2d2b87c,Tayama Business School,school,higher education,listed,0.8255250453948975,True,11.581715,104.905049
+education,overture:e14e94a2-628e-418b-9adb-0f4e23a1b07d,"Khmer Pilot Training Co., Ltd",education,skills or hobby,placeholder,0.7211074233055115,True,11.55,104.917
+education,overture:e17254cf-768c-49cd-8b11-2c9039d5ff0c,Legacy Language School,private_school,language or tutoring,listed,0.8971301913261414,True,11.534931,104.908599
+education,overture:e2408d95-4649-458e-9cb8-192abb005b1a,សាលាបាល់ទាត់ពស់កេងកង,high_school,skills or hobby,placeholder,0.6970400810241699,True,11.601566,104.885661
+education,overture:e56b3f33-7182-4586-a340-dce116e34edc,អង្គការវិទ្យាស្ថានអន្តរជាតិ ម៉ាស្ទ័រ-Miio,education,higher education,placeholder,0.5863994359970093,True,11.552813,104.890019
+education,overture:e5b5e723-50da-4dc3-9329-0bbe4b30f8c5,"Aii Language Center, Chroy Chongva (Aii Adult Building CCV)",education,language or tutoring,listed,0.9472771286964417,True,11.61294,104.92797
+education,overture:e928a248-439a-4678-8afb-c927a2df330a,"Khmer Pilot Training Co., Ltd",education,skills or hobby,listed,0.7187307476997375,True,11.577597,104.894791
+education,overture:ebfe677a-4d28-4e28-be87-0cfbeb6d7d7a,Gloria Music School,education,skills or hobby,listed,0.6784619688987732,True,11.588091,104.890138
+education,overture:ec389633-f88c-4a18-b11a-a43c3dc50522,Computer Science Center,education,skills or hobby,listed,0.7723464965820312,True,11.564651,104.914033
+education,overture:ec540902-0091-4002-b731-e1a7538424fc,Green Foreign Languages International School,education,language or tutoring,listed,0.8157986402511597,True,11.622586,104.846336
+education,overture:ecd10170-0879-43c9-bce6-e6cc26f1466a,National Institute of Business,school,higher education,listed,0.8651714324951172,True,11.544031,104.894309
+education,overture:ed213f3d-92cd-4246-a492-fed234667160,NPIC Graduate School,education,higher education,listed,0.856887936592102,True,11.597961,104.801485
+education,overture:ef3feded-0ffd-4c6d-89a0-1e30f93946dd,American Standard Tutor,education,language or tutoring,placeholder,0.5431390404701233,True,11.55,104.917
+education,overture:f84f42f6-78b0-4599-ac00-a7c0dded107f,National Institute of Diplomacy and International Relations,education,higher education,listed,0.9489338994026184,True,11.553646,104.937169
+education,overture:fba56abe-87d9-4a57-8736-af3b7377c5a8,"Chea Ry Co., Ltd.",education,"office, shop or group",listed,0.6471483707427979,True,11.5259,104.826989
+education,overture:fcd243f7-6995-413e-882f-1fb42c43f2d7,RTS Center មជ្ឈមណ្ឌលបណ្ដុះបណ្ដាលជំនាញកាត់សក់,education,skills or hobby,listed,0.526910126209259,True,11.544306,104.910359
+education,overture:fd586b6e-9402-4083-906c-d5df1a4c1d5d,វិទ្យាស្ថានភាសាកូរ៉េ ខាណាដា 가나다 어학원,school,higher education,listed,0.5214115381240845,True,11.549606,104.918872
+education,overture:fdc4ff3c-0d1d-4766-9cfa-6b8eeacb8964,វត្តបុទុមគង្គា បាក់ខែង - Bakkheng Monastery,education,"office, shop or group",listed,0.7726517915725708,True,11.670733,104.916012

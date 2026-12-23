@@ -1,0 +1,40 @@
+{
+  "cells": 875,
+  "people_in_squares": 2558395,
+  "people_in_cells": 2558404,
+  "children_5_17": 642282,
+  "land_band": {
+    "no data": 568,
+    "low": 154,
+    "mid": 107,
+    "high": 46
+  },
+  "health": {
+    "beyond_500m": {
+      "count": 840979,
+      "pct": 32.9
+    },
+    "beyond_1000m": {
+      "count": 377792,
+      "pct": 14.8
+    },
+    "beyond_2000m": {
+      "count": 127870,
+      "pct": 5.0
+    }
+  },
+  "education": {
+    "beyond_500m": {
+      "count": 125822,
+      "pct": 19.6
+    },
+    "beyond_1000m": {
+      "count": 34660,
+      "pct": 5.4
+    },
+    "beyond_2000m": {
+      "count": 1069,
+      "pct": 0.2
+    }
+  }
+}
