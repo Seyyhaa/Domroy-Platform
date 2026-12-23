@@ -1,0 +1,623 @@
+service,sid,name,category,rule,location,confidence,in_city,lat,lon
+health,overture:03acee39-b44d-4937-b124-2f824e27d53f,ROSE Sen Sok - រ៉ូស សែនសុខ,obstetrics_and_gynecology,no health word in the name,listed,0.7204590439796448,True,11.6005,104.88506
+health,overture:03d7fdf5-afdd-42d4-87a6-f11c0a9d13e5,មជ្ឈមណ្ឌលព្យាបាលជំងឺទឹកនោមផ្អែមដេប៉ូ Diabetes Care Center Depo,hospital,no health word in the name,listed,0.576636791229248,True,11.52714,104.92213
+health,overture:04b2c6ac-5292-4491-b5ad-c2972f4ca228,Marie Stopes Cambodia,reproductive_perinatal_and_womens_care,no health word in the name,listed,0.7354456782341003,True,11.531796,104.935074
+health,overture:0640e661-d222-4439-b1f7-85ae4ec72a47,Больница кхмерско-советской дружбы,hospital,no health word in the name,listed,0.731505274772644,True,11.544837,104.904022
+health,overture:07737177-deee-4f20-8faa-c54a0c7e9e9d,ទឹកអប់ខ្លឹមចន្ទន៍ខ្មែរ,health_care,no health word in the name,listed,0.5117349028587341,True,11.564803,104.921685
+health,overture:07dcc593-9c73-43aa-8bd4-e12e8cafa68e,Amazon Calmette,coffee_shop,clear name needed: filed under coffee_shop,listed,0.7383373379707336,True,11.581755,104.917025
+health,overture:07ee68f8-39a4-463b-841e-3bb71760c12e,Reno ឯកទេសតម្រង់នោម,health_care,no health word in the name,listed,0.6608453392982483,True,11.520533,104.907763
+health,overture:08f77b1c-1387-4f0e-a995-bc71002ce997,2.5 NVG Cambodia,health_care,no health word in the name,listed,0.7179511785507202,True,11.544621,104.93291
+health,overture:0907c3ec-7e22-4003-92bd-1576fc434506,KL Phone,health_care,no health word in the name,placeholder,0.5460876822471619,True,11.56302,104.90519
+health,overture:0917863b-b7e0-41f9-8b99-1a06a6325000,រស្មីសុភមង្គលជីវិត,health_care,no health word in the name,placeholder,0.5240469574928284,True,11.54765,104.89807
+health,overture:09903e0b-6807-40ab-987a-d14cb2e986c4,MOON Radiograph,hospital,no health word in the name,listed,0.7866140007972717,True,11.566858,104.910277
+health,overture:09fbf9de-82be-4fee-87d8-20b51753903b,Royal Group Wellness Center,health_care,no health word in the name,listed,0.566516101360321,True,11.561149,104.914095
+health,overture:0d13745f-3c9a-4b37-9dc0-2f2a95c879ee,𝐒𝐞𝐭𝐲𝐚 𝐄𝐧𝐚𝐠𝐢𝐜,health_care,no health word in the name,placeholder,0.5285197496414185,True,11.55799,104.87701
+health,overture:0e09949d-2f4b-4caf-8c55-20388cee0643,គ្លីនិក លីណា សំណង់ 12 ៈ វេជ្ជបណ្ឌិត ហួត វុត្ថា,orthopedics,clear name needed: filed under orthopedics,listed,0.5011686682701111,True,11.556116,104.892811
+health,overture:0f5f1eaf-ab31-45bc-8a5a-f70d84a0eef1,Mongkol-មង្គលឧត្ដម,health_care,no health word in the name,placeholder,0.5657987594604492,True,11.599915,104.885265
+health,overture:0fb6af23-510f-4cfa-ab39-d9100d87f7a5,SP Group Center18,reproductive_perinatal_and_womens_care,no health word in the name,listed,0.5271318554878235,True,11.555649,104.904856
+health,overture:104c09b6-6d72-4096-8794-73baa072949a,មន្ទីរពេទ្យរោគបុរស ភ្នំពេញ,biotechnology_company,clear name needed: filed under biotechnology_company,listed,0.6140849590301514,True,11.564409,104.919436
+health,overture:1233b5c9-4c6e-457a-829b-65b3faef972c,NL Shop សុខភាពស្រ្តី,reproductive_perinatal_and_womens_care,no health word in the name,listed,0.5866472721099854,True,11.530091,104.863684
+health,overture:1296e101-1da9-4b96-aa58-f6c1676337e5,អគារតេជោសន្ដិភាព,hospital,no health word in the name,listed,0.6287091374397278,True,11.580887,104.915326
+health,overture:13c2db0d-a316-44fe-b701-96bfc48c3d65,National Health Product Quality Control Center,health_care,no health word in the name,listed,0.7628252506256104,True,11.621609,104.924256
+health,overture:13f5bfc7-47c4-4582-9100-5e26779f430a,Volten DR4 ខ្ញីខ្មៅ,health_care,no health word in the name,listed,0.8211232423782349,True,11.59638,104.88311
+health,overture:143a377e-3b40-4223-91b9-36c010d0e172,R&M Premium Product OEM Clinical Korean Treatment,beauty_product_supplier,clear name needed: filed under beauty_product_supplier,listed,0.8494660258293152,True,11.604885,104.908297
+health,overture:14b4d3f0-59cb-402d-9de4-d039db761417,ផ្នែកថ្នាំបង្ការ នៃវិទ្យាស្ថានប៉ាស្ទ័រកម្ពុជា,hospital,no health word in the name,listed,0.8082958459854126,True,11.580406,104.916486
+health,overture:16c37afd-c6d4-43b8-8c51-755580633200,Samaun Shop,health_care,no health word in the name,listed,0.7490519881248474,True,11.577795,104.887513
+health,overture:16ecd22f-a3af-4469-bdac-f728d4800e27,GDS Med Center-金街社区医疗中心,health_care,no health word in the name,placeholder,0.5516518354415894,True,11.557592,104.940132
+health,overture:1892188a-165d-4756-8a38-59736822e4e4,ថ្នាំមានកូនសញ្ញាដើមឈើខែ Slh,family_practice,no health word in the name,placeholder,0.5520251393318176,True,11.511279,104.936481
+health,overture:18ec815f-0424-4ba9-8614-b131e88d194b,គ្លីនិក លីណា សំណង់ 12 ៈ វេជ្ជបណ្ឌិត ហួត វុត្ថា,orthopedics,clear name needed: filed under orthopedics,placeholder,0.5088688731193542,True,11.56524,104.89126
+health,overture:1901b783-fa50-41e0-989e-68bde3da561b,ជំងឺធ្លាក់សរ និង វិធីការពាររោគស្រ្តី,reproductive_perinatal_and_womens_care,no health word in the name,listed,0.6484904885292053,True,11.543652,104.90166
+health,overture:1a723b16-4497-4724-bcb3-9128ebc2d971,សុខភាពរាងកាយ0979720373,health_care,no health word in the name,placeholder,0.5575637817382812,True,11.57081,104.85927
+health,overture:1d804b37-3700-4e28-a281-46ea78a4c994,ហុងកាង សំបុកត្រចៀកកាំខ្មែរ,health_care,no health word in the name,listed,0.6710488796234131,True,11.554219,104.929111
+health,overture:1dba54a7-c6e4-4c06-b99c-cb8bc71ca22b,ពូឃ្លោក អុីវ៉ូ ខេមបូឌា,health_care,no health word in the name,listed,0.6987861394882202,True,11.551629,104.919743
+health,overture:1e015e38-5f84-4e77-abb1-b833490d5ccb,Zuhreana Cambodia,health_care,no health word in the name,listed,0.5582707524299622,True,11.614112,104.909735
+health,overture:1e89bbe3-a0ee-4ec1-880e-8f5df74338da,HBB Phnom Penh,hospital,no health word in the name,listed,0.7141402363777161,True,11.631151,104.890881
+health,overture:23a6f1d1-79c9-45f2-ae22-f08ead234f49,Cardiology Expertise ឯកទេសបេះដូង,health_care,no health word in the name,listed,0.5225560665130615,True,11.580182,104.921772
+health,overture:243577a9-5de6-4dd5-bd85-b1aa859b49a5,Hearlth care Shop,family_practice,no health word in the name,listed,0.5424885153770447,True,11.599916,104.885213
+health,overture:246aacaa-89ff-40df-ba73-ef064e43dcfb,Sey Chak,hospital,no health word in the name,listed,0.694826602935791,True,11.52018,104.885437
+health,overture:26bf6f44-cc30-4031-899a-47d0b19a86d1,Chakravuth Digestive Center,doctors_office,no health word in the name,listed,0.8678760528564453,True,11.582656,104.920246
+health,overture:26c46839-7f20-44ed-b5c8-df4175551a12,Wifesmile ព្យាបាលរោគបុរសស្ត្រី,health_care,no health word in the name,listed,0.5412819385528564,True,11.554155,104.886765
+health,overture:27ebd8a7-19b8-4aa4-a052-41ec6ccc9b50,ក្រុមហ៊ុនអិនអេសហ្សេត វើលដ៏ ឯ.ក,doctors_office,no health word in the name,placeholder,0.5649902820587158,True,11.552339,104.878945
+health,overture:290d113e-d069-4e1d-b22a-9d25129ce51d,បន្ទប់ព្យាបាលជម្ងឺទូទៅ និងឬសដូងបាត,hospital,no health word in the name,placeholder,0.736491322517395,True,11.54307,104.83604
+health,overture:2bb883db-6549-4c79-9a21-58238dd6ad33,154 Pediatrics,pediatric_clinic,no health word in the name,listed,0.8893373608589172,True,11.57031,104.929948
+health,overture:2c29490a-a121-4b0e-b4be-a32fe53992e0,Medic Sokmalpheap,hospital,no health word in the name,listed,0.5564695596694946,True,11.547858,104.917803
+health,overture:2df2f750-ce86-4a45-b350-35927846378d,ផេកធម្មជាតិ 012229396,health_care,no health word in the name,placeholder,0.5552685856819153,True,11.552339,104.878945
+health,overture:2eac1d71-b2ea-44dc-a792-3b8d4d22337d,ផ្នែកជំងឺទឹកនោមផ្អែម និង ជំងឺក្រពេញអរម៉ូន Diabetology & Endocrinology,outpatient_care_facility,no health word in the name,listed,0.6497575044631958,True,11.588794,104.905152
+health,overture:31a407d2-5055-4ea9-868d-98f2a435c5b7,ឡាហ្រ្វង់ គ្លីនិក - La France Clinic,party_and_event_planning,clear name needed: filed under party_and_event_planning,listed,0.8537389039993286,True,11.553777,104.92263
+health,overture:3203a441-5b22-4fb3-9c30-387d080337bc,HiKrupet,health_care,no health word in the name,listed,0.5808460116386414,True,11.577725,104.896515
+health,overture:34da8f9b-df43-42a5-93ee-42615d2a4fbc,Vitallife Cambodia,hospital,no health word in the name,listed,0.5656124949455261,True,11.565956,104.927577
+health,overture:366c56f1-22eb-40c4-bf88-e281938dd8a1,Computer Clinic,computer_store,clear name needed: filed under computer_store,listed,0.5491427183151245,True,11.62728,104.90385
+health,overture:368486b6-b27f-45a1-9a4c-9bfb319b0d54,Fentanyl clinic,ambulance_or_ems_service,clear name needed: filed under ambulance_or_ems_service,listed,0.9651196002960205,True,11.576539,104.841426
+health,overture:3685b13e-2a50-433c-9449-173121066c53,សុខភាពសំខាន់ជាងប្រាក់,health_care,no health word in the name,listed,0.5245693922042847,True,11.566585,104.918232
+health,overture:39596a31-fca0-407b-a4cd-7bb41a1c3d3a,𝗠𝗶𝘅𝗰𝗶,health_care,no health word in the name,listed,0.5217011570930481,True,11.54827,104.93035
+health,overture:3b887409-f956-42cb-ae99-1b5d51196b45,V.Rita Clinic ឯកទេសជំងឺ ឫសដូងបាត និង ប្រព័ន្ធរំលាយអាហារ,gastroenterology,clear name needed: filed under gastroenterology,listed,0.7172112464904785,True,11.531951,104.925268
+health,overture:3c0946be-3fc1-43a6-8be5-e3ac6f854cda,អាលែកហ្ស៊ីច្រមុះ,health_care,no health word in the name,placeholder,0.602494478225708,True,11.552813,104.890019
+health,overture:3c0bc00b-b9a6-4e8d-86bb-e1ba0aa69220,ស្ប៉ាញសេនធ័រ - Spine Center,hospital,no health word in the name,listed,0.755027711391449,True,11.546291,104.902899
+health,overture:3d53ce0e-bed8-4c77-9546-0c993318386d,RS MedicalCenter,health_care,no health word in the name,listed,0.5271318554878235,True,11.537303,104.914047
+health,overture:3d5db736-fbbe-482c-8c9a-b978e3c69b67,Kou Panhchatep,hospital,no health word in the name,listed,0.5912145376205444,True,11.525122,104.880681
+health,overture:3df4a5ad-a1ca-4981-b8f5-9bb6ad91af5d,ពេទ្យសេីស្បែកនិងឡេសឺរចាក់អង្រែលេី,doctors_office,no health word in the name,placeholder,0.5949550271034241,True,11.51127,104.93647
+health,overture:3e771d87-91a1-4e21-82c9-8766e3d84a24,ហួតសេង អេកូ,doctors_office,no health word in the name,listed,0.7457693815231323,True,11.562089,104.913822
+health,overture:3ea69805-bb0c-45dd-8985-25268cc894d5,ភូមិគោកឃ្លាង សង្កាត់គោកឃ្លាង ខណ្ឌសែនសុខ រាជធានីភ្នំពេញ,doctors_office,no health word in the name,listed,0.733385443687439,True,11.578882,104.857652
+health,overture:3fec9a72-ef99-4fc1-bcd2-a5c24496637b,Defen Sure Cambodia,health_care,no health word in the name,listed,0.5267190337181091,True,11.521715,104.90752
+health,overture:407e9a8b-2d7c-4fdd-9e20-8ccec4e33199,សុខភាពគ្រួសារអ្នក+3Plus,doctors_office,no health word in the name,listed,0.5814647078514099,True,11.559622,104.870174
+health,overture:40a9b2aa-39eb-47d9-89d7-680183430880,Sambo Amata Clinic,historic_site,clear name needed: filed under historic_site,listed,0.6354223489761353,True,11.518061,104.776387
+health,overture:4107d2de-6d08-4be8-82af-204270fd85e5,មជ្ឈមណ្ឌលជាតិប្រយុទ្ធនឹងជំងឺគ្រុនចាញ់ ប៉ារ៉ាស៊ីតសាស្ត្រ និងបាណកសាស្ត្រ,health_care,no health word in the name,listed,0.7559264302253723,True,11.594711,104.860928
+health,overture:420259bf-73be-4b98-a5ce-cd173e02f14a,Samaun Shop,health_care,no health word in the name,placeholder,0.8154194355010986,True,11.552339,104.878945
+health,overture:42286f9e-05ca-4962-a1cf-54ef64d72dab,អេគីប វីដេអូសុខភាព EKIP Health Video,hospital,no health word in the name,listed,0.9851517081260681,True,11.586284,104.88219
+health,overture:42df30ec-6163-4d50-89d2-22e388097250,Washington Clinic Center+,professional_service,clear name needed: filed under professional_service,listed,0.593441903591156,True,11.564722,104.926008
+health,overture:444499a2-a0cf-42f6-8791-c2586ef8ff38,ពូឃ្លោក អុីវ៉ូ ខេមបូឌា,health_care,no health word in the name,listed,0.7020124793052673,True,11.589141,104.904019
+health,overture:4531bff6-6948-41f0-a95d-aa52b6a3a0ce,រទេះរុញ - Trolley Kampuchea,health_care,no health word in the name,placeholder,0.5606070756912231,True,11.53095,104.94353
+health,overture:459c755f-c2a6-4f58-a969-f78c0d39ee80,ទូច សឿង Touch Soeung,health_care,no health word in the name,placeholder,0.7240679264068604,True,11.552813,104.890019
+health,overture:48f48d6a-6fd5-4d9b-89b0-6998626a7f59,Mongkol-មង្គលឧត្ដម,health_care,no health word in the name,listed,0.5695918202400208,True,11.58581,104.88627
+health,overture:4b1b0c4d-fc63-4274-8fef-e05fb889d321,Tofu - កូនតៅហ៊ូ,hospital,no health word in the name,placeholder,0.7881131172180176,True,11.56261,104.87914
+health,overture:4b6f04ab-1779-48a3-891b-559e698bf1dd,Bergamo Clinic-គ្លីនិកសេីស្បែកប៊ែហ្គាម៉ូ,professional_service,clear name needed: filed under professional_service,listed,0.6319684982299805,True,11.537954,104.888354
+health,overture:4bf6a4bb-bcf6-4bb7-817b-323ced3f8022,ទូច សឿង Touch Soeung,health_care,no health word in the name,listed,0.6970124840736389,True,11.538307,104.903336
+health,overture:4cef4e92-5c3f-4ae1-80f1-90f4430973f5,ស្រីលក្ខ័ លក់ឈុតធម្មជាតិក្រពះពោះវៀន,health_care,no health word in the name,listed,0.596242368221283,True,11.533691,104.876772
+health,overture:4dcdcb49-68fe-4c76-be86-7dfa219a4b99,ពូម៉ៅ ជាងម៉ូតូ,doctors_office,no health word in the name,placeholder,0.5599652528762817,True,11.552339,104.878945
+health,overture:4fb5b302-2bba-459b-8c96-db93c2c84c85,Long Linna,hospital,no health word in the name,listed,0.6957536339759827,True,11.588852,104.907504
+health,overture:50a99cba-f644-4892-988c-b811f0abd0bc,Heart Care Center Prof. SOK Chour,hospital,no health word in the name,listed,0.9642823934555054,True,11.58667,104.8899
+health,overture:50e979f5-c65e-4f9c-9246-e86da027fa53,Lay An Chinese Traditional Medicine,health_care,no health word in the name,listed,0.6197458505630493,True,11.568392,104.917954
+health,overture:51f330f8-c2a1-4312-ae45-68d30f72a87f,3plus - 0969994436,doctors_office,no health word in the name,listed,0.5886310338973999,True,11.53663,104.88618
+health,overture:529b921e-649a-45df-90e8-2f48a0f81544,Nbtc មជ្ឈមណ្ឌលជាតិផ្តល់ឈាម,hospital,no health word in the name,listed,0.8068028688430786,True,11.543746,104.904295
+health,overture:53c9035c-5a73-4c19-8811-df8d8e714fa5,Ivf Centra Olympia,hospital,no health word in the name,listed,0.7030541300773621,True,11.5622,104.91431
+health,overture:53dd7d88-ac1e-4313-ba78-957639f20163,Sakura Cordy X ស្មៅដង្គូវទឹកកក,health_care,no health word in the name,listed,0.6036804914474487,True,11.57687,104.87095
+health,overture:56b1241a-24f8-44db-b1ae-28d5e4b5f584,SDI Cambodia,health_care,no health word in the name,listed,0.6452398300170898,True,11.564914,104.859245
+health,overture:581303eb-548c-43b6-afd1-f9e58fd7503d,ជីសរីរាង្គ ឱ អេសអិន Ji Ov Fertilizer,doctors_office,no health word in the name,placeholder,0.5710011124610901,True,11.552339,104.878945
+health,overture:58874e61-ad16-41bd-8d98-850477598bb1,លឹម ទិតា,hospital,no health word in the name,listed,0.701607882976532,True,11.54955,104.91783
+health,overture:592f772c-125c-4245-9bc6-3f41ac7945a5,ក្រុមប្រឹក្សាគណៈគ្រូពេទ្យរាជធានីភ្នំពេញ,health_care,no health word in the name,listed,0.5225560665130615,True,11.551102,104.934284
+health,overture:594ce369-5ae5-4c94-8a1f-b9921b8dec54,Tofu - កូនតៅហ៊ូ,hospital,no health word in the name,listed,0.7881131172180176,True,11.550775,104.925018
+health,overture:5a3f1530-4be6-49a3-ace2-a103ec896e4a,សាស្រ្តាចារ្យ ម៉ុក ធាវី,hospital,no health word in the name,listed,0.9125064611434937,True,11.572994,104.896993
+health,overture:5aba992f-cf5a-44e4-a98b-dee32e4ac341,Washington Hospital and Clinic,advertising_agency,clear name needed: filed under advertising_agency,listed,0.6495029330253601,True,11.583686,104.908361
+health,overture:5c89c557-7a7f-4c79-b9d2-aa2e0c75547a,Dr. Thel Sophea Medical Clinic,endocrinology,clear name needed: filed under endocrinology,listed,0.9101297855377197,True,11.524135,104.960464
+health,overture:5cd75a2e-66a5-44f1-b516-e77a43b4ebe3,Cozy Wellness,health_care,no health word in the name,listed,0.5798001885414124,True,11.582517,104.920044
+health,overture:5d18fa3b-ff5d-4db1-ab77-a411b1da4d59,Pin Vanlee Ear Nose Throat Cabinate,outpatient_care_facility,no health word in the name,listed,0.7582157850265503,True,11.549144,104.907601
+health,overture:5e035d6c-9e0c-4328-9298-5a7feda6bf84,Heng Chamnan,health_care,no health word in the name,listed,0.5005653500556946,False,11.458499,104.963347
+health,overture:5e46f946-a0c9-4f9e-8bdd-9cebf2181b11,ម៉ាស៊ីនសេរ៉ាជេម-សាខាធំភ្នំពេញ,health_care,no health word in the name,listed,0.6924418210983276,True,11.531844,104.98348
+health,overture:5e9599a1-a11d-4fca-9079-6046f16c2555,ភូមិយ៉ុងលាំងផ្លឹស,health_care,no health word in the name,placeholder,0.5577643513679504,True,11.544029,104.894307
+health,overture:609f79ab-e3ce-4749-b84e-cd304a25f40e,Prasat Banteay Chmar,hospital,no health word in the name,listed,0.7400038242340088,True,11.551038,104.932463
+health,overture:61538273-de58-4d01-b005-325005180639,គ្លីនិកយ៉ុងហាវភ្នំពេញ ឯកទេសរោគស្ត្រី,professional_service,clear name needed: filed under professional_service,listed,0.6221511363983154,True,11.55668,104.92082
+health,overture:61e9f526-87fc-48a6-9251-cca30ef510dd,គ្រួសាររីករាយដោយសារមានសុខភាពល្អ,health_care,no health word in the name,listed,0.5383148193359375,True,11.535634,104.885944
+health,overture:6215d7cc-d6c2-462b-8eef-2f0b73e72cbd,សារ៉េត ដំណោះស្រាយឬសដូងបាត- 010 23 22 56,health_care,no health word in the name,listed,0.5350664854049683,True,11.538372,104.910464
+health,overture:625c6d04-7c72-418a-b43a-5f450ae4697a,ហាង សួននំ អេសអិន,hospital,no health word in the name,listed,0.7734507918357849,True,11.573564,104.918168
+health,overture:6318a80c-0070-491b-87b6-9dea091ae9f0,Washington Hospital Phnom Penh,health_spa,clear name needed: filed under health_spa,listed,0.742058277130127,True,11.564862,104.896155
+health,overture:63dd8d84-8356-447b-9231-432f2e6baab9,Place of Rescue,doctors_office,no health word in the name,listed,0.724868655204773,True,11.530122,104.747091
+health,overture:63e4964f-5e82-402f-92d4-ca6b1a6c12cc,ពេទ្យកុមារសួសគន្ធា,pediatric_clinic,no health word in the name,listed,0.7217729091644287,True,11.537095,104.959794
+health,overture:64fc6a91-6b56-469d-99f9-91c062beb5ec,ស្រីអូន បោះដុំស្បែកជើងបុរស,health_care,no health word in the name,placeholder,0.6839510798454285,True,11.55822,104.91694
+health,overture:66df9515-a129-4fae-a651-a6a63ac735ad,ពេទ្យសារិការកែវទី1,hospital,no health word in the name,listed,0.7429510951042175,True,11.544014,104.893502
+health,overture:673feee3-2140-45fe-aa72-10f82b36c69b,សុខភាពប្រជាជនយើង,health_care,no health word in the name,listed,0.856253981590271,True,11.530349,104.875624
+health,overture:6843dcf4-1d04-40ca-9f17-2eda5ae9e867,មជ្ឈមណ្ឌលឯកទេសជំងឺតម្រងនោម និង លាងឈាម Kidney and Dialysis Specialty Center,hospital,no health word in the name,listed,0.5434631705284119,True,11.55863,104.91662
+health,overture:68c5d50e-09fb-4fdc-8d9c-fb057ab7eab2,ហ៊ែលឃែរ មេឌីខល សេនធ័រ,health_care,no health word in the name,listed,0.532293975353241,True,11.502114,104.841042
+health,overture:6948f544-0c01-4454-84ff-aa95b3cba1db,ពេទ្យសើរស្បែក ផ្សារដេប៉ូ,hospital,no health word in the name,listed,0.5442631244659424,True,11.563045,104.908175
+health,overture:6a3ae8e8-488f-4d20-87c9-8df58d3247f5,Orange Cancer Clinic,oncology,clear name needed: filed under oncology,listed,0.9120438098907471,True,11.637613,104.919901
+health,overture:6a62b8e2-2edb-4fc4-98d0-eb9702e591ac,សុគន្ធ ធារ៉ា ប្រឹក្សាររោគស្រ្តីនឹងពន្យារកំណើត,obstetrics_and_gynecology,no health word in the name,listed,0.6677826642990112,True,11.444968,104.881963
+health,overture:6ab33d26-2d02-4cbd-894e-2216af201730,Thorn-Theara ថន ធារ៉ា,doctors_office,no health word in the name,listed,0.5215528011322021,True,11.554392,104.826243
+health,overture:6bde87e3-4f57-475e-a7d8-334f5f075ad4,Zuhreana Cambodia,health_care,no health word in the name,listed,0.5869544148445129,True,11.548974,104.943974
+health,overture:6c517b2f-ae90-467d-a869-0d14c8e487a9,Borey Rongreung,hospital,no health word in the name,listed,0.741201639175415,True,11.519331,104.869876
+health,overture:6da89416-e132-45bf-a516-fdf0ebde4adb,ស្រីលក្ខ័ លក់ឈុតធម្មជាតិក្រពះពោះវៀន,health_care,no health word in the name,listed,0.5903940200805664,True,11.528857,104.842129
+health,overture:6e177c2b-29f3-45ae-8733-a2128146cfa0,ពន្លឺ គំនិត 𝐒𝐎𝐌𝐍𝐀𝐍𝐆,family_practice,no health word in the name,listed,0.508683979511261,True,11.490033,104.817154
+health,overture:6e1a7313-bef1-4980-ace0-4f80f180da3f,Physical Chokchy,health_care,no health word in the name,listed,0.5576243996620178,True,11.56714,104.91628
+health,overture:6e9424b5-b47b-4fdd-a807-17033000d34c,ទំព័រសុខភាព ប្រជាជនយើង,health_care,no health word in the name,listed,0.7218283414840698,True,11.533791,104.875997
+health,overture:6f09c966-a2be-432a-9333-935f04cfb168,Medical Fashion Shop សាខាកាល់ម៉ែត,hospital,no health word in the name,listed,0.8794355988502502,True,11.578117,104.919413
+health,overture:6f6871ce-a92a-422f-b856-f3c84329edff,គ្លីនិកទឹកនោមផ្អែម ដ្យាបែតទិច,endocrinology,clear name needed: filed under endocrinology,listed,0.7162586450576782,True,11.578842,104.892864
+health,overture:6fb55ecd-92ea-4b82-ab70-c0976293acd2,BETA Center មជ្ឈមណ្ឌលព្យាបាល ជំងឺទឹកនោមផ្អែម និង ក្រពេញ បែតា,hospital,no health word in the name,listed,0.9037325382232666,True,11.541817,104.912174
+health,overture:73a6dcc5-a20c-42d1-8381-55b912ed42e8,ពោធិមង្គល ឯកទេសតម្រង់នោម និង លាងឈាម,hospital,no health word in the name,listed,0.6375553011894226,True,11.563737,104.854546
+health,overture:747fcd60-4b1e-4ba3-8f58-83683eae4e2c,Cabinet H.E Chhay Than,government_office,clear name needed: filed under government_office,listed,0.8636065125465393,True,11.548606,104.922425
+health,overture:75a9cea4-185b-4ac9-b035-cef01cadc7e3,មន្ទីរពេទ្យកុមារ លឹម វណ្ណនិត,home_service,clear name needed: filed under home_service,listed,0.761422336101532,True,11.562916,104.908636
+health,overture:7617486b-5f5a-4c6e-a4fb-72ac96105133,មន្ទីពេទ្យបង្អែកដង្កោ,social_or_community_service,clear name needed: filed under social_or_community_service,listed,0.9040263891220093,True,11.504498,104.891722
+health,overture:76226dee-2723-4ddd-8860-271a3912ed97,Washington Clinic - Phnom Penh,professional_service,clear name needed: filed under professional_service,listed,0.5731587409973145,True,11.566564,104.93042
+health,overture:762ba316-64bf-442d-a1b2-de86494e2e3f,ភូមិយ៉ុងលាំងផ្លឹស,health_care,no health word in the name,placeholder,0.60206538438797,True,11.54765,104.89807
+health,overture:76ba1934-0d82-429b-b364-2a38be144fdf,SP Group Center17,hospital,no health word in the name,listed,0.586346447467804,True,11.595675,104.932745
+health,overture:77962739-55ed-4d45-8ea8-d97210baeb39,សុខភាពជាទ្រព្យ,health_care,no health word in the name,placeholder,0.5304518938064575,True,11.5366,104.88731
+health,overture:78b9576a-456b-48cb-88f8-3b10f0966c1a,មជ្ឈមណ្ឌលទឹកនោមផ្អែម និងអ័រម៉ូនខេអេស ក្រុងតាខ្មៅ,health_care,no health word in the name,listed,0.63651043176651,False,11.476497,104.941494
+health,overture:7a742fd2-031c-460d-92a3-0371043c43d4,ពិនិត្យ និងព្យាបាលជំងឺ ពៅ សុខាត់,hospital,no health word in the name,listed,0.896702766418457,True,11.583539,104.917973
+health,overture:7a947df3-d13c-42b3-9572-5ba4a0c7b24d,商家微信定位谷歌地图标注火锅酒店餐厅医院酒吧烧烤按摩医美发型商会协会旅行社奶茶,condominium,clear name needed: filed under condominium,listed,0.77,True,11.547254,104.930607
+health,overture:7bd8c52e-32d7-479f-83a8-beaf0dca6479,ហាងវ៉ែនតា ឌែលអុបទិក,hospital,no health word in the name,placeholder,0.5905504822731018,True,11.552339,104.878945
+health,overture:7be23319-9925-48c7-a102-48bccbc074c0,TPO Cambodia,hospital,no health word in the name,listed,0.9502673745155334,True,11.582638,104.870585
+health,overture:7ca53ff1-c8ea-400a-a5f8-f4bd4219fe95,Giloba Cambodia,health_care,no health word in the name,placeholder,0.6570295691490173,True,11.552339,104.878945
+health,overture:7f545928-5b6e-47ad-81ca-856b79717384,គ្លីនិកឈុនឡាយ ជំនាញបេះដូង និងសរសៃឈាម,cardiology,clear name needed: filed under cardiology,listed,0.9043881297111511,True,11.571133,104.922331
+health,overture:8225502f-3021-42f4-a4e9-fb5b940b0c8f,Stoung,hospital,no health word in the name,listed,0.5777779817581177,True,11.55227,104.876907
+health,overture:824ec34e-9fad-4e55-b326-b1e07ad14e37,Pasta Corner Calmette,pizza_restaurant,clear name needed: filed under pizza_restaurant,listed,0.6105320453643799,True,11.577347,104.918293
+health,overture:8396e3e9-e7f6-4000-a508-e87c2a1279fa,យ៉ាឌា ផ្លូវភ្លោះ អូឬស្សី,reproductive_perinatal_and_womens_care,no health word in the name,listed,0.5663073062896729,True,11.544689,104.939541
+health,overture:83b2cd7b-ac3d-4c07-8264-55e5dba2bff2,TotalEnergies Quartz Auto Services - Sor Chiv Russian Hospital,oil_change_station,clear name needed: filed under oil_change_station,listed,0.95,True,11.54456,104.906838
+health,overture:8573dd7e-e45b-4154-b5cf-4d417bef27e2,Cleopatra Health Care Center,health_care,no health word in the name,listed,0.8446749448776245,True,11.55414,104.929936
+health,overture:86698be8-f7c2-4028-9bcd-70e66b20804a,ហាងកាត់សក់ អន្តរជាតិ,doctors_office,no health word in the name,listed,0.5722121000289917,True,11.567111,104.92337
+health,overture:887fe78e-bd40-479f-bd8f-a8bf47b5b403,ភូមិឧត្ដមមង្គល,health_care,no health word in the name,placeholder,0.5243561267852783,True,11.54765,104.89807
+health,overture:890d823f-143c-443b-8b7b-95f629da7b3f,BP Healthcare Group,hospital,no health word in the name,listed,0.8367627263069153,True,11.566327,104.918789
+health,overture:8a4c3d43-fedb-41ca-a9ae-77816533134b,មជ្ឈមណ្ឌលបេះដូងភ្នំេពញ,hospital,no health word in the name,listed,0.8642787933349609,True,11.582059,104.916153
+health,overture:8a610437-638f-4973-97b8-1c222059eef1,សុខុម,hospital,no health word in the name,listed,0.9084637761116028,True,11.576929,104.898441
+health,overture:8be3569f-9223-4a90-8e38-c9e1ce365a68,Queen eye70k,doctors_office,no health word in the name,listed,0.6488280296325684,True,11.575229,104.919534
+health,overture:9021e592-32d0-48a6-83d2-5487ddabdfae,ណាឡៃ ប៊ីយូធី,reproductive_perinatal_and_womens_care,no health word in the name,listed,0.626044750213623,True,11.537488,104.886399
+health,overture:91f1da9a-30aa-4b6d-8aff-1b616d797b54,សមុនហ្វ្រៃ ប្រេងល្ងខ្មៅ,hospital,no health word in the name,placeholder,0.7073851823806763,True,11.55,104.917
+health,overture:930dd5b3-c724-4b18-966e-dbdc272c8906,ពូម៉ៅ ជាងម៉ូតូ,doctors_office,no health word in the name,listed,0.5599652528762817,True,11.536776,104.886555
+health,overture:94b8ee14-ebd2-4f33-b3d9-7aafc7dffee4,សំបួនចាន់រឿនពេទ្យចលនា physicaltherapy,health_care,no health word in the name,listed,0.8831896781921387,True,11.51676,104.91728
+health,overture:94bf39e2-c7fd-4c9e-aeda-54e6ec6a61a2,Blue Indigo Mindfulness,health_care,no health word in the name,listed,0.7999794483184814,False,11.698688,104.969304
+health,overture:965c4fb2-7154-417c-ae19-c8cb6dabb5b5,ASH Charter យន្តហោះសង្គ្រោះបន្ទាន់24ម៉ោង,hospital,no health word in the name,listed,0.6775059103965759,True,11.550148,104.903908
+health,overture:96b05b50-92d6-4f6a-91f8-56b1c4ece8fc,Born Sokha Medical Clinic & Pharmacy,pharmacy,clear name needed: filed under pharmacy,listed,0.77,True,11.563835,104.917882
+health,overture:9746e7a9-3118-417e-92ce-7b9e369e9734,Sreyna Queeneye,doctors_office,no health word in the name,listed,0.5260159373283386,True,11.536673,104.886212
+health,overture:980a58a6-d9bf-419f-9e1d-6788de431c03,Clinic Dr Risa,b2b_advertising_and_marketing_service,clear name needed: filed under b2b_advertising_and_marketing_service,listed,0.6423435807228088,True,11.577421,104.939465
+health,overture:986469ab-4a0e-43d4-8885-3188eead7586,Heart Pro Clinic,cardiology,clear name needed: filed under cardiology,listed,0.6871735453605652,True,11.55206,104.90412
+health,overture:9948c8a8-cc9e-43c7-90da-f5f065985419,សុខភាពគ្រួសារអ្នក+3Plus,doctors_office,no health word in the name,listed,0.5502857565879822,True,11.546414,104.896856
+health,overture:9b2b93a2-7bb1-4d0c-a234-17d6a20ea048,The iclinic - Phnom Penh,vision_or_eye_care_clinic,clear name needed: filed under vision_or_eye_care_clinic,listed,0.9671506285667419,True,11.558086,104.920931
+health,overture:9bc31db7-ce40-464e-91b1-755badaa969d,សុភមង្គលពិត,health_care,no health word in the name,listed,0.5240469574928284,True,11.54898,104.89962
+health,overture:9be3b9c2-2274-435e-9f87-84d29feee29c,Rice China Hospital,restaurant,clear name needed: filed under restaurant,listed,0.6635754704475403,True,11.556096,104.92138
+health,overture:9bf8a1db-3e50-46b9-9524-7f7cb5bc7f99,Toek Thla,hospital,no health word in the name,placeholder,0.6191376447677612,True,11.55,104.917
+health,overture:9d554bad-635c-4c78-b1fd-79fabf7ef711,Department of Traumatology,hospital,no health word in the name,listed,0.808115541934967,True,11.580149,104.921506
+health,overture:9db9c7ee-06fb-48c8-a409-d69d93daf87c,Autoru Cambodia,health_care,no health word in the name,listed,0.5844858288764954,True,11.56245,104.91601
+health,overture:9dcfa22d-2c71-4b9f-8ad5-15ecf458ef06,Yong Heng,health_care,no health word in the name,placeholder,0.5543690919876099,True,11.565476,104.916248
+health,overture:9e323c29-d1b0-47f1-a062-d45622fdf15e,មន្ទីរព្យាបាលនិង សម្ពព ច្បារអំពៅ,doctors_office,no health word in the name,listed,0.7132114768028259,True,11.531631,104.93936
+health,overture:9fbbfb58-5fa3-49e9-acd0-da35eb9bdf3d,"ICS International School, Calmette Campus",school,clear name needed: filed under school,listed,0.983482837677002,True,11.582409,104.917171
+health,overture:a0fee7ed-889c-47bb-a84d-ddc3446095b4,បេតានូទ្រី-041,doctors_office,no health word in the name,placeholder,0.5485076308250427,True,11.552339,104.878945
+health,overture:a11b6397-fc78-4c1e-aeb2-e0e94d25610b,ផ្នែកជំងឺទឹកនោមផ្អែម និង ជំងឺក្រពេញអរម៉ូន Diabetology & Endocrinology,outpatient_care_facility,no health word in the name,listed,0.6989780068397522,True,11.571958,104.922866
+health,overture:a1528e2a-66ae-4148-aa29-3c3b38f795d7,Rapha - រ៉ាហ្វា ស្ព្រាយបាញ់បំបាត់ការឈឺចាប់,hospital,no health word in the name,listed,0.5533108115196228,True,11.57029,104.83609
+health,overture:a4c5d66b-e1e7-48c0-a950-67802869fd55,Toek Thla,hospital,no health word in the name,listed,0.6175615787506104,True,11.565006,104.882117
+health,overture:a5e6fa29-b2d6-43cd-bc54-8a07724b25d2,គលនកបងករ ថទ នងពយបលបនត NCHADS-AHF Clinic (ART Clinic 3),public_health_clinic,clear name needed: filed under public_health_clinic,listed,0.95,True,11.573111,104.893932
+health,overture:a7697250-d3df-4715-9f24-f38593ae691a,Men’s Health,health_care,no health word in the name,placeholder,0.7140727043151855,True,11.53095,104.94353
+health,overture:a837c9db-6f31-4db3-a69d-72974eaa6b11,មុនីគ្លីនិក-Muny Clinic,mens_clothing_store,clear name needed: filed under mens_clothing_store,placeholder,0.7534219026565552,True,11.552339,104.878945
+health,overture:abfc228f-e1fc-4e62-ae5d-98a3230b497f,Wife Smile ដោះស្រាយសុខភាពទូទៅ,health_care,no health word in the name,listed,0.5333611369132996,True,11.536123,104.885737
+health,overture:acd0128c-048c-4366-9c20-c0ae0e24d0a2,Men’s Health,health_care,no health word in the name,listed,0.6799230575561523,True,11.54204,104.857534
+health,overture:ada038b0-8db9-46f0-9db0-519eabcbf5a3,មជ្ឈមណ្ឌលឯកទេសជំងឺទឹកនោមផ្អែម,outpatient_care_facility,no health word in the name,listed,0.6782435774803162,True,11.574944,104.847853
+health,overture:adfce6af-25dd-4a0f-a9ed-cdcdc32577b8,Care168,hospital,no health word in the name,listed,0.7373531460762024,True,11.539588,104.919013
+health,overture:ae7dd229-dd10-4965-9cfb-c571b56445be,គ្លីនិច មេឌៀ,pharmacy,clear name needed: filed under pharmacy,listed,0.5544840693473816,True,11.565322,104.91832
+health,overture:aee1ad8e-2e32-414c-823d-68e51593bd7c,សុខភាព ប្រចាំថ្ញៃ,health_care,no health word in the name,listed,0.5595623254776001,True,11.535498,104.911025
+health,overture:b1a4dfda-a629-4063-9f96-1547c693a4ad,Angkor Paris Phamacie,outpatient_care_facility,no health word in the name,listed,0.8986649513244629,True,11.584915,104.903518
+health,overture:b1f45f34-c1ac-4414-981b-3dab627abdf7,មន្ទីរពហុព្យាល ណារិទ្ធ,hospital,no health word in the name,listed,0.7771310806274414,True,11.527785,104.923354
+health,overture:b1fcb7cd-149e-466b-bfcb-c7ce49f01364,Mental Care,doctors_office,no health word in the name,listed,0.5170168876647949,True,11.575044,104.856919
+health,overture:b221bd2c-46bd-424e-9321-ddf4600a04e9,យ៉ាឌា ផ្លូវភ្លោះ អូឬស្សី,reproductive_perinatal_and_womens_care,no health word in the name,placeholder,0.6060968041419983,True,11.552339,104.878945
+health,overture:b3f21c90-3623-4577-ab4a-0ceded75d375,Yong Heng,health_care,no health word in the name,listed,0.5543690919876099,True,11.536977,104.886541
+health,overture:b46fbf45-7c25-41cb-bd85-68a975f95737,សុខភាពគ្រួសារអ្នក+3Plus,doctors_office,no health word in the name,listed,0.5814647078514099,True,11.536871,104.886613
+health,overture:ba2b9192-97f1-4b32-aad6-605602cda2bd,Pcdr Cambodia,health_care,no health word in the name,listed,0.5348532795906067,True,11.564639,104.920472
+health,overture:ba30a180-4369-48b2-bdf9-978864598b30,ណាឡៃ ប៊ីយូធី,reproductive_perinatal_and_womens_care,no health word in the name,placeholder,0.626044750213623,True,11.543524,104.893918
+health,overture:bb8da5db-4cf7-4d78-b89a-714b22be1721,សេវាថែទាំមនុស្សចាស់,doctors_office,no health word in the name,listed,0.7135661840438843,True,11.524943,104.951501
+health,overture:bd7bfc39-a488-49f0-95e4-556bf7b0118c,មជ្ឈមណ្ឌលទឹកនោមផ្អែមនិងក្រពេញអរម៉ូន ទួលទំពូង,hospital,no health word in the name,listed,0.7996876835823059,True,11.539199,104.916941
+health,overture:bd814ce8-ff23-4f49-8c2a-983d166c0a49,ENT & Angkor-Cambodia Hearing Center-Phnom Penh ឯកទេស: ត្រចៀក ច្រមុះ បំពង់ក,hospital,no health word in the name,placeholder,0.7961034178733826,True,11.591276,104.882048
+health,overture:bda4feb3-5fe2-4e7f-8157-45e8266644cb,មន្ទីរពេទ្យកាល់ម៉ែត - Calmette Hospital,government_office,clear name needed: filed under government_office,listed,0.9431794881820679,True,11.580972,104.915508
+health,overture:c0d5d711-a865-4291-856f-0314583625c6,មន្ទីរពេទ្យបង្អែកស្រុកមេមត់,government_office,clear name needed: filed under government_office,listed,0.5424885153770447,True,11.53655,104.82586
+health,overture:c2b53235-843b-4ec8-a24e-5948292672ea,ジャパニーズヘルプデスク：プノンペン,health_care,no health word in the name,listed,0.7158859968185425,True,11.562276,104.88081
+health,overture:c3ebddb3-4198-4561-99d6-623017023a70,Pharmacy Medicare 608,pharmacy,clear name needed: filed under pharmacy,listed,0.5121487975120544,True,11.572601,104.899944
+health,overture:c43ce728-c83a-48e7-892b-9bfe4b3706a6,Kim Cambodia,health_care,no health word in the name,listed,0.6484713554382324,True,11.514519,104.860767
+health,overture:c45c007c-0b0a-4928-b65a-ec92b135c905,Promix Japan,health_care,no health word in the name,placeholder,0.5339388251304626,True,11.565476,104.916248
+health,overture:c4c6f9b9-5d8d-428c-9566-395d3ad44b8e,Hope Worldwide Community Media Center,hospital,no health word in the name,listed,0.7782857418060303,True,11.567664,104.912303
+health,overture:c4f98ddb-696d-4e9c-b0db-aa2e98716a55,សុខភាព និង បច្ចេកវិទ្យា Health & Technology,hospital,no health word in the name,listed,0.7481357455253601,True,11.56267,104.92408
+health,overture:c5eb1878-a522-4df1-b383-9957e94078fc,STD with Wellness,doctors_office,no health word in the name,listed,0.5227711200714111,True,11.581387,104.906868
+health,overture:c6409687-6737-480b-980e-55292b788ae0,សុខភាពសុដន់-Breast care center,hospital,no health word in the name,placeholder,0.8742843270301819,True,11.55,104.917
+health,overture:c6cdc642-a144-4d44-b8ce-dca6ff80ee69,Stomach- ក្រពះពោះវៀន ឬសដូងបាត,health_care,no health word in the name,listed,0.655206561088562,True,11.53781,104.910785
+health,overture:c736b007-6cf3-4e1a-b589-ca132c1d79b5,Doctor SUN Clinic,medical_spa,clear name needed: filed under medical_spa,listed,0.8160423040390015,True,11.572162,104.870272
+health,overture:c73f3cc3-5dbc-433d-94ef-96e7872b1307,Son sreynet,reproductive_perinatal_and_womens_care,no health word in the name,placeholder,0.6364074945449829,True,11.552813,104.890019
+health,overture:c8099a03-8946-4a52-a3d2-5ddec1d68294,UE Sport,health_care,no health word in the name,listed,0.5762619376182556,True,11.566039,104.918919
+health,overture:c90d8271-0a03-4436-b56f-8a8b75ab45d7,SP Group Center18,reproductive_perinatal_and_womens_care,no health word in the name,placeholder,0.5271318554878235,True,11.626563,104.87355
+health,overture:cbcd172b-b785-483c-a533-df27bbc39964,Marie Stopes Cambodia,reproductive_perinatal_and_womens_care,no health word in the name,listed,0.6585307121276855,False,11.478779,104.944236
+health,overture:cbd79bd8-8c9e-472c-91e6-29815a118edc,សុខភាពល្អជីវិតរីករាយ,health_care,no health word in the name,placeholder,0.6727170348167419,True,11.57081,104.85927
+health,overture:cc2b28a7-82db-4b2b-8d41-692fc28eba9a,Zuhreana Cambodia,health_care,no health word in the name,listed,0.5922616720199585,True,11.559779,104.911245
+health,overture:ce1944ff-26a9-43da-b124-76df31d32048,ស្ប៉ាញសេនធ័រ - Spine Center,hospital,no health word in the name,listed,0.8124495148658752,True,11.54962,104.905658
+health,overture:ce2b28ac-2e6d-44a1-b272-b62a709daffe,YSK Medicare,pharmacy,clear name needed: filed under pharmacy,listed,0.5529158115386963,True,11.511725,104.896549
+health,overture:ce7448ae-cda7-401a-bb35-44f80ba69e62,VR4 VCafe Asian,health_care,no health word in the name,listed,0.6320571303367615,True,11.59617,104.88316
+health,overture:cedb2583-b19e-4588-9631-d9e32d6c8a3e,អង់ដូគ្រីន ទួលសង្កែ,outpatient_care_facility,no health word in the name,listed,0.7070907354354858,True,11.588815,104.905296
+health,overture:cf69d7a3-3c69-44ad-bed7-3ab70ca75625,Tummy Relish ផលិតផលសហរដ្ឋអាមេរិក,health_care,no health word in the name,listed,0.5235666036605835,True,11.536501,104.886475
+health,overture:d07ee167-5d4c-499e-b396-b526b3b4b6dc,MC-Phyathai 2 Cambodia Rep Office,hospital,no health word in the name,listed,0.6553757190704346,True,11.54444,104.90663
+health,overture:d25b9a8c-14bf-4bdf-8bd7-6e0efc3ebdd7,Piseth,hospital,no health word in the name,listed,0.5818361639976501,True,11.536265,104.8242
+health,overture:d2b8ec5d-5207-4c5d-ba7e-b231997eee4e,CNGTV,health_care,no health word in the name,listed,0.6555248498916626,True,11.522702,104.913354
+health,overture:d357bbc9-4f10-4087-9880-067868dd15ff,Yamana Brand យ៉ាម៉ាណា,reproductive_perinatal_and_womens_care,no health word in the name,placeholder,0.5299792289733887,True,11.552339,104.878945
+health,overture:d442d530-fda2-4123-bb96-e97c5782f89a,Wonder kid Medical care,pediatric_clinic,no health word in the name,listed,0.7867498993873596,True,11.519119,104.885209
+health,overture:d4d35ab1-5434-4b0c-91a9-86e8ed8393a6,Cambodia Medical Mall,hospital,no health word in the name,listed,0.6736118197441101,True,11.57768,104.92229
+health,overture:d540ab27-eab0-4c49-9eae-114ee38d2582,SP Group Center19,health_care,no health word in the name,listed,0.5806039571762085,True,11.53237,104.86956
+health,overture:d5fac536-8254-4550-97cf-0d126c53ed8f,ジャパニーズヘルプデスク：プノンペン,health_care,no health word in the name,placeholder,0.7399886846542358,True,11.55,104.917
+health,overture:d9f7378b-5e29-41a6-8cec-ecc14459faea,Medtravel,hospital,no health word in the name,listed,0.6092402338981628,True,11.54305,104.92162
+health,overture:da1699ba-c764-4a88-9f55-c84e4560dd9b,ហាងកាត់សក់ អន្តរជាតិ,doctors_office,no health word in the name,listed,0.5652335286140442,True,11.567051,104.931407
+health,overture:dc29c096-4b78-4448-bcb4-0882616005d6,FAIR DEAL Cambodia LTD,health_care,no health word in the name,listed,0.5980664491653442,True,11.575362,104.88185
+health,overture:dc751819-0b30-482b-a4ad-4a9dd3dd5a86,ភូមិយ៉ុងលាំងផ្លឹស,health_care,no health word in the name,listed,0.60206538438797,True,11.538629,104.890114
+health,overture:de0a0395-9e12-4182-85a6-dee36fb0eea6,ថែរក្សាសុខភាព និងសម្រស់តាមបែបធម្មជាតិ,health_care,no health word in the name,listed,0.5518637895584106,True,11.555796,104.920434
+health,overture:de820ff9-80c5-4870-bcf7-33699f918694,Chey Chumneas Hosptial,hospital,no health word in the name,listed,0.6995208263397217,False,11.480408,104.943533
+health,overture:e011c04f-c775-433e-aa02-c2aab09c8a98,GDS Med Center-金街社区医疗中心,health_care,no health word in the name,placeholder,0.5575005412101746,True,11.54709,104.932739
+health,overture:e04fdeaa-314d-40b5-ba0c-90d1c679cdfe,Moringa Healing Center,health_care,no health word in the name,listed,0.8883156180381775,True,11.58705,104.89021
+health,overture:e0640dbb-5b58-4815-afdc-6a5d6a446bd3,គ្លីនិច លីណាសំណង់១២ (ឯកទេសឆ្អឹង,occupational_therapy,clear name needed: filed under occupational_therapy,listed,0.6312812566757202,True,11.559613,104.892055
+health,overture:e1625097-456e-4433-8107-2caa1303e480,សុខភាពសុដន់-Breast care center,hospital,no health word in the name,listed,0.8894781470298767,True,11.57878,104.891547
+health,overture:e1c797b1-5c30-496a-b8bd-62752425cf4e,Park Café Calmette,cafe,clear name needed: filed under cafe,listed,0.7353551983833313,True,11.579301,104.916864
+health,overture:e29773ec-67fa-45a1-b033-c8c02e03fc2e,Shine Cambodia,health_care,no health word in the name,listed,0.5243492126464844,True,11.576373,104.887933
+health,overture:e2e226b0-c9d3-4ce0-81d7-c3ffe5a555f8,3Plus សុខភាព ប្រជាជន,doctors_office,no health word in the name,placeholder,0.5232173204421997,True,11.553864,104.908138
+health,overture:e303b82e-0852-446a-93d6-77f5cc3ffdf9,តែជីធីសញ្ញាក្រូចឆ្មារ336,doctors_office,no health word in the name,listed,0.5419248342514038,True,11.554371,104.918404
+health,overture:e3350ddd-f0d1-41f8-bf6c-cba25fc2565a,OK Family,health_care,no health word in the name,listed,0.7657633423805237,True,11.54472,104.93263
+health,overture:e44d7c5c-931b-47e0-85a5-0de41770d615,ភូមិដ្ឋានសុខភាពល្អ,doctors_office,no health word in the name,listed,0.5331147909164429,True,11.534189,104.828947
+health,overture:e5564a55-8697-49ab-86d3-96d2151907c5,ក្រុមហ៊ុនគ្រាប់ម្សៅទ្រីហ្វាឡា,health_care,no health word in the name,listed,0.6288062930107117,True,11.560584,104.887854
+health,overture:e62942b7-c6aa-465b-84dd-744879162928,Today.Fitness,health_care,no health word in the name,listed,0.9236552119255066,True,11.531321,104.931209
+health,overture:e67797ac-e117-4a06-aa17-4f0f8bc0cbb4,NewT rich Coffee,doctors_office,no health word in the name,placeholder,0.5766100287437439,True,11.5355,104.885933
+health,overture:e6b31802-9d68-4553-8300-edc74ee75a70,Yong Heng,health_care,no health word in the name,placeholder,0.5364121198654175,True,11.511279,104.936481
+health,overture:e776f7d5-94e9-4ca7-ad95-f2f68c6a481f,Rung Reung Heart Clinic - គ្លីនិកឯកទេសបេះដូងរុងរឿង,cardiology,clear name needed: filed under cardiology,listed,0.857900857925415,True,11.597802,104.927121
+health,overture:e7f49bf0-fdcb-49d2-9a4d-a05b52942350,គ្លីនិក ពេជ្រ ស័ក្តិសិទ្ធិ,alcohol_and_drug_treatment_center,clear name needed: filed under alcohol_and_drug_treatment_center,listed,0.7894502282142639,True,11.56419,104.92373
+health,overture:e9059682-af3d-4953-b436-7e8e9800e68a,Iamme-ខ្ញុំគឺខ្ញុំ,health_care,no health word in the name,listed,0.5805492997169495,True,11.56559,104.8663
+health,overture:ea5decc1-e6b5-4c7a-9779-d895fdeed6de,ចាន់រ៉ា លក់ឈុតអាឡែរហ្សីច្រមុះ,hospital,no health word in the name,placeholder,0.5274685025215149,True,11.51884,104.91782
+health,overture:ebaa4269-5328-4f35-bd25-d82448d99312,Son sreynet,reproductive_perinatal_and_womens_care,no health word in the name,listed,0.5950831770896912,True,11.543103,104.903898
+health,overture:ebb45a59-9411-43ac-9133-b8fb2ed4a8ae,ម៉ាក់សុធារត្ន័ ច័ន្ទពិសី,health_care,no health word in the name,listed,0.5244515538215637,True,11.539436,104.922271
+health,overture:eced0693-5567-4220-bb55-16a8f587aac1,Seoul Pain Clinic,pharmacy,clear name needed: filed under pharmacy,listed,0.8515191674232483,True,11.624212,104.858339
+health,overture:f078f660-4285-4122-96a2-ffe6cc56f704,LIDA Garden លីដាហ្គាឌិន,doctors_office,no health word in the name,listed,0.7006317377090454,True,11.583273,104.927517
+health,overture:f283ba81-089f-425b-9e29-fec8d31d7d8f,Sarin - D Network World Wide,health_care,no health word in the name,placeholder,0.5224477648735046,True,11.55,104.917
+health,overture:f2e5ce38-d61b-4df2-9255-c6fb6a107255,Cardiology Expertise ឯកទេសបេះដូង,health_care,no health word in the name,listed,0.5629881024360657,True,11.57535,104.85514
+health,overture:f3fd88aa-3604-42a5-b55b-16af92c24777,Hemato Onco Cancer Clinic,oncology,clear name needed: filed under oncology,listed,0.9363344311714172,True,11.541157,104.921557
+health,overture:f40a1301-1151-4b2f-b810-1eda5ec8ba90,គ្រូពេទ្យឯកទេសវះកាត់ស្បែកចុងលិង្គ,hospital,no health word in the name,placeholder,0.6003852486610413,True,11.53189,104.86447
+health,overture:f552106f-2e2e-4400-b7d7-161b5fc598d6,ប៉ុស្តិ៍សុខភាពសម្ដេចព្រះរាជគ្រូ បួរ គ្រី ព្រះករុណា ព្រះមហាក្សត្រ សីហមុនី,hospital,no health word in the name,listed,0.8022440075874329,True,11.550089,104.930621
+health,overture:f58db03b-9d9d-4f4a-a7af-a891fe6fc869,ជីវិតស្រស់បំព្រង,health_care,no health word in the name,listed,0.5098128914833069,True,11.5646,104.90468
+health,overture:f63863fe-2ff3-43d5-9881-0d8962ee8642,Wasinhton Hospital,professional_service,clear name needed: filed under professional_service,listed,0.8635537028312683,True,11.534273,104.924927
+health,overture:f6e2d6eb-8e18-4fc2-a3be-709b43279934,មីលាក់ខ្លួន មន្ទីរពេទ្យជាតិ តេជោសន្តិភាព,restaurant,clear name needed: filed under restaurant,listed,0.683957576751709,True,11.550251,104.927673
+health,overture:f816477b-55c7-4781-bb21-d42ea1aa9559,មជ្ឈមណ្ឌលជំងឺទឹកនោមផ្អែមកម្ពុជា-កូរ៉េ Cambodia-Korea Diabetes Center,hospital,no health word in the name,listed,0.8610460758209229,True,11.563814,104.889724
+health,overture:f8eabf7e-6219-4bd4-875e-7da7750c5db7,MD Digital,health_care,no health word in the name,listed,0.5161619782447815,True,11.578004,104.896076
+health,overture:fa08a118-1dc6-4967-a520-7c16788ac6f6,Vicheka offical,family_practice,no health word in the name,listed,0.5398126840591431,True,11.529075,104.859043
+health,overture:faa3e510-82d8-402e-ba05-5fcc27829104,PP Lin,hospital,no health word in the name,placeholder,0.5928096771240234,True,11.51884,104.91782
+health,overture:fb3c4d73-989c-4954-aabc-91efde199b16,Vitallife Cambodia,hospital,no health word in the name,listed,0.6138895750045776,True,11.573691,104.921601
+health,overture:fb560ee4-36e8-491f-857a-28947a83640b,ហាហ្សង់តា 090 983 799,health_care,no health word in the name,listed,0.6852261424064636,True,11.538742,104.909978
+health,overture:fbcd4ebf-a220-41a3-afb9-f7663155bc7d,សុខភាពសើរស្បែកអ្នក0715777837,health_care,no health word in the name,placeholder,0.5485357642173767,True,11.57081,104.92566
+health,overture:fc27fb66-f9f9-4472-b183-769eebbfd3cb,3Plus សុខភាព&សម្រស់,doctors_office,no health word in the name,placeholder,0.5658252835273743,True,11.552339,104.878945
+health,overture:fd04c959-717e-460f-8259-a67f34c41275,Charme Kitchen Store,health_care,no health word in the name,listed,0.6437126994132996,True,11.509864,104.883719
+health,overture:fe9a2d5a-0bba-4ca6-960f-c354fe636d96,Centre Cardiologie De Phnom Penh,hospital,no health word in the name,listed,0.8109627962112427,True,11.582258,104.916513
+education,overture:009935f4-7e25-473c-aaf2-181cfe0d699e,AHHA Education Cambodia,school,weak school word,listed,0.8905733823776245,True,11.53142,104.986408
+education,overture:00c2c2df-c373-4a23-81dc-c20e48f491c1,Albert International Academy (CD Campus),school,weak school word,listed,0.626919150352478,True,11.505778,104.885188
+education,overture:00f3b3ee-1cc4-46a8-9d09-dd405162c138,Aub Sport Field,education,no school word in the name,placeholder,0.5750009417533875,True,11.58624,104.86992
+education,overture:01eb126c-5581-42da-bc5f-67c75e48cbaa,CAM-ASEAN 271 Branch,education,no school word in the name,listed,0.913060188293457,True,11.551387,104.888584
+education,overture:03028474-b1b0-4211-af2c-35fa7f8962d6,Sen Sok,education,no school word in the name,listed,0.8775334358215332,True,11.560594,104.889157
+education,overture:03858f91-c01d-4fa6-bf13-58233ca8ae90,ខេមស៊ីខម គ្រុប Camseacom Groups,education,no school word in the name,placeholder,0.6203511357307434,True,11.547628,104.934306
+education,overture:040fb2de-e647-4b9d-9935-332e755306e9,Camtoptec Unlock,school,no school word in the name,listed,0.6909862160682678,True,11.538709,104.920657
+education,overture:0411fc50-e56d-4ba8-b1de-8b2e0a520348,ទារកដ្ឋាន មត្តេយសិក្សា បញ្ញាបុត្រ,school,no school word in the name,listed,0.5625830292701721,False,11.481517,104.944573
+education,overture:05dda4d5-8454-4cd5-a1d1-1043df588f62,D-CAM 4 Tuol Sangke,education,no school word in the name,listed,0.6019526720046997,True,11.588044,104.903275
+education,overture:05e876ba-fbaf-40f4-acfb-4c321ce49bc0,វិ.ជា ស៊ីមបឹងកេងកង,school,no school word in the name,listed,0.537933349609375,True,11.55379,104.923488
+education,overture:073691ca-c3cc-48f9-9e9d-59e1f040f3ef,Chip Mong Academy,education,weak school word,listed,0.5282534956932068,True,11.558551,104.88625
+education,overture:078d2623-dc06-4db7-b460-2ac76466cf96,Piphup Panha,education,no school word in the name,listed,0.6997215747833252,True,11.520173,104.777753
+education,overture:081218ef-aeef-4875-ab84-b8e385c4f10a,IAMA Cambodia,school,no school word in the name,listed,0.6477381587028503,True,11.57654,104.88756
+education,overture:08177470-0a57-4657-93eb-fd5ae64dd6bd,Lay Chanvannary,education,no school word in the name,placeholder,0.5749298930168152,True,11.599613,104.885092
+education,overture:0aa5622a-5005-4c87-a8f5-0902497a6415,K-Education Center,education,weak school word,placeholder,0.7240665555000305,True,11.49284,104.85633
+education,overture:0afd3f00-db68-488f-88b6-5a6d1f0f1bb3,Wood Plus,school,no school word in the name,listed,0.5231831669807434,True,11.508506,104.895897
+education,overture:0cbd4977-9f22-4eaa-b409-1083530ccd0b,"School and Public Safety, MJQE",medical_service_organization,clear name needed: filed under medical_service_organization,listed,0.8529391288757324,True,11.561029,104.87884
+education,overture:0d55a8dd-69af-4bcf-bda1-0b751b7b309c,Aii Toul Kok,school,no school word in the name,listed,0.8760944604873657,True,11.578996,104.900119
+education,overture:0dad92b1-562f-414d-9012-6cebce4c0b30,KS Education Hub,education,weak school word,listed,0.7914993166923523,True,11.547511,104.835477
+education,overture:102169b7-1604-4cfd-b563-ac664a4fa158,Starlink International Academy,school,weak school word,listed,0.9719581007957458,True,11.542587,104.911212
+education,overture:11981b52-8122-452a-95b2-35430282d69b,UCMAS Dangkao,school,no school word in the name,listed,0.9545050263404846,True,11.505735,104.883155
+education,overture:128424b1-6264-4e68-9ee4-462691eb07ba,UCMAS Chak Angrae,school,no school word in the name,listed,0.5641002058982849,True,11.501291,104.935806
+education,overture:1414cc16-60a4-475e-ad00-058b32a0193a,Home of English Prek Eng,school,no school word in the name,listed,0.9615217447280884,True,11.531332,104.980192
+education,overture:14dc11a3-5685-4110-91c8-0c10631abcc2,Happynas Cambodia,school,no school word in the name,listed,0.6083520650863647,True,11.570028,104.927598
+education,overture:15f58478-be95-43e6-8021-a56e4d1d3ad9,Jin Mei Hua,education,no school word in the name,listed,0.7192049622535706,True,11.563933,104.853501
+education,overture:181ceb0c-2897-4077-87fb-31809c7de7fc,LuckyGlobalឡាក់គីគ្លូប៊ល,school,no school word in the name,listed,0.7224901914596558,True,11.544764,104.83517
+education,overture:184b1273-3944-4aa6-886f-310ba18bb609,ThinkThink Cambodia,education,no school word in the name,listed,0.9599475264549255,True,11.587455,104.896595
+education,overture:1ac22dd0-ca9c-4e3f-bccd-e628b74567dd,Special Kids Development School,specialty_school,clear name needed: filed under specialty_school,listed,0.5900358557701111,True,11.549899,104.926996
+education,overture:1c0aeec3-1d9f-484e-b817-74e3e42762f3,វន្តសាលា OneSala,college_university,clear name needed: filed under college_university,listed,0.5268523693084717,True,11.569409,104.90273
+education,overture:1c5593c6-f81e-42b3-9ff8-f7746ab31771,Old School Coffee and Pub,coffee_shop,clear name needed: filed under coffee_shop,listed,0.7783117890357971,True,11.532052,104.815831
+education,overture:1de17b91-39ca-4ad0-b5ff-af194d9c1a82,Westline Education Group,school,weak school word,listed,0.974555492401123,True,11.567149,104.923408
+education,overture:1fdbc58f-f981-4792-9e77-414cedfca263,ក្លឹបសិក្សាកុលបុត្រខ្មែរ,education,no school word in the name,listed,0.5131458640098572,True,11.562372,104.894464
+education,overture:1fdc95d4-8c21-4672-afd8-e227b9990016,ហាងលក់មីស៑ុប កាបូរ មីឆ្ងាញ់168 សាលាវត្តទួលទំពូង,buddhist_place_of_worship,clear name needed: filed under buddhist_place_of_worship,listed,0.6099618077278137,True,11.543274,104.916108
+education,overture:2061df9f-3918-47e5-9c6b-d56b0b5265e0,គ្រូ ដែន ក្រុមហ៊ុន អេកស្ពើត មេនផៅវ័រ សឹមផ្លាយ ឯ.ក,school,no school word in the name,listed,0.63862544298172,True,11.505447,104.857131
+education,overture:2115ce21-3298-4039-b158-5c49c1316ef3,ATP School of Hospitality and Tourism,college_university,clear name needed: filed under college_university,listed,0.8665176033973694,True,11.564315,104.899331
+education,overture:2146f6fc-23c5-4465-891d-a4bde050c248,SabaiCode,education,no school word in the name,placeholder,0.6060968041419983,True,11.599796,104.926136
+education,overture:21484687-67ae-47d0-ab01-958a38232523,Singapore Centre for Education,education,weak school word,listed,0.8328179717063904,True,11.629812,104.898027
+education,overture:215c196a-f7ff-4fdf-8e7e-527b6e5169d9,Masterdemy,education,no school word in the name,placeholder,0.5928160548210144,True,11.552339,104.878945
+education,overture:21694cc5-da9b-4b20-b547-1d453237382b,Afterschool Lounge,bar,clear name needed: filed under bar,listed,0.7168830037117004,True,11.571708,104.928182
+education,overture:21b44a88-3a62-4244-9bb2-8c66ba1bc3fe,AUPP Teaching and Learning Center,education,weak school word,listed,0.8723250031471252,True,11.615754,104.902165
+education,overture:21cc842d-9e8f-4690-a0bb-ec3d1ce08086,AMT,education,no school word in the name,listed,0.784140944480896,True,11.582117,104.901273
+education,overture:22635457-0b04-4d83-a8f8-fdd30a27d2a8,LeaGis Academy of Cambodia - លីហ្គីស,school,weak school word,listed,0.761204719543457,True,11.549497,104.934653
+education,overture:238c6afe-60af-4d76-8358-9558d76ee5ec,អូរឡាំពិចសាលាចិនទួនហ្វា,social_or_community_service,clear name needed: filed under social_or_community_service,listed,0.8225982189178467,True,11.548924,104.912853
+education,overture:23bbb616-73bc-4e87-b8a0-60e984552632,Cambodia Postal School,college_university,clear name needed: filed under college_university,listed,0.6525731086730957,True,11.569907,104.911773
+education,overture:248a5209-e1b1-49b8-a16e-726061dbd13a,CKCC: Korean Corner,school,no school word in the name,listed,0.5174458026885986,True,11.56297,104.85642
+education,overture:24a3af3a-3c99-4041-af55-f0cd3ded47c6,ឌី ខេម ទី៦ ក្រាំងធ្នង់ D-Cam 6,school,no school word in the name,listed,0.6756000518798828,True,11.549838,104.925478
+education,overture:258e3e59-fa71-49e7-bd99-ce4f5d79f1bb,Angkor wat cambodia,education,no school word in the name,listed,0.7920740246772766,True,11.54804,104.913773
+education,overture:26d03045-c5cd-4d61-ad2c-928697727627,"UCMAS Oudeum, Kambol",school,no school word in the name,listed,0.5070637464523315,True,11.52281,104.78612
+education,overture:27e19a18-fa20-4dd9-b716-9d05bb8dc2d6,បុរី-SweetHome,education,no school word in the name,listed,0.9417420625686646,True,11.519826,104.888791
+education,overture:27ed77d2-8cde-4e5c-ac4f-8a26c0ef2c7d,The Chicken Store,education,no school word in the name,listed,0.6345738172531128,True,11.54662,104.95042
+education,overture:280d67d4-1ba8-4def-8763-74ef2969ae88,ទឹកដីសន្យា / The Promised Land,education,no school word in the name,listed,0.6884214878082275,True,11.471475,104.905377
+education,overture:294c940c-090f-4c06-adfb-4396b58de707,My Little Pumpkin Special Education School,specialty_school,clear name needed: filed under specialty_school,listed,0.9615865349769592,True,11.579767,104.871685
+education,overture:296f8528-787b-469f-a920-e785a0d3ca18,Koma Vision Center,school,no school word in the name,listed,0.5422670841217041,True,11.517402,104.823354
+education,overture:29db6d30-6f00-45e7-a29b-90b26ac0102a,Xann.,school,no school word in the name,listed,0.6523860692977905,True,11.56114,104.921763
+education,overture:29f527b5-0a2b-4f36-bc95-33526fb6abe3,UCMAS Cambodia,education,no school word in the name,listed,0.8571330904960632,True,11.54291,104.918029
+education,overture:2a43e604-df71-4cbc-b674-6823dac7614d,Thomas Phat-ផាត តូម៉ាស់,education,no school word in the name,listed,0.537705659866333,True,11.522757,104.906536
+education,overture:2b0aabb2-7b4d-4c4e-8978-b062f2ddac9f,The Seed Academy,education,weak school word,listed,0.8449576497077942,True,11.440148,104.896053
+education,overture:2b36b647-483d-415a-aac7-4b5750e79f45,Visalpheap School,language_school,clear name needed: filed under language_school,listed,0.9202435612678528,True,11.512886,104.819961
+education,overture:2c093c5b-501d-4191-b28f-77a631cf9e20,EFI,school,no school word in the name,listed,0.9726077914237976,True,11.544959,104.935531
+education,overture:2cb182e9-4bc9-4037-8535-fb91c1548c51,LifeWays School,language_school,clear name needed: filed under language_school,listed,0.960178792476654,True,11.531349,104.847099
+education,overture:2ce04038-2e8b-4cc3-b9e2-e3a6f91ec497,Ponlue Architects School,computer_coaching,clear name needed: filed under computer_coaching,placeholder,0.5727653503417969,True,11.54814,104.89834
+education,overture:2d4e9438-efb4-4174-806e-f5866fc4add8,华英国际学校,language_school,clear name needed: filed under language_school,listed,0.5424197912216187,True,11.541801,104.914318
+education,overture:2dbe60f2-c610-40ba-87e9-df985ecd7181,ក្លឹបសិក្សាកុលបុត្រខ្មែរ,school,no school word in the name,listed,0.6414791941642761,True,11.522466,104.881793
+education,overture:2dd64b05-83da-44dc-b2e5-a5747d8757e3,Start Up Community 2,education,no school word in the name,listed,0.7363320589065552,True,11.528307,104.921575
+education,overture:2eacc929-fc33-490e-b521-0903d08c2fd8,Milky Way School,language_school,clear name needed: filed under language_school,listed,0.8806207180023193,True,11.577238,104.853465
+education,overture:2ec37fda-4212-4865-99cc-25feb3677c39,Serve Cambodia Office,education,no school word in the name,listed,0.6852601766586304,True,11.469258,104.965376
+education,overture:3010f68a-d02a-46f0-9ce0-4354b0a69989,LearnWell Academy of Phnom Penh,school,weak school word,listed,0.54092937707901,True,11.573234,104.89496
+education,overture:3068b518-8bac-41ee-ac43-a5eab4a7d962,បង្អែមផ្កាកែវ-Pkar Keo School,dessert_shop,clear name needed: filed under dessert_shop,listed,0.662398099899292,True,11.517507,104.939964
+education,overture:3121996c-736c-4eb4-b5d6-b24eb237b03d,International Economics Olympiad - IEO Cambodia,education,no school word in the name,placeholder,0.8096966743469238,True,11.552339,104.878945
+education,overture:32340b15-d436-4857-86a9-2b206cfaf400,Khmer Lingo Education,education,weak school word,listed,0.8179134726524353,True,11.574904,104.855547
+education,overture:33b915ec-5bce-4231-b990-88f912f3e130,Westline Education Group,education,weak school word,listed,0.9559911489486694,True,11.548116,104.926206
+education,overture:34023a99-cb72-4f33-81a0-fe00c5875623,Creative Child Center,education,no school word in the name,listed,0.6556262373924255,True,11.577311,104.850524
+education,overture:34525dce-7eed-45a8-9a4f-afe8cf3d3ae0,ក្លិបអភិរក្សមរតកកំណាព្យខ្មែរ,school,no school word in the name,placeholder,0.5251190066337585,True,11.55,104.917
+education,overture:357abd3e-d079-4302-8588-335e949704a5,École Farine,bakery,clear name needed: filed under bakery,placeholder,0.7202205657958984,True,11.5438,104.93758
+education,overture:357eb515-b222-47b9-b585-c42c02884272,MTT School,language_school,clear name needed: filed under language_school,listed,0.5660515427589417,True,11.562909,104.872677
+education,overture:3631b5f2-4e5e-451b-8238-061d9e7272ed,Start UP Community 5 - សាខាទី៥ ទួលស្វាយព្រៃ,school,no school word in the name,listed,0.5519185066223145,True,11.54151,104.91543
+education,overture:366a27dc-d251-47ab-a179-0181f67ad47b,Aa-Hr ក្រុមហ៊ុនបញ្ជូនទៅជប៉ុន I,school,no school word in the name,listed,0.5470755696296692,True,11.575715,104.888846
+education,overture:36d2b16f-1468-4b2a-8d62-d435a3ae687c,Vin Grow Education,education,weak school word,listed,0.5315833687782288,True,11.556129,104.938803
+education,overture:36d7ccef-9e91-4a2d-87a1-b4ba5a386b99,វត្តមង្គលសត្ថាវ័ន ព្រែកតាគង់ - Watt Prek Takong Page,education,no school word in the name,listed,0.5043981671333313,True,11.631519,104.910764
+education,overture:36dc09cd-b8a0-4c26-9c30-24d6eb6b2d2e,SabaiCode,education,no school word in the name,listed,0.5998147130012512,True,11.594015,104.924628
+education,overture:375e5fb0-e1c0-41b8-a4e9-3ddca3baee48,"The Westline School, Chhouk Meas Branch",language_school,clear name needed: filed under language_school,listed,0.830472469329834,True,11.575516,104.856995
+education,overture:37866bdf-e9db-4e97-b4e9-196222b622e6,Chheang Vannak,education,no school word in the name,listed,0.8044412732124329,True,11.53206,104.86414
+education,overture:37a15a41-2308-465e-8820-b432f82de6ea,GooTalks Academy (ហ្គូថក អឹខាដឹមី),education,weak school word,listed,0.5382754802703857,True,11.530303,104.928573
+education,overture:385368dc-7150-4045-bd3e-5b3b4a4b5937,Ais Tk,school,no school word in the name,listed,0.8919680714607239,True,11.581799,104.904549
+education,overture:3ada0c35-e108-4b84-bf01-b85502554bc2,D-CAM 5,education,no school word in the name,listed,0.6318789720535278,True,11.564219,104.855759
+education,overture:3b65b23d-ce5d-4669-96ba-b9ef53dd5473,Phnom Penh ABC,education,no school word in the name,placeholder,0.5258198976516724,True,11.55,104.917
+education,overture:3c378bf5-c5c9-4602-83ca-11cfa58db03c,AI & Cybersecurity Academy,education,weak school word,listed,0.5535256266593933,True,11.53979,104.81938
+education,overture:3d5ffab1-51dd-409c-9cea-d0f6685b71ad,TALK School of English,language_school,clear name needed: filed under language_school,listed,0.9156989455223083,True,11.527487,104.911333
+education,overture:3dfffb55-c16e-4ea3-8a3a-cf6ba9e560c2,Maahad Tahfiz ABD SALAM,school,no school word in the name,listed,0.5145086050033569,True,11.55944,104.86984
+education,overture:3e1315de-45d2-4892-ab0a-395751e5f543,UCMAS Chak Angrae,school,no school word in the name,listed,0.5616746544837952,True,11.505592,104.935178
+education,overture:4090f00f-7702-4221-b543-0ffcc73bb960,Fit & Healthy Cambodia,education,no school word in the name,listed,0.5813078284263611,True,11.568794,104.905366
+education,overture:4272f5a0-06a8-4714-8df4-9fea442f4ba6,AGPS AfterHours English School,language_school,clear name needed: filed under language_school,listed,0.5440589189529419,True,11.53442,104.85817
+education,overture:43688d69-70ff-43e7-8501-7863a6ac8ca6,វីដេអូចំណេះដឹង,education,no school word in the name,listed,0.5679741501808167,True,11.570942,104.928745
+education,overture:4556b3fe-a093-4860-8e53-2a6e4a51eee5,Yakushinkai,school,no school word in the name,listed,0.6698847413063049,True,11.538673,104.921284
+education,overture:468d26de-dff3-417b-9e23-fa852a73fcbc,Dichi Academy,education,weak school word,placeholder,0.7378279566764832,True,11.552339,104.878945
+education,overture:469540b7-a19d-4b4e-8bee-d553d8f60caf,New Life School Cambodia,religious_school,clear name needed: filed under religious_school,listed,0.9424960613250732,True,11.541672,104.887265
+education,overture:46c4c121-9ce3-4d47-af29-9b72c1e96b3a,Start UP Community 4 - សាខាទី៤ សែនសុខ,school,no school word in the name,listed,0.6047631502151489,True,11.599404,104.886959
+education,overture:48731b1e-4720-4d17-8853-371f814557de,SmartStart,education,no school word in the name,listed,0.5252363681793213,True,11.53952,104.92508
+education,overture:4a58d19d-4ef9-410d-91f8-651d2c8c9ad6,E-Growth Education Center,education,weak school word,listed,0.5124255418777466,True,11.649321,104.903366
+education,overture:4b86a6ca-4376-4938-b3fe-bf7c818282f7,Hope Kids,education,no school word in the name,listed,0.7013446688652039,True,11.546732,104.894225
+education,overture:4bc1f90b-6f86-4571-a036-4f21114003c3,Sala Opheas Kampuchea,school,no school word in the name,listed,0.8090657591819763,True,11.570529,104.8508
+education,overture:4bde17aa-7272-4126-8d49-a8ddf4e05d4a,Cambodia-Japan Cooperation Center,education,no school word in the name,listed,0.95473313331604,True,11.568974,104.893637
+education,overture:4cc0b0c4-95b1-43a0-b46f-3ce8d83728cc,Glow Cambodia,education,no school word in the name,listed,0.6823063492774963,True,11.570508,104.850731
+education,overture:4d0e2314-2581-4768-beea-d2e8d9576096,មជ្ឈមណ្ឌលអប់រំ ចុងហ័រ-中华教育中心,school,weak school word,listed,0.5752556324005127,True,11.55447,104.8854
+education,overture:4d66ddc2-6153-4595-b58e-a754b0e34756,Beijing International Academy,school,weak school word,listed,0.9571982622146606,True,11.560251,104.909382
+education,overture:4de2afe2-7032-4037-b254-b7f3056ac751,Samrith Accounting Factory,education,no school word in the name,placeholder,0.5212283134460449,True,11.57098,104.91111
+education,overture:4e0c04f7-b054-4831-8d79-ae8be9b978eb,EducationUSA Cambodia,education,weak school word,listed,0.5326060652732849,True,11.574857,104.921225
+education,overture:4f43a1bc-dc0d-4c90-8da8-6a015a60ca1c,STEAM Tuition Center,education,no school word in the name,listed,0.7152620553970337,True,11.585807,104.899347
+education,overture:51836efa-de01-4d6e-afaf-d3ea76609fbf,UCMAS Takhmau,school,no school word in the name,listed,0.8870429992675781,False,11.473611,104.95383
+education,overture:53307c9f-8e76-4aa1-83e7-d81cd6d7cd99,National Incubation Center of Cambodia,education,no school word in the name,listed,0.8675426244735718,True,11.568128,104.888477
+education,overture:54047896-4383-43c0-b8f2-535821da404f,AUPP THM Student Ambassadors,education,no school word in the name,listed,0.6980969309806824,True,11.55521,104.92484
+education,overture:544bcb67-d7f5-45ef-9e69-2a8b497ddf27,Modern Kid Care,school,no school word in the name,listed,0.6980365514755249,True,11.539909,104.921431
+education,overture:548e41da-013c-483b-b739-19dec8f7800a,PSC Education Center,education,weak school word,listed,0.5222333669662476,True,11.555851,104.866942
+education,overture:560658d2-198b-44ce-a4c0-f5b60c66bf84,UCMAS Daun Penh,school,no school word in the name,listed,0.960555911064148,True,11.561629,104.921197
+education,overture:582cb577-f2b8-47d1-b204-1f413b9255b2,Cambodia Film Lab,education,no school word in the name,listed,0.5269603729248047,True,11.602059,104.930363
+education,overture:587e7e83-e08e-4659-afdc-431e110a9cda,SiM DARA Academy,education,weak school word,listed,0.6823796629905701,True,11.629584,104.890094
+education,overture:59213abf-ce2e-4ef8-9c76-892a50681294,Kids Care Academy,education,weak school word,listed,0.6608453392982483,True,11.51402,104.88569
+education,overture:5921bfa3-fba7-455f-b645-4bf61169cd04,Phnom Penh Bible School,religious_organization,clear name needed: filed under religious_organization,listed,0.7036474347114563,True,11.57574,104.869542
+education,overture:5a301a7f-4fdb-4d45-a11f-cbaa2ce45c8f,SANGAPAC,education,no school word in the name,listed,0.775381863117218,True,11.567259,104.87922
+education,overture:5a58f7e4-8e51-4d03-8701-89bee9b8baf0,Brainology Koh Pich (ប្រេនណូឡូជី កោះពេជ្រ),education,no school word in the name,listed,0.5798795223236084,True,11.548365,104.938713
+education,overture:5a8a7f98-41f6-45ba-8b5d-f9aaaa874d88,សាលាបង្រៀនកែសម្ភស្សភ្នំពេញ,cosmetology_school,clear name needed: filed under cosmetology_school,listed,0.7650172114372253,True,11.559929,104.888292
+education,overture:5ac7ab0c-6fd4-48fb-8739-70689f9848cc,Dandelion International Academy-SenSok Campus 蒲公英国际学院森速校区,school,weak school word,listed,0.6935848593711853,True,11.59069,104.89327
+education,overture:5b24137e-04a5-4a8a-bb39-f370660eef2c,CE SAIN Cambodia,education,no school word in the name,listed,0.910793662071228,True,11.511478,104.900677
+education,overture:5b39293c-1c69-4aa3-a169-8ca88f6a4eb4,Center for the Study of Humanitarian Law-CSHL,education,no school word in the name,listed,0.6161488890647888,True,11.535474,104.925191
+education,overture:5bac2835-a129-46d9-8b36-69ef4255f489,여호수아센터 - Joshua Center,school,no school word in the name,listed,0.8675097823143005,True,11.578477,104.893202
+education,overture:5d720f20-dc57-42bc-8de3-b3b29a1928a7,បារម្ភ,education,no school word in the name,listed,0.5303682088851929,True,11.54975,104.91459
+education,overture:5f8f9e01-e90b-4ec4-bc5e-57a562e35df5,AAA OCIC Branch,school,no school word in the name,listed,0.8593139052391052,True,11.569473,104.899892
+education,overture:5fc958e0-732b-49b5-81a8-07631ed59b37,CIA FIRST School Supplies,shopping,clear name needed: filed under shopping,placeholder,0.6013811826705933,True,11.55,104.917
+education,overture:6042f279-0978-4527-901a-3259d3afb384,The Chicken Store,education,no school word in the name,placeholder,0.6385835409164429,False,11.48181,104.94955
+education,overture:60539e6a-ee18-4338-b80f-cd544004fa20,Start Up Community 2(ខ) - Phsar Daeum Thkov,school,no school word in the name,listed,0.7985334992408752,True,11.532782,104.913571
+education,overture:6140332e-51f6-40c3-82f3-69fc0b0afe38,Chba Ampov,education,no school word in the name,listed,0.5635262131690979,True,11.525479,104.938206
+education,overture:614faced-da8c-4373-ad8f-c782a57f6ed9,Start Up Community,education,no school word in the name,listed,0.9147127866744995,True,11.57241,104.892191
+education,overture:620ba384-c7f0-4765-a135-c933a606d771,អង្គការអភិវឌ្ឍកម្ពុជាដោយនិរន្តរភាព (DCD Cambodia),school,no school word in the name,listed,0.6580495834350586,True,11.597107,104.927041
+education,overture:62421fc3-51a7-4515-9b43-48a42c85cb6a,ជីវេន កំពត,education,no school word in the name,listed,0.6352159380912781,True,11.556778,104.94312
+education,overture:629b4fe7-54f2-4906-8844-4ab209f77288,AFIS,school,no school word in the name,listed,0.6675733923912048,False,11.565632,105.02067
+education,overture:629fc1a2-1c24-4fa8-97c0-a04c613a4eb1,Underground Academy,school,weak school word,listed,0.5348732471466064,True,11.523044,104.958366
+education,overture:6390fcd8-43eb-472a-a345-336e811656d5,Happy Chandara School by Toutes à l'école - NGO,non_governmental_association,clear name needed: filed under non_governmental_association,listed,0.6433573365211487,True,11.52142,104.93855
+education,overture:63eff774-1c54-4811-b61e-cabdc53cabb7,Dream Manpower,education,no school word in the name,listed,0.7891190648078918,True,11.531981,104.878278
+education,overture:65fc4f06-8f10-44b2-996c-21a2e42f9594,Study Abroad Center,education,no school word in the name,listed,0.5490673184394836,True,11.55019,104.90367
+education,overture:6618f4b5-bfdc-4da9-afea-e070d5527293,Feynman Academics Stueng Mean Chey Campus,education,weak school word,listed,0.7180324196815491,True,11.532173,104.887237
+education,overture:66b1506e-003d-4fd0-8685-f4a6d47e5480,Meriawa Education,education,weak school word,listed,0.9757851362228394,True,11.539972,104.911556
+education,overture:6728385e-d9de-4119-92d6-3b533bdbb84a,Japan International CIESF Leaders Academy,school,weak school word,listed,0.810735285282135,True,11.488165,104.984561
+education,overture:67a9fbae-fbb8-4f22-9fe2-5427baaeebce,Confucius International Academy,school,weak school word,listed,0.7941938042640686,True,11.516132,104.954289
+education,overture:68b7db88-34c0-455a-adb2-3efc07420a0b,Sonin Education,education,weak school word,listed,0.6451534628868103,True,11.549591,104.917983
+education,overture:6989b577-39c3-49d7-9afa-4b8a70803838,ហាងបាយរីករាយសាលាកសិកម្មចំការដូង,coffee_shop,clear name needed: filed under coffee_shop,listed,0.8979467749595642,True,11.508548,104.89616
+education,overture:69bf3772-e2bd-486d-9cb4-3d1a9989ef5f,ICTC Center,education,no school word in the name,listed,0.5318670868873596,True,11.489271,104.815368
+education,overture:6a12efe7-bcfa-462d-94d7-ec5420328fc1,张 文康 Zhang Wen Kang,education,no school word in the name,listed,0.5578451752662659,True,11.56466,104.88768
+education,overture:6b36be3f-925f-465a-9f6c-4b6d2a8b3fd3,ITTC KH,school,no school word in the name,listed,0.7073923349380493,True,11.547736,104.920589
+education,overture:6c896027-7731-41b7-b0b5-73cff0c2605c,Shinrai Japanese School,language_school,clear name needed: filed under language_school,listed,0.6340994238853455,True,11.563662,104.857682
+education,overture:6fd34b01-5ccd-4e48-8c17-1befb3c9b3b0,Water of Life English Program,school,no school word in the name,listed,0.6106131076812744,True,11.54094,104.9054
+education,overture:6ff66437-e497-4b0a-a50e-79403777f3c6,Albert International Academy,school,weak school word,listed,0.8670307993888855,True,11.53531,104.954932
+education,overture:715b3469-de71-4c83-945c-436c121ffe7b,Shichida Cambodia,education,no school word in the name,listed,0.8552746176719666,True,11.532785,104.956324
+education,overture:7192fec2-8e2d-4779-8a9d-02ce27b04556,Tech for Kids Academy,education,weak school word,listed,0.6109840869903564,True,11.556038,104.887718
+education,overture:71df2a63-861f-4caf-8319-073b5fa741ec,គម្រោងចិនដំដែក Chen Dam Daek Project,education,no school word in the name,listed,0.6010236144065857,True,11.567281,104.927266
+education,overture:71e6ba0e-85f5-43e1-b286-be73ff67560a,OrbRom Learning Support Center,school,weak school word,listed,0.9466161131858826,True,11.529253,104.954911
+education,overture:71fed055-ce10-42a2-a0a4-633ab6d6dd60,UCMAS Phnom Penh Thmey,education,no school word in the name,listed,0.8903536796569824,True,11.576247,104.861078
+education,overture:7232a55f-e3f2-49fe-a3a1-b74e4ae6f705,LeaGis Academy of Cambodia - លីហ្គីស,school,weak school word,listed,0.7283158302307129,True,11.575233,104.893413
+education,overture:728d9d31-66a0-437e-b061-d6555e855fc3,Maxreal 1,school,no school word in the name,listed,0.7449560165405273,True,11.567441,104.89528
+education,overture:73060be3-6561-43cf-b2be-c0bf8e04cb06,Eastern International Academy,school,weak school word,listed,0.5867345333099365,True,11.55565,104.86411
+education,overture:747cfc81-4f0c-46ea-bcec-d8e98d7cb93d,The Angkor Intellectual Academy Beong Trobaek (BTb),school,weak school word,listed,0.7561771869659424,True,11.539263,104.919551
+education,overture:749f03d1-e344-4461-ac79-34f5fe77ba47,"Aloma Garden / Plant Nursery, Flower, Palm Tree, Landscape in Phnom Penh",nursery_and_gardening_store,clear name needed: filed under nursery_and_gardening_store,listed,0.7710609436035156,True,11.617897,104.927664
+education,overture:75131513-5d0a-4efa-b112-583a7cd2bfe2,Xann.,school,no school word in the name,placeholder,0.6312225461006165,True,11.566462,104.806626
+education,overture:7565657b-da26-45ba-b9c1-c6ad6d24cead,Beijing International Academy,school,weak school word,listed,0.9178179502487183,True,11.580155,104.889088
+education,overture:77e31417-e39c-449a-96b6-a8352d668e63,Xann.,school,no school word in the name,placeholder,0.6523860692977905,True,11.568641,104.923272
+education,overture:788617b4-ba02-4b0a-aa35-46899d42b2ae,ភាពជាអ្នកដឹកនាំត្រជាក់,education,no school word in the name,listed,0.6858584880828857,True,11.551833,104.940233
+education,overture:79c8d31b-ccc1-4312-aa53-cf1b1e40135f,Sala365,school,no school word in the name,listed,0.6264597773551941,True,11.556047,104.901752
+education,overture:79cab79a-a565-4dc0-b9a9-64a17488385a,金邊鴻德佛堂,education,no school word in the name,listed,0.9076665639877319,True,11.587961,104.934446
+education,overture:7b45b998-3818-4992-bea4-26089df953bd,Don Bosco School Teuk Thla,religious_school,clear name needed: filed under religious_school,listed,0.8267737627029419,True,11.552055,104.869265
+education,overture:7cd5bbfc-1fa5-4dbd-b1d0-0d567890243a,Be Your Own HERO,education,no school word in the name,listed,0.6271851062774658,True,11.53578,104.91675
+education,overture:7ef3244a-2ebc-4349-b591-9b6e1251a5ed,Ed-First School-Cambodia,fashion_and_apparel_store,clear name needed: filed under fashion_and_apparel_store,listed,0.635118305683136,False,11.4714,104.94696
+education,overture:800e9dd8-ee53-4480-b1f5-1d8040424ede,Scholar Singapore Academy,education,weak school word,listed,0.9067041277885437,True,11.552316,104.925741
+education,overture:8185da37-fc90-4b82-ba93-7087d76c4e0d,カンボジア・プノンペン補習授業校,school,no school word in the name,listed,0.7337180376052856,True,11.565571,104.8694
+education,overture:831c51cc-6bb8-415c-8ec6-7fe6cc66ef6d,ប៊ី អេស អ អូ បេស មេនផៅវ័ B S R O,school,no school word in the name,placeholder,0.5275198221206665,True,11.5352,104.87959
+education,overture:83499f54-ae8a-4b46-890f-5f9d07f2aed5,Shichida Cambodia,education,no school word in the name,listed,0.8648841381072998,True,11.555081,104.922941
+education,overture:83672c27-da01-461d-b9ac-a7f28c7a76f2,Chharampov,school,no school word in the name,listed,0.7331143617630005,True,11.521929,104.945247
+education,overture:839bf140-10f4-4f08-8c2f-7c084b58c635,UCMAS Russeykeo,school,no school word in the name,listed,0.854651153087616,True,11.621006,104.910808
+education,overture:85f20b64-e791-41b0-aef8-bd92a64e239c,សាលាជាចាន់ធឿន,language_school,clear name needed: filed under language_school,listed,0.7066575884819031,True,11.533364,104.873686
+education,overture:87a3d5a3-2de0-49b9-b86a-fb30dec7f72e,Mekong Era Capital PLC,education,no school word in the name,listed,0.6427360773086548,True,11.522897,104.879721
+education,overture:88488de5-2eb8-4ebf-9057-86e6c8c93146,CamEd Accounting Office,education,no school word in the name,listed,0.7074099779129028,True,11.57308,104.92273
+education,overture:88545be8-d8cc-4fab-927b-c59b398ea886,JBCC,education,no school word in the name,listed,0.775851845741272,True,11.572113,104.870541
+education,overture:889e62fd-2bee-4962-9016-de1c42a907d9,Beijing International Academy,school,weak school word,listed,0.9554998278617859,True,11.529801,104.946849
+education,overture:88e9d2ef-87fa-4eec-840b-7f54689ebfdf,EnterWan,education,no school word in the name,listed,0.6323117613792419,True,11.573969,104.882484
+education,overture:89149082-a57a-462c-af93-2cd2e61dc0af,មជ្ឈមណ្ឌលហ្វឹកហ្វឺនភូមិសាស្ត្រយោធា,education,no school word in the name,listed,0.7223004102706909,True,11.524342,104.942294
+education,overture:89abb3db-9f76-4ca8-99b0-1c02aef69eb4,មជ្ឈមណ្ឌលអប់រំ ចុងហ័រ-中华教育中心,school,weak school word,listed,0.5752556324005127,True,11.551985,104.87537
+education,overture:8a750bae-a5b5-4e8c-a83e-5e8e8d0595ad,ផាលីតា ស្គីនឃែ ភ្នំពេញ (ក្រោយសាលាវ៉ាន់ដា),beauty_supply_store,clear name needed: filed under beauty_supply_store,listed,0.943552553653717,True,11.547998,104.905682
+education,overture:8c9cc2e1-99d1-412f-b31b-dbce3c63bbde,KCPS Special Education School,counseling,clear name needed: filed under counseling,listed,0.5912806987762451,True,11.559574,104.920292
+education,overture:8e5083b5-c2a4-4928-9230-69d655b22297,ខេមស៊ីខម គ្រុប Camseacom Groups,education,no school word in the name,listed,0.661838173866272,True,11.555244,104.917881
+education,overture:8ea796a2-0d39-4c8e-888a-d9ccc2d1b2a5,Katy Education Center Orkide,school,weak school word,listed,0.5457823872566223,True,11.548814,104.876979
+education,overture:8fb92eb0-437d-4a55-94eb-81de05160e3a,Chhlat Center,education,no school word in the name,listed,0.5628691911697388,True,11.553648,104.89507
+education,overture:8fee13fe-f25a-468e-a788-7daa0f6b2aae,Whizz-Kids Child Development and Support Center,education,no school word in the name,listed,0.7584047913551331,True,11.577563,104.895189
+education,overture:900e9366-855d-495e-9987-e78175f18b08,Haknuman,education,no school word in the name,listed,0.5501142740249634,True,11.57918,104.84868
+education,overture:9192e911-f883-4f53-8cb9-eeb7b4547246,UCMAS Kandal Stueng,school,no school word in the name,listed,0.6407830715179443,False,11.4293,104.809957
+education,overture:9201e0be-7d69-405f-8402-796afb67aa81,The Mekong School of Japanese,college_university,clear name needed: filed under college_university,listed,0.7306446433067322,True,11.557239,104.886796
+education,overture:926b928a-d9b3-48a0-98d5-559d6d95fd0f,Kids Brain International Academy,school,weak school word,listed,0.8114836812019348,True,11.538413,104.904568
+education,overture:938b258b-1b0d-4ceb-8a2b-6940a436ef34,Asean Heritage School,language_school,clear name needed: filed under language_school,listed,0.8337811827659607,True,11.593733,104.900004
+education,overture:9433beec-a1e5-4e91-81b6-e440f22327d0,BIA General Education,school,weak school word,listed,0.7687374949455261,True,11.574949,104.893261
+education,overture:954a2c49-a892-4dc7-b86b-1a9022085502,International Model United Nations at AUPP - IMUNA,school,no school word in the name,placeholder,0.7185877561569214,True,11.566331,104.806653
+education,overture:959b37a4-77d7-4462-ad9c-3174862f9c99,បណ្ណាល័យវត្តភូមិថ្មី,school,no school word in the name,listed,0.82501220703125,False,11.517819,104.746376
+education,overture:96444d46-2504-4930-87d7-aa1ee1dc98f8,UCMAS 7 Makara,education,no school word in the name,listed,0.9696037173271179,True,11.567287,104.909923
+education,overture:96713061-4015-4fbe-8a68-6b6300124a41,Académie Polyvalente Internationale - Polyvalent International Academy,school,weak school word,listed,0.7568322420120239,True,11.51243,104.88318
+education,overture:96e7a375-b12f-4a70-bdbd-32eaf37f685a,EducationUSA Cambodia,education,weak school word,listed,0.5313358902931213,True,11.54253,104.928
+education,overture:98d14b01-038e-43c2-bd5d-c5814dbed4d0,ស៊ូស៊ូ កាហ្វេដូង និងតែគុជ សាខាសាលាបឋមទួលគោក,coffee_shop,clear name needed: filed under coffee_shop,listed,0.5754651427268982,True,11.577277,104.89773
+education,overture:98eb0275-e972-4b69-8e73-5023939e18d8,Darareah Etl Cambodia,education,no school word in the name,listed,0.7342060208320618,True,11.581173,104.907467
+education,overture:991a6451-03c2-406e-8264-a9108ae0c856,Sunrise Childcare,day_care_preschool,clear name needed: filed under day_care_preschool,listed,0.6538901925086975,True,11.54926,104.91927
+education,overture:9a14677b-e7ac-456e-9d98-4f890f0c532f,The Corner - កែងសាលា,restaurant,clear name needed: filed under restaurant,listed,0.5424885153770447,True,11.623086,104.85387
+education,overture:9a5c86d5-8061-49f7-b3d6-452c1d89d787,Bethel Mission Organization School,non_governmental_association,clear name needed: filed under non_governmental_association,listed,0.597565770149231,True,11.52514,104.91986
+education,overture:9a69c317-81df-411e-81da-269e71dd0cb6,Chheang Vannak,education,no school word in the name,placeholder,0.8044412732124329,True,11.522094,104.854847
+education,overture:9bfc85be-8256-4549-830a-945189dd663a,CamLight Community School,tutoring_service,clear name needed: filed under tutoring_service,listed,0.6756606698036194,True,11.54395,104.87837
+education,overture:9c21edff-53cd-4342-bb95-f73f72b08346,Cambodia Aikido,school,no school word in the name,listed,0.697937548160553,True,11.556402,104.910876
+education,overture:9c8b1897-b451-4e1c-bf69-3f12d8397e70,Sovannaphumi School,college_university,clear name needed: filed under college_university,listed,0.9283996820449829,True,11.541912,104.889474
+education,overture:9d16d33e-513a-4f71-b658-8bbb340b787e,CKCC: Korean Corner,school,no school word in the name,listed,0.5424885153770447,True,11.56297,104.85642
+education,overture:9f8a2a86-4674-4d79-840c-3bcd8306169d,CCMA Toul Kork,education,no school word in the name,listed,0.6083801984786987,True,11.59209,104.89981
+education,overture:a015776f-c787-45ab-bbcb-a3101065f5a0,UCMAS Toul Kork,education,no school word in the name,listed,0.8703637719154358,True,11.571508,104.890439
+education,overture:a03d693f-22fd-4019-82d4-da254d86136c,Learn Direct,education,no school word in the name,listed,0.5377424955368042,True,11.515767,104.855944
+education,overture:a063ab64-6019-4b4f-8a1e-742f78083f48,Ldp សង្កាត់ទួលស្វាយព្រៃទី២,education,no school word in the name,placeholder,0.6072158217430115,True,11.511279,104.936481
+education,overture:a13915ad-abb4-4553-8805-854c1c74710b,Beijing International Academy - Takhmau Campus,education,weak school word,listed,0.866488516330719,False,11.468084,104.951869
+education,overture:a1f92745-40cc-46bc-ac43-fb09f7b36b17,The Angkor Intellectual Academy - Chhouk Va,school,weak school word,placeholder,0.8294824957847595,True,11.599915,104.885265
+education,overture:a214761a-daa6-4bb9-b6c1-db3560f66daf,ថ្នាក់សិក្សាបំប៉នគណិតវិទ្យា,school,no school word in the name,listed,0.6962476968765259,True,11.585829,104.899351
+education,overture:a32b57bf-3515-4dfe-b4df-81fce9accc04,រោងពុម្ភ ពន្លឺបញ្ញា 3Ps,education,no school word in the name,placeholder,0.5232099294662476,True,11.552339,104.878945
+education,overture:a3d6a446-d237-43d5-9934-a7aa52a47a21,Internal Quality Assurance-AEU,education,no school word in the name,listed,0.5516518354415894,True,11.5688,104.91451
+education,overture:a4b9b1fb-ea68-43ca-bae1-6f17664e3524,Cambodian Children's Fund Community Centre,education,no school word in the name,listed,0.6498696208000183,True,11.53898,104.893582
+education,overture:a5282dea-06c3-4ede-b238-43c732a98ea7,វិ.ជា ស៊ីមបឹងកេងកង,school,no school word in the name,placeholder,0.5592716932296753,True,11.546517,104.907758
+education,overture:a58d5d20-9345-4566-ab9d-c3a95a4a1640,WEG SP Forum,school,no school word in the name,listed,0.5379453897476196,True,11.543649,104.902139
+education,overture:a5e43c2d-94d4-49e3-ab61-1786a2b59424,BiKay Academy,education,weak school word,listed,0.5894333720207214,True,11.573922,104.899167
+education,overture:a6611904-65cc-4d89-b195-21ac1af428aa,សាលាជាតិពន្វដារនៃអគ្គនាយកដ្ធានពន្វ,employment_law,clear name needed: filed under employment_law,listed,0.8488450050354004,True,11.569352,104.901036
+education,overture:a6fde269-c380-4122-af34-46b7165a4a25,Rodwell Learning Center,education,weak school word,listed,0.9288964867591858,True,11.554125,104.90797
+education,overture:a735d098-aabb-4b87-8550-5de0bae1ede7,Singapore (Cambodia) International Academy,school,weak school word,listed,0.9268056750297546,True,11.576233,104.904609
+education,overture:a77a6746-6f49-4e93-a831-c696968dfaee,GDI Phnom Penh,school,no school word in the name,listed,0.6786951422691345,True,11.53053,104.986553
+education,overture:a7b28164-12bd-422e-aeef-1d2365e3eed7,DCAM 8 Ta Khmau,education,no school word in the name,listed,0.8027149438858032,False,11.461356,104.955899
+education,overture:a7c4f6f1-a90c-4764-bf3a-e33acaaa1bf4,CWF-Young Learners,education,no school word in the name,listed,0.531361997127533,True,11.53745,104.91052
+education,overture:a7da1145-6b82-4031-8f61-be2fb3aced5c,Start UP Community 1 - សាខាទី១ អូរបែកក្អម,school,no school word in the name,listed,0.5394982695579529,True,11.556952,104.87715
+education,overture:a7fe7237-665d-4360-80f4-5fbf6112a6be,WEduShare វីឌូស៊ែរ,education,no school word in the name,listed,0.85,True,11.552716,104.940071
+education,overture:a8e3994d-53ce-422b-abb6-3ff10769d96c,愛センター Ai Center,school,no school word in the name,listed,0.8082683086395264,True,11.545561,104.893457
+education,overture:a93365a4-5d9d-459b-a4f9-d6c2073622f3,Administrative Office of BELTEI Group,school,no school word in the name,listed,0.7009849548339844,True,11.55935,104.90775
+education,overture:a93ab869-0604-435d-bb88-01dc82daec41,The Learners Hub Academy,education,weak school word,listed,0.5261189341545105,True,11.55137,104.79493
+education,overture:aa65af9b-867b-4b99-9d8b-b54985def1f9,ចៅតា ពេចន៍,education,no school word in the name,listed,0.7788663506507874,True,11.57101,104.83371
+education,overture:aad27e92-f95b-4a1e-8643-96ed06ae7deb,សាលាCssជំនាញបង្រៀនកុមារអូទីស្សឹម,shopping,clear name needed: filed under shopping,placeholder,0.5306490063667297,True,11.552339,104.878945
+education,overture:ab174eef-3aec-443b-942c-fe32293606f7,MKS,education,no school word in the name,listed,0.6731023192405701,True,11.539353,104.914354
+education,overture:ab4912d5-cd7c-45bd-8a98-ad987c967e7a,PUC - IFL Main-Toul Tum Poung Campus,school,weak school word,listed,0.5364148616790771,True,11.54087,104.91385
+education,overture:acb6c755-da38-46e7-ba09-69907abf01ea,Digital Learning Center,school,weak school word,placeholder,0.6491338014602661,True,11.54393,104.91494
+education,overture:ae6a8287-62e0-48d9-89cb-1d6686ddc95d,រោងពុម្ភ ពន្លឺបញ្ញា 3Ps,education,no school word in the name,listed,0.5212339162826538,True,11.565579,104.874528
+education,overture:af00b952-b8d5-4ed0-a186-9569f2557816,មជ្ឈមណ្ឌលអុីតិច,education,no school word in the name,listed,0.935540497303009,True,11.559301,104.880466
+education,overture:afdc81da-e857-4d59-9021-1e524fabe245,Advance Academy Phnom Penh,school,weak school word,listed,0.8660988211631775,True,11.643882,104.915967
+education,overture:b00bc1c9-de7a-45e9-9d41-428f4b028fe0,KAIGO Japanese Academy,school,weak school word,listed,0.5004384517669678,True,11.536301,104.916308
+education,overture:b09bfb95-f476-4c93-8e4c-d6f36f170488,The Angkor Intellectual Academy - Chhouk Va,school,weak school word,listed,0.8301740884780884,True,11.54991,104.86615
+education,overture:b0cedd23-30ff-4806-838b-a83f5d9188eb,SC Academy,school,weak school word,listed,0.8475291728973389,True,11.58762,104.897176
+education,overture:b25d0dea-374a-48cb-9d83-e9d6ba0097ef,Digital Learning Center,school,weak school word,listed,0.6295377612113953,True,11.566461,104.900404
+education,overture:b27408ed-39a3-436e-a8f3-fcb7857a5f03,សាលាភ្លេង ហាម៉ូនី,music_school,clear name needed: filed under music_school,listed,0.7626593112945557,True,11.562944,104.891696
+education,overture:b3225741-81b0-4802-9a38-27bfbbfc1ac6,Learning Support Asia,education,weak school word,listed,0.594118595123291,True,11.540913,104.931242
+education,overture:b38d31e8-7e5b-465e-af29-80692e576cae,ACE Tuol Kork,school,no school word in the name,listed,0.9541245698928833,True,11.573497,104.894935
+education,overture:b5205030-e76d-49e7-8564-931bd4c608ed,Maxwell Leadership Cambodia,education,no school word in the name,listed,0.8266156315803528,True,11.56122,104.92153
+education,overture:b58f7870-d1d6-48cc-aa0d-d815cf5aa59b,民生中学,school,no school word in the name,listed,0.5788661241531372,True,11.5729,104.928726
+education,overture:b6f203cf-e7dc-415a-bdcf-1c222a620aca,Académie Polyvalente Internationale - Polyvalent International Academy,school,weak school word,placeholder,0.7576326131820679,True,11.552339,104.878945
+education,overture:b72a5993-4777-4d29-b167-b7bd8d0524f9,វត្តចង្ក្រានតាព្រហ្មស្ទឹងមានជ័យ - Wat Changkran Taprohm Stung Meanchey,education,no school word in the name,listed,0.5272401571273804,True,11.546056,104.895587
+education,overture:b754976f-4c87-48ce-9a37-0d73c12ad067,Ewha Social Services Center,education,no school word in the name,listed,0.9199699759483337,True,11.604692,104.816598
+education,overture:b7a74124-2b4a-4fdf-ac25-96f1ff2c555d,PSTTC,school,no school word in the name,listed,0.5309094190597534,True,11.54617,104.92809
+education,overture:b8961d5a-8f7f-4871-8ed5-7927f392099a,Hello English School,language_school,clear name needed: filed under language_school,listed,0.639814019203186,False,11.513028,104.74638
+education,overture:b926f28a-5122-4421-ac08-0bd6d2e86988,VBIA Intermational,school,no school word in the name,listed,0.6663708686828613,True,11.55069,104.91772
+education,overture:b9567a11-3387-452b-9ee2-b3421fb85c83,Start Up Community 8(ក) - Chamkar Doung,education,no school word in the name,listed,0.6047908663749695,True,11.512908,104.889638
+education,overture:b9c055aa-2087-4073-bfc7-655b13786934,Oak Chinese Education,education,weak school word,listed,0.5437737107276917,True,11.53204,104.90496
+education,overture:bc39b190-fcff-46bb-8566-ae48a7985f0e,ខេមស៊ីខម គ្រុប Camseacom Groups,education,no school word in the name,placeholder,0.661838173866272,True,11.599613,104.885092
+education,overture:bd9f5ab9-3b80-436a-8735-2517ec0d0437,EFMS MOEYS,education,no school word in the name,listed,0.6323407888412476,True,11.582309,104.91643
+education,overture:be3417b8-3c97-4fc2-b9c8-6de0100ca057,Global Education Alliance - GEA Cambodia,education,weak school word,listed,0.6533311605453491,True,11.56584,104.91173
+education,overture:be74a8a5-00b3-4217-a173-fcbfe49fae1d,The Angkor Intellectual Academy - Chhouk Va,school,weak school word,listed,0.8270304799079895,True,11.547634,104.9343
+education,overture:beb43124-35f5-46d9-a17e-409df5ac0e1d,Bun Japanese School,language_school,clear name needed: filed under language_school,listed,0.5488125681877136,True,11.53344,104.921628
+education,overture:bf19db88-0116-4431-9307-765fb6004a9e,Shinrai Japanese School,language_school,clear name needed: filed under language_school,placeholder,0.6639307141304016,True,11.55,104.917
+education,overture:bf7afb9f-d57c-4272-b85d-6fe9c930e357,Australia Cambodia Education Academy - AusCam Academy,school,weak school word,listed,0.6427691578865051,True,11.57768,104.93173
+education,overture:bf9555b6-f21b-4121-b3d3-bfa8a510eeef,វិ.ជា ស៊ីមបឹងកេងកង,school,no school word in the name,listed,0.5455806851387024,True,11.55384,104.91867
+education,overture:bfdf0880-211a-4639-acee-937bc4c5e1f9,The Northline School,language_school,clear name needed: filed under language_school,listed,0.9724575877189636,True,11.540855,104.890799
+education,overture:c0996cc3-194a-4bb7-9d15-dfa808e7b7b7,Neeson Cripps Academy,school,weak school word,listed,0.8466270565986633,True,11.53805,104.896679
+education,overture:c0fee31a-1a41-4734-8817-58a643227520,Water of Life English Program,school,no school word in the name,listed,0.5561942458152771,True,11.54094,104.9054
+education,overture:c3b1e643-1d8b-48a4-b415-fbff05286381,Hope Education Center,education,weak school word,placeholder,0.5984649062156677,True,11.49284,104.85633
+education,overture:c4b150ec-bdf5-4168-97ea-e498161f8c91,Kim Tattoo Studio /old school,tattoo_and_piercing,clear name needed: filed under tattoo_and_piercing,placeholder,0.6595779061317444,True,11.56401,104.91359
+education,overture:c4f8e148-be38-47b1-957e-13400b0ffba6,El Conde Learning Center (ECLC),school,weak school word,listed,0.8418375253677368,True,11.548301,104.90345
+education,overture:c58b5969-769a-4096-84ef-c0f69ce27c09,Southern International Academy Cambodia (SIA 1st),education,weak school word,listed,0.9025918841362,True,11.499631,104.768871
+education,overture:c6016da3-693a-42ae-bab3-9ed23a199a01,OBPA Company,education,no school word in the name,listed,0.5568274855613708,True,11.560669,104.888247
+education,overture:c6237800-6acb-453d-9f3c-14101b69c273,Redeeming Rain Organization,education,no school word in the name,listed,0.5125266909599304,True,11.55535,104.858788
+education,overture:c686aa3a-ff64-4b24-a86b-d197e21d4d3b,Loft International Academy,school,weak school word,placeholder,0.6923334002494812,True,11.56932,104.89717
+education,overture:c7022449-5a69-4f89-90ee-e4bd7e546fed,International Model United Nations at AUPP - IMUNA,school,no school word in the name,placeholder,0.706000566482544,True,11.56135,104.83734
+education,overture:c71a7338-ef44-422a-9e7b-a7db4836f9a6,Chinese school,language_school,clear name needed: filed under language_school,listed,0.5952885150909424,True,11.550747,104.919705
+education,overture:c72324be-4f6b-4906-bce8-f58e80ef21ec,Lavalla School,religious_school,clear name needed: filed under religious_school,listed,0.7395393252372742,False,11.444771,104.947464
+education,overture:c7b04606-857b-436e-a6b2-4732753485c3,V2 Education TTP,education,weak school word,listed,0.5040553212165833,True,11.534576,104.913886
+education,overture:c7d9eea6-7d71-4afe-bdd1-ccc8cc8fda05,ជំនាន់២ - អាហារដ្ឋាន ក្រោយសាលាតិចណូ,cambodian_restaurant,clear name needed: filed under cambodian_restaurant,listed,0.5522841811180115,True,11.508927,104.88301
+education,overture:c8109591-35fd-45da-91c0-d9a0d3c12ddc,Starlink International Academy - Chbar Ampov,school,weak school word,listed,0.9028143882751465,True,11.53114,104.943125
+education,overture:c8413e93-4048-4653-b4a3-b456c87a6c5e,ATP School of Hospitality and Tourism,college_university,clear name needed: filed under college_university,listed,0.8642632365226746,True,11.58079,104.88735
+education,overture:c8538180-6f63-4179-89ac-cf661a794d29,Vision Bridge International Academy,education,weak school word,listed,0.973835996389389,True,11.551543,104.924107
+education,overture:cbd0852d-bcff-4ce7-a9a7-3e0e495e708c,Gerbera Japanese School,language_school,clear name needed: filed under language_school,listed,0.7435122132301331,True,11.610264,104.903726
+education,overture:cc3b925d-ceab-4c49-8cf4-4084c447a0d1,Harrods International Academy,school,weak school word,listed,0.9670353531837463,True,11.552943,104.925219
+education,overture:ccd4a5a9-0c2b-4bd5-9688-8ace76131e82,UCMAS Steung Meanchey,education,no school word in the name,listed,0.6078681945800781,True,11.536073,104.885175
+education,overture:ccd54b61-9766-4291-8e33-3ba05c8df720,UCMAS Tep Phan,school,no school word in the name,listed,0.5644972920417786,True,11.561695,104.892826
+education,overture:cce5b8d6-8fb7-4f97-b4ae-915033a25317,MISPP,school,no school word in the name,listed,0.6775760054588318,True,11.581952,104.87586
+education,overture:cea131f3-71a6-47e3-859f-e83d07f7d16c,ឌី ខេម ទី៦ ក្រាំងធ្នង់ D-Cam 6,school,no school word in the name,listed,0.6958518028259277,True,11.583259,104.83828
+education,overture:cf6b7299-73c9-473d-ab5a-6f5c36c78ad0,The Camelite School,language_school,clear name needed: filed under language_school,listed,0.7880982756614685,True,11.546207,104.916186
+education,overture:cf87009d-21f0-4a80-b1c8-7134d1bcd369,STKC ASTER,education,no school word in the name,listed,0.5251179933547974,True,11.53935,104.91698
+education,overture:d03de33f-e071-4cc9-9ae0-b6353c40651a,Future Light Organization,education,no school word in the name,listed,0.6644006967544556,True,11.51837,104.834531
+education,overture:d06d4ed7-c0ff-46b8-8f48-2e4651ff074c,Susu Gear Home,education,no school word in the name,listed,0.6004194021224976,True,11.58631,104.88981
+education,overture:d08a9143-3c73-4837-93f2-4807dd33b0d5,Eastern International Academy,school,weak school word,listed,0.591144323348999,True,11.57705,104.85493
+education,overture:d093e023-7755-4c1a-8c7b-351a25242faf,Shan Hai International Academy,school,weak school word,listed,0.8448030352592468,True,11.556725,104.880313
+education,overture:d2c7518d-f15f-4f97-b760-4c79ae31352f,Form Architect Center,education,no school word in the name,listed,0.5479622483253479,True,11.597373,104.928065
+education,overture:d3721e3a-16eb-4589-8338-423013dfa2ea,"Milky Way School, Visionary, Lu Bram - VLB",college_university,clear name needed: filed under college_university,listed,0.9517894983291626,True,11.540302,104.87917
+education,overture:d407fe2a-6ae5-4c71-b991-c2179d88f501,Lay Chanvannary,education,no school word in the name,listed,0.5749298930168152,True,11.61962,104.85396
+education,overture:d4a20669-2826-4eb9-9fa8-52491a540c22,Stepping Stone International Academy,school,weak school word,listed,0.9695748090744019,True,11.573407,104.869466
+education,overture:d564aa3c-52b3-4a40-859a-f9ebc8e859d0,EDU-ikh Home School Service,tutoring_service,clear name needed: filed under tutoring_service,listed,0.6608453392982483,True,11.55614,104.89475
+education,overture:d57a0502-8c62-4810-98fe-48ccddec1c38,J Mey ប្រហិតសាលាចិន សាខាទី1 ផ្សារថ្មី,food_delivery_service,clear name needed: filed under food_delivery_service,listed,0.5320677757263184,True,11.570711,104.919945
+education,overture:d6811891-5186-4a7f-9d45-7faa22fd8349,Home School,tutoring_service,clear name needed: filed under tutoring_service,listed,0.5244655609130859,True,11.51256,104.88099
+education,overture:d837b2e6-8a1e-4812-8613-28a02f0abfab,WEG SP Forum,school,no school word in the name,listed,0.5148517489433289,True,11.563926,104.889093
+education,overture:d92b2961-125d-4f8e-9df0-c143f625583d,SGCIS,school,no school word in the name,listed,0.77677983045578,True,11.54765,104.92527
+education,overture:d95cc15a-98ac-49d8-ae32-eabf3fe878b7,The HomeED Academy,education,weak school word,listed,0.8959423899650574,False,11.429771,104.883732
+education,overture:da30855d-4dd6-4349-a4f3-6d6b7722f616,Mengly J. Quach Education,education,weak school word,listed,0.922271192073822,True,11.546556,104.907857
+education,overture:da614b3a-e367-47f8-97d2-1e12752cb01e,Brainology-ប្រេនណូឡូជី,school,no school word in the name,listed,0.5154552459716797,True,11.5513,104.91696
+education,overture:dc9c9843-9adb-498f-b32d-50d5830fab43,AAA OCIC Branch,school,no school word in the name,listed,0.8575307726860046,True,11.59869,104.926545
+education,overture:dcaf35f9-0b00-4557-bd40-747a89ac9c47,"Career Planning and Placement Center, MJQE",school,no school word in the name,listed,0.6053529977798462,True,11.550257,104.916612
+education,overture:dd6d0cc5-7b8b-4023-ae4d-835ea8b8c4e4,Raamaid Cambodia International Academy,education,weak school word,listed,0.606489360332489,True,11.49934,104.820123
+education,overture:dd83a283-71d8-43f4-85c1-3b04ab43d960,Excel Academy,education,weak school word,listed,0.5048912763595581,True,11.511438,104.87821
+education,overture:df3f7065-9e67-416b-8c0b-806c50fcd662,ក្លឹបសិក្សាយុវជនឈានមុខសង្កាត់ឃ្មួញ I,education,no school word in the name,listed,0.546405553817749,True,11.619219,104.847379
+education,overture:dfd29170-baa0-4689-84c1-04b4601586a3,Kkma Academy សាលាគុន,beauty_supply_store,clear name needed: filed under beauty_supply_store,listed,0.5344315767288208,False,11.728033,104.966477
+education,overture:e05353bf-2ebb-401b-883c-d2719525300b,New Generation Pedagogical Research Center,school,no school word in the name,listed,0.9386423230171204,True,11.55759,104.926402
+education,overture:e1001b1c-1124-492a-a6cc-dcfe47eac436,HIA - Phnom Penh,school,no school word in the name,listed,0.9043121337890625,True,11.55177,104.927689
+education,overture:e11d53ad-22a9-4eea-90e0-139d83b28593,EFMS MOEYS,education,no school word in the name,listed,0.6323407888412476,True,11.54217,104.928
+education,overture:e29a04ac-1de5-43d1-9356-04011409e3ff,KDC Kids Lab,education,no school word in the name,listed,0.6349155306816101,True,11.604853,104.897655
+education,overture:e2dc6e1b-263a-441d-8faf-3851d6dc2831,Cambodia-Japan Digitalised Manufacturing Centre,education,no school word in the name,listed,0.5743308663368225,True,11.570474,104.893693
+education,overture:e35ff3aa-770e-4f30-b455-e1fdb7fbd1b2,Dandelion International Academy-SenSok Campus 蒲公英国际学院森速校区,school,weak school word,listed,0.6935848593711853,True,11.588476,104.85525
+education,overture:e441f0ca-86ec-4cc7-997a-3de50270aa03,CAM IDEAL Child Care Center,day_care_preschool,clear name needed: filed under day_care_preschool,listed,0.7162439227104187,True,11.567042,104.905802
+education,overture:e5646295-d6fd-457d-bbb8-3353a3d405a8,Chip Mong Academy,education,weak school word,placeholder,0.5471863746643066,True,11.5496,104.90524
+education,overture:e61848f0-0bd7-4531-b602-348fb61313ab,L.A. Cam Partners Corp.,school,no school word in the name,listed,0.5777844190597534,True,11.59079,104.894784
+education,overture:e70b50db-8206-4354-88c0-a064f3636ad2,Hopama Comude,education,no school word in the name,listed,0.8088759183883667,True,11.566562,104.923361
+education,overture:e717f2ed-023a-4e67-ba06-64a95cc4860d,Adverts Digital Academy,school,weak school word,listed,0.5452543497085571,True,11.580068,104.891156
+education,overture:e7e01dd4-9381-4ce9-a3d7-f8f56206b296,UCMAS Chbar Ampov,school,no school word in the name,listed,0.6942136883735657,True,11.528466,104.937965
+education,overture:e851af21-2819-4624-8743-541d32f39c73,សួនច្បារមាត់ទន្លេក្រុងតាខ្មៅ,school,no school word in the name,listed,0.7229296565055847,False,11.481055,104.949704
+education,overture:e85815f6-5147-4ce1-a51b-f48a19c4938e,"SOGA Cafe, Bistrot and School",restaurant,clear name needed: filed under restaurant,listed,0.985009491443634,True,11.565684,104.927616
+education,overture:e87abefd-2dee-4662-ad66-651c142b9761,Mekong Education Center,school,weak school word,listed,0.7255287766456604,True,11.567577,104.898197
+education,overture:e9339de1-001b-4843-89f8-dbc0f951197d,Home of English Cambodia,school,no school word in the name,listed,0.9792411923408508,True,11.547949,104.915469
+education,overture:e99d7922-12f6-4d88-bc1d-254b7cc34f7d,Cambodia Muslim Media,education,no school word in the name,listed,0.5410946011543274,True,11.579623,104.917747
+education,overture:eb3b71d1-2d8b-4078-a076-021e337fcd5a,Civil Engineering Center,school,no school word in the name,listed,0.8926605582237244,True,11.591505,104.899102
+education,overture:eb94f25b-49a7-41f2-8d66-ea8619bd5555,Cambodia Intellectuals Academy / Chamkar Doung,education,weak school word,listed,0.8482401967048645,True,11.525775,104.883163
+education,overture:ebe8a361-3169-4be9-8a45-e18258dd64b1,Thalias Assessment Center for Food Production,school,no school word in the name,listed,0.7271791696548462,True,11.54838,104.928811
+education,overture:ec2101f3-39a7-493e-8218-3e2e5fe2e649,Start UP Community 6 - សាខាទី៦ ផ្សារដីហុយ,school,no school word in the name,listed,0.6149192452430725,True,11.561148,104.870254
+education,overture:ee3b0b6c-30b5-4fe1-bbf7-85c92fe6a70d,Khmer GRS Academy,education,weak school word,listed,0.5238243341445923,True,11.575319,104.899603
+education,overture:ee7423cf-5302-42eb-b08f-9373eb63b91a,E Education,education,weak school word,listed,0.779045820236206,True,11.512573,104.930787
+education,overture:ee846a44-e8d8-4304-a6fb-e157babb9282,Procast Cambodia PCC,school,no school word in the name,listed,0.7096883654594421,True,11.564775,104.897182
+education,overture:effde470-c227-4a49-a88d-c91387f7e101,LABYRIN Coffee Academy,education,weak school word,listed,0.8358154296875,True,11.529946,104.964662
+education,overture:f0cd7303-d275-4b4b-96c1-835bc9c95ac4,American Intercon School,language_school,clear name needed: filed under language_school,listed,0.9464224576950073,True,11.546518,104.907814
+education,overture:f118832f-f8f0-4142-92cb-2219ad08cc66,Xann.,school,no school word in the name,listed,0.6312225461006165,True,11.57351,104.88204
+education,overture:f2ca07d2-c0b7-4686-8a00-ec20261295ce,CIA FIRST School Supplies,shopping,clear name needed: filed under shopping,placeholder,0.5453036427497864,True,11.55208,104.87524
+education,overture:f34903b3-081f-4721-a549-1c6474f3fc08,SIS,school,no school word in the name,listed,0.8663591146469116,True,11.534063,104.881058
+education,overture:f434ab3a-f30e-44d4-a1c6-cb28c2df3304,"Sovannaphumi School, Takhmao II Campus",college_university,clear name needed: filed under college_university,listed,0.8955919742584229,False,11.471541,104.939726
+education,overture:f560e3cf-daf7-4866-8144-39e5b76ccf14,NTC Headquarters,education,no school word in the name,listed,0.7116692662239075,True,11.59786,104.9252
+education,overture:f6179562-73a6-4cf4-b7d5-18883f63111f,CamWest Education,education,weak school word,listed,0.8660120368003845,True,11.585587,104.889602
+education,overture:f722ede6-3f6c-4534-bd14-9a2f28f5a5a2,សាលា ArchiTeach,computer_coaching,clear name needed: filed under computer_coaching,listed,0.58295077085495,True,11.54549,104.90667
+education,overture:f74da758-ca34-48e8-b885-066d4723f262,Copernicus Olympiad - Cambodia,education,no school word in the name,placeholder,0.8354308009147644,True,11.552339,104.878945
+education,overture:f9ba70e3-54bb-4678-94a5-2caba8970ad2,Babylon Education Center,education,weak school word,listed,0.5181217193603516,True,11.551764,104.940148
+education,overture:faa46191-d9d3-4799-804a-26d5ba9214c2,Harpswell Dormitory,education,no school word in the name,listed,0.8460947275161743,True,11.555191,104.878817
+education,overture:fe344848-f64b-4ddf-8bb1-1a6ba9c38ecf,Whizz-Kids Global Academy,school,weak school word,listed,0.7002308964729309,True,11.5749,104.85287
+education,overture:feb879ab-485d-480c-a0d0-d632c7191700,Katy Education Center Orkide,school,weak school word,listed,0.593623697757721,True,11.551915,104.874837

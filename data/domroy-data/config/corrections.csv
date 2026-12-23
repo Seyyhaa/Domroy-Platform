@@ -1,0 +1,8 @@
+name,service,decision,reason,checked_by
+ស្រ៊ីផ្លាស-ផលិតផលអាមេរិក,health,not_a_facility,name says American products; sells goods,Claude 2026-12-22
+អូនហៀង មេបោះដុំធំ ស៊ុបភេីវីអាយភី,health,not_a_facility,name says wholesale seller,Claude 2026-12-22
+Mere Maternity and Baby Shop,health,not_a_facility,shop,Claude 2026-12-22
+NatureAid Cambodia - UP Health Center Pharmacy,health,not_a_facility,pharmacy,Claude 2026-12-22
+Nanyang Olympia Regenerative Health and IVF Medical Center,health,not_a_facility,fertility specialist; not general care,Claude 2026-12-22
+High School Tea តូបអីជូ,education,not_a_facility,tea shop,Claude 2026-12-22
+អាហារដ្ឋាន ត្រង់ស្វូ - វិទ្យាល័យព្រះស៊ីសុវត្តិ ជំនាន់ថ្មី,education,not_a_facility,restaurant,Claude 2026-12-22

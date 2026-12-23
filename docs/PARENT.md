@@ -2,7 +2,7 @@
 
 *Source of truth. Child files add detail and must not contradict this file. If a child needs a change here, update PARENT first, then the child.*
 
-*Updated 20 Dec with the refined project scope (`domroy_refined_project_scope.md`): three separate engines on one map, formula comparison, explainable-AI flow, and a minimum marketplace for the 5-day build.*
+*Updated 23 Dec with the final data and 20 Dec with the refined project scope (`domroy_refined_project_scope.md`): three separate engines on one map, explainable-AI flow, and a minimum marketplace for the 5-day build.*
 
 ## 1. What we are building
 **Domroy** (Team Domner) turns Phnom Penh's open geospatial data into explainable location intelligence. It helps decision-makers find potential gaps in schools and healthcare, helps entrepreneurs compare business locations, and helps people find places for rent or sale.
@@ -13,7 +13,7 @@
 | Engine | Question it answers | Who asks | Priority |
 |---|---|---|---|
 | **Infrastructure Intelligence** | "Which areas may be underserved by schools or healthcare?" | Government, NGOs, private school and clinic operators | **Core, MUST** (gap score) |
-| **Business Location Intelligence** | "How suitable is this area, relative to others, for a cafe?" | Small business owners | **Second, SHOULD** (suitability score) |
+| **Business Location Intelligence** | "How does this area compare for a coffee shop?" | Small business owners | **Second, SHOULD** (business score) |
 | **Property Marketplace** | "Are there places for rent or sale here that fit my needs?" | Property seekers, owners and agents | **Connected feature, MUST in minimum form** |
 
 The engines share the geographic data layer (H3 grid, population, Sangkats, facilities, places) but **are not the same analytical system**. Each has its own inputs, rules and outputs.
@@ -25,23 +25,24 @@ The engines share the geographic data layer (H3 grid, population, Sangkats, faci
 
 Flow: **Explore → Analyze → Recommend (Top-5) → see listings in that area (separate panel) → Contact.** Simulate is a nice-to-have.
 
-## 1a. Current state (20 Dec)
-- **Data is real, not sample.** 804 H3 hexes (resolution 8) covering Phnom Penh; 96 Sangkats (Open Development Cambodia, 2015 boundaries); WorldPop 2025 population, 2.55 million in hexes; 2,055 facility records (clinics, hospitals, pharmacies, schools, kindergartens). Built by the data pipeline in PR 2 (`data/scripts`, outputs in `data/clean`).
-- **Place context for business suitability:** `places.csv` (36,824 places, 745 specific types, brand, chain size, contact flags), `place_types.json` and `hex_place_counts.json`.
-- **Still missing:** OpenStreetMap points (OSM servers block the cloud build machine; a teammate adds them from a laptop, steps in `data/README.md`).
-- **Still an estimate:** `land_price_band` is a distance-from-centre rule, not observed prices.
-- **No ratings, reviews, visits, pedestrian counts, traffic counts or verified footfall exist in any open source we use. Never claim them.**
-- The figures above must be re-checked against the files (verification checklist in `01_data.md`) before they go on a slide as final.
+## 1a. Current state (23 Dec)
+- **The data and scores are done and frozen.** They are in `data/domroy-data/`, and `data/clean/` holds the same results for the app. The app, the slides and the pitch use only these numbers.
+- 804 H3 hexes, 96 Sangkats, 2,558,395 people (WorldPop 2025 estimate), 765 health places and 1,121 education places in the city.
+- **377,792 people (14.8%) live more than 1 km from a health place, and 34,660 children (5.4%) more than 1 km from a school.**
+- The Top 5 clinic sites together reach 56,432 of these people. The Top 5 school sites reach 8,122 of the children.
+- Business scores are ready for coffee shops and restaurants.
+- **Still open:** a Khmer reader has to approve the Khmer explanations, and school site 1 is unconfirmed.
+- **No ratings, reviews, visits, traffic counts or footfall exist in any open source we use. Never claim them.**
 
 ## 1b. Data caveats to disclose (UI methodology page, Playbook, Q&A)
-- **Health labels are noisy:** small private clinics may be tagged as hospitals. Use a **combined clinic + hospital count** for healthcare. **Pharmacies are not counted as clinics or hospitals** in the gap score.
-- **Missing OSM points:** do not assume they are in the cloud dataset.
-- **Possible duplicates** between Overture and OSM-derived records: treat as *suspected* until checked; keep source ids and provenance.
-- **745 place types** must be mapped to a small, documented set of categories; keep the original type so the mapping can be reviewed.
-- **Sangkat boundaries are from 2015.** Boeng Keng Kang and Kamboul are not separate Khans in this source.
-- **Land price** is a rough distance proxy, not a market price.
-- **1 km radius is a proximity proxy**, not walking distance or travel time (rivers and bridges change real access).
-- **Road data is road geometry and class, not traffic volume.** Name it "road proxy" or "commercial activity proxy".
+- **Places can be missing.** The data holds what is published online or officially. With only OpenStreetMap and the official lists, 29.2% of people would be beyond 1 km from a health place instead of 14.8%.
+- **Clinic and hospital labels are noisy**, so they are counted together with doctors and health centres. **Pharmacies are not counted.**
+- **Population is a model estimate** for 2025.
+- **1 km is a straight line**, not walking distance or travel time. Rivers and bridges change real access.
+- **The Top 5 depends on the 1 km radius.** With 500 m or 2 km most sites change.
+- **The land band is the 2011 tax value**, not a market price, and is missing for 506 of 804 hexes. No score uses it.
+- **The commune layer is older than the 2019 changes.** Boeng Keng Kang and Kamboul are not separate Khans.
+- No site was visited.
 
 ## 2. Hard constraints
 | Item | Value |
@@ -58,14 +59,14 @@ Flow: **Explore → Analyze → Recommend (Top-5) → see listings in that area 
 ## 3. Scope tiers (cut line)
 **MUST (demo fails without these)**
 1. Gap map of Phnom Penh for **education** and **healthcare** (kept separate)
-2. Analyze: click a spot, see 1/2/3 km metrics and the gap score with its factor values
-3. Top-5 for each service category, each with factor values and a short evidence-based reason (deterministic text; LLM optional)
+2. Analyze: click a spot, see 500 m, 1 km and 2 km metrics and the gap score with the numbers behind it
+3. Top-5 for each service category, each with its numbers and a short evidence-based reason (deterministic text; LLM optional)
 4. **Minimum marketplace** (section 3a)
 5. Methodology and limitations note in the UI
 6. Public URL, works on a phone, and a backup demo video
 
 **SHOULD (scheduled 22–23 Dec, cut first if behind)**
-Business Location Intelligence for cafe (suitability score, visible competitor count, reasons), LLM explanation layer with deterministic fallback, Simulate what-if pin, report missing facility, Khmer/English toggle.
+Business Location Intelligence for coffee shops and restaurants (business score, visible competitor count, reasons), LLM explanation layer with deterministic fallback, Simulate what-if pin, report missing facility, Khmer/English toggle.
 
 **COULD (only if time remains)**
 Radius listing search, more business types, PDF report.
@@ -90,19 +91,22 @@ Radius listing search, more business types, PDF report.
 - **Frontend:** map UI (MapLibre or Leaflet, CARTO Positron basemap).
 - **Backend:** Express + TypeScript REST API.
 - **Database:** MongoDB with a geospatial index (`listings`, `reports`). Hex data stays as static files.
-- **Data pipeline:** Python (pandas, geopandas, H3) in `data/scripts`, outputs committed to `data/clean`. Overture release pinned so rebuilds are identical.
+- **Data pipeline:** Python in `data/domroy-data`, frozen 23 Dec. `data/scripts/build.py` copies the results into `data/clean`, and `validate.py` checks them.
 - **Hosting:** free tiers. First deploy by 22 Dec.
 
 ## 5. Shared contracts (agree now, never change silently)
 **Hex object (data → frontend/backend)**
 ```json
 { "hex_id": "string", "sangkat_id": "string", "population": 0,
-  "nearest_clinic_km": 0.0, "nearest_school_km": 0.0,
-  "clinic_count_1km": 0, "school_count_1km": 0,
-  "road_score": 0.0, "land_price_band": "low|mid|high",
-  "gap_score_clinic": 0.0, "gap_score_school": 0.0 }
+  "nearest_clinic_km": 0.0, "clinic_count_1km": 0,
+  "newly_reached_clinic": 0, "gap_score_clinic": 0,
+  "nearest_school_km": 0.0, "school_count_1km": 0,
+  "newly_reached_school": 0, "gap_score_school": 0,
+  "land_price_band": "low|mid|high|no data" }
 ```
-`clinic_count_1km` is the **combined clinic + hospital count** (pharmacies excluded) once the formula comparison lands; until then it is the current build's value. Field names stay the same.
+*Changed 23 Dec with the final data:* gap scores are 0 to 100, `newly_reached_*` is new and `road_score` is gone. "clinic" covers clinics, hospitals, doctors and health centres, without pharmacies.
+
+**Top 5 site (`top5.json`):** `rank`, `hex_id`, `lat`, `lon`, `sangkat`, `khan`, `newly_reached`, `nearest_now`, `status`, `explanation_en`, `explanation_km`. Columns are in `docs/data_dictionary.md`.
 
 **Listing object (changed 20 Dec for the refined scope)**
 ```json
@@ -120,42 +124,38 @@ Replaces the old `type` and `usage` fields and the `approved` status.
 |---|---|---|
 | GET | `/api/hexes?vertical=clinic` | hex array |
 | GET | `/api/analyze?lat=&lon=&radius=` | metrics for a point |
-| GET | `/api/recommend?vertical=&limit=5` | top-N hexes with factor values, score and reason |
+| GET | `/api/recommend?vertical=&limit=5` | the Top 5 sites from `top5.json`, in their order, with numbers, status and explanation |
 | GET | `/api/explain?engine=&id=` | evidence object and explanation text (LLM or fallback) |
 | GET | `/api/listings?h3_id=` or `?sangkat_id=` | active listings in that cell or Sangkat (plus filters below) |
 | POST | `/api/listings` | create listing (no login) |
 | PATCH | `/api/listings/:id` | set status active/inactive |
 | POST | `/api/reports` | report missing/closed facility (SHOULD) |
-| GET | `/api/place-types` | business types users can pick (SHOULD) |
-| GET | `/api/suitability?type=cafe&limit=5` | top-N hexes for a business type with factors and competitor count (SHOULD) |
+| GET | `/api/place-types` | business types users can pick: coffee shop, restaurant, pharmacy (no score) (SHOULD) |
+| GET | `/api/suitability?type=coffee_shop&limit=5` | hexes with the highest business score, with competitor count (SHOULD) |
 
 Listing filters: `transaction_type`, `property_type`, `min_price`, `max_price`, `min_size`, `max_size`.
 
-**Place type groups (business suitability):** `cafe` + `coffee_shop` = **cafe**, and these are the **direct competitors**. Restaurants, bakeries and bubble-tea shops are **not** direct competitors (indirect, separate, only with a clear reason). Groups live in one config file, never in code.
+**Place types (business score):** a coffee shop is a coffee shop, cafe, tea room or bubble-tea shop, and these are the **direct competitors**. Restaurants are a separate type. The rules are in `data/domroy-data/config/business_types.json`.
 
 ## 6. Scoring rules
-Full detail in `04_scoring_ai.md`. Summary:
+Full detail in `04_scoring_ai.md`.
 
-**Infrastructure gap score (education and healthcare scored separately).** Call the result a **potential service-gap indicator**, not a measure of unmet need. Before freezing, compare at least three formulas on real data:
-1. **Existing baseline:** `0.40·demand + 0.30·distance_gap + 0.20·access + 0.10·affordability` (current build; ranks the dense, well-served centre on top).
-2. **Demand-to-supply:** `demand / (1 + facilities within 1 km)`.
-3. **Weighted multi-factor:** `0.30·population_demand + 0.30·facility_shortage + 0.25·distance_disadvantage + 0.15·population_exposure` (provisional weights).
+**Gap score (clinics and schools separately):** `100 × people newly within 1 km / the most any hex reaches`. No weights. Chosen by the team lead on 22 December. Clinics count residents, schools count children aged 5 to 17. Call it a **potential service-gap indicator**, not a measure of unmet need.
 
-Pick using a geographic sanity check (Chbar Ampov, Chraoy Chongvar, Praek Pnov, Russey Keo and the centre), top-5 overlap between formulas, and weight/radius sensitivity. **Decision by end of 23 Dec**, recorded here.
+**Top 5:** chosen together so nobody is counted twice. It is not the five highest gap scores. Read it from `data/clean/top5.json`.
 
-**Business suitability score (cafe first, SHOULD).** Relative suitability only, **never** a success probability or revenue estimate. Provisional weights, to be tested:
-`0.35·potential_customers + 0.20·commercial_activity_proxy + 0.25·demand_generators + 0.20·competition_opportunity`.
-The **direct competitor count is always shown** next to the score, not hidden inside it.
+**Business score (coffee shops and restaurants, SHOULD):** `room_score` ranks hexes by residents per shop. Always show the competitor count. It is never a chance of success.
 
 **Rules for every score**
-- Deterministic and reproducible. Ties break by full-precision score (desc), then population (desc), then H3 id (asc). Round only for display.
-- Every result returns its factor values so the UI can show *why*.
-- Scores use open data only. **No pay-to-rank:** listings, payments or featured placement never change a gap or suitability score.
-- Edge cases are handled explicitly (table in `04_scoring_ai.md`). Missing values are never silently turned into zero.
+- The same data always gives the same result. The backend reads the scores and does not calculate them again.
+- Every result shows the numbers behind it.
+- Open data only. **No pay-to-rank:** listings and payments never change a score.
+- AI explains scores and never calculates them.
+- Missing values stay "no data" and never become zero.
 
 ## 6a. Explainable AI
 **AI explains results; it never calculates or invents them.**
-1. Code computes scores, rankings and factor values.
+1. Code computes scores, rankings and the numbers behind them.
 2. The app builds a structured evidence object.
 3. An LLM gets the evidence and a constrained prompt, and writes a short explanation.
 4. If the model is off, fails or returns invalid output, a **deterministic template explanation** is used.
@@ -168,7 +168,7 @@ Provider is swappable through env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY
 - Sample listings: "Demo data", always. Never imply real, verified or currently available.
 - Show listing status and last-updated date.
 - No "verified" badge anywhere in this build.
-- Proxies are named as proxies (land price estimate, road proxy, 1 km proximity).
+- Limits are named: 1 km is a straight line, and the land band is the 2011 tax value.
 - Any future sponsored or featured listing is visibly labelled and never affects scores.
 
 ## 7. Working rules (for the team and AI agents)
@@ -183,17 +183,17 @@ Provider is swappable through env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY
 ## 8. Child files and owners
 | Child | Owner | Status |
 |---|---|---|
-| `01_data.md` | Lean Sokkong | mostly done (PR 2); file and schema verification, category mapping and duplicate checks 21–22 Dec |
+| `01_data.md` | Lean Sokkong | done and frozen 23 Dec |
 | `02_backend.md` | Eang Lang | in progress: scaffold and `/api/health` merged (PR 1) |
 | `03_frontend.md` | Sophat Panhaseth + Eang Lang | todo |
-| `04_scoring_ai.md` | Lean Sokkong | in progress: formula comparison 22–23 Dec |
+| `04_scoring_ai.md` | Lean Sokkong | scores done and frozen 23 Dec; live AI text in the app open |
 | `05_playbook_pitch.md` | Kruy Seyha | todo |
 
 ## 9. Schedule and integration checkpoints
 | Date | Priority | Checkpoint test |
 |---|---|---|
-| **21–22 Dec** | Verify files, schemas, coordinates, H3 joins, data-quality issues; contracts agreed; mock API | All six input files checked; first public deploy by end of 22 Dec; frontend shows real hex layer |
-| **22–23 Dec** | Implement and compare infrastructure formulas; cafe suitability baseline; backend serves `/hexes`, `/analyze` | Formula decision recorded in section 6 by end of 23 Dec |
+| **21–22 Dec** | Verify files, schemas, coordinates, H3 joins, data-quality issues; contracts agreed; mock API | Data checked; first public deploy by end of 22 Dec; frontend shows real hex layer |
+| **22–23 Dec** | Gap scores, Top 5 and business scores; backend serves `/hexes`, `/analyze` | Scores frozen 23 Dec (section 6) |
 | **23–24 Dec** | Map, ranked results, evidence explanations, basic listing form and search | Full MUST demo works end to end |
 | **24 Dec evening** | Feature freeze; polish, phone test, Playbook mostly written | Smoke test passes |
 | **25 Dec** | Slides by 17:00; public URL tested by 20:00; backup video | Submitted |
@@ -204,16 +204,12 @@ Merge to `main` only when a child's tests pass and the smoke test (section 10) s
 ## 10. Smoke test (run after every merge)
 1. Open the public URL on a phone. The map loads in under 5 seconds.
 2. Switch between education and healthcare. Each shows its own gap layer.
-3. Click a spot in an outer Khan (for example Praek Pnov or Chbar Ampov). Metrics and factor values appear.
+3. Click a spot in an outer Khan (for example Praek Pnov or Chbar Ampov). Metrics and the gap score appear.
 4. Top-5 list shows five areas, each with an explanation.
 5. Select an area. The listings panel is separate from the scores, and shows active listings with a "Demo data" label, or "No matching active listings".
 6. Add a listing. It saves, gets an H3 cell and Sangkat from its pin, and appears on reload.
 
 ## 11. Open decisions
-- **Gap formula:** baseline, demand-to-supply, or weighted multi-factor. Decide by end of 23 Dec after the comparison.
-- **Gap and cafe weights** are provisional; confirm after sensitivity checks.
-- **Land price source:** who finds public Sangkat ranges for `data/raw/land_price/land_price_bands.csv`.
-- **OSM fetch:** which teammate runs `fetch_osm.py` from a laptop, and by when.
 - Listing fee: free now, paid featured later (recommended). Confirm.
 - Pitch language: English, Khmer, or both.
 - Live demo or recorded.

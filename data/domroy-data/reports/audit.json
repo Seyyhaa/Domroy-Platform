@@ -1,0 +1,318 @@
+{
+  "settings": {
+    "city": "Phnom Penh",
+    "bbox": [
+      104.62,
+      11.33,
+      105.1,
+      11.82
+    ],
+    "crs_storage": "EPSG:4326",
+    "crs_metric": "EPSG:32648",
+    "overture_release": "2026-12-16.0",
+    "population_year": 2025,
+    "h3_resolution": 8,
+    "radii_m": [
+      500,
+      1000,
+      2000
+    ],
+    "main_radius_m": 1000,
+    "context_buffer_m": 3000,
+    "min_overture_confidence": 0.5
+  },
+  "checksums_match": true,
+  "boundary": {
+    "city_km2": 688.5,
+    "khans": 12,
+    "communes": 96,
+    "commune_layer_offset_m": [
+      -419.1,
+      323.3
+    ],
+    "commune_layer_offset_total_m": 529.3,
+    "offset_spread_between_khans_m": 0.01,
+    "commune_overlap_with_city_before_pct": 94.4,
+    "commune_overlap_with_city_after_pct": 97.2,
+    "invalid_shapes": 0,
+    "named_commune_test": {
+      "health centres 2010": {
+        "places": 17,
+        "in_named_commune_before": 11,
+        "in_named_commune_after": 16
+      },
+      "upper secondary schools 2012": {
+        "places": 33,
+        "in_named_commune_before": 13,
+        "in_named_commune_after": 25
+      }
+    }
+  },
+  "population": {
+    "city_total": 2558395,
+    "populated_squares": 59465,
+    "largest_square": 1370,
+    "ages_5_to_19": {
+      "05": 258715,
+      "10": 241505,
+      "15": 236771
+    },
+    "nis_projection_total": 2588245,
+    "by_khan": {
+      "Chamkar Mon + Boeng Keng Kang": {
+        "worldpop": 160586,
+        "nis_2025": 181999,
+        "difference_pct": -11.8
+      },
+      "Chbar Ampov": {
+        "worldpop": 189042,
+        "nis_2025": 198978,
+        "difference_pct": -5.0
+      },
+      "Chraoy Chongvar": {
+        "worldpop": 184145,
+        "nis_2025": 194184,
+        "difference_pct": -5.2
+      },
+      "Dangkao": {
+        "worldpop": 180537,
+        "nis_2025": 183178,
+        "difference_pct": -1.4
+      },
+      "Doun Penh": {
+        "worldpop": 181154,
+        "nis_2025": 203301,
+        "difference_pct": -10.9
+      },
+      "Mean Chey": {
+        "worldpop": 316883,
+        "nis_2025": 282067,
+        "difference_pct": 12.3
+      },
+      "Praek Pnov": {
+        "worldpop": 218607,
+        "nis_2025": 214429,
+        "difference_pct": 1.9
+      },
+      "Prampir Meakkakra": {
+        "worldpop": 83054,
+        "nis_2025": 97124,
+        "difference_pct": -14.5
+      },
+      "Pur SenChey + Kamboul": {
+        "worldpop": 339540,
+        "nis_2025": 326777,
+        "difference_pct": 3.9
+      },
+      "Russey Keo": {
+        "worldpop": 305735,
+        "nis_2025": 313000,
+        "difference_pct": -2.3
+      },
+      "Saensokh": {
+        "worldpop": 221486,
+        "nis_2025": 209024,
+        "difference_pct": 6.0
+      },
+      "Tuol Kouk": {
+        "worldpop": 170078,
+        "nis_2025": 184184,
+        "difference_pct": -7.7
+      }
+    }
+  },
+  "osm": {
+    "health": {
+      "in_city": 793,
+      "by_type": {
+        "pharmacy": 481,
+        "clinic": 127,
+        "hospital": 78,
+        "dentist": 75,
+        "doctors": 21,
+        "missing": 10,
+        "Pharmacie": 1
+      },
+      "in_scope": 226,
+      "in_scope_without_name": 109,
+      "repeated_ids": 0
+    },
+    "education": {
+      "in_city": 560,
+      "by_type": {
+        "school": 414,
+        "missing": 85,
+        "university": 34,
+        "college": 13,
+        "kindergarten": 13,
+        "restaurant": 1
+      },
+      "in_scope": 427,
+      "in_scope_without_name": 130,
+      "repeated_ids": 0
+    }
+  },
+  "overture": {
+    "in_city": 101381,
+    "without_category": 14358,
+    "without_name": 0,
+    "repeated_ids": 0,
+    "below_confidence_limit": 64557,
+    "with_operating_status": 228,
+    "origin": {
+      "meta": 100686,
+      "Microsoft": 230,
+      "Uberall": 221,
+      "Foursquare": 184,
+      "AllThePlaces": 55,
+      "PinMeTo": 5
+    },
+    "points_sharing_a_location": 43437,
+    "locations_with_10_or_more": 495,
+    "health": {
+      "candidates": 2581,
+      "by_category": {
+        "health_care": 1532,
+        "hospital": 590,
+        "doctors_office": 222,
+        "outpatient_care_facility": 60,
+        "reproductive_perinatal_and_womens_care": 52,
+        "family_practice": 42,
+        "maternity_center": 36,
+        "pediatric_clinic": 21,
+        "obstetrics_and_gynecology": 19,
+        "surgery_center": 4,
+        "internal_medicine": 3
+      },
+      "at_or_above_confidence_limit": 933,
+      "of_those_on_a_location_shared_by_10_or_more": 98,
+      "suspected_duplicate_pairs_50m_similar_name": 5,
+      "also_in_osm_150m_similar_name": 39
+    },
+    "education": {
+      "candidates": 1789,
+      "by_category": {
+        "school": 828,
+        "education": 631,
+        "private_school": 100,
+        "high_school": 88,
+        "preschool": 71,
+        "elementary_school": 42,
+        "middle_school": 16,
+        "public_school": 13
+      },
+      "at_or_above_confidence_limit": 1188,
+      "of_those_on_a_location_shared_by_10_or_more": 106,
+      "suspected_duplicate_pairs_50m_similar_name": 10,
+      "also_in_osm_150m_similar_name": 103
+    }
+  },
+  "official": {
+    "health centres 2010": {
+      "places": 17,
+      "inside_city": 17,
+      "within_200m_osm": 7,
+      "within_500m_osm": 9,
+      "within_200m_overture": 11,
+      "within_500m_overture": 13,
+      "within_200m_either": 15,
+      "within_500m_either": 15,
+      "not_found_200m": [
+        {
+          "name": "Samraong Kraom",
+          "commune": "Samraong Kraom",
+          "nearest_m": 626
+        },
+        {
+          "name": "Khmuonh",
+          "commune": "Khmuonh",
+          "nearest_m": 1428
+        }
+      ]
+    },
+    "insured health facilities 2019": {
+      "places": 32,
+      "inside_city": 32,
+      "within_200m_osm": 16,
+      "within_500m_osm": 20,
+      "within_200m_overture": 24,
+      "within_500m_overture": 28,
+      "within_200m_either": 27,
+      "within_500m_either": 29,
+      "not_found_200m": [
+        {
+          "name": "មណ្ឌលសុខភាពឃ្មួញ",
+          "commune": "ឃ្មួញ",
+          "nearest_m": 1399
+        },
+        {
+          "name": "មណ្ឌលសុខភាព សាមគ្គី",
+          "commune": "ត្រពាំងក្រសាំង",
+          "nearest_m": 1436
+        },
+        {
+          "name": "មន្ទីរសម្រាកព្យាបាល ហ៊ាង មុន្នីវុធ៣១៧",
+          "commune": "ភ្លើងឆេះរទេះ",
+          "nearest_m": 458
+        },
+        {
+          "name": "មន្ទីរសម្រាកព្យាបាល សុភមង្គល",
+          "commune": "ចោមចៅ១",
+          "nearest_m": 1137
+        },
+        {
+          "name": "មន្ទីរសម្រាកព្យាបាល និិងសម្ភពមាតាអូរឌឹម",
+          "commune": "កន្ទោក",
+          "nearest_m": 306
+        }
+      ]
+    },
+    "upper secondary schools 2012": {
+      "places": 33,
+      "inside_city": 33,
+      "within_200m_osm": 33,
+      "within_500m_osm": 33,
+      "within_200m_overture": 27,
+      "within_500m_overture": 31,
+      "within_200m_either": 33,
+      "within_500m_either": 33,
+      "not_found_200m": [],
+      "median_students_per_class": 44.6
+    },
+    "health_centres_with_insured_facility_within_200m": [
+      "Phsar Daeum Thkov",
+      "Daun Penh",
+      "Prampir Meakkakra",
+      "Tuol Kork",
+      "Stueng Mean Chey",
+      "Khmuonh",
+      "Anlong Kngan",
+      "Chamkar Doung",
+      "Tuek Thla"
+    ]
+  },
+  "land_price": {
+    "road_sections": 1465,
+    "crs": "EPSG:32648",
+    "price_usd_per_m2": [
+      50,
+      1500
+    ],
+    "missing_price": 0,
+    "inside_city_pct": 99.9,
+    "sections_by_khan": {
+      "Chamkar Mon": 382,
+      "Tuol Kouk": 326,
+      "Doun Penh": 252,
+      "Prampir Meakkara": 171,
+      "Mean Chey": 89,
+      "Pur Sen Chey": 52,
+      "Saensokh": 51,
+      "Chbar Ampov": 47,
+      "Chraoy Chongvar": 37,
+      "Dangkao": 32,
+      "Russey Keo": 16,
+      "Praek Pnov": 10
+    }
+  }
+}

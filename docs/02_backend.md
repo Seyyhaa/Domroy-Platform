@@ -21,24 +21,24 @@ Express, TypeScript (strict), MongoDB (free cluster) with a `2dsphere` index, Vi
 | Method | Path | Notes |
 |---|---|---|
 | GET | `/api/hexes?vertical=` | reads `hexes.json` (cache in memory) |
-| GET | `/api/analyze?lat=&lon=&radius=` | aggregates hexes within radius (1, 2 or 3 km) |
-| GET | `/api/recommend?vertical=&limit=5` | calls the scoring module from `04_scoring_ai.md`; returns factor values, score, reason; deterministic tie-break |
+| GET | `/api/analyze?lat=&lon=&radius=` | aggregates hexes within radius (500 m, 1 km or 2 km) |
+| GET | `/api/recommend?vertical=&limit=5` | the Top 5 sites from `top5.json`, in their order, with numbers, status and explanation |
 | GET | `/api/explain?engine=&id=` | builds the evidence object, returns LLM text or the deterministic template, plus which one was used |
 | GET | `/api/listings?h3_id=` or `?sangkat_id=` | **active** listings in that cell or Sangkat; filters `transaction_type`, `property_type`, `min_price`, `max_price`, `min_size`, `max_size`; response says which search mode was used |
 | POST | `/api/listings` | validate and save (MUST: no login); server derives `h3_id` and `sangkat_id` from lat/lon |
 | PATCH | `/api/listings/:id` | set `status` to `active` or `inactive` (MUST, no login for the hackathon) |
 | POST | `/api/reports` | SHOULD |
 | GET | `/api/health` | for deploy checks (done) |
-| GET | `/api/place-types` | SHOULD: reads `place_types.json`, returns grouped types (`cafe` + `coffee_shop` as one "cafe") |
-| GET | `/api/suitability?type=&limit=5` | SHOULD: business suitability from `04_scoring_ai.md` using `hexes.json` and `hex_place_counts.json`; returns factors and the **direct competitor count** |
+| GET | `/api/place-types` | SHOULD: coffee shop, restaurant, pharmacy (no score) |
+| GET | `/api/suitability?type=&limit=5` | SHOULD: reads `data/domroy-data/final/business_areas.json`; returns the score and the **direct competitor count** |
 
-`hexes.json` is `{ meta, hexes }`. Serve `meta.data_updated`, `meta.sources` and `meta.proxy_fields` too, so the UI can show the "Data updated" stamp, attribution and the land-price estimate note. Do not load `places.csv` (5.7 MB) at request time; use the per-hex counts.
+`hexes.json` is `{ meta, hexes }`. Serve `meta.data_updated`, `meta.sources` and `meta.notes` too, so the UI can show the "Data updated" stamp, the attribution and the land-value note. Read the files once at startup.
 
 ## Listing validation (minimum marketplace, PARENT section 3a)
 - lat/lon inside the Phnom Penh boundary; reject otherwise with a clear error
 - `transaction_type` is rent or sale; `property_type` is one of house, apartment, land, shop_house, commercial
 - price and size positive numbers; contact required
-- `h3_id` (resolution 8) and `sangkat_id` computed on the server from the pin (point-in-polygon on `sangkats.json`). Ignore any value the client sends for them
+- `h3_id` (resolution 8) and `sangkat_id` computed on the server from the pin (point-in-polygon on `sangkats.geojson`). Ignore any value the client sends for them
 - `status` defaults to `active`; only active listings are returned by search
 - `created_at` and `updated_at` set by the server
 - rate limit POST and PATCH; reject duplicates (same coordinates, price and contact)

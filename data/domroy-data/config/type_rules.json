@@ -1,0 +1,92 @@
+{
+  "health": {
+    "exclude": {
+      "dental": "dental|dentist|dentaire|\\bdent|orthodon|\\bteeth|\\btooth|\\boral\\b|ធ្មេញ|ទន្ត|牙|치과",
+      "animal": "\\bvet\\b|veterin|\\bpets?\\b|animal|សត្វ",
+      "eye or ear only": "\\beyes?\\b|optic|vision|ophtalm|ophthalm|ភ្នែក|眼",
+      "skin or beauty": "beauty|aesthet|esthet|derma|\\bskin|laser|cosmetic|slim|\\bspa\\b|surgery plastic|plastic|សម្ផស្ស|សម្ភស្ស|សោភ័ណ|សើស្បែក|កែសម្ផ|thẩm mỹ|美容|整形",
+      "therapy or traditional": "physio|massage|herb|acupunct|chiro|rehabilit|ព្យាបាលដោយចលនា|កៀបសរសៃ|ឱសថបុរាណ|中医",
+      "laboratory or imaging": "diagnos|laborator|\\blab\\b|radiolog|\\bmri\\b|echo(graph)?|ultrasound|\\bimaging|មន្ទីរពិសោធន៍|រូបភាពវេជ្ជ",
+      "office or business": "representative|construction|supply|equipment|\\bco\\.?,? ?ltd|insurance|department of health|ministry|ក្រសួង|មន្ទីរសុខាភិបាល|consultancy|consulting (group|firm|service)|training|associat|សមាគម|cambodia office|liaison|referral office|ការិយាល័យតំណាង|representative office|hospitality"
+    },
+    "pharmacy": "pharmac|phamacy|pharma\\b|ឱសថ|薬|药",
+    "include": {
+      "health centre": "health cent|health post|មណ្ឌលសុខភាព|មណ្ឌលសុខភា",
+      "hospital": "hospital|hôpital|hopital|មន្ទីរពេទ្យ|មន្ទីពេទ្យ|មន្ទីពេទ|មន្ទីរពេទ|医院|醫院|병원|calmette|surgical cent|nmchc",
+      "clinic": "clinic|clinique|klinik|cabinet|medical cent|medical hub|medicare|maternit|គ្លីនិក|គ្លីនីក|គ្លិនិក|គ្លិនិច|គ្លីនិច|ពហុព្យាបាល|(សម្រាក|សំរាក).{0,8}ព្យាបាល|សម្ភព|诊所|의원|คลินิก",
+      "doctor": "\\bdr\\b|\\bdr\\.|doctor|docteur|វេជ្ជ|ពិគ្រោះ|ដុកទ័រ"
+    },
+    "override": "poly ?clinic|maternit|referral hospital|national hospital|ពហុព្យាបាល|សម្ភព|មានផ្ទៃពោះ|trua?ma|orthop"
+  },
+  "education": {
+    "exclude": {
+      "higher education": "universit|\\binstitut|faculty|college of|សាកលវិទ្យាល័យ|មហាវិទ្យាល័យ|វិទ្យាស្ថាន|វិទ្យាស្ថ|大学|graduate school|school of (architect|admin|business|law|econom|engineer|medic|nurs|tourism|public|management|journal|design)|royal school of admin|សាលាភូមិន្ទរដ្ឋបាល|business school|tax school",
+      "language or tutoring": "language|tutor|\\besl\\b|\\bielts|\\btoefl|english (cent|class|for)|chinese (cent|class)|part[- ]time|ភាសា|គួរ|语言|汉语|english academy",
+      "skills or hobby": "driv(e|ing)|music|\\bart\\b|\\barts\\b|danc|ballet|cook|culinar|barista|beauty|makeup|hair|sewing|swim|football|martial|taekwondo|karate|yoga|robot|coding|computer|\\bit\\b|vocation|technical|skill|training|បណ្តុះបណ្តាល|បណ្ដុះបណ្ដាល|វិជ្ជាជីវៈ|ចម្រៀង|តន្ត្រី|កាត់ដេរ|បើកបរ|ម៉ាស្សា|barber|hairdress|សាឡន|បាល់ទាត់|circus|ទេសចរណ៍",
+      "office, shop or group": "librar|book|uniform|supply|alumni|\\bclub|associat|agency|consult|ministry|department|scholarship|\\bco\\.?,? ?ltd|សមាគម|ក្រសួង|មន្ទីរអប់រំ|បណ្ណាគារ|សិស្សច្បង|rental|hotel|restaurant|church|ព្រះវិហារ|monaster|pagoda$|សាលា(សង្កាត់|ឃុំ|ស្រុក|ខណ្ឌ|ក្រុង|ដំបូង|ឧទ្ធរណ៍|ខេត្ត)"
+    },
+    "include": {
+      "kindergarten": "kindergarten|preschool|pre-school|nursery|child ?care|early (learning|childhood)|montessori|daycare|មត្តេយ្យ|មតេ្តយ្យ|幼儿园",
+      "school": "school|école|ecole|lycee|lycée|សាលារៀន|សាលាបឋម|សាលាអន្តរជាតិ|បឋមសិក្សា|អនុវិទ្យាល័យ|វិទ្យាល័យ|សាលា|学校|學校|학교"
+    },
+    "trusted_categories": [
+      "high_school",
+      "elementary_school",
+      "middle_school",
+      "public_school",
+      "preschool",
+      "private_school"
+    ],
+    "weak": "academy|educat|learning|campus|អប់រំ"
+  },
+  "extra_overture_categories": {
+    "health": [
+      "medical_service_organization"
+    ],
+    "education": [
+      "campus_building",
+      "educational_service"
+    ]
+  },
+  "other_category": {
+    "_note": "Places Overture files under an unrelated category. 'counted' names are clear enough to count; any other clinic or school name goes to the unclear list.",
+    "health": {
+      "counted": "health cent|medical cent|general hospital|referral hospital|maternit|poly ?clinic|មណ្ឌលសុខភាព|ពិគ្រោះ.{0,14}ព្យាបាល|(សម្រាក|សំរាក).{0,8}ព្យាបាល|សម្ភព|ពហុព្យាបាល",
+      "never": [
+        "beauty_salon",
+        "spa",
+        "plastic_and_reconstructive_surgery",
+        "skin_care_and_makeup",
+        "dermatology",
+        "barber",
+        "beauty_supply_store",
+        "dental_clinic",
+        "veterinarian",
+        "physical_therapy",
+        "counseling",
+        "fertility_clinic",
+        "college_university",
+        "car_wash",
+        "automotive_repair",
+        "auto_parts_store",
+        "media_news_company",
+        "real_estate_service"
+      ]
+    },
+    "education": {
+      "counted": "(international|primary|secondary|high|american|elementary) school|សាលារៀន|បឋមសិក្សា|អនុវិទ្យាល័យ|វិទ្យាល័យ|(សាលា.{0,20})អន្តរជាតិ|kindergarten|preschool|day ?care|មត្តេយ្យ",
+      "never": [
+        "government_office",
+        "town_hall",
+        "community_and_government",
+        "airport",
+        "beauty_salon",
+        "school_sport_team",
+        "school_sport_league",
+        "football_stadium",
+        "soccer_stadium",
+        "home_service"
+      ]
+    }
+  }
+}

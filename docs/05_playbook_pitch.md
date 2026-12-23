@@ -21,11 +21,12 @@ Meet submission requirements and score well: digital Playbook, pitching slides, 
 Keep a running log (decisions, problems, screenshots) so the Playbook is not written on the last night.
 
 ## Facts we can already use (real open data, 20 Dec build)
-- 2.55 million people in Phnom Penh (WorldPop 2025), 804 hexes, 96 Sangkats (ODC 2015 boundaries).
-- 2,055 facility records (schools, kindergartens, clinics, hospitals, pharmacies). Pharmacies are not counted as healthcare supply in the gap score; re-check the per-Sangkat numbers below after that change. 14 of 96 Sangkats have no clinic-vertical facility, and 7 have no school.
-- Praek Pnov has about one clinic-vertical facility per 15,600 people; Chamkar Mon has one per 900 (`docs/data_quality.md`).
-- 36,824 places of 745 types, including 2,847 cafes and coffee shops (for the small-business story).
-- Say out loud: land price is an estimate; OSM points are still being added; there is no open rating or foot-traffic data; clinic and hospital labels are combined because they are noisy; Sangkat boundaries are from 2015.
+- 2.56 million people in Phnom Penh (WorldPop 2025 estimate), 804 hexes, 96 Sangkats.
+- **377,792 people (14.8%) live more than 1 km from a clinic, hospital, doctor or health centre, and 34,660 children (5.4%) more than 1 km from a school.** The data has 765 health places and 1,121 schools and kindergartens in the city, without pharmacies.
+- Five new clinics in the right places would reach 56,432 of these people, and five new schools 8,122 of the children (`docs/04_scoring_ai.md`).
+- Praek Pnov has one health place per 19,901 people. Chamkar Mon has one per 1,316 (`docs/data_quality.md`).
+- 3,039 coffee shops and 3,730 restaurants (for the small-business story).
+- Say out loud: distances are straight lines; population is an estimate; the data can miss places, and with only OpenStreetMap and official lists 29.2% of people would be beyond 1 km; there is no open rating or foot-traffic data.
 - Verify every figure against the files before it goes on a slide as final.
 
 ## Positioning (from the refined scope)
@@ -36,12 +37,12 @@ Order in the pitch: **Infrastructure Intelligence is the core**, Business Locati
 Core principles to say or show:
 1. Evidence before explanation: every score and sentence traces to data.
 2. Separate engines, connected experience.
-3. Transparent limits: estimates, proxies, missing data and demo listings are labelled.
+3. Transparent limits: estimates, missing data and demo listings are labelled.
 4. Deterministic scoring: AI explains, it does not calculate.
 5. Trustworthy marketplace: status shown, demo labelled, nothing called verified.
 6. **No pay-to-rank:** payments never change a gap or suitability score.
 
-Wording: "potential service-gap indicator" (not "unmet need"), "relative suitability" (not "chance of success"), "road proxy" (not "traffic"), "within 1 km" (not "walking distance").
+Wording: "potential service-gap indicator" (not "unmet need"), "relative suitability" (not "chance of success"), "within 1 km" (not "walking distance").
 
 ## Evidence to collect (to replace mock stats)
 - 3 short conversations: a clinic or school owner, a broker, an NGO staff member. Record the date, role and one quote each (with permission). If time allows, add one small business owner (for example a cafe owner).
@@ -57,22 +58,22 @@ See PARENT.md and v3 plan. Free explorer, pay-per-report, Pro subscription, feat
 |---|---|
 | 0:00–0:40 | **Problem:** public and private decision-makers lack clear location evidence; property seekers lack an easy way to find places in the right area. One real story or number. |
 | 0:40–1:25 | **Infrastructure Intelligence:** Phnom Penh map, healthcare or education gap layer, Top-5. Open one result and explain its population and facility evidence. |
-| 1:25–2:05 | **Business Location Intelligence:** pick Cafe, compare two or three areas, explain customers, demand generators and the competitor count. *If not built by 23 Dec, give these 40 s to the infrastructure demo and say "the same engine answers 'where should I open a cafe?'" in one line.* |
+| 1:25–2:05 | **Business Location Intelligence:** pick Coffee shop, compare two or three areas, explain the residents nearby and the competitor count. *If not built by 23 Dec, give these 40 s to the infrastructure demo and say "the same engine answers 'where should I open a cafe?'" in one line.* |
 | 2:05–2:40 | **Property Marketplace:** select an area, show matching rent or sale listings in their own panel, open one (location, price, details, contact). Say "demo data" out loud. |
 | 2:40–3:00 | **Vision:** open data + explainable intelligence + property discovery, with scores never bought by listings. Business model and ask in one sentence. |
 
-Rules: one demo path, no jargon, say "demo data" out loud, have a backup video. Open data and AI method (four sources, three formulas compared, AI explains only) goes on a slide and into Q&A, since the narrative has no separate beat for it.
+Rules: one demo path, no jargon, say "demo data" out loud, have a backup video. Open data and AI method (four sources, one score without weights, AI explains only) goes on a slide and into Q&A, since the narrative has no separate beat for it.
 
 ## Slide list (6–8 slides)
-1. Title and one-liner · 2. Problem with evidence · 3. Solution: three engines, one map · 4. Demo (screens) · 5. Open data, the three formulas compared, how AI explains · 6. Business model and market (no pay-to-rank) · 7. Roadmap (after-hackathon list) and impact · 8. Team and thank you
+1. Title and one-liner · 2. Problem with evidence · 3. Solution: three engines, one map · 4. Demo (screens) · 5. Open data, how the score works, how AI explains · 6. Business model and market (no pay-to-rank) · 7. Roadmap (after-hackathon list) and impact · 8. Team and thank you
 
 ## Likely judge questions (prepare answers)
 - Where does your data come from and how fresh is it?
-- Why is this site number one? (show factor breakdown)
-- Why does the centre not rank top when it has the most people? (supply per person: it already has the most facilities)
-- Do you know which cafes are popular? (no: no open rating or foot-traffic data exists; we use open proxies and say so)
+- Why is this site number one? (it reaches the most people who are not within 1 km of a clinic today: 14,104)
+- Why does the centre not rank top when it has the most people? (almost everyone there is already within 1 km of one)
+- Do you know which cafes are popular? (no: no open rating or foot-traffic data exists)
 - What does the AI actually do? (explains the score from a structured evidence object; the score is a deterministic formula; a template is used if the model fails)
-- Why this formula? (we compared three on real data: the baseline, demand-to-supply and weighted multi-factor; show top-5 overlap and the sanity check)
+- Why this score? (it counts who is left out; the earlier weighted formula put the well-served centre on top; an exact search finds the same five sites)
 - Does a high score mean I can rent there? (no: scores and listings are separate; listings show only what is posted in Domroy)
 - Can landlords pay to rank higher? (not in the scores, ever; featured listings later, visibly labelled)
 - How do you make money, and why will landlords and operators pay?
