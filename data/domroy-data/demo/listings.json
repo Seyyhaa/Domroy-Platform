@@ -1,0 +1,19 @@
+{
+  "_note": "Invented examples for the demo. No real property, owner or price. The field in is the Sangkat; build.py puts each one near a populated area there.",
+  "items": [
+    {"in": "Tonle Basak", "deal": "rent", "kind": "Ground-floor shop", "size_m2": 60, "price": 900},
+    {"in": "Tonle Basak", "deal": "sale", "kind": "Shophouse", "size_m2": 140, "price": 320000},
+    {"in": "Boeng Keng Kang Ti Muoy", "deal": "rent", "kind": "Café space", "size_m2": 85, "price": 1600},
+    {"in": "Boeng Tumpun", "deal": "rent", "kind": "Corner shop", "size_m2": 50, "price": 450},
+    {"in": "Nirouth", "deal": "rent", "kind": "Ground-floor shop", "size_m2": 70, "price": 500},
+    {"in": "Nirouth", "deal": "sale", "kind": "Shophouse", "size_m2": 120, "price": 165000},
+    {"in": "Preaek Lieb", "deal": "rent", "kind": "Clinic space", "size_m2": 110, "price": 700},
+    {"in": "Preaek Ta Sek", "deal": "rent", "kind": "Shophouse", "size_m2": 90, "price": 380},
+    {"in": "Svay Pak", "deal": "rent", "kind": "Ground-floor shop", "size_m2": 55, "price": 300},
+    {"in": "Kouk Roka", "deal": "sale", "kind": "Shophouse", "size_m2": 100, "price": 88000},
+    {"in": "Chaom Chau", "deal": "rent", "kind": "Restaurant space", "size_m2": 160, "price": 850},
+    {"in": "Tuek Thla", "deal": "rent", "kind": "Office floor", "size_m2": 95, "price": 1100},
+    {"in": "Tuek Thla", "deal": "sale", "kind": "Shophouse", "size_m2": 130, "price": 240000},
+    {"in": "Phsar Thmei Ti Bei", "deal": "rent", "kind": "Shop unit", "size_m2": 35, "price": 1200}
+  ]
+}

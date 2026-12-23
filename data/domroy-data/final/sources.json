@@ -1,0 +1,155 @@
+[
+  {
+    "file": "worldpop_total_2025.tif",
+    "name": "WorldPop population",
+    "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/KHM/v1/100m/constrained/khm_pop_2025_CN_100m_R2025A_v1.tif",
+    "licence": "CC BY 4.0",
+    "version": "R2025A v1, 2025",
+    "downloaded_at": "2026-12-22T07:08:32+00:00",
+    "sha256": "0e96c5ef89995645f121d28a94799a34cc9df2cbb06a75cd177a2c21faf1676d"
+  },
+  {
+    "file": "worldpop_age05_2025.tif",
+    "name": "WorldPop ages 05 to 9",
+    "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2025/KHM/v1/100m/constrained/khm_t_05_2025_CN_100m_R2025A_v1.tif",
+    "licence": "CC BY 4.0",
+    "version": "R2025A v1, 2025",
+    "downloaded_at": "2026-12-22T07:08:40+00:00",
+    "sha256": "620f08d27e89068d0b4be0cbc582e80eb125f856cf0fef25ddb0d71d26906f87"
+  },
+  {
+    "file": "worldpop_age10_2025.tif",
+    "name": "WorldPop ages 10 to 14",
+    "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2025/KHM/v1/100m/constrained/khm_t_10_2025_CN_100m_R2025A_v1.tif",
+    "licence": "CC BY 4.0",
+    "version": "R2025A v1, 2025",
+    "downloaded_at": "2026-12-22T07:08:50+00:00",
+    "sha256": "be4082bedee18d2f2d66032d7dfee08b08dd586c86b015dd2858f80739180a61"
+  },
+  {
+    "file": "worldpop_age15_2025.tif",
+    "name": "WorldPop ages 15 to 19",
+    "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2025/KHM/v1/100m/constrained/khm_t_15_2025_CN_100m_R2025A_v1.tif",
+    "licence": "CC BY 4.0",
+    "version": "R2025A v1, 2025",
+    "downloaded_at": "2026-12-22T07:08:57+00:00",
+    "sha256": "07fec9cf3207cb9cd825502c83f4b816d857901745092330cdc2426852d11db2"
+  },
+  {
+    "file": "osm_health_points.zip",
+    "name": "OpenStreetMap health (points)",
+    "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/KHM/health_facilities/points/hotosm_khm_health_facilities_points_geojson.zip",
+    "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+    "version": "HOT export",
+    "downloaded_at": "2026-12-22T07:08:58+00:00",
+    "sha256": "cd3d4d1fe8f88569d4544c7adb0ef3d5921e874ded28066dd667b87310725891"
+  },
+  {
+    "file": "osm_health_polygons.zip",
+    "name": "OpenStreetMap health (polygons)",
+    "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/KHM/health_facilities/polygons/hotosm_khm_health_facilities_polygons_geojson.zip",
+    "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+    "version": "HOT export",
+    "downloaded_at": "2026-12-22T07:08:58+00:00",
+    "sha256": "afe60425cd0149aec5100c9cd5c56ba0e902c302426f45c0a73d7b947a1b358f"
+  },
+  {
+    "file": "osm_education_points.zip",
+    "name": "OpenStreetMap education (points)",
+    "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/KHM/education_facilities/points/hotosm_khm_education_facilities_points_geojson.zip",
+    "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+    "version": "HOT export",
+    "downloaded_at": "2026-12-22T07:08:58+00:00",
+    "sha256": "91745f11da77b8973dbc19545f843949b0887bd3b9d77fa09caed16b6b3ccc9d"
+  },
+  {
+    "file": "osm_education_polygons.zip",
+    "name": "OpenStreetMap education (polygons)",
+    "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/KHM/education_facilities/polygons/hotosm_khm_education_facilities_polygons_geojson.zip",
+    "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+    "version": "HOT export",
+    "downloaded_at": "2026-12-22T07:08:59+00:00",
+    "sha256": "c20e5f977f675f38681d2b1d82f9d55a22881c646ace9d3fa84c443a5276b722"
+  },
+  {
+    "file": "odc_health_centres_2010.csv",
+    "name": "ODC health centres",
+    "url": "https://data.opendevelopmentmekong.net/datastore/dump/d5a675d1-d502-48fb-8c33-5275a8ebe55e",
+    "licence": "CC BY",
+    "version": "2010",
+    "downloaded_at": "2026-12-22T07:09:01+00:00",
+    "sha256": "abf18849f40e080aa729db0502b9406a34d667375545fff2175b507acc3d2c33"
+  },
+  {
+    "file": "odc_lycees_2012.csv",
+    "name": "ODC upper secondary schools",
+    "url": "https://data.opendevelopmentmekong.net/datastore/dump/f06d3b4a-a670-4d3e-bec4-70aaf776843a",
+    "licence": "CC BY",
+    "version": "2012",
+    "downloaded_at": "2026-12-22T07:09:02+00:00",
+    "sha256": "11857db92941fd1a706ffb01d9ad3465ece2270c6439e356ef22492e6d51c5fb"
+  },
+  {
+    "file": "odc_nssf_2019.csv",
+    "name": "ODC insured health facilities (NSSF)",
+    "url": "https://data.opendevelopmentmekong.net/datastore/dump/8ec617c8-a4a6-42b3-810c-92e8e000080e",
+    "licence": "CC BY-SA 4.0",
+    "version": "2019",
+    "downloaded_at": "2026-12-22T07:09:03+00:00",
+    "sha256": "0ca80022216becc1d407f71974df99ff5aa2746f461588a701cee7eb6a9a35f6"
+  },
+  {
+    "file": "odc_land_price_2011.geojson",
+    "name": "ODC land price for property tax",
+    "url": "https://data.opendevelopmentmekong.net/dataset/2a0f5f16-7c15-4e6b-a50f-5426fd947b4a/resource/6174007e-f582-4589-86a9-4ea7e7aeea73/download/land_price_for_immovable_property_tax.geojson",
+    "licence": "CC BY-SA 4.0",
+    "version": "2011 values",
+    "downloaded_at": "2026-12-22T07:09:05+00:00",
+    "sha256": "4e5291bdb6ab23f1d5154a1065daafc13bc854602e1f18128790bc45d06d126b"
+  },
+  {
+    "file": "odc_communes_2014.geojson",
+    "name": "ODC commune boundaries",
+    "url": "https://data.opendevelopmentmekong.net/geoserver/ODCambodia/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&typeName=ODCambodia:basemap_commune",
+    "licence": "CC BY",
+    "version": "2014",
+    "downloaded_at": "2026-12-22T07:09:08+00:00",
+    "sha256": "0594e34a976ccfc662a8b4dd77d7f5582b2eba7e0aea33b43e0eda0f806a3b27"
+  },
+  {
+    "file": "overture_places.parquet",
+    "name": "Overture places",
+    "url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=places/type=place",
+    "licence": "CDLA-Permissive-2.0 (some records Apache-2.0)",
+    "version": "2026-12-16.0",
+    "downloaded_at": "2026-12-22T07:09:13+00:00",
+    "sha256": "c08faac498caa9bd78f5a59e5e78686dac446de302a2d7f8617228bc6b9bc928"
+  },
+  {
+    "file": "overture_boundaries.parquet",
+    "name": "Overture boundaries",
+    "url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=divisions/type=division_area",
+    "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+    "version": "2026-12-16.0",
+    "downloaded_at": "2026-12-22T07:09:33+00:00",
+    "sha256": "e3ad392b59be18d6e5644715db0be7279dcbdbb78b87ef4d9d294cfb7b8be5b9"
+  },
+  {
+    "file": "hrsl_general.zip",
+    "name": "Meta high resolution population map",
+    "url": "https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_general/hrsl_general-latest.vrt",
+    "licence": "CC BY 4.0",
+    "version": "hrsl_general-latest, clipped to the study area",
+    "downloaded_at": "2026-12-22T07:21:10+00:00",
+    "sha256": "59c16aacbeb47928a5c250f4a2c6d441769541112b26fa70de0329cb577993f3"
+  },
+  {
+    "file": "overture_water.parquet",
+    "name": "Overture water",
+    "url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=base/type=water",
+    "licence": "ODbL 1.0, (c) OpenStreetMap contributors",
+    "version": "2026-12-16.0",
+    "downloaded_at": "2026-12-22T07:37:25+00:00",
+    "sha256": "e02bbe575e27119390be61b153f1ab513bba0a09401348d5c26435744e591071"
+  }
+]

@@ -1,0 +1,158 @@
+{
+  "candidates": 694,
+  "cells_in_city": 804,
+  "health": {
+    "beyond_1km_now": 377792,
+    "top5_reach": 56432,
+    "top5_share_of_gap_pct": 14.9,
+    "exact_best_reach": 56432,
+    "exact_proved": true,
+    "greedy_vs_exact_pct": 100.0,
+    "exact_same_sites": true,
+    "exact_cells": [
+      "886580d249fffff",
+      "886580d2c7fffff",
+      "8865846987fffff",
+      "8865846999fffff",
+      "8865846d5bfffff"
+    ],
+    "random_mean": 8371,
+    "random_95th": 16764,
+    "random_max": 28256,
+    "most_crowded_cells_reach": 0,
+    "other_settings": {
+      "radius_500m": {
+        "reach": 36532,
+        "sites": [
+          "Dangkao (88658461e7fffff)",
+          "Chaom Chau (8865846f5dfffff)",
+          "Kouk Roka (8865846d59fffff)",
+          "Stueng Mean chey (8865846a9bfffff)",
+          "Dangkao (88658461e5fffff)"
+        ],
+        "top5_confirmed": 1
+      },
+      "radius_2000m": {
+        "reach": 58208,
+        "sites": [
+          "Bak Kaeng (88658469a1fffff)",
+          "Ovlaok (8865846c33fffff)",
+          "Samraong (886580d215fffff)",
+          "Bak Kaeng (886586a695fffff)",
+          "Preaek Kampues (886584600dfffff)"
+        ],
+        "top5_confirmed": 0
+      },
+      "osm_and_official_only": {
+        "reach": 102056,
+        "sites": [
+          "Chak Angrae Kraom (886584612bfffff)",
+          "Kouk Roka (8865846d59fffff)",
+          "Tuek Thla (8865846f45fffff)",
+          "Chaom Chau (8865846f51fffff)",
+          "Phnom Penh Thmei (88658468dbfffff)"
+        ],
+        "top5_confirmed": 1
+      },
+      "with_doubtful_places": {
+        "reach": 56397,
+        "sites": [
+          "Preaek Ta Sek (8865846999fffff)",
+          "Kouk Roka (8865846d5bfffff)",
+          "Ponhea Pon (886580d2c7fffff)",
+          "Svay Pak (886580d249fffff)",
+          "Preaek Lieb (8865846987fffff)"
+        ],
+        "top5_confirmed": 5
+      },
+      "meta_population": {
+        "reach": 36123,
+        "sites": [
+          "Svay Pak (886580d249fffff)",
+          "Khmuonh (886580d259fffff)",
+          "Trapeang Krasang (8865846c47fffff)",
+          "Chaom Chau (88658461bbfffff)",
+          "Kbal Kaoh (88658478a3fffff)"
+        ],
+        "top5_confirmed": 1
+      }
+    }
+  },
+  "education": {
+    "beyond_1km_now": 34660,
+    "top5_reach": 8122,
+    "top5_share_of_gap_pct": 23.4,
+    "exact_best_reach": 8122,
+    "exact_proved": true,
+    "greedy_vs_exact_pct": 100.0,
+    "exact_same_sites": true,
+    "exact_cells": [
+      "88658469a1fffff",
+      "88658469d7fffff",
+      "8865846c37fffff",
+      "8865846e19fffff",
+      "886586a6d5fffff"
+    ],
+    "random_mean": 743,
+    "random_95th": 1831,
+    "random_max": 5164,
+    "most_crowded_cells_reach": 0,
+    "other_settings": {
+      "radius_500m": {
+        "reach": 5890,
+        "sites": [
+          "Preaek Ta Sek (88658469d7fffff)",
+          "Chrouy Changvar (8865846851fffff)",
+          "Kilomaetr Lekh Pram Muoy (88658468edfffff)",
+          "Preaek Ta Sek (8865846999fffff)",
+          "Stueng Mean chey (88658461a7fffff)"
+        ],
+        "top5_confirmed": 1
+      },
+      "radius_2000m": {
+        "reach": 886,
+        "sites": [
+          "Ponsang (8865846de9fffff)",
+          "Preaek Ta Sek (88658469b3fffff)",
+          "Prey Sa (8865846189fffff)",
+          "Ovlaok (8865846c13fffff)",
+          "Ponsang (8865846dd1fffff)"
+        ],
+        "top5_confirmed": 0
+      },
+      "osm_and_official_only": {
+        "reach": 10938,
+        "sites": [
+          "Preaek Ta Sek (88658469d7fffff)",
+          "Chrang Chamreh Ti Muoy (88658468abfffff)",
+          "Chaom Chau (8865846e65fffff)",
+          "Kouk Roka (8865846d0bfffff)",
+          "Stueng Mean chey (8865846f4dfffff)"
+        ],
+        "top5_confirmed": 1
+      },
+      "with_doubtful_places": {
+        "reach": 5616,
+        "sites": [
+          "Ponsang (8865846c37fffff)",
+          "Bak Kaeng (88658469a1fffff)",
+          "Kaoh Dach (886586a6d5fffff)",
+          "Prey Sa (88658461ddfffff)",
+          "Ponhea Pon (8865846da7fffff)"
+        ],
+        "top5_confirmed": 3
+      },
+      "meta_population": {
+        "reach": 15687,
+        "sites": [
+          "Prey Sa (88658461ddfffff)",
+          "Krang Pongro (8865846093fffff)",
+          "Kantaok (8865846e19fffff)",
+          "Khmuonh (8865846891fffff)",
+          "Preaek Lieb (886584698bfffff)"
+        ],
+        "top5_confirmed": 2
+      }
+    }
+  }
+}
