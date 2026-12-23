@@ -11,14 +11,16 @@ Flow: **Explore → Analyze → Recommend (Top-5) → matching Listings → Cont
 | Audience | Question they ask | Role in the product |
 |---|---|---|
 | Government and private operators (schools, hospitals, clinics) | "Where is a new clinic or school most needed?" | **Core of the pitch and the MUST demo** (gap score) |
-| Small business owners (cafe, shop, restaurant and similar) | "Should I open a cafe here?" | **Second feature: Business finder** for any place type (opportunity score), SHOULD tier |
+| Small business owners (coffee shop, restaurant) | "Should I open a coffee shop here?" | **Second feature: Business finder** (business score), SHOULD tier |
 
-## 1a. Current state (20 Dec)
-- **Data is real, not sample.** 804 H3 hexes (resolution 8) covering Phnom Penh; 96 real Sangkats (Open Development Cambodia, 2015 boundaries); WorldPop 2025 population, 2.55 million in hexes; 2,055 clinic-vertical and school-vertical facilities. Built by the data pipeline in PR 2 (`data/scripts`, outputs in `data/clean`).
-- **Place context for the Business finder:** `places.csv` (36,824 places, 745 specific types, brand, chain size, contact flags), `place_types.json` (type list and counts) and `hex_place_counts.json` (count of each type per hex).
-- **Still missing:** OpenStreetMap points (the cloud build machine is blocked by the OSM servers; a teammate adds them from a laptop, steps in `data/README.md`). OSM land use and roads already come in through Overture.
-- **Still an estimate:** `land_price_band` is a distance-from-centre rule, not real prices, until a land-price file is added.
-- **No ratings, reviews, visits or foot-traffic data exist in any open source we use. Never claim them.**
+## 1a. Current state (23 Dec)
+- **The data and scores are done and frozen.** They are in `data/domroy-data/`, and `data/clean/` holds the same results for the app. The app, the slides and the pitch use only these numbers.
+- 804 H3 hexes, 96 Sangkats, 2,558,395 people (WorldPop 2025 estimate), 765 health places and 1,121 education places in the city.
+- **377,792 people (14.8%) live more than 1 km from a health place, and 34,660 children (5.4%) more than 1 km from a school.**
+- The Top 5 clinic sites together reach 56,432 of these people. The Top 5 school sites reach 8,122 of the children.
+- Business scores are ready for coffee shops and restaurants.
+- **Still open:** a Khmer reader has to approve the Khmer explanations, and school site 1 is unconfirmed.
+- **No ratings, reviews, visits, traffic counts or footfall exist in any open source we use. Never claim them.**
 
 ## 2. Hard constraints
 | Item | Value |
@@ -41,7 +43,7 @@ Flow: **Explore → Analyze → Recommend (Top-5) → matching Listings → Cont
 5. Public URL, works on a phone, and a backup demo video
 
 **SHOULD (if ahead after 23 Dec)**
-Business finder for small businesses (pick a type such as cafe, see an opportunity score per hex with its reasons; proposed), Simulate what-if pin, report missing facility, listing score card, Khmer/English toggle.
+Business finder for small businesses (pick a type such as cafe, see a business score per hex with its reasons; proposed), Simulate what-if pin, report missing facility, listing score card, Khmer/English toggle.
 
 **COULD (only if time remains)**
 Accounts, photos, admin approval, LLM feasibility briefs, PDF report.
@@ -52,18 +54,23 @@ Accounts, photos, admin approval, LLM feasibility briefs, PDF report.
 - **Frontend:** map UI (MapLibre or Leaflet, CARTO Positron basemap).
 - **Backend:** Express + TypeScript REST API.
 - **Database:** MongoDB with a geospatial index (`listings`, `reports`). Hex data stays as static GeoJSON/JSON files.
-- **Data pipeline:** Python (pandas, geopandas, H3) in `data/scripts`, output files committed to `data/clean`. Built and validated (`validate.py`); Overture release pinned so rebuilds are identical.
+- **Data pipeline:** Python in `data/domroy-data`, frozen 23 Dec. `data/scripts/build.py` copies the results into `data/clean`, and `validate.py` checks them.
 - **Hosting:** free tiers. Deploy early (by 22 Dec).
 
 ## 5. Shared contracts (agree now, never change silently)
 **Hex object (data → frontend/backend)**
 ```json
 { "hex_id": "string", "sangkat_id": "string", "population": 0,
-  "nearest_clinic_km": 0.0, "nearest_school_km": 0.0,
-  "clinic_count_1km": 0, "school_count_1km": 0,
-  "road_score": 0.0, "land_price_band": "low|mid|high",
-  "gap_score_clinic": 0.0, "gap_score_school": 0.0 }
+  "nearest_clinic_km": 0.0, "clinic_count_1km": 0,
+  "newly_reached_clinic": 0, "gap_score_clinic": 0,
+  "nearest_school_km": 0.0, "school_count_1km": 0,
+  "newly_reached_school": 0, "gap_score_school": 0,
+  "land_price_band": "low|mid|high|no data" }
 ```
+*Changed 23 Dec with the final data:* gap scores are 0 to 100, `newly_reached_*` is new and `road_score` is gone. "clinic" covers clinics, hospitals, doctors and health centres, without pharmacies.
+
+**Top 5 site (`top5.json`):** `rank`, `hex_id`, `lat`, `lon`, `sangkat`, `khan`, `newly_reached`, `nearest_now`, `status`, `explanation_en`, `explanation_km`. Columns are in `docs/data_dictionary.md`.
+
 **Listing object**
 ```json
 { "id": "string", "type": "rent|sale", "usage": "clinic|school|any",
@@ -76,31 +83,30 @@ Accounts, photos, admin approval, LLM feasibility briefs, PDF report.
 |---|---|---|
 | GET | `/api/hexes?vertical=clinic` | hex array |
 | GET | `/api/analyze?lat=&lon=&radius=` | metrics for a point |
-| GET | `/api/recommend?vertical=&limit=5` | top-N hexes with score breakdown |
+| GET | `/api/recommend?vertical=&limit=5` | the Top 5 sites from `top5.json`, in their order, with numbers, status and explanation |
 | GET | `/api/listings?hex_id=&usage=` | listings in/near a hex |
 | POST | `/api/listings` | create listing |
 | POST | `/api/reports` | report missing/closed facility |
-| GET | `/api/place-types` | business types users can pick (proposed, Business finder) |
-| GET | `/api/opportunity?type=cafe&limit=5` | top-N hexes for a business type with score breakdown (proposed, Business finder) |
+| GET | `/api/place-types` | business types users can pick: coffee shop, restaurant, pharmacy (no score) |
+| GET | `/api/opportunity?type=coffee_shop&limit=5` | hexes with the highest business score, with competitor count (proposed, Business finder) |
 
-**Place type groups (Business finder):** some Overture types mean the same business to a user. They are counted together as one type and as competitors of each other. Fixed so far: `cafe` + `coffee_shop` = **cafe**. Add new groups in one config file, never in code.
+**Place types (Business finder):** a coffee shop is a coffee shop, cafe, tea room or bubble-tea shop. The rules are in `data/domroy-data/config/business_types.json`.
 
-## 6. Scoring rule (single definition)
-**Clinics and schools (gap score), current formula:**
-`gap_score = 0.40·demand + 0.30·distance_gap + 0.20·access + 0.10·affordability` (each factor normalized 0–1). Weights live in one config file (`data/scripts/scoring_config.json`).
+## 6. Scoring rules
+Full detail in `04_scoring_ai.md`.
 
-**Finding on real data:** this formula ranks the dense, well-served centre on top (median distance to the nearest clinic in the top 20 hexes is 0.12 km), because nothing measures supply per person.
+**Gap score (clinics and schools separately):** `100 × people newly within 1 km / the most any hex reaches`. No weights. Chosen by the team lead on 22 December. Clinics count residents, schools count children aged 5 to 17. Call it a **potential service-gap indicator**, not a measure of unmet need.
 
-**Recommended change (pending the team lead's decision):** replace `demand` with underserved demand:
-`demand_underserved = demand / (1 + facilities of the vertical within 1 km)`, normalized 0–1. With it, Chbar Ampov, Chraoy Chongvar, Praek Pnov and Russey Keo rank top for clinics, which matches the per-Khan facility counts in `docs/data_quality.md`. Until decided, the current formula stays in the files.
+**Top 5:** chosen together so nobody is counted twice. It is not the five highest gap scores. Read it from `data/clean/top5.json`.
 
-**Small businesses (opportunity score, proposed):** use the open-data signals and draft formula in `docs/business_location_signals.md` (people nearby, anchors, road score, competition). Weights are a starting point for the team to agree.
+**Business score (coffee shops and restaurants, SHOULD):** `room_score` ranks hexes by residents per shop. Always show the competitor count. It is never a chance of success.
 
-**Rules for both scores**
-- Every result returns its factor values so the UI can show *why*.
-- Scores use **open data only**; listings never change them.
-- **AI explains scores; it never computes them.** It can write a short English or Khmer reason from the factor values (non-Chinese model, cached).
-- No ratings, reviews or foot-traffic data exist. Do not claim or invent popularity; use the stated proxies and name them as proxies.
+**Rules for every score**
+- The same data always gives the same result. The backend reads the scores and does not calculate them again.
+- Every result shows the numbers behind it.
+- Open data only. **No pay-to-rank:** listings and payments never change a score.
+- AI explains scores and never calculates them.
+- Missing values stay "no data" and never become zero.
 
 ## 7. Working rules (for the team and AI agents)
 1. One child file = one owner = one branch. Merge small and often.
@@ -113,17 +119,17 @@ Accounts, photos, admin approval, LLM feasibility briefs, PDF report.
 ## 8. Child files and owners
 | Child | Owner | Status |
 |---|---|---|
-| `01_data.md` | Lean Sokkong | mostly done (PR 2): real hex file built and validated; OSM points and land prices remain |
+| `01_data.md` | Lean Sokkong | done and frozen 23 Dec |
 | `02_backend.md` | Eang Lang | in progress: scaffold and `/api/health` merged (PR 1) |
 | `03_frontend.md` | Sophat Panhaseth + Eang Lang | todo |
-| `04_scoring_ai.md` | Lean Sokkong | in progress: current formula computed in the data build; formula choice pending |
+| `04_scoring_ai.md` | Lean Sokkong | scores done and frozen 23 Dec; live AI text in the app open |
 | `05_playbook_pitch.md` | Kruy Seyha | todo |
 
 ## 9. Integration plan (how children combine into the parent)
 | Checkpoint | Test |
 |---|---|
-| **A, end of 21 Dec** | Contracts agreed; ~~sample hex file~~ real hex file done (PR 2); mock API returning contract-shaped JSON; gap formula decided (current vs underserved) |
-| **B, end of 22 Dec** | Frontend shows real hex layer; backend serves `/hexes` and `/analyze`; first public deploy; OSM points merged if a teammate has fetched them |
+| **A, end of 21 Dec** | Contracts agreed; mock API returning contract-shaped JSON |
+| **B, end of 22 Dec** | Frontend shows real hex layer; backend serves `/hexes` and `/analyze`; first public deploy |
 | **C, end of 23 Dec** | Full demo story works end to end (MUST list); start Business finder only if C passes |
 | **D, end of 24 Dec** | Feature freeze; polish, bug fixes, phone test, Playbook mostly written |
 | **E, 25 Dec** | Slides 17:00, URL 20:00, backup video |
@@ -139,10 +145,6 @@ Each child delivers against its checkpoint and its acceptance tests. Merge to `m
 
 ## 11. Open decisions
 - **Audience priority:** clinics and schools as the core, Business finder second (proposed). Confirm.
-- **Gap formula:** current, or the underserved-demand variant (recommended). Decide by checkpoint A.
-- **Business finder weights** and which place types to offer first (cafe suggested).
-- **Land price source:** who finds public Sangkat ranges for `data/raw/land_price/land_price_bands.csv`.
-- **OSM fetch:** which teammate runs `fetch_osm.py` from a laptop, and by when.
 - Listing fee: free now, paid featured later (recommended). Confirm.
 - Pitch language: English, Khmer, or both.
 - Live demo or recorded.

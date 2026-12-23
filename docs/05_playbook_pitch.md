@@ -21,11 +21,12 @@ Meet submission requirements and score well: digital Playbook, pitching slides, 
 Keep a running log (decisions, problems, screenshots) so the Playbook is not written on the last night.
 
 ## Facts we can already use (real open data, 20 Dec build)
-- 2.55 million people in Phnom Penh (WorldPop 2025), 804 hexes, 96 Sangkats (ODC 2015 boundaries).
-- 2,055 schools, clinics, hospitals and pharmacies mapped. 14 of 96 Sangkats have no clinic-vertical facility, and 7 have no school.
-- Praek Pnov has about one clinic-vertical facility per 15,600 people; Chamkar Mon has one per 900 (`docs/data_quality.md`).
-- 36,824 places of 745 types, including 2,847 cafes and coffee shops (for the small-business story).
-- Say out loud: land price is an estimate; OSM points are still being added; there is no open rating or foot-traffic data.
+- 2.56 million people in Phnom Penh (WorldPop 2025 estimate), 804 hexes, 96 Sangkats.
+- **377,792 people (14.8%) live more than 1 km from a clinic, hospital, doctor or health centre, and 34,660 children (5.4%) more than 1 km from a school.** The data has 765 health places and 1,121 schools and kindergartens in the city, without pharmacies.
+- Five new clinics in the right places would reach 56,432 of these people, and five new schools 8,122 of the children (`docs/04_scoring_ai.md`).
+- Praek Pnov has one health place per 19,901 people. Chamkar Mon has one per 1,316 (`docs/data_quality.md`).
+- 3,039 coffee shops and 3,730 restaurants (for the small-business story).
+- Say out loud: distances are straight lines; population is an estimate; the data can miss places, and with only OpenStreetMap and official lists 29.2% of people would be beyond 1 km; there is no open rating or foot-traffic data.
 
 ## Two audiences in the pitch (proposed)
 Lead with clinics and schools (problem, impact, open data). Mention the Business finder in one line as the second market ("the same engine answers 'should I open a cafe here?'"). Confirm this order with the team lead.

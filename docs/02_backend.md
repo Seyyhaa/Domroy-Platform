@@ -20,15 +20,15 @@ Express, TypeScript (strict), MongoDB (free cluster) with a `2dsphere` index, Vi
 |---|---|---|
 | GET | `/api/hexes?vertical=` | reads `hexes.json` (cache in memory) |
 | GET | `/api/analyze?lat=&lon=&radius=` | aggregates hexes within radius (1, 2 or 3 km) |
-| GET | `/api/recommend?vertical=&limit=5` | calls the scoring module from `04_scoring_ai.md`, returns score breakdown |
+| GET | `/api/recommend?vertical=&limit=5` | the Top 5 sites from `top5.json`, in their order, with numbers, status and explanation |
 | GET | `/api/listings?hex_id=&usage=` | listings in or near the hex |
 | POST | `/api/listings` | validate and save (MUST: no login) |
 | POST | `/api/reports` | SHOULD |
 | GET | `/api/health` | for deploy checks (done) |
-| GET | `/api/place-types` | proposed, Business finder: reads `place_types.json`, returns grouped types (`cafe` + `coffee_shop` as one "cafe") |
-| GET | `/api/opportunity?type=&limit=5` | proposed, Business finder: calls the opportunity score in `04_scoring_ai.md` using `hexes.json` and `hex_place_counts.json`, returns score breakdown |
+| GET | `/api/place-types` | proposed, Business finder: coffee shop, restaurant, pharmacy (no score) |
+| GET | `/api/opportunity?type=&limit=5` | proposed, Business finder: reads `data/domroy-data/final/business_areas.json`, returns the score and competitor count |
 
-`hexes.json` is `{ meta, hexes }`. Serve `meta.data_updated`, `meta.sources` and `meta.proxy_fields` too, so the UI can show the "Data updated" stamp, attribution and the land-price estimate note. Do not load `places.csv` (5.7 MB) at request time; use the per-hex counts.
+`hexes.json` is `{ meta, hexes }`. Serve `meta.data_updated`, `meta.sources` and `meta.notes` too, so the UI can show the "Data updated" stamp, the attribution and the land-value note. Read the files once at startup.
 
 ## Listing validation
 - lat/lon inside the Phnom Penh boundary

@@ -6,9 +6,9 @@
 A clear, fast, mobile-friendly map app that makes the demo story obvious to a non-technical judge.
 
 ## Demo story the UI must support
-Search an underserved Khan (for example Praek Pnov or Chbar Ampov; final choice after the formula decision) → see gap map → click a spot for metrics → open Top-5 → open the top zone → see listings with labels → contact or add a listing.
+Search an underserved Khan (for example Praek Pnov or Chbar Ampov) → see gap map → click a spot for metrics → open Top-5 → open the top zone → see listings with labels → contact or add a listing.
 
-Second audience (proposed, SHOULD): small business owner picks a type such as Cafe → sees opportunity hexes → each shows its reasons (people nearby, anchors, road proxy, competitors within 1 km).
+Second audience (proposed, SHOULD): small business owner picks Coffee shop → sees business score hexes → each shows its reasons (people nearby, competitors within 1 km).
 
 ## Screens (MUST)
 1. **Map** (CARTO Positron basemap): hex layer coloured by gap score, vertical toggle (Clinic / School), legend, "Data updated" stamp, data attribution.
@@ -17,9 +17,9 @@ Second audience (proposed, SHOULD): small business owner picks a type such as Ca
 4. **Listings panel:** cards in the selected zone: price, size, usage, contact, "Demo data" badge when sample.
 5. **Add listing form:** location pin, type, price, size, contact. Basic validation.
 
-SHOULD: **Business finder** (type picker, opportunity layer, reasons panel; proposed), Simulate pin, report facility, Khmer/English toggle. COULD: login, photos.
+SHOULD: **Business finder** (type picker, business score layer, reasons panel; proposed), Simulate pin, report facility, Khmer/English toggle. COULD: login, photos.
 
-**Wording rules for data:** label `land_price_band` as an estimate. Never show or imply ratings, reviews or foot traffic; call road score a "road traffic proxy". AI text, if shown, is an explanation of the numbers, not the source of them.
+**Wording rules for data:** label `land_price_band` as 2011 land tax value, not a market price. Never show or imply ratings, reviews or foot traffic. AI text, if shown, is an explanation of the numbers, not the source of them.
 
 ## Design rules
 - Plain language, no GIS jargon.

@@ -1,81 +1,75 @@
-# 04_scoring_ai.md: Gap score, Top-5, clustering, AI (child of PARENT.md)
+# 04_scoring_ai.md: Scores, Top 5 and AI (child of PARENT.md)
 
-**Owner:** Lean Sokkong · **Delivers by:** formula frozen 21 Dec, module working at B (22 Dec)
+**Owner:** Lean Sokkong
 
-**Status (20 Dec):** the current formula is computed in the data build (`gap_score_clinic`, `gap_score_school` in `hexes.json`, weights in `data/scripts/scoring_config.json`). On real data it ranks the wrong places on top (see below). **Decision needed by 21 Dec.**
+**Status (23 Dec): decided, computed and frozen.** The results are in `data/domroy-data/final/`. The backend reads them and does not calculate scores again.
 
-## Goal
-A transparent scoring module that ranks hexes and explains each result, for two audiences: the **gap score** for clinics and schools (core) and an **opportunity score** for small businesses such as cafes (second feature, proposed).
+## 1. Gap score for clinics and schools
+The team lead chose **newly reached people** on 22 December, in place of the earlier weighted formulas.
 
-## Formula (single definition from PARENT.md)
-`gap_score = 0.40·demand + 0.30·distance_gap + 0.20·access + 0.10·affordability`
+- **Newly reached** = people who would come within 1 km of a place if one opened at the hex centre, and are not today.
+- `gap_score = 100 × newly reached / the most any hex reaches`. There are no weights.
+- Clinics count all residents. Schools count children aged 5 to 17. The two are scored separately.
+- Health places are clinics, hospitals, doctors and health centres. **Pharmacies are not counted.**
+- Call it a **potential service-gap indicator**, not a measure of unmet need.
 
-| Factor | Definition | Normalization |
-|---|---|---|
-| demand | population in hex and neighbours within 1 km | min-max 0–1 across Phnom Penh |
-| distance_gap | distance to nearest facility of the chosen vertical | capped (e.g. 5 km), then 0–1 |
-| access | road score within reach | 0–1 |
-| affordability | inverse of land price band | low=1, mid=0.5, high=0 |
+The earlier weighted formula put the well-served centre on top, because nothing in it measured who is left out.
 
-Weights in one config file. Output per hex: factor values, final score, and a plain-language reason.
+## 2. Top 5
+The five sites are chosen **together**: the first reaches the most people, and each next one adds the most people not yet reached. Nobody is counted twice.
 
-Note: `affordability` uses `land_price_band`, which is still a distance-from-centre estimate. Say so in the UI until real ranges are added.
+**Do not build the Top 5 by sorting hexes by gap score.** Neighbouring hexes reach the same people. Use `data/clean/top5.json`.
 
-## Finding on real data and recommended change (pending decision)
-With the formula above, the top 20 clinic hexes sit in the dense, well-served centre (median distance to the nearest clinic 0.12 km). Demand (40%) and access (20%) outweigh distance (30%), and nothing measures supply per person.
+| Rank | Clinic site | People | Status | School site | Children | Status |
+|---|---|---:|---|---|---:|---|
+| 1 | Preaek Ta Sek | 14,104 | strong | Preaek Ta Sek | 3,448 | unconfirmed |
+| 2 | Kouk Roka | 11,541 | strong | Ponsang | 1,325 | strong |
+| 3 | Ponhea Pon | 10,802 | strong | Bak Kaeng | 1,258 | strong |
+| 4 | Svay Pak | 10,606 | strong | Kaoh Dach | 1,060 | sensitive |
+| 5 | Preaek Lieb | 9,379 | sensitive | Kantaok | 1,031 | sensitive |
+| | **Together** | **56,432** | | **Together** | **8,122** | |
 
-**Recommended:** swap `demand` for underserved demand:
-```
-demand_underserved = demand / (1 + facilities of the vertical within 1 km)   then min-max 0–1
-```
-Result with WorldPop 2025: Chbar Ampov, Chraoy Chongvar, Praek Pnov and Russey Keo rank top for clinics. This matches the per-Khan table in `docs/data_quality.md` (Praek Pnov has one clinic-vertical facility per 15,600 people; Chamkar Mon has one per 900).
+The clinic sites reach 14.9% of the people now beyond 1 km, and the school sites 23.4% of the children.
 
-The team lead decides. If accepted: update PARENT.md section 6 first, then this file, then `scoring_config.json` and rebuild. Keep weights unchanged so only one thing moves.
+- **Checked:** an exact search finds the same five sites, and separate code recounts every number.
+- **strong** means the site stays in the Top 5 in at least 80% of 200 runs with 10% of places removed, and also when unclear records count as real.
+- **Depends on the radius:** with 500 m or 2 km most sites change. Say so when asked.
+- 1 km is a straight line, not walking distance or travel time.
 
-## Opportunity score for small businesses (proposed, SHOULD)
-Answers "should I open a cafe here?" for any place type. Signals and draft formula are in `docs/business_location_signals.md`:
-```
-opportunity(type) = 0.35·people_nearby + 0.25·anchors + 0.20·road_score + 0.20·(1 − competition_share)
-```
-- Inputs: `hexes.json` (population, road score), `hex_place_counts.json` (anchors, competitors, all places), `places.csv` (chains).
-- **Type groups:** `cafe` and `coffee_shop` count together as one type and as competitors of each other. Keep groups in one config file.
-- Return the factor values with each score, like the gap score.
-- **No ratings, reviews, visits or foot-traffic data exist** in any open source we use. Never claim them; name the proxies as proxies (for example "road traffic proxy").
+## 3. Business score (SHOULD)
+For coffee shops and restaurants, from `data/domroy-data/final/business_areas.json`. Details are in `docs/business_location_signals.md`.
 
-## Top-5 rules
-- Rank by gap_score per vertical.
-- Avoid five adjacent hexes: merge neighbouring high hexes into zones, then pick the top 5 zones.
-- Return: zone id, centre, score, factor breakdown, reason text.
-- Listings never change the gap score. Listing match is a separate step: listings inside the zone are sorted by price fit and size fit, and labelled.
+- `room_score` (0 to 100): share of hexes this hex beats on residents per shop, counting the user's own shop.
+- `demand_score` (0 to 100): the same for residents nearby.
+- **Always show the competitor count** next to the score.
+- Pharmacies have no room_score, because too many are missing from the open data.
+- It is relative, never a chance of success or a sales estimate.
 
-## Clustering (SHOULD)
-Group adjacent high-gap hexes (for example DBSCAN or simple connected components) to find "white space" pockets. Keep it simple and explain it in one sentence.
+## 4. Rules for every score
+- The same data always gives the same result.
+- Open data only. **No pay-to-rank:** listings and payments never change a score or the order of the Top 5.
+- Never claim ratings, reviews, visits or traffic. The data has none.
+- A missing value stays "no data". It never becomes zero.
+
+## 5. AI
+**AI explains results. It never calculates or invents them.**
+
+- The Top 5 explanations are ready in English and Khmer in `top5.json`, and every number in them is checked against the results. The Khmer is a draft until a Khmer reader approves it.
+- For any other hex, send the model only that hex's numbers, ask for two or three sentences, and reject a reply with a number that is not in them. If the model is off or fails, use a fixed template, for example: "A new clinic here would bring about 9,379 more people within 1 km of a clinic or hospital."
+- The model must not invent capacity, travel time, traffic, revenue, prices or availability. Facts about listings come only from listing records.
+- Settings: `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_BASE_URL`. Only non-Chinese providers are allowed. Keys never go in Git.
 
 ## Simulate (SHOULD)
-Add a pin of the chosen vertical, then recompute distance_gap for hexes within 3 km and show the change in uncovered population.
-
-## Where AI fits
-**AI explains scores; it never computes them.** Scores stay transparent formulas on open data so judges and users can check them.
-- LLM briefs (COULD): turn factor values into a short English/Khmer reason ("Many offices and a university nearby, only 2 cafes within 1 km"). Use a non-Chinese model. Cache outputs.
-- Helpers: group the 745 place types into the business types users pick; spot chains that names alone miss.
-- Later, only with real sales or footfall shared by business owners, a model could learn which signals predict success. Until then AI would be guessing.
+`newly_reached_clinic` and `newly_reached_school` already answer "what if one opened here?" for a single hex.
 
 ## Honest framing for judges
-"Explainable multi-criteria scoring plus spatial clustering on open data." Do not oversell as deep learning.
+"We count who is left out, choose the sites that reach the most of them, and let AI only write the explanation." Do not call it deep learning or prediction.
 
 ## Acceptance tests
-- [ ] Same inputs always give the same ranking
-- [ ] Scores between 0 and 1; weights sum to 1
-- [ ] Sensitivity check: changing a weight by 10% shows how the ranking moves (document it)
-- [ ] Top-5 zones are not all neighbours
-- [ ] Spot-check 3 zones against local knowledge and the per-Khan table (outer Khans such as Praek Pnov should rank above the centre for clinics)
-- [ ] Every result includes its factor breakdown
-- [ ] Formula decision (current vs underserved) recorded in PARENT.md section 6
-- [ ] Opportunity score: `cafe` and `coffee_shop` counted together as competitors (if Business finder is built)
-- [ ] No output or text mentions ratings, reviews or foot traffic as data we have
-
-## Agent prompt template
-> Implement `<function>` in TypeScript or Python per the formula in 04_scoring_ai.md. Write tests first using these examples: `<tiny hand-computed sample>`. Return factor breakdown with each score.
-
-## Risks
-Weights look arbitrary. Mitigation: document why, show sensitivity, let users adjust weights in the UI later. Missing informal facilities make outer areas look more underserved; say so and allow reports. Land price is an estimate until real ranges arrive.
+- [x] Education and healthcare are scored separately, and pharmacies are excluded
+- [x] The Top 5 equals the exact best answer and is recounted by separate code
+- [x] Stability is tested and shown as a status
+- [ ] The API returns the Top 5 from `top5.json` in its order
+- [ ] The explanation falls back to the template when the model is off or its reply is invalid
+- [ ] A provider outside the allowlist is refused
+- [ ] No text mentions ratings, reviews, traffic or footfall as data we have
