@@ -41,7 +41,7 @@ export function Compare() {
   return (
     <Page title={tr("Compare Areas")} text={tr("Choose 2 to 5 areas. Each one uses a 1 km radius.")}>
       <Panel><div className="grid gap-4 lg:grid-cols-[1fr_240px]">
-        <div role="group" aria-label={tr("Areas to compare")} className="flex flex-wrap content-end gap-2">{areas.map((a) => { const on = compare.includes(a.id); return <button key={a.id} type="button" aria-pressed={on} onClick={() => toggle(a.id)} className={cn("flex min-h-10 items-center gap-2 rounded-lg border px-3.5 text-sm font-semibold transition-colors", on ? "border-blue bg-blue text-sky [color-scheme:dark]" : "border-line hover:border-link")}>{on && <LuCheck className="size-4" />}{placeName(a, language)}</button> })}</div>
+        <div role="group" aria-label={tr("Areas to compare")} className="flex flex-wrap content-end gap-2">{areas.map((a) => { const on = compare.includes(a.id); return <button key={a.id} type="button" aria-pressed={on} onClick={() => toggle(a.id)} className={cn("flex min-h-10 items-center gap-2 rounded-lg border px-3.5 text-sm font-semibold transition-colors", on ? "border-blue bg-blue text-sky on-navy" : "border-line hover:border-link")}>{on && <LuCheck className="size-4" />}{placeName(a, language)}</button> })}</div>
         <Select label={tr("Business type")} value={category} onChange={(e: { target: { value: string } }) => update({ category: e.target.value as CategoryId })}>{categories.map((c) => <option key={c.id} value={c.id}>{tr(c.name)}</option>)}</Select>
       </div></Panel>
       {list.length < 2 ? <div className="mt-6"><Empty title={tr("Choose at least 2 areas")} text={tr("Select areas above to see them side by side.")} /></div> : (

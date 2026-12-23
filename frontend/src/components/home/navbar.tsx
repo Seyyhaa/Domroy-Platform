@@ -69,7 +69,7 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 [color-scheme:dark] bg-deep/90 backdrop-blur-md transition-shadow ${
+      className={`sticky top-0 z-50 on-navy bg-deep/90 backdrop-blur-md transition-shadow ${
         scrolled ? "shadow-[0_1px_0_var(--line)]" : ""
       }`}
     >

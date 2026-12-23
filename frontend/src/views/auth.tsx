@@ -38,7 +38,7 @@ function Frame({ title, text, children }: { title: string; text: string; childre
       </div>
 
       <div
-        className="relative hidden flex-col justify-center overflow-hidden border-l border-line bg-deep p-12 [color-scheme:dark] lg:flex xl:p-16"
+        className="relative hidden flex-col justify-center overflow-hidden border-l border-line bg-deep p-12 on-navy lg:flex xl:p-16"
         aria-hidden="true"
       >
         <div className="pointer-events-none absolute inset-0 opacity-60 [background:radial-gradient(60%_60%_at_80%_20%,color-mix(in_oklab,var(--blue)_100%,transparent),transparent)]" />

@@ -40,7 +40,7 @@ export function AssistantChat({ className }: { className?: string }) {
       <div className="grid min-h-0 flex-1 content-start gap-3 overflow-y-auto p-4" aria-live="polite">
         {!chat.length && <p className="text-muted">{tr("Ask about the selected location. Answers use sample data only, and I'll say when I don't have the number.")}</p>}
         {chat.map((m, i) => (
-          <div key={i} className={cn("max-w-[88%] rounded-lg px-4 py-3 text-[15px]", m.from === "you" ? "justify-self-end bg-blue text-white [color-scheme:dark]" : "justify-self-start border border-line bg-panel")}>
+          <div key={i} className={cn("max-w-[88%] rounded-lg px-4 py-3 text-[15px]", m.from === "you" ? "justify-self-end bg-blue text-white on-navy" : "justify-self-start border border-line bg-panel")}>
             <p>{m.text}</p>
             {!!m.sources?.length && <p className="mt-2 text-sm text-muted">{tr("Sources: {0}", m.sources.join(", "))}</p>}
             {m.link && <Link href={toPath(m.link.route)} className={cn(textLink, "mt-2 inline-block")}>{m.link.label}</Link>}

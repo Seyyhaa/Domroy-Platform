@@ -167,7 +167,7 @@ export default function Sidebar({
         <div className="flex items-center gap-3 rounded-lg px-2 py-2">
           <Link
             href="/settings"
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-blue font-heading text-sm font-bold text-sky [color-scheme:dark]"
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-blue font-heading text-sm font-bold text-sky on-navy"
             aria-label={tr("Account settings for {0}", account.name)}
           >
             {initialsOf(account.name)}

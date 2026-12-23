@@ -94,7 +94,7 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
 /* ---------------- Hero ---------------- */
 export function Hero({ signedIn }: { signedIn: boolean }) {
   return (
-    <section id="top" className="relative overflow-hidden bg-deep [color-scheme:dark]">
+    <section id="top" className="relative overflow-hidden bg-deep on-navy">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-60 [background:radial-gradient(60%_60%_at_80%_20%,color-mix(in_oklab,var(--blue)_100%,transparent),transparent)]"
@@ -501,7 +501,7 @@ export function FinalCta() {
       <Container>
         <div
           data-anim="cta"
-          className="relative overflow-hidden rounded-lg bg-deep px-8 py-16 text-center [color-scheme:dark] sm:px-16 sm:py-24"
+          className="relative overflow-hidden rounded-lg bg-deep px-8 py-16 text-center on-navy sm:px-16 sm:py-24"
         >
           <div data-cta-ring aria-hidden="true" className="absolute -right-24 -top-24 size-80 rounded-full border border-line" />
           <div data-cta-ring aria-hidden="true" className="absolute -right-8 -top-8 size-48 rounded-full border border-line" />

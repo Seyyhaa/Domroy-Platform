@@ -360,7 +360,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
                     }
                   }}
                   className={`h-full rounded-md px-3 text-sm font-semibold transition-colors ${
-                    radius === r && !selection?.polygon ? "bg-blue text-sky [color-scheme:dark]" : "text-muted hover:text-ink"
+                    radius === r && !selection?.polygon ? "bg-blue text-sky on-navy" : "text-muted hover:text-ink"
                   }`}
                 >
                   {r === 500 ? "500m" : r === 1000 ? "1km" : "2km"}
@@ -375,7 +375,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
               }}
               aria-pressed={drawing}
               className={`flex h-12 items-center gap-2 px-4 text-sm font-semibold transition-colors ${chip} ${
-                drawing ? "!bg-blue text-sky [color-scheme:dark]" : "text-ink hover:bg-panel"
+                drawing ? "!bg-blue text-sky on-navy" : "text-ink hover:bg-panel"
               }`}
             >
               <PolygonIcon size={18} />

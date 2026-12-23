@@ -81,7 +81,7 @@ export function Choice<T extends string | number>({
             onClick={() => onChange(o.value)}
             className={cn(
               "min-h-9 rounded-md px-3.5 text-sm font-semibold transition-all",
-              o.value === value ? "bg-blue text-sky shadow-sm [color-scheme:dark]" : "text-muted hover:text-ink",
+              o.value === value ? "bg-blue text-sky shadow-sm on-navy" : "text-muted hover:text-ink",
             )}
           >
             {o.label}
