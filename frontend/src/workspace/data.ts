@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n"
 // Sample data only. Coordinates are approximate area centers in Phnom Penh.
 
 export type LatLng = [number, number]
@@ -133,7 +134,7 @@ export function poisAround(center: LatLng, seed = 1): Poi[] {
         kind,
         name,
         pos: [center[0] + dLat, center[1] + dLng],
-        detail: kind === "competitors" ? (rand() > 0.4 ? "Direct" : "Indirect") : kind === "facilities" ? "Facility" : `${Math.round(60 + rand() * 240)} m²`,
+        detail: kind === "competitors" ? (rand() > 0.4 ? tr("Direct") : tr("Indirect")) : kind === "facilities" ? tr("Facility") : `${Math.round(60 + rand() * 240)} m²`,
         rating: kind === "competitors" ? Math.round((3.4 + rand() * 1.5) * 10) / 10 : undefined,
         price: kind === "properties" ? `$${(Math.round((800 + rand() * 3600) / 50) * 50).toLocaleString()}/mo` : undefined,
       })
@@ -152,7 +153,7 @@ export function distanceM(a: LatLng, b: LatLng) {
 }
 
 export function formatDistance(m: number) {
-  return m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`
+  return m < 1000 ? tr("{0} m", Math.round(m / 10) * 10) : tr("{0} km", (m / 1000).toFixed(1))
 }
 
 export function nearestArea(p: LatLng) {

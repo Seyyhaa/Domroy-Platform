@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n"
 import "leaflet/dist/leaflet.css"
 import L from "leaflet"
 import { useEffect, useMemo } from "react"
@@ -118,7 +119,7 @@ export default function MapView(props: Props) {
           position={p.pos}
           icon={iconFor(p, p.id === activeId, center !== null && !inRange.has(p.id))}
           zIndexOffset={p.id === activeId ? 1000 : p.kind === "properties" ? 200 : 0}
-          title={p.name}
+          title={tr(p.name)}
           eventHandlers={{
             mouseover: () => props.onPoiHover(p.id),
             mouseout: () => props.onPoiHover(null),

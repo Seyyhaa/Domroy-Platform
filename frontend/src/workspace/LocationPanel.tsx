@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n"
 import Link from "next/link"
 import { useState, type ReactNode } from "react"
 import {
@@ -34,10 +35,10 @@ type Props = {
 }
 
 function scoreLabel(s: number) {
-  if (s >= 80) return "Strong location"
-  if (s >= 70) return "Good location"
-  if (s >= 60) return "Fair location"
-  return "Weak location"
+  if (s >= 80) return tr("Strong location")
+  if (s >= 70) return tr("Good location")
+  if (s >= 60) return tr("Fair location")
+  return tr("Weak location")
 }
 
 function Ring({ value }: { value: number }) {
@@ -68,10 +69,10 @@ function Group({ title, count, actionHref, children }: { title: string; count: n
       <div className="flex items-baseline justify-between gap-2">
         <h3 className="text-sm font-bold text-ink">{title}</h3>
         <div className="flex items-center gap-3">
-          <span className="text-xs font-medium text-muted">{count} in area</span>
+          <span className="text-xs font-medium text-muted">{tr("{0} in area", count)}</span>
           {actionHref && (
             <Link href={actionHref} className="text-xs font-semibold text-link hover:underline">
-              See all
+              {tr("See all")}
             </Link>
           )}
         </div>
@@ -97,8 +98,8 @@ function Row({ p, onHover, right }: { p: Poi & { dist: number }; onHover: (id: s
         aria-hidden="true"
       />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium text-ink">{p.name}</p>
-        <p className="text-xs text-muted">{formatDistance(p.dist)} away</p>
+        <p className="truncate text-sm font-medium text-ink">{tr(p.name)}</p>
+        <p className="text-xs text-muted">{tr("{0} away", formatDistance(p.dist))}</p>
       </div>
       <div className="shrink-0 text-right text-xs">{right}</div>
     </li>
@@ -107,7 +108,7 @@ function Row({ p, onHover, right }: { p: Poi & { dist: number }; onHover: (id: s
 
 function Skeleton() {
   return (
-    <div className="space-y-4 px-6 py-6" aria-label="Loading location" role="status">
+    <div className="space-y-4 px-6 py-6" aria-label={tr("Loading location")} role="status">
       <div className="flex items-center gap-4">
         <div className="size-[76px] animate-pulse rounded-full bg-panel" />
         <div className="flex-1 space-y-2">
@@ -139,7 +140,7 @@ export default function LocationPanel({
     <div className="flex items-start gap-3 px-6 pb-4 pt-5">
       <div className="min-w-0 flex-1">
         <p className="text-xs font-medium text-muted">
-          {data.district} · {data.scopeLabel}
+          {tr(data.district)} · {data.scopeLabel}
         </p>
         <h2 className="mt-1 truncate text-xl font-bold text-ink">{data.name}</h2>
       </div>
@@ -148,8 +149,8 @@ export default function LocationPanel({
           type="button"
           onClick={() => onCollapse(true)}
           className="grid size-9 place-items-center rounded-lg text-muted hover:bg-panel hover:text-ink"
-          aria-label="Hide location panel"
-          title="Hide panel"
+          aria-label={tr("Hide location panel")}
+          title={tr("Hide panel")}
         >
           <ChevronRightIcon size={18} />
         </button>
@@ -158,8 +159,8 @@ export default function LocationPanel({
         type="button"
         onClick={onClose}
         className="grid size-9 place-items-center rounded-lg text-muted hover:bg-panel hover:text-ink"
-        aria-label="Close location"
-        title="Close"
+        aria-label={tr("Close location")}
+        title={tr("Close")}
       >
         <CloseIcon size={18} />
       </button>
@@ -177,26 +178,26 @@ export default function LocationPanel({
         </div>
         <div>
           <p className="font-heading text-lg font-bold text-ink">{scoreLabel(data.score)}</p>
-          <p className="text-sm text-muted">Score for a café, out of 100</p>
-          <p className="mt-1 inline-block rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">Sample data</p>
+          <p className="text-sm text-muted">{tr("Score for a café, out of 100")}</p>
+          <p className="mt-1 inline-block rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">{tr("Sample data")}</p>
         </div>
       </div>
 
       <section className="border-t border-line px-6 py-5">
-        <h3 className="text-sm font-bold text-ink">Why this score</h3>
+        <h3 className="text-sm font-bold text-ink">{tr("Why this score")}</h3>
         <ul className="mt-3 space-y-2.5">
           {data.reasons.map((r) => (
             <li key={r} className="flex gap-2.5 text-sm text-muted">
               <CheckIcon size={16} className="mt-0.5 shrink-0 text-link" />
-              {r}
+              {tr(r)}
             </li>
           ))}
         </ul>
       </section>
 
-      <Group title="Competitors" count={data.competitors.length} actionHref="/competitors">
+      <Group title={tr("Competitors")} count={data.competitors.length} actionHref="/competitors">
         {data.competitors.length === 0 ? (
-          <Empty>No competitors within {formatDistance(radius)}. Good news for a new business.</Empty>
+          <Empty>{tr("No competitors within {0}. Good news for a new business.", formatDistance(radius))}</Empty>
         ) : (
           <ul>
             {data.competitors.slice(0, 4).map((p) => (
@@ -209,7 +210,7 @@ export default function LocationPanel({
                     <span className="inline-flex items-center gap-1 font-semibold text-ink">
                       <StarIcon size={12} /> {p.rating}
                     </span>
-                    <span className="block text-muted">{p.detail}</span>
+                    <span className="block text-muted">{tr(p.detail)}</span>
                   </>
                 }
               />
@@ -218,9 +219,9 @@ export default function LocationPanel({
         )}
       </Group>
 
-      <Group title="Facilities" count={data.facilities.length}>
+      <Group title={tr("Facilities")} count={data.facilities.length}>
         {data.facilities.length === 0 ? (
-          <Empty>No facilities found in this area.</Empty>
+          <Empty>{tr("No facilities found in this area.")}</Empty>
         ) : (
           <ul>
             {data.facilities.slice(0, 4).map((p) => (
@@ -230,9 +231,9 @@ export default function LocationPanel({
         )}
       </Group>
 
-      <Group title="Properties" count={data.properties.length} actionHref="/marketplace">
+      <Group title={tr("Properties")} count={data.properties.length} actionHref="/marketplace">
         {data.properties.length === 0 ? (
-          <Empty>No listed properties here yet. Try a larger radius.</Empty>
+          <Empty>{tr("No listed properties here yet. Try a larger radius.")}</Empty>
         ) : (
           <ul>
             {data.properties.slice(0, 3).map((p) => (
@@ -242,8 +243,8 @@ export default function LocationPanel({
                 onHover={onHover}
                 right={
                   <>
-                    <span className="font-semibold text-ink">{p.price}</span>
-                    <span className="block text-muted">{p.detail}</span>
+                    <span className="font-semibold text-ink">{p.price?.replace("/mo", tr("/mo"))}</span>
+                    <span className="block text-muted">{tr(p.detail)}</span>
                   </>
                 }
               />
@@ -262,7 +263,7 @@ export default function LocationPanel({
         onClick={onAnalyze}
         className="flex w-full items-center justify-center gap-2 rounded-lg bg-acc px-6 py-3 text-[15px] font-semibold text-deep transition hover:brightness-105 disabled:opacity-60"
       >
-        Analyze location
+        {tr("Analyze location")}
         <ArrowRightIcon size={18} />
       </button>
     </div>
@@ -272,7 +273,7 @@ export default function LocationPanel({
     return (
       <>
         <aside
-          aria-label="Location details"
+          aria-label={tr("Location details")}
           inert={collapsed}
           className={`absolute bottom-4 right-4 top-20 z-10 flex w-[380px] flex-col overflow-hidden rounded-lg border border-line bg-bg shadow-[0_24px_64px_-24px_rgb(0_0_0/0.45)] transition-[transform,opacity] duration-300 ease-out ${
             collapsed ? "pointer-events-none translate-x-[calc(100%+1rem)] opacity-0" : "translate-x-0 opacity-100"
@@ -287,12 +288,12 @@ export default function LocationPanel({
             type="button"
             onClick={() => onCollapse(false)}
             className="absolute right-4 top-20 z-10 flex items-center gap-3 rounded-lg border border-line bg-bg py-2 pl-3 pr-4 text-left shadow-lg transition-colors hover:bg-panel"
-            aria-label={`Show details for ${data.name}`}
+            aria-label={tr("Show details for {0}", data.name)}
           >
             <PanelRightIcon size={18} className="text-muted" />
             <span>
               <span className="block text-sm font-semibold text-ink">{data.name}</span>
-              <span className="block text-xs text-muted">Score {data.score} · Show details</span>
+              <span className="block text-xs text-muted">{tr("Score {0} · Show details", data.score)}</span>
             </span>
           </button>
         )}
@@ -303,7 +304,7 @@ export default function LocationPanel({
   // Mobile bottom sheet: peek by default, tap the handle to expand.
   return (
     <aside
-      aria-label="Location details"
+      aria-label={tr("Location details")}
       className={`fixed inset-x-0 bottom-0 z-30 flex flex-col rounded-t-2xl border-t border-line bg-bg shadow-[0_-16px_48px_-16px_rgb(0_0_0/0.4)] transition-[height] duration-300 ease-out ${
         sheetOpen ? "h-[80dvh]" : "h-[260px]"
       }`}
@@ -312,7 +313,7 @@ export default function LocationPanel({
         type="button"
         onClick={() => setSheetOpen((v) => !v)}
         className="mx-auto mt-2 flex h-6 w-24 items-center justify-center"
-        aria-label={sheetOpen ? "Collapse details" : "Expand details"}
+        aria-label={sheetOpen ? tr("Collapse details") : tr("Expand details")}
         aria-expanded={sheetOpen}
       >
         <span className="h-1.5 w-10 rounded-full bg-line" />

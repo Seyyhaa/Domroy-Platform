@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n"
 /** Stylized Phnom Penh map preview (sample data, not real geometry). */
 export default function MapPreview() {
   const pois = [
@@ -18,9 +19,9 @@ export default function MapPreview() {
             <circle cx="11" cy="11" r="6.5" />
             <path d="m20 20-4.2-4.2" />
           </svg>
-          Boeung Keng Kang 1, Phnom Penh
+          {tr("Boeung Keng Kang 1, Phnom Penh")}
         </div>
-        <div className="hidden gap-1 sm:flex" role="group" aria-label="Radius">
+        <div className="hidden gap-1 sm:flex" role="group" aria-label={tr("Radius")}>
           {["500m", "1km", "2km"].map((r) => (
             <span
               key={r}
@@ -34,7 +35,7 @@ export default function MapPreview() {
         </div>
       </div>
 
-      <svg viewBox="0 0 520 400" className="hero-map-svg block h-auto w-full" role="img" aria-label="Sample map of central Phnom Penh with a 1 km radius around BKK1">
+      <svg viewBox="0 0 520 400" className="hero-map-svg block h-auto w-full" role="img" aria-label={tr("Sample map of central Phnom Penh with a 1 km radius around BKK1")}>
         <rect width="520" height="400" fill="var(--bg)" />
         {/* blocks */}
         <g fill="var(--panel)">
@@ -83,8 +84,8 @@ export default function MapPreview() {
       <div className="hero-score-card absolute bottom-16 left-4 w-56 rounded-lg border border-line bg-bg/95 p-4 backdrop-blur sm:bottom-20 sm:left-6">
         <div className="flex items-start justify-between">
           <div>
-            <p className="text-xs text-muted">Location score</p>
-            <p className="font-heading text-sm font-bold text-ink">BKK1 · Café</p>
+            <p className="text-xs text-muted">{tr("Location score")}</p>
+            <p className="font-heading text-sm font-bold text-ink">{tr("BKK1 · Café")}</p>
           </div>
           <p className="font-heading text-3xl font-extrabold leading-none text-ink">
             82<span className="text-sm font-semibold text-muted">/100</span>
@@ -93,15 +94,15 @@ export default function MapPreview() {
         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-panel">
           <div className="hero-score-bar h-full w-[82%] origin-left rounded-full bg-sky" />
         </div>
-        <p className="mt-2 text-xs text-muted">High foot traffic · 6 competitors</p>
+        <p className="mt-2 text-xs text-muted">{tr("High foot traffic · 6 competitors")}</p>
       </div>
 
       {/* Legend */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-4 py-3 text-xs text-muted">
-        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-acc" />Competitors</span>
-        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-sky" />Facilities</span>
-        <span className="inline-flex items-center gap-1.5"><span className="size-0 border-x-[5px] border-b-[9px] border-x-transparent border-b-ink" />Properties</span>
-        <span className="ml-auto rounded-full border border-line px-2 py-0.5 text-[11px]">Sample data</span>
+        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-acc" />{tr("Competitors")}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-sky" />{tr("Facilities")}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="size-0 border-x-[5px] border-b-[9px] border-x-transparent border-b-ink" />{tr("Properties")}</span>
+        <span className="ml-auto rounded-full border border-line px-2 py-0.5 text-[11px]">{tr("Sample data")}</span>
       </div>
     </div>
   )

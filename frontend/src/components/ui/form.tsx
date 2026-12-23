@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n"
 import { useId, useState, type ComponentProps, type ReactNode } from "react"
 import { LuEye, LuEyeOff } from "react-icons/lu"
 import { cn } from "@/lib/utils"
@@ -26,7 +27,7 @@ export function Input({ label, hint, error, className, ...props }: ComponentProp
       <div className="relative">
         <input id={id} aria-invalid={!!error} aria-describedby={`${id}-hint ${id}-error`} {...props} type={secret && shown ? "text" : props.type} className={cn(control, secret && "pr-11")} />
         {secret && (
-          <button type="button" aria-label={shown ? "Hide password" : "Show password"} onClick={() => setShown(!shown)} className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-lg text-muted hover:text-ink">
+          <button type="button" aria-label={shown ? tr("Hide password") : tr("Show password")} onClick={() => setShown(!shown)} className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-lg text-muted hover:text-ink">
             {shown ? <LuEyeOff className="size-4.5" /> : <LuEye className="size-4.5" />}
           </button>
         )}

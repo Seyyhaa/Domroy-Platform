@@ -254,3 +254,12 @@ dialog::backdrop {
   .report-page { border: 0 !important; padding: 0 !important; max-width: none !important; }
   section, tr { break-inside: avoid; }
 }
+
+/* ---------- Khmer ----------
+   Khmer letters stack above and below the line and join up, so they need taller lines and no letter spacing. */
+html[data-wait] body { visibility: hidden; }
+html:lang(km) { --font-heading: var(--font-kantumruy), var(--font-jakarta), sans-serif; }
+html:lang(km) body { line-height: 1.75; }
+html:lang(km) *:not(svg *) { letter-spacing: 0; }
+html:lang(km) :is(h1, h2, h3, h4) { font-family: var(--font-kantumruy), var(--font-jakarta), sans-serif; line-height: 1.5; }
+html:lang(km) .truncate { padding-block: 0.15em; }

@@ -1,5 +1,6 @@
 "use client"
 
+import { tr } from "@/lib/i18n"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef } from "react"
 import { fromOldHash } from "@/lib/routes"
@@ -38,7 +39,7 @@ export function Homepage() {
         href="#main"
         className="sr-only z-[60] rounded-lg bg-acc px-4 py-2 font-semibold text-deep focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
-        Skip to content
+        {tr("Skip to content")}
       </a>
       <Navbar signedIn={signedIn} />
       <main id="main">

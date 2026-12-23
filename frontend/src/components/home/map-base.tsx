@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n"
 import { rivers } from "@/data/geo"
 
 /** Land, streets and rivers. Shared by the homepage preview and the workspace map. */
@@ -22,9 +23,9 @@ export function MapBase({ labels = "" }: { labels?: string }) {
         <path d="M446 164 512 106C590 70 680 62 800 60" strokeWidth="9" /><path d="M520 560 680 540 860 640" strokeWidth="9" />
       </g>
       <g className={`text-[15px] font-medium ${labels}`} textAnchor="middle">
-        <text x="742" y="150" transform="rotate(-52 742 150)" className="fill-link">Mekong</text>
-        <text x="432" y="62" transform="rotate(50 432 62)" dy="5" className="fill-link">Tonle Sap</text>
-        <text x="600" y="610" transform="rotate(-80 600 610)" dx="6" dy="-14" className="fill-link">Bassac</text>
+        <text x="742" y="150" transform="rotate(-52 742 150)" className="fill-link">{tr("Mekong")}</text>
+        <text x="432" y="62" transform="rotate(50 432 62)" dy="5" className="fill-link">{tr("Tonle Sap")}</text>
+        <text x="600" y="610" transform="rotate(-80 600 610)" dx="6" dy="-14" className="fill-link">{tr("Bassac")}</text>
       </g>
     </>
   )

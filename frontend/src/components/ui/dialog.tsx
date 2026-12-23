@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n"
 import { useEffect, useId, useRef, type ReactNode } from "react"
 import { LuX } from "react-icons/lu"
 import { Button } from "./button"
@@ -17,7 +18,7 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
       <div className="p-6">
         <div className="mb-4 flex items-start justify-between gap-4">
           <h2 id={id} className="text-xl font-bold">{title}</h2>
-          <Button variant="icon" aria-label="Close" className="-mt-1.5 -mr-2 shrink-0" onClick={onClose}><LuX className="size-5" /></Button>
+          <Button variant="icon" aria-label={tr("Close")} className="-mt-1.5 -mr-2 shrink-0" onClick={onClose}><LuX className="size-5" /></Button>
         </div>
         {children}
       </div>
@@ -30,7 +31,7 @@ export function ConfirmDialog({ title, text, action, onConfirm, onClose }: { tit
     <Dialog title={title} onClose={onClose}>
       <p className="leading-relaxed text-muted">{text}</p>
       <div className="mt-6 flex flex-wrap justify-end gap-2">
-        <Button variant="ghost" onClick={onClose}>Cancel</Button>
+        <Button variant="ghost" onClick={onClose}>{tr("Cancel")}</Button>
         <Button variant="danger" onClick={() => { onConfirm(); onClose() }}>{action}</Button>
       </div>
     </Dialog>

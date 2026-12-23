@@ -1,11 +1,12 @@
 "use client"
 
+import { tr } from "@/lib/i18n"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { LuMoon, LuSearch, LuSparkles, LuSun, LuUser, LuX } from "react-icons/lu"
 import { SidebarIcon } from "@/components/home/icons"
 import { Button, LinkButton } from "@/components/ui/button"
-import { areaById, areas as engineAreas, placeOf, priceOf } from "@/data/engine"
+import { areaById, areas as engineAreas, localName, placeOf, priceOf } from "@/data/engine"
 import { useGo } from "@/lib/routes"
 import { setSignedIn } from "@/lib/session"
 import { addRecent, allListings, placeName, selectPlace, update, useStore } from "@/lib/store"
@@ -24,8 +25,8 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={() => update({ theme: dark ? "light" : "dark" })}
-      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      title={dark ? "Light mode" : "Dark mode"}
+      aria-label={dark ? tr("Switch to light mode") : tr("Switch to dark mode")}
+      title={dark ? tr("Light mode") : tr("Dark mode")}
       className={cn(
         "grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-panel hover:text-ink",
         className,
@@ -51,19 +52,19 @@ function Search() {
           .map((a) => ({
             id: a.id,
             label: placeName(a, state.language),
-            detail: "Area",
+            detail: tr("Area"),
             pick: () => {
               selectPlace(placeOf(a))
               go("/explore")
             },
           })),
         ...allListings(state)
-          .filter((l) => l.status !== "Draft" && `${l.title} ${l.type}`.toLowerCase().includes(q))
+          .filter((l) => l.status !== "Draft" && [l.title, tr(l.title), l.type, tr(l.type)].join(" ").toLowerCase().includes(q))
           .slice(0, 5)
           .map((l) => ({
             id: l.id,
-            label: l.title,
-            detail: `${areaById(l.areaId)!.name} · ${priceOf(l).price}`,
+            label: tr(l.title),
+            detail: `${localName(areaById(l.areaId)!)} · ${priceOf(l).price}`,
             pick: () => {
               addRecent({ id: l.id, label: l.title, route: `/marketplace/${l.id}` })
               go(`/marketplace/${l.id}`)
@@ -90,11 +91,11 @@ function Search() {
       <input
         type="search"
         role="combobox"
-        aria-label="Search areas and properties"
+        aria-label={tr("Search areas and properties")}
         aria-expanded={open && !!q}
         aria-controls="search-results"
         aria-activedescendant={open && results[index] ? `result-${index}` : undefined}
-        placeholder="Search areas and properties..."
+        placeholder={tr("Search areas and properties...")}
         value={text}
         onFocus={() => setOpen(true)}
         onChange={(e: { target: { value: string } }) => {
@@ -141,9 +142,7 @@ function Search() {
             </li>
           ))}
           {!results.length && (
-            <li className="px-3.5 py-3 text-sm text-muted">
-              No area or property matches “{text}”. Try BKK1 or shophouse.
-            </li>
+            <li className="px-3.5 py-3 text-sm text-muted">{tr("No area or property matches “{0}”. Try BKK1 or shophouse.", text)}</li>
           )}
         </ul>
       )}
@@ -228,8 +227,8 @@ export function Shell({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => setSidebarOpen(true)}
               className="grid size-10 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-panel hover:text-ink"
-              aria-label="Show sidebar"
-              title={isDesktop ? "Show sidebar (Ctrl+B)" : "Open menu"}
+              aria-label={tr("Show sidebar")}
+              title={isDesktop ? tr("Show sidebar (Ctrl+B)") : tr("Open menu")}
             >
               <SidebarIcon size={20} />
             </button>
@@ -247,13 +246,13 @@ export function Shell({ children }: { children: ReactNode }) {
                 onClick={() => setChat(!chat)}
               >
                 <LuSparkles className="size-4 text-link" />
-                <span className="sr-only sm:not-sr-only">Ask AI</span>
+                <span className="sr-only sm:not-sr-only">{tr("Ask AI")}</span>
               </Button>
             )}
             {!user && (
               <LinkButton variant="ghost" className="h-10 min-h-10 px-3 text-sm" href="/sign-in">
                 <LuUser className="size-4 sm:hidden" />
-                <span className="sr-only sm:not-sr-only">Sign In</span>
+                <span className="sr-only sm:not-sr-only">{tr("Sign In")}</span>
               </LinkButton>
             )}
           </div>
@@ -268,19 +267,19 @@ export function Shell({ children }: { children: ReactNode }) {
 
           {chat && (
             <aside
-              aria-label="AI assistant"
+              aria-label={tr("AI assistant")}
               className="no-print fixed inset-0 z-40 flex flex-col bg-bg md:left-auto md:w-[380px] md:border-l md:border-line xl:static xl:z-0 xl:h-full xl:shrink-0"
             >
               <div className="flex h-14 shrink-0 items-center justify-between border-b border-line pl-4 pr-2">
                 <h2 className="flex items-center gap-2 text-base font-bold">
                   <LuSparkles className="size-4 text-link" />
-                  AI Assistant
+                  {tr("AI Assistant")}
                 </h2>
                 <div className="flex items-center">
                   <LinkButton variant="ghost" className="h-9 min-h-9 px-3 text-xs" href="/assistant">
-                    Full page
+                    {tr("Full page")}
                   </LinkButton>
-                  <Button variant="icon" aria-label="Close assistant" onClick={() => setChat(false)}>
+                  <Button variant="icon" aria-label={tr("Close assistant")} onClick={() => setChat(false)}>
                     <LuX className="size-4.5" />
                   </Button>
                 </div>

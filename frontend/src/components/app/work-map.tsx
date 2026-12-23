@@ -1,7 +1,8 @@
+import { tr } from "@/lib/i18n"
 import { useEffect, useRef, useState } from "react"
 import { LuLocateFixed, LuMinus, LuPlus } from "react-icons/lu"
 import { MapBase } from "@/components/home/map-base"
-import { areas, type Place } from "@/data/engine"
+import { areas, localName, type Place } from "@/data/engine"
 import { MAP_H, MAP_W, UNITS_PER_KM, type Pt } from "@/data/geo"
 import { placeName, useStore } from "@/lib/store"
 import { cn } from "@/lib/utils"
@@ -96,7 +97,7 @@ export function WorkMap({ place, markers = [], active, onActive, onPick, onArea,
   return (
     <div className={cn("relative overflow-hidden bg-panel", className)}>
       <svg ref={svg} viewBox={`0 0 ${MAP_W} ${MAP_H}`} preserveAspectRatio="xMidYMid slice" tabIndex={0} role="application"
-        aria-label={`Map of Phnom Penh${place ? `, ${place.name} selected` : ""}. Use arrow keys to move and plus or minus to zoom.`}
+        aria-label={`${place ? `${localName(place)}. ` : ""}${tr("Map of Phnom Penh. Use arrow keys to move and plus or minus to zoom.")}`}
         className={cn("block h-full w-full select-none", full ? "touch-none" : "touch-pan-y", onPick ? "cursor-crosshair" : "cursor-grab")}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={(e: PE) => { pointers.current.delete(e.pointerId); press.current = null }} onKeyDown={key}>
         <g ref={layer} transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
@@ -137,7 +138,7 @@ export function WorkMap({ place, markers = [], active, onActive, onPick, onArea,
         </g>
       </svg>
       <div className={cn("absolute right-3 bottom-3 grid overflow-hidden rounded-lg border border-line bg-bg", controlsClass)}>
-        {([["Zoom in", LuPlus, () => zoomAt(1.5)], ["Zoom out", LuMinus, () => zoomAt(1 / 1.5)], ["Reset map", LuLocateFixed, () => setView(home())]] as const).map(([name, Icon, act]) => (
+        {([[tr("Zoom in"), LuPlus, () => zoomAt(1.5)], [tr("Zoom out"), LuMinus, () => zoomAt(1 / 1.5)], [tr("Reset map"), LuLocateFixed, () => setView(home())]] as const).map(([name, Icon, act]) => (
           <button key={name} type="button" aria-label={name} onClick={act} className="grid size-11 place-items-center border-b border-line last:border-0 hover:bg-panel"><Icon className="size-5" /></button>
         ))}
       </div>

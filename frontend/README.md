@@ -23,6 +23,14 @@ npm run check      # typecheck only for now, no lint or tests yet
 - `src/lib/store.ts`: saved state, kept in localStorage
 - `src/lib/routes.ts`: `useGo()` for moving between pages, and support for old `#` links
 
+## English and Khmer
+
+Every text goes through `tr("English text")` from `src/lib/i18n.ts`. The Khmer is in `src/lib/km.ts`.
+
+- To correct a translation, edit only the Khmer side in `km.ts`
+- To add new text, write `tr("New text")` and add `"New text": "..."` to `km.ts`. Until you do, it shows in English
+- For numbers and names, use `tr("{0} competitors", count)` and keep `{0}` in the Khmer
+
 Everything runs on sample data. There is no database, real sign in or live AI yet.
 
 ## Working with the backend

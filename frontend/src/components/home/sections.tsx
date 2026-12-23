@@ -1,3 +1,5 @@
+import { tr } from "@/lib/i18n"
+import { areas, localName } from "@/data/engine"
 import Image, { type StaticImageData } from "next/image"
 import Link from "next/link"
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react"
@@ -104,27 +106,26 @@ export function Hero({ signedIn }: { signedIn: boolean }) {
         <div className="hero-copy">
           <p className="hero-fade inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-sm text-muted">
             <span className="size-1.5 rounded-full bg-acc" />
-            {signedIn ? `Welcome back, ${firstName}` : "Location intelligence for Cambodia"}
+            {signedIn ? tr("Welcome back, {0}", firstName) : tr("Location intelligence for Cambodia")}
           </p>
           <h1 className="hero-title mt-6 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-            Know the location before you commit
+            {tr("Know the location before you commit")}
           </h1>
           <p className="hero-fade mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted">
-            Search any area in Phnom Penh, see demand, competitors and access, then find a property that fits. One
-            clear score, with the sources behind it.
+            {tr("Search any area in Phnom Penh, see demand, competitors and access, then find a property that fits. One clear score, with the sources behind it.")}
           </p>
           <div className="hero-fade mt-8 flex flex-wrap items-center gap-6">
             <HomeButton href="/explore">
-              {signedIn ? "Open your workspace" : "Explore a location"}
+              {signedIn ? tr("Open your workspace") : tr("Explore a location")}
               <ArrowRightIcon size={18} />
             </HomeButton>
-            <TextLink href="#reports">See a sample report</TextLink>
+            <TextLink href="#reports">{tr("See a sample report")}</TextLink>
           </div>
           <dl className="hero-stats mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6">
             {[
-              ["25", "Provinces"],
-              ["40k+", "Places mapped"],
-              ["3 min", "To a first score"],
+              ["25", tr("Provinces")],
+              [tr("40k+"), tr("Places mapped")],
+              [tr("3 min"), tr("To a first score")],
             ].map(([v, l]) => (
               <div key={l}>
                 <dt className="text-sm text-muted">{l}</dt>
@@ -142,17 +143,17 @@ export function Hero({ signedIn }: { signedIn: boolean }) {
 /* ---------------- Problem ---------------- */
 export function Problem() {
   const items = [
-    { icon: LayersIcon, title: "Data is scattered", text: "Population, traffic and rent figures live in different places, if they exist at all." },
-    { icon: QuestionIcon, title: "Competitors are unknown", text: "You find out who is next door after you sign the lease, not before." },
-    { icon: BuildingIcon, title: "Listings lack context", text: "A listing shows the room, not the street, the customers or the risks around it." },
+    { icon: LayersIcon, title: tr("Data is scattered"), text: tr("Population, traffic and rent figures live in different places, if they exist at all.") },
+    { icon: QuestionIcon, title: tr("Competitors are unknown"), text: tr("You find out who is next door after you sign the lease, not before.") },
+    { icon: BuildingIcon, title: tr("Listings lack context"), text: tr("A listing shows the room, not the street, the customers or the risks around it.") },
   ]
   return (
     <section className="py-24 lg:py-32">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <SectionHead
-          eyebrow="The problem"
-          title="Choosing a location in Cambodia is mostly guesswork"
-          text="Most decisions rely on a site visit and a hunch. A wrong choice can cost a year of rent."
+          eyebrow={tr("The problem")}
+          title={tr("Choosing a location in Cambodia is mostly guesswork")}
+          text={tr("Most decisions rely on a site visit and a hunch. A wrong choice can cost a year of rent.")}
           scrubTitle
         />
         <ul className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
@@ -180,15 +181,15 @@ export function Problem() {
 /* ---------------- Features ---------------- */
 export function Features() {
   const items = [
-    { icon: PinIcon, title: "Location intelligence", text: "Population, foot traffic, facilities and access for any area, on one map.", href: "/explore" },
-    { icon: SparkIcon, title: "AI analysis", text: "A score for your business type, with plain reasons and the data sources behind it.", href: "/analysis" },
-    { icon: TargetIcon, title: "Competitor intelligence", text: "See every competitor in your radius with distance, rating and whether they compete directly.", href: "/competitors" },
-    { icon: BuildingIcon, title: "Property marketplace", text: "Verified shops, offices and shophouses, each with a location score attached.", href: "/marketplace" },
+    { icon: PinIcon, title: tr("Location intelligence"), text: tr("Population, foot traffic, facilities and access for any area, on one map."), href: "/explore" },
+    { icon: SparkIcon, title: tr("AI analysis"), text: tr("A score for your business type, with plain reasons and the data sources behind it."), href: "/analysis" },
+    { icon: TargetIcon, title: tr("Competitor intelligence"), text: tr("See every competitor in your radius with distance, rating and whether they compete directly."), href: "/competitors" },
+    { icon: BuildingIcon, title: tr("Property marketplace"), text: tr("Verified shops, offices and shophouses, each with a location score attached."), href: "/marketplace" },
   ]
   return (
     <section id="features" className="scroll-mt-16 bg-panel py-24 lg:py-32">
       <Container>
-        <SectionHead eyebrow="Features" title="Everything you need to choose a location" center />
+        <SectionHead eyebrow={tr("Features")} title={tr("Everything you need to choose a location")} center />
         <ul className="mt-16 grid gap-6 sm:grid-cols-2">
           {items.map(({ icon: Icon, title, text, href }) => (
             <li
@@ -202,7 +203,7 @@ export function Features() {
               <h3 className="mt-6 text-xl font-bold text-ink">{title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{text}</p>
               <div className="mt-6">
-                <TextLink href={href}>Learn more</TextLink>
+                <TextLink href={href}>{tr("Learn more")}</TextLink>
               </div>
             </li>
           ))}
@@ -215,14 +216,14 @@ export function Features() {
 /* ---------------- How it works ---------------- */
 export function HowItWorks() {
   const steps = [
-    { icon: SearchIcon, title: "Find an area", text: "Search a place or draw a radius of 500m, 1km or 2km on the map." },
-    { icon: ChartIcon, title: "Analyze it for your business", text: "Pick a category and budget. Get a score with strengths and weaknesses." },
-    { icon: KeyIcon, title: "Act on the results", text: "Find a property nearby or share the report with partners." },
+    { icon: SearchIcon, title: tr("Find an area"), text: tr("Search a place or draw a radius of 500m, 1km or 2km on the map.") },
+    { icon: ChartIcon, title: tr("Analyze it for your business"), text: tr("Pick a category and budget. Get a score with strengths and weaknesses.") },
+    { icon: KeyIcon, title: tr("Act on the results"), text: tr("Find a property nearby or share the report with partners.") },
   ]
   return (
     <section id="how-it-works" className="scroll-mt-16 py-24 lg:py-32">
       <Container>
-        <SectionHead eyebrow="How it works" title="From question to decision in three steps" />
+        <SectionHead eyebrow={tr("How it works")} title={tr("From question to decision in three steps")} />
         <ol data-anim="steps" className="mt-16 grid gap-8 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, text }, i) => (
             <li key={title} className="relative pt-8">
@@ -245,22 +246,22 @@ export function HowItWorks() {
 /* ---------------- Sample report ---------------- */
 export function SampleReport() {
   const bars = [
-    { label: "Demand", value: 88 },
-    { label: "Competition", value: 64 },
-    { label: "Accessibility", value: 91 },
-    { label: "Cost", value: 58 },
+    { label: tr("Demand"), value: 88 },
+    { label: tr("Competition"), value: 64 },
+    { label: tr("Accessibility"), value: 91 },
+    { label: tr("Cost"), value: 58 },
   ]
   return (
     <section id="reports" className="scroll-mt-16 bg-panel py-24 lg:py-32">
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <SectionHead
-            eyebrow="Reports"
-            title="A report you can actually read"
-            text="The summary comes first, then the details. Every number links to its source, so you can check it yourself."
+            eyebrow={tr("Reports")}
+            title={tr("A report you can actually read")}
+            text={tr("The summary comes first, then the details. Every number links to its source, so you can check it yourself.")}
           />
           <ul data-anim="stagger" className="mt-8 space-y-3 text-ink">
-            {["Score summary on the first page", "Strengths and weaknesses in plain language", "Print-friendly A4, easy to share"].map((t) => (
+            {[tr("Score summary on the first page"), tr("Strengths and weaknesses in plain language"), tr("Print-friendly A4, easy to share")].map((t) => (
               <li key={t} className="flex items-center gap-3">
                 <CheckIcon size={18} className="text-link" />
                 {t}
@@ -269,7 +270,7 @@ export function SampleReport() {
           </ul>
           <div data-anim="fade" className="mt-10">
             <HomeButton href="/reports/sample">
-              View sample report
+              {tr("View sample report")}
               <ArrowRightIcon size={18} />
             </HomeButton>
           </div>
@@ -278,20 +279,20 @@ export function SampleReport() {
         <article
           data-anim="report"
           className="rounded-lg border border-line bg-bg p-6 shadow-[0_40px_80px_-48px_rgb(0_0_0/0.5)] sm:p-8"
-          aria-label="Sample report preview"
+          aria-label={tr("Sample report preview")}
         >
           <header className="flex items-start justify-between gap-4 border-b border-line pb-6">
             <div>
               <p className="flex items-center gap-2 text-sm text-muted">
-                <FileIcon size={16} /> Location report · Sample data
+                <FileIcon size={16} />{" "}{tr("Location report · Sample data")}
               </p>
-              <h3 className="mt-2 text-xl font-bold text-ink">Specialty café in BKK1, 1km radius</h3>
+              <h3 className="mt-2 text-xl font-bold text-ink">{tr("Specialty café in BKK1, 1km radius")}</h3>
             </div>
             <div className="text-right">
               <p className="font-heading text-4xl font-extrabold leading-none text-ink">
                 <span data-anim="count">82</span>
               </p>
-              <p className="text-xs text-muted">out of 100</p>
+              <p className="text-xs text-muted">{tr("out of 100")}</p>
             </div>
           </header>
           <dl data-anim="bar-x" className="mt-6 space-y-4">
@@ -309,9 +310,9 @@ export function SampleReport() {
           </dl>
           <div data-anim="stagger" className="mt-8 grid gap-6 sm:grid-cols-2">
             <div>
-              <h4 className="text-sm font-bold text-ink">Strengths</h4>
+              <h4 className="text-sm font-bold text-ink">{tr("Strengths")}</h4>
               <ul className="mt-3 space-y-2 text-sm text-muted">
-                {["Strong weekday office foot traffic", "Near 3 international schools", "Two main roads within 300m"].map((t) => (
+                {[tr("Strong weekday office foot traffic"), tr("Near 3 international schools"), tr("Two main roads within 300m")].map((t) => (
                   <li key={t} className="flex gap-2">
                     <CheckIcon size={16} className="mt-0.5 shrink-0 text-link" />
                     {t}
@@ -320,9 +321,9 @@ export function SampleReport() {
               </ul>
             </div>
             <div>
-              <h4 className="text-sm font-bold text-ink">Weaknesses</h4>
+              <h4 className="text-sm font-bold text-ink">{tr("Weaknesses")}</h4>
               <ul className="mt-3 space-y-2 text-sm text-muted">
-                {["6 direct competitors nearby", "Rent above city average"].map((t) => (
+                {[tr("6 direct competitors nearby"), tr("Rent above city average")].map((t) => (
                   <li key={t} className="flex gap-2">
                     <MinusIcon size={16} className="mt-0.5 shrink-0 text-acc" />
                     {t}
@@ -332,7 +333,7 @@ export function SampleReport() {
             </div>
           </div>
           <p className="mt-8 border-t border-line pt-4 text-xs text-muted">
-            Sources: sample census estimates, sample places directory, sample rent listings.
+            {tr("Sources: sample census estimates, sample places directory, sample rent listings.")}
           </p>
         </article>
       </Container>
@@ -343,15 +344,15 @@ export function SampleReport() {
 /* ---------------- Who it's for ---------------- */
 export function Audience() {
   const groups = [
-    { icon: StoreIcon, title: "Business owners", problem: "Opening a café, clinic or shop?", fix: "Compare areas before signing a lease." },
-    { icon: LayersIcon, title: "Franchise and retail teams", problem: "Planning your next 10 branches?", fix: "Rank areas with the same criteria every time." },
-    { icon: KeyIcon, title: "Property agents", problem: "Listings that look like every other?", fix: "Attach a location score that helps tenants decide." },
-    { icon: ChartIcon, title: "Investors", problem: "Need evidence, not opinions?", fix: "Shareable reports with sources for every number." },
+    { icon: StoreIcon, title: tr("Business owners"), problem: tr("Opening a café, clinic or shop?"), fix: tr("Compare areas before signing a lease.") },
+    { icon: LayersIcon, title: tr("Franchise and retail teams"), problem: tr("Planning your next 10 branches?"), fix: tr("Rank areas with the same criteria every time.") },
+    { icon: KeyIcon, title: tr("Property agents"), problem: tr("Listings that look like every other?"), fix: tr("Attach a location score that helps tenants decide.") },
+    { icon: ChartIcon, title: tr("Investors"), problem: tr("Need evidence, not opinions?"), fix: tr("Shareable reports with sources for every number.") },
   ]
   return (
     <section id="solutions" className="scroll-mt-16 py-24 lg:py-32">
       <Container>
-        <SectionHead eyebrow="Solutions" title="Who it's for" text="Built for anyone who has to pick a place and live with the choice." />
+        <SectionHead eyebrow={tr("Solutions")} title={tr("Who it's for")} text={tr("Built for anyone who has to pick a place and live with the choice.")} />
         <ul className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {groups.map(({ icon: Icon, title, problem, fix }) => (
             <li
@@ -389,6 +390,8 @@ const sampleProperties: Property[] = [
   { id: 2, route: "/marketplace/p2", img: office, title: "Open-plan office, 14th floor", price: "$3,800/mo", size: "260 m²", area: "Daun Penh", type: "Office", verified: true },
   { id: 3, route: "/marketplace/p3", img: shophouse, title: "Three-storey shophouse", price: "$1,600/mo", size: "210 m²", area: "Toul Kork", type: "Shophouse", verified: false },
 ]
+
+const areaLabel = (name: string) => localName(areas.find((a) => a.name === name) ?? { name })
 
 export function PropertyPreview() {
   const [state, setState] = useState<"loading" | "ready">("loading")
@@ -429,10 +432,10 @@ export function PropertyPreview() {
     <section className="bg-panel py-24 lg:py-32">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead eyebrow="Marketplace" title="Properties with the location already checked" />
-          <TextLink href="/marketplace">Browse marketplace</TextLink>
+          <SectionHead eyebrow={tr("Marketplace")} title={tr("Properties with the location already checked")} />
+          <TextLink href="/marketplace">{tr("Browse marketplace")}</TextLink>
         </div>
-        <p className="mt-4 text-sm text-muted">Sample data</p>
+        <p className="mt-4 text-sm text-muted">{tr("Sample data")}</p>
 
         <ul ref={listRef} className="mt-8 grid gap-6 md:grid-cols-3" aria-busy={state === "loading"}>
           {state === "loading" &&
@@ -448,8 +451,8 @@ export function PropertyPreview() {
 
           {state === "ready" && properties.length === 0 && (
             <li className="col-span-full rounded-lg border border-dashed border-line bg-bg p-12 text-center">
-              <p className="font-semibold text-ink">No properties in this area yet</p>
-              <p className="mt-1 text-muted">Try a larger radius or another area.</p>
+              <p className="font-semibold text-ink">{tr("No properties in this area yet")}</p>
+              <p className="mt-1 text-muted">{tr("Try a larger radius or another area.")}</p>
             </li>
           )}
 
@@ -463,29 +466,29 @@ export function PropertyPreview() {
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image
                       src={p.img}
-                      alt={p.title}
+                      alt={tr(p.title)}
                       sizes="(min-width: 768px) 33vw, 100vw"
                       className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                     <span className="absolute left-4 top-4 rounded-md bg-bg/90 px-3 py-1 text-xs font-semibold text-ink backdrop-blur">
-                      {p.type}
+                      {tr(p.type)}
                     </span>
                   </div>
                   <div className="p-6">
                     <div className="flex items-start justify-between gap-4">
-                      <h3 className="font-semibold text-ink">{p.title}</h3>
-                      <p className="shrink-0 font-heading font-bold text-ink">{p.price}</p>
+                      <h3 className="font-semibold text-ink">{tr(p.title)}</h3>
+                      <p className="shrink-0 font-heading font-bold text-ink">{p.price.replace("/mo", tr("/mo"))}</p>
                     </div>
                     <div className="mt-3 flex items-center gap-3 text-sm text-muted">
-                      <span>{p.area}</span>
+                      <span>{areaLabel(p.area)}</span>
                       <span aria-hidden="true">·</span>
                       <span>{p.size}</span>
                       {p.verified ? (
                         <span className="ml-auto inline-flex items-center gap-1 font-medium text-link">
-                          <ShieldIcon size={16} /> Verified
+                          <ShieldIcon size={16} />{" "}{tr("Verified")}
                         </span>
                       ) : (
-                        <span className="ml-auto">Not verified</span>
+                        <span className="ml-auto">{tr("Not verified")}</span>
                       )}
                     </div>
                   </div>
@@ -510,14 +513,14 @@ export function FinalCta() {
           <div data-cta-ring aria-hidden="true" className="absolute -right-24 -top-24 size-80 rounded-full border border-line" />
           <div data-cta-ring aria-hidden="true" className="absolute -right-8 -top-8 size-48 rounded-full border border-line" />
           <h2 className="relative mx-auto max-w-2xl text-balance text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
-            Start with one location
+            {tr("Start with one location")}
           </h2>
           <p className="relative mx-auto mt-4 max-w-lg text-lg text-muted">
-            Search an area you are already considering and see its score in a few minutes.
+            {tr("Search an area you are already considering and see its score in a few minutes.")}
           </p>
           <div className="relative mt-10">
             <HomeButton href="/explore">
-              Get Started
+              {tr("Get Started")}
               <ArrowRightIcon size={18} />
             </HomeButton>
           </div>
@@ -532,30 +535,30 @@ export function Footer() {
   const { language } = useStore()
   const cols: { title: string; links: [string, string][] }[] = [
     {
-      title: "Product",
+      title: tr("Product"),
       links: [
-        ["Explore map", "/explore"],
-        ["Location analysis", "/analysis"],
-        ["Competitors", "/competitors"],
-        ["Reports", "/reports"],
+        [tr("Explore map"), "/explore"],
+        [tr("Location analysis"), "/analysis"],
+        [tr("Competitors"), "/competitors"],
+        [tr("Reports"), "/reports"],
       ],
     },
     {
-      title: "Solutions",
+      title: tr("Solutions"),
       links: [
-        ["Business owners", "#solutions"],
-        ["Franchise teams", "#solutions"],
-        ["Property agents", "#solutions"],
-        ["Investors", "#solutions"],
+        [tr("Business owners"), "#solutions"],
+        [tr("Franchise teams"), "#solutions"],
+        [tr("Property agents"), "#solutions"],
+        [tr("Investors"), "#solutions"],
       ],
     },
     {
-      title: "Company",
+      title: tr("Company"),
       links: [
-        ["About", "#about"],
-        ["Contact", "/assistant"],
-        ["Privacy", "#top"],
-        ["Terms", "#top"],
+        [tr("About"), "#about"],
+        [tr("Contact"), "/assistant"],
+        [tr("Privacy"), "#top"],
+        [tr("Terms"), "#top"],
       ],
     },
   ]
@@ -566,9 +569,9 @@ export function Footer() {
         <div>
           <LogoMark className="text-ink" />
           <p className="mt-4 max-w-xs leading-relaxed text-muted">
-            Location intelligence and property discovery for Cambodia, built in Phnom Penh.
+            {tr("Location intelligence and property discovery for Cambodia, built in Phnom Penh.")}
           </p>
-          <div className="mt-6 inline-flex rounded-lg border border-line p-1 text-sm" role="group" aria-label="Language">
+          <div className="mt-6 inline-flex rounded-lg border border-line p-1 text-sm" role="group" aria-label={tr("Language")}>
             <button
               type="button"
               aria-pressed={language === "en"}
@@ -577,7 +580,7 @@ export function Footer() {
                 language === "en" ? "bg-panel font-semibold text-ink" : "text-muted hover:text-ink"
               }`}
             >
-              English
+              {"English"}
             </button>
             <button
               type="button"
@@ -610,8 +613,8 @@ export function Footer() {
         ))}
       </Container>
       <Container className="flex flex-wrap justify-between gap-4 border-t border-line py-8 text-sm text-muted">
-        <p>© 2026 Domroy. All rights reserved.</p>
-        <p>Data shown on this page is sample data.</p>
+        <p>{tr("© 2026 Domroy. All rights reserved.")}</p>
+        <p>{tr("Data shown on this page is sample data.")}</p>
       </Container>
     </footer>
   )

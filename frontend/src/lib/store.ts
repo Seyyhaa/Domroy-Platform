@@ -1,5 +1,6 @@
+import { getLanguage, type Language } from "@/lib/i18n"
 import { useSyncExternalStore } from "react"
-import { areas, placeOf, sampleListings, type CategoryId, type Listing, type Place } from "@/data/engine"
+import { areas, localName, placeOf, sampleListings, type CategoryId, type Listing, type Place } from "@/data/engine"
 
 export type Report = { id: string; title: string; place: Place; category: CategoryId; budget?: number; status: "Saved" | "Shared" | "Draft"; created: string }
 export type ItemRef = { kind: "report" | "property" | "area"; id: string; place?: Place }
@@ -11,7 +12,7 @@ export type ListingDraft = { title: string; type: string; deal: string; price: s
 export type State = {
   user: { name: string; email: string } | null
   theme: "system" | "light" | "dark"
-  language: "en" | "km"
+  language: Language
   notifications: { reports: boolean; listings: boolean; tips: boolean }
   sidebar: boolean
   place: Place | null
@@ -64,10 +65,16 @@ export const useStore = () => useSyncExternalStore(subscribe, getState, () => se
 
 export const newId = () => Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36)
 export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` }
-export const dateLabel = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) }
+/* Khmer month names are written out because not every browser knows them. */
+const khmerMonths = ["មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"]
+export const dateLabel = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number)
+  if (getLanguage() === "km") return `${d} ${khmerMonths[m - 1]} ${y}`
+  return new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+}
 
 export const allListings = (s: State) => [...s.myListings, ...sampleListings]
-export const placeName = (p: { name: string; khmer?: string }, language: State["language"]) => (language === "km" && p.khmer ? p.khmer : p.name)
+export const placeName = (p: { name: string; khmer?: string }, language: State["language"]) => (language === "km" ? localName(p) : p.name)
 export const addRecent = (item: Search) => update((s) => ({ recent: [item, ...s.recent.filter((r) => r.id !== item.id)].slice(0, 6) }))
 export const selectPlace = (place: Place) => {
   addRecent({ id: place.id, label: place.name, route: "/explore", placeId: place.id })

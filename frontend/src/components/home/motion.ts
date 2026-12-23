@@ -1,3 +1,4 @@
+import { getLanguage } from "@/lib/i18n"
 import { useEffect, useLayoutEffect, type RefObject } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -74,10 +75,12 @@ export function useHomeMotion(root: RefObject<HTMLElement | null>) {
       }
 
       /* Hero intro */
-      const heroTitle = SplitText.create(q(".hero-title"), { type: "words", mask: "words" })
+      /* Khmer has no spaces between words, so it can't be split. Its headlines move as one piece. */
+      const khmer = getLanguage() === "km"
+      const heroTitle = khmer ? null : SplitText.create(q(".hero-title"), { type: "words", mask: "words" })
       gsap
         .timeline({ defaults: { ease: "expo.out" } })
-        .from(heroTitle.words, { yPercent: 110, duration: 1.1, stagger: 0.05 }, 0.08)
+        .from(heroTitle ? heroTitle.words : q(".hero-title"), heroTitle ? { yPercent: 110, duration: 1.1, stagger: 0.05 } : { y: 32, autoAlpha: 0, duration: 1.1 }, 0.08)
         .from(q(".hero-fade"), { y: 24, autoAlpha: 0, duration: 1, stagger: 0.1 }, 0.25)
         .from(q(".hero-stats > div"), { y: 20, autoAlpha: 0, duration: 0.9, stagger: 0.1 }, 0.55)
         .from(q(".hero-map-card"), { y: 40, scale: 0.97, autoAlpha: 0, duration: 1.25 }, 0.25)
@@ -112,6 +115,10 @@ export function useHomeMotion(root: RefObject<HTMLElement | null>) {
 
       /* Headlines rise word by word from a mask */
       q('[data-anim="words"]').forEach((el) => {
+        if (khmer) {
+          gsap.from(el, { y: 28, autoAlpha: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } })
+          return
+        }
         const split = SplitText.create(el, { type: "words", mask: "words" })
         gsap.from(split.words, {
           yPercent: 110,
@@ -124,9 +131,9 @@ export function useHomeMotion(root: RefObject<HTMLElement | null>) {
 
       /* Statement lights up word by word as you scroll */
       q('[data-anim="scrub-words"]').forEach((el) => {
-        const split = SplitText.create(el, { type: "words" })
+        const parts = khmer ? [el] : SplitText.create(el, { type: "words" }).words
         gsap.fromTo(
-          split.words,
+          parts,
           { opacity: 0.16 },
           {
             opacity: 1,

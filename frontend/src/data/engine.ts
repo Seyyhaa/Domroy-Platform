@@ -2,6 +2,7 @@
  * Sample data engine. Every number in Domroy comes from here, so pages always agree.
  * All places, listings and measures are made up. Replace this file with real API calls later.
  */
+import { getLanguage, tr } from "@/lib/i18n"
 import { centerOf, inPolygon, isWater, km, onMap, polygonKm2, type Pt } from "./geo"
 
 export type CategoryId = "coffee" | "restaurant" | "pharmacy" | "minimart" | "gym" | "salon"
@@ -11,7 +12,8 @@ export type Place = Pt & { id: string; name: string; khmer?: string; radius: num
 export type Shop = Pt & { id: string; name: string; type: string; direct: boolean; rating: number; category: CategoryId }
 export type Facility = Pt & { id: string; name: string; kind: FacilityKind }
 export type FacilityKind = "School" | "Office" | "Market" | "Clinic" | "Bus stop"
-export type PropertyType = "Shophouse" | "Office" | "Retail"
+export const propertyTypes = ["Shophouse", "Office", "Retail"] as const
+export type PropertyType = (typeof propertyTypes)[number]
 export type Listing = Pt & {
   id: string; title: string; type: PropertyType; deal: "rent" | "sale"; price: number; size: number
   areaId: string; verified: boolean; features: string[]; description: string; agent: string
@@ -86,7 +88,7 @@ export const facilities: Facility[] = areas.flatMap((a) => facilityMix.flatMap((
 
 const listing = (id: string, title: string, type: PropertyType, deal: "rent" | "sale", price: number, size: number, areaId: string, dx: number, dy: number, verified: boolean, features: string[], agent: string): Listing => {
   const a = areaById(areaId)!
-  return { id, title, type, deal, price, size, areaId, x: a.x + dx, y: a.y + dy, verified, features, agent, description: `${title} in ${a.name}, ${size} m², close to the main road. Suits a business that needs street access and a flexible layout.` }
+  return { id, title, type, deal, price, size, areaId, x: a.x + dx, y: a.y + dy, verified, features, agent, description: tr("{0} in {1}, {2} m², close to the main road. Suits a business that needs street access and a flexible layout.", title, a.name, size) }
 }
 export const sampleListings: Listing[] = [
   listing("p1", "Corner shophouse", "Shophouse", "rent", 1800, 96, "bkk1", 34, -26, true, ["Two street fronts", "Three floors", "Parking for motorbikes", "Three-phase power"], "Sample Agent A"),
@@ -118,7 +120,25 @@ export function polygonPlace(polygon: Pt[]): Place {
 }
 export const inside = (q: Pt, place: Place) => (place.polygon ? inPolygon(q, place.polygon) : km(q, place) <= place.radius / 1000)
 export const radiusLabel = (place: Pick<Place, "radius" | "polygon">) =>
-  place.polygon ? `${(Math.PI * (place.radius / 1000) ** 2).toFixed(1)} km² drawn area` : `${place.radius < 1000 ? `${place.radius} m` : `${place.radius / 1000} km`} radius`
+  place.polygon ? tr("{0} km² drawn area", (Math.PI * (place.radius / 1000) ** 2).toFixed(1))
+    : place.radius < 1000 ? tr("{0} m radius", place.radius) : tr("{0} km radius", place.radius / 1000)
+
+/** Name of an area, chosen point or listing in the current language. */
+export function localName(p: { name: string; khmer?: string }): string {
+  if (getLanguage() === "km" && p.khmer) return p.khmer
+  const [, kind, near] = p.name.match(/^(Point|Drawn area) near (.+)$/) ?? []
+  if (!kind) return tr(p.name)
+  const area = localName(areas.find((a) => a.name === near) ?? { name: near })
+  return kind === "Point" ? tr("Point near {0}", area) : tr("Drawn area near {0}", area)
+}
+/** Reports are named after a business and a place. Copies keep a "(copy)" ending. */
+export function reportTitle(r: { title: string; place: Place; category: CategoryId }) {
+  const base = [categoryById(r.category).name, "in", r.place.name].join(" ")
+  const copies = r.title.split(" (copy)").length - 1
+  if (r.title.replaceAll(" (copy)", "") !== base) return r.title
+  return tr("{0} in {1}", categoryById(r.category).name, localName(r.place)) + ` ${tr("(copy)")}`.repeat(copies)
+}
+export const listingText = (l: Listing) => (l.mine ? l.description : tr("{0} in {1}, {2} m², close to the main road. Suits a business that needs street access and a flexible layout.", l.title, localName(areaById(l.areaId)!), l.size))
 
 function profileAt(q: Pt) {
   const keys = ["homes", "offices", "students", "visitors", "access"] as const
@@ -160,30 +180,32 @@ export function analyze(place: Place, category: CategoryId, budget?: number, lis
   const properties = listings.filter((l) => l.status !== "Draft" && inside(l, place))
   const affordable = budget ? properties.filter((l) => l.deal === "rent" && l.price <= budget) : properties
   const people = [
-    { group: "Residents", value: Math.round(profile.homes) }, { group: "Office workers", value: Math.round(profile.offices) },
-    { group: "Students", value: Math.round(profile.students) }, { group: "Visitors", value: Math.round(profile.visitors) },
+    { group: tr("Residents"), value: Math.round(profile.homes) }, { group: tr("Office workers"), value: Math.round(profile.offices) },
+    { group: tr("Students"), value: Math.round(profile.students) }, { group: tr("Visitors"), value: Math.round(profile.visitors) },
   ]
   const top = people.reduce((m, g) => (g.value > m.value ? g : m))
-  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
-  const rivals = plural(competitors.length, "competitor", "competitors")
+  const buses = count("Bus stop"), rivals = competitors.length
 
   const strengths: string[] = [], weaknesses: string[] = []
-  ;(demand >= 70 ? strengths : weaknesses).push(demand >= 70 ? `Demand scores ${demand}, led by ${top.group.toLowerCase()}.` : `Demand scores only ${demand}, so growth may be slow.`)
-  ;(access >= 72 ? strengths : weaknesses).push(access >= 72 ? `Easy to reach, with an access score of ${access} and ${plural(count("Bus stop"), "bus stop", "bus stops")} inside the area.` : `Harder to reach, with an access score of ${access}.`)
-  ;(room >= 70 ? strengths : weaknesses).push(room >= 70 ? `Room for a new ${c.one}: ${rivals} for the demand here.` : `Crowded market: ${rivals}, ${direct} of them direct.`)
-  if (count("School") + count("Office") >= 6) strengths.push(`${count("School")} schools and ${count("Office")} offices bring people on weekdays.`)
-  if (!properties.length) weaknesses.push("No property is listed inside this area right now.")
-  else if (budget && !affordable.length) weaknesses.push(`No rental fits a budget of $${budget.toLocaleString("en-US")} a month.`)
-  else if (budget) strengths.push(`${plural(affordable.length, "rental fits", "rentals fit")} your budget of $${budget.toLocaleString("en-US")} a month.`)
-  if (!weaknesses.length) weaknesses.push(`${rivals} already serve this area, so you need a clear difference.`)
+  if (demand >= 70) strengths.push(tr("Demand scores {0}, led by {1}.", demand, top.group.toLowerCase()))
+  else weaknesses.push(tr("Demand scores only {0}, so growth may be slow.", demand))
+  if (access >= 72) strengths.push(tr("Easy to reach, with an access score of {0}. Bus stops inside the area: {1}.", access, buses))
+  else weaknesses.push(tr("Harder to reach, with an access score of {0}.", access))
+  if (room >= 70) strengths.push(tr("Room for a new {0}. Competitors inside the area: {1}.", c.one, rivals))
+  else weaknesses.push(tr("Crowded market. Competitors inside the area: {0}, direct: {1}.", rivals, direct))
+  if (count("School") + count("Office") >= 6) strengths.push(tr("{0} schools and {1} offices bring people on weekdays.", count("School"), count("Office")))
+  if (!properties.length) weaknesses.push(tr("No property is listed inside this area right now."))
+  else if (budget && !affordable.length) weaknesses.push(tr("No rental fits a budget of {0} a month.", money(budget)))
+  else if (budget) strengths.push(tr("Rentals that fit your budget of {0} a month: {1}.", money(budget), affordable.length))
+  if (!weaknesses.length) weaknesses.push(tr("{0} competitors already serve this area, so you need a clear difference.", rivals))
 
   return {
     place, category: c, budget, demand, access, room, score, competitors, direct, footfall, peak, facilities: nearby, counts, properties, affordable, people, strengths, weaknesses,
-    verdict: score >= 75 ? "Strong fit" : score >= 65 ? "Good fit with some risks" : score >= 55 ? "Possible, check the risks" : "Weak fit",
+    verdict: score >= 75 ? tr("Strong fit") : score >= 65 ? tr("Good fit with some risks") : score >= 55 ? tr("Possible, check the risks") : tr("Weak fit"),
     reasons: [
-      `Demand is ${demand >= 80 ? "strong" : demand >= 65 ? "steady" : "low"} at ${demand}, led by ${top.group.toLowerCase()}`,
-      `Access scores ${access}, and streets are busiest at ${peak.hour}`,
-      `${rivals.replace("competitor", c.one).replace(`${c.one}s`, c.many)} inside the area, ${direct} direct`,
+      demand >= 80 ? tr("Demand is strong at {0}, led by {1}", demand, top.group.toLowerCase()) : demand >= 65 ? tr("Demand is steady at {0}, led by {1}", demand, top.group.toLowerCase()) : tr("Demand is low at {0}, led by {1}", demand, top.group.toLowerCase()),
+      tr("Access scores {0}, and streets are busiest at {1}", access, peak.hour),
+      tr("{0} {1} inside the area, {2} direct", rivals, rivals === 1 ? c.one : c.many, direct),
     ],
   }
 }
@@ -195,4 +217,4 @@ export const sources = [
   { name: "Area profile", detail: "Residents, office workers, students and visitors, scored 0 to 100" },
 ]
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`
-export const priceOf = (l: Pick<Listing, "price" | "deal">) => ({ price: money(l.price), per: l.deal === "rent" ? "a month" : "for sale" })
+export const priceOf = (l: Pick<Listing, "price" | "deal">) => ({ price: money(l.price), per: l.deal === "rent" ? tr("a month") : tr("for sale") })

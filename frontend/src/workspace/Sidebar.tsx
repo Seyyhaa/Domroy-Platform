@@ -1,3 +1,5 @@
+import { LanguageToggle } from "@/components/ui/language-toggle"
+import { tr } from "@/lib/i18n"
 import Link from "next/link"
 import type { ComponentType, SVGProps } from "react"
 import {
@@ -92,24 +94,25 @@ export default function Sidebar({
   const panel = (
     <div className="flex h-full w-72 flex-col border-r border-line bg-bg">
       <div className="flex h-16 shrink-0 items-center justify-between px-4">
-        <Link href="/" aria-label="Domroy homepage" className="rounded-lg">
+        <Link href="/" aria-label={tr("Domroy homepage")} className="rounded-lg">
           <LogoMark className="text-ink" />
         </Link>
+        <LanguageToggle className="ml-auto mr-1" />
         <button
           type="button"
           onClick={onClose}
           className="grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-panel hover:text-ink"
-          aria-label="Hide sidebar"
-          title={isDesktop ? "Hide sidebar (Ctrl+B)" : "Close menu"}
+          aria-label={tr("Hide sidebar")}
+          title={isDesktop ? tr("Hide sidebar (Ctrl+B)") : tr("Close menu")}
         >
           <SidebarIcon size={20} />
         </button>
       </div>
 
-      <nav aria-label="Workspace" className="flex-1 overflow-x-hidden overflow-y-auto px-3 pb-4">
+      <nav aria-label={tr("Workspace")} className="flex-1 overflow-x-hidden overflow-y-auto px-3 pb-4">
         {workspaceNavGroups.map((g) => (
           <div key={g.title} className="mt-4 first:mt-1">
-            <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted">{g.title}</p>
+            <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted">{tr(g.title)}</p>
             <ul className="space-y-0.5">
               {g.items.map(({ id, label, href, icon: Icon }) => {
                 const active = id === activeRoute
@@ -123,7 +126,7 @@ export default function Sidebar({
                       }`}
                     >
                       <Icon size={18} className={active ? "text-link" : ""} />
-                      {label}
+                      {tr(label)}
                     </Link>
                   </li>
                 )
@@ -133,9 +136,9 @@ export default function Sidebar({
         ))}
 
         <div className="mt-6">
-          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted">Recent areas</p>
+          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted">{tr("Recent areas")}</p>
           {recent.length === 0 ? (
-            <p className="px-3 text-sm text-muted">Areas you open will show here.</p>
+            <p className="px-3 text-sm text-muted">{tr("Areas you open will show here.")}</p>
           ) : (
             <ul className="space-y-0.5">
               {recent.map((a) => (
@@ -149,8 +152,8 @@ export default function Sidebar({
                       {a.score}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-medium text-ink">{a.name}</span>
-                      <span className="block truncate text-xs">{a.district}</span>
+                      <span className="block truncate font-medium text-ink">{tr(a.name)}</span>
+                      <span className="block truncate text-xs">{tr(a.district)}</span>
                     </span>
                   </button>
                 </li>
@@ -165,7 +168,7 @@ export default function Sidebar({
           <Link
             href="/settings"
             className="grid size-9 shrink-0 place-items-center rounded-full bg-blue font-heading text-sm font-bold text-sky [color-scheme:dark]"
-            aria-label={`Account settings for ${account.name}`}
+            aria-label={tr("Account settings for {0}", account.name)}
           >
             {initialsOf(account.name)}
           </Link>
@@ -177,8 +180,8 @@ export default function Sidebar({
             type="button"
             onClick={onSignOut}
             className="grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-panel hover:text-ink"
-            aria-label="Sign out"
-            title="Sign out"
+            aria-label={tr("Sign out")}
+            title={tr("Sign out")}
           >
             <LogoutIcon size={18} />
           </button>
@@ -190,7 +193,7 @@ export default function Sidebar({
   if (isDesktop) {
     return (
       <aside
-        aria-label="Sidebar"
+        aria-label={tr("Sidebar")}
         aria-hidden={!open}
         inert={!open}
         className={`relative z-20 h-full shrink-0 overflow-hidden transition-[width] duration-300 ease-out ${open ? "w-72" : "w-0"}`}
@@ -208,7 +211,7 @@ export default function Sidebar({
         className={`fixed inset-0 z-40 bg-deep/50 transition-opacity duration-300 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
       <aside
-        aria-label="Sidebar"
+        aria-label={tr("Sidebar")}
         aria-hidden={!open}
         inert={!open}
         className={`fixed inset-y-0 left-0 z-50 shadow-2xl transition-transform duration-300 ease-out ${open ? "translate-x-0" : "-translate-x-full"}`}

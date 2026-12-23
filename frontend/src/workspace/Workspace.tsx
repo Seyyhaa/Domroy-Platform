@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n"
 import type L from "leaflet"
 import dynamic from "next/dynamic"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
@@ -34,7 +35,7 @@ import {
 /* Leaflet needs a browser, so the map is never rendered on the server. */
 const MapView = dynamic(() => import("./MapView"), {
   ssr: false,
-  loading: () => <div className="absolute inset-0 animate-pulse bg-panel" role="status" aria-label="Loading map" />,
+  loading: () => <div className="absolute inset-0 animate-pulse bg-panel" role="status" aria-label={tr("Loading map")} />,
 })
 
 type Selection = {
@@ -42,6 +43,8 @@ type Selection = {
   area: Area
   label: string
   polygon: LatLng[] | null
+  /** The point is outside every known area, so its score is a little lower. */
+  near?: boolean
 }
 
 const layerMeta: { key: LayerKey; label: string; swatch: string }[] = [
@@ -99,7 +102,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return areas.slice(0, 5)
-    return areas.filter((a) => `${a.name} ${a.district} ${a.id}`.toLowerCase().includes(q))
+    return areas.filter((a) => [a.name, tr(a.name), a.district, tr(a.district), a.id].join(" ").toLowerCase().includes(q))
   }, [query])
 
   useEffect(() => {
@@ -166,7 +169,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
       }
       const near = nearestArea(p)
       const close = distanceM(p, near.center) < 900
-      select({ center: p, area: near, label: close ? near.name : `Near ${near.name}`, polygon: null })
+      select({ center: p, area: near, label: close ? near.name : tr("Near {0}", near.name), polygon: null, near: !close })
     },
     [drawing, select],
   )
@@ -175,7 +178,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
     if (draft.length < 3) return
     const c: LatLng = [draft.reduce((s, p) => s + p[0], 0) / draft.length, draft.reduce((s, p) => s + p[1], 0) / draft.length]
     const near = nearestArea(c)
-    select({ center: c, area: near, label: `Custom area near ${near.name}`, polygon: draft })
+    select({ center: c, area: near, label: tr("Custom area near {0}", near.name), polygon: draft })
     setDrawing(false)
     setDraft([])
   }
@@ -205,17 +208,17 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
 
   const panelData: PanelData | null = selection
     ? {
-        name: selection.label,
+        name: tr(selection.label),
         district: selection.area.district,
         score: Math.max(
           40,
           Math.min(
             98,
-            selection.area.score + (radius === 500 ? -3 : radius === 2000 ? 2 : 0) - (selection.label.startsWith("Near") ? 4 : 0),
+            selection.area.score + (radius === 500 ? -3 : radius === 2000 ? 2 : 0) - (selection.near ? 4 : 0),
           ),
         ),
         reasons: selection.area.reasons,
-        scopeLabel: selection.polygon ? "Drawn area" : `${radius === 1000 ? "1 km" : radius === 2000 ? "2 km" : "500 m"} radius`,
+        scopeLabel: selection.polygon ? tr("Drawn area") : radius === 500 ? tr("{0} m radius", 500) : tr("{0} km radius", radius / 1000),
         competitors: withDist.filter((p) => p.kind === "competitors"),
         facilities: withDist.filter((p) => p.kind === "facilities"),
         properties: withDist.filter((p) => p.kind === "properties"),
@@ -236,7 +239,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
         onSignOut={onSignOut}
       />
 
-      <main id="main" tabIndex={-1} className="relative min-w-0 flex-1 outline-none" aria-label="Explore map">
+      <main id="main" tabIndex={-1} className="relative min-w-0 flex-1 outline-none" aria-label={tr("Explore map")}>
         <MapView
           dark={dark}
           center={selection?.center ?? null}
@@ -260,8 +263,8 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
               type="button"
               onClick={() => setSidebarOpen(true)}
               className={`pointer-events-auto grid size-12 place-items-center text-ink transition-colors hover:bg-panel ${chip}`}
-              aria-label="Show sidebar"
-              title="Show sidebar (Ctrl+B)"
+              aria-label={tr("Show sidebar")}
+              title={tr("Show sidebar (Ctrl+B)")}
             >
               <SidebarIcon size={20} />
             </button>
@@ -292,8 +295,8 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
                     inputRef.current?.blur()
                   }
                 }}
-                placeholder="Search an area in Phnom Penh"
-                aria-label="Search location"
+                placeholder={tr("Search an area in Phnom Penh")}
+                aria-label={tr("Search location")}
                 role="combobox"
                 aria-expanded={showSuggestions}
                 aria-controls="search-results"
@@ -301,7 +304,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
                 className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-muted"
               />
               {query && (
-                <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="grid size-8 place-items-center rounded-lg text-muted hover:text-ink">
+                <button type="button" onClick={() => setQuery("")} aria-label={tr("Clear search")} className="grid size-8 place-items-center rounded-lg text-muted hover:text-ink">
                   <CloseIcon size={16} />
                 </button>
               )}
@@ -312,11 +315,9 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
                 role="listbox"
                 className="absolute inset-x-0 top-full max-h-80 overflow-y-auto rounded-b-lg border border-t-0 border-line bg-bg py-2 shadow-[0_16px_32px_-16px_rgb(0_0_0/0.4)]"
               >
-                {!query && <li className="px-4 pb-1 pt-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted">Popular areas</li>}
+                {!query && <li className="px-4 pb-1 pt-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted">{tr("Popular areas")}</li>}
                 {results.length === 0 ? (
-                  <li className="px-4 py-3 text-sm text-muted">
-                    No area matches "{query}". Try BKK1, Toul Kork or Riverside.
-                  </li>
+                  <li className="px-4 py-3 text-sm text-muted">{tr("No area matches \"{0}\". Try BKK1, Toul Kork or Riverside.", query)}</li>
                 ) : (
                   results.map((a, i) => (
                     <li
@@ -333,8 +334,8 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
                         {a.score}
                       </span>
                       <span className="min-w-0">
-                        <span className="block truncate text-sm font-medium text-ink">{a.name}</span>
-                        <span className="block truncate text-xs text-muted">{a.district}, Phnom Penh</span>
+                        <span className="block truncate text-sm font-medium text-ink">{tr(a.name)}</span>
+                        <span className="block truncate text-xs text-muted">{tr("{0}, Phnom Penh", a.district)}</span>
                       </span>
                     </li>
                   ))
@@ -344,7 +345,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
           </div>
 
           <div className="pointer-events-auto flex w-full gap-2 sm:w-auto">
-            <div role="radiogroup" aria-label="Radius" className={`flex h-12 items-center gap-1 p-1 ${chip}`}>
+            <div role="radiogroup" aria-label={tr("Radius")} className={`flex h-12 items-center gap-1 p-1 ${chip}`}>
               {([500, 1000, 2000] as Radius[]).map((r) => (
                 <button
                   key={r}
@@ -378,13 +379,13 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
               }`}
             >
               <PolygonIcon size={18} />
-              <span className="hidden sm:inline">Draw area</span>
+              <span className="hidden sm:inline">{tr("Draw area")}</span>
             </button>
             <button
               type="button"
               onClick={() => update({ theme: dark ? "light" : "dark" })}
-              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-              title={dark ? "Light mode" : "Dark mode"}
+              aria-label={dark ? tr("Switch to light mode") : tr("Switch to dark mode")}
+              title={dark ? tr("Light mode") : tr("Dark mode")}
               className={`ml-auto grid size-12 shrink-0 place-items-center text-ink transition-colors hover:bg-panel sm:ml-0 ${chip}`}
             >
               {dark ? <LuSun className="size-4.5" /> : <LuMoon className="size-4.5" />}
@@ -399,7 +400,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
             className={`absolute left-1/2 top-36 z-20 flex -translate-x-1/2 items-center gap-3 py-2 pl-4 pr-2 text-sm sm:top-20 ${chip}`}
           >
             <span className="text-muted">
-              {draft.length < 3 ? `Click the map to add points (${draft.length}/3 minimum)` : `${draft.length} points`}
+              {draft.length < 3 ? tr("Click the map to add points ({0}/3 minimum)", draft.length) : tr("{0} points", draft.length)}
             </span>
             <button
               type="button"
@@ -407,7 +408,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
               disabled={draft.length < 3}
               className="rounded-md bg-acc px-3 py-1.5 font-semibold text-deep disabled:opacity-50"
             >
-              Finish
+              {tr("Finish")}
             </button>
             <button
               type="button"
@@ -417,7 +418,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
               }}
               className="rounded-md px-3 py-1.5 font-semibold text-muted hover:text-ink"
             >
-              Cancel
+              {tr("Cancel")}
             </button>
           </div>
         )}
@@ -428,10 +429,10 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
             <div className={`w-56 p-4 ${chip}`}>
               <div className="flex items-center justify-between">
                 <p className="flex items-center gap-2 text-sm font-bold text-ink">
-                  <LayersIcon size={16} /> Layers
+                  <LayersIcon size={16} />{" "}{tr("Layers")}
                 </p>
                 {!isDesktop && (
-                  <button type="button" onClick={() => setLayersOpen(false)} aria-label="Close layers" className="grid size-7 place-items-center rounded-md text-muted">
+                  <button type="button" onClick={() => setLayersOpen(false)} aria-label={tr("Close layers")} className="grid size-7 place-items-center rounded-md text-muted">
                     <CloseIcon size={16} />
                   </button>
                 )}
@@ -441,7 +442,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
                   <li key={l.key}>
                     <label className="flex cursor-pointer items-center gap-3 rounded-md px-1 py-1.5 text-sm text-ink">
                       <span className={`size-3 ${l.swatch}`} aria-hidden="true" />
-                      <span className="flex-1">{l.label}</span>
+                      <span className="flex-1">{tr(l.label)}</span>
                       <input
                         type="checkbox"
                         checked={layers[l.key]}
@@ -456,7 +457,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 border-t border-line pt-3 text-[11px] text-muted">Sample data · Click the map to select a spot</p>
+              <p className="mt-3 border-t border-line pt-3 text-[11px] text-muted">{tr("Sample data · Click the map to select a spot")}</p>
             </div>
           ) : (
             <button
@@ -464,7 +465,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
               onClick={() => setLayersOpen(true)}
               className={`flex h-11 items-center gap-2 px-4 text-sm font-semibold text-ink ${chip}`}
             >
-              <LayersIcon size={18} /> Layers
+              <LayersIcon size={18} />{" "}{tr("Layers")}
             </button>
           )}
         </div>
@@ -479,17 +480,17 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
             type="button"
             onClick={() => map?.flyTo(selection?.center ?? PHNOM_PENH, 14, { duration: 0.6 })}
             className={`grid size-11 place-items-center text-ink hover:bg-panel ${chip}`}
-            aria-label="Recenter map"
-            title="Recenter"
+            aria-label={tr("Recenter map")}
+            title={tr("Recenter")}
           >
             <LocateIcon size={18} />
           </button>
           <div className={`flex flex-col overflow-hidden ${chip}`}>
-            <button type="button" onClick={() => map?.zoomIn()} className="grid size-11 place-items-center text-ink hover:bg-panel" aria-label="Zoom in">
+            <button type="button" onClick={() => map?.zoomIn()} className="grid size-11 place-items-center text-ink hover:bg-panel" aria-label={tr("Zoom in")}>
               <PlusIcon size={18} />
             </button>
             <span className="h-px bg-line" aria-hidden="true" />
-            <button type="button" onClick={() => map?.zoomOut()} className="grid size-11 place-items-center text-ink hover:bg-panel" aria-label="Zoom out">
+            <button type="button" onClick={() => map?.zoomOut()} className="grid size-11 place-items-center text-ink hover:bg-panel" aria-label={tr("Zoom out")}>
               <MinusIcon size={18} />
             </button>
           </div>
@@ -498,7 +499,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
         {/* Empty-state hint */}
         {!selection && !drawing && (
           <div className={`absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-2 px-4 py-2.5 text-sm text-muted md:flex ${chip}`}>
-            Search an area or click anywhere on the map to see its score
+            {tr("Search an area or click anywhere on the map to see its score")}
           </div>
         )}
 

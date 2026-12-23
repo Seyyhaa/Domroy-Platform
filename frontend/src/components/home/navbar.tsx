@@ -1,3 +1,5 @@
+import { LanguageToggle } from "@/components/ui/language-toggle"
+import { tr } from "@/lib/i18n"
 import Link from "next/link"
 import { useEffect, useState, type MouseEvent } from "react"
 import { LuMoon, LuSun } from "react-icons/lu"
@@ -18,7 +20,7 @@ export const navLinks = [
 
 export function Logo({ short, className = "" }: { short?: boolean; className?: string }) {
   return (
-    <Link href="/" aria-label="Domroy home" className={`inline-flex min-h-11 items-center rounded-lg ${className}`}>
+    <Link href="/" aria-label={tr("Domroy home")} className={`inline-flex min-h-11 items-center rounded-lg ${className}`}>
       <LogoMark short={short} />
     </Link>
   )
@@ -72,10 +74,10 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
       }`}
     >
       <nav
-        aria-label="Main"
+        aria-label={tr("Main")}
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 text-ink lg:px-8"
       >
-        <a href="#top" onClick={(e) => onSectionClick(e, "#top")} aria-label="Domroy home" className="rounded-lg">
+        <a href="#top" onClick={(e) => onSectionClick(e, "#top")} aria-label={tr("Domroy home")} className="rounded-lg">
           <LogoMark />
         </a>
 
@@ -87,18 +89,19 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
                 onClick={(e) => onSectionClick(e, href)}
                 className="rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink"
               >
-                {label}
+                {tr(label)}
               </a>
             </li>
           ))}
         </ul>
 
         <div className="hidden items-center gap-2.5 lg:flex">
+          <LanguageToggle />
           <button
             type="button"
             onClick={() => update({ theme: isDark ? "light" : "dark" })}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            title={isDark ? "Light mode" : "Dark mode"}
+            aria-label={isDark ? tr("Switch to light mode") : tr("Switch to dark mode")}
+            title={isDark ? tr("Light mode") : tr("Dark mode")}
             className="grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-blue/60 hover:text-ink"
           >
             {isDark ? <LuSun className="size-4.5" /> : <LuMoon className="size-4.5" />}
@@ -112,7 +115,7 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
                 {displayName}
               </span>
               <HomeButton href="/explore" className="!px-5 !py-2.5 text-sm">
-                Go to workspace
+                {tr("Go to workspace")}
               </HomeButton>
             </>
           ) : (
@@ -122,20 +125,21 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
                 onClick={() => setSignedIn(true)}
                 className="rounded-lg px-4 py-2 text-sm font-semibold text-link hover:underline"
               >
-                Sign In
+                {tr("Sign In")}
               </Link>
               <HomeButton href="/explore" onClick={() => setSignedIn(true)} className="!px-5 !py-2.5 text-sm">
-                Get Started
+                {tr("Get Started")}
               </HomeButton>
             </>
           )}
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
+          <LanguageToggle />
           <button
             type="button"
             onClick={() => update({ theme: isDark ? "light" : "dark" })}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label={isDark ? tr("Switch to light mode") : tr("Switch to dark mode")}
             className="grid size-10 place-items-center rounded-lg text-muted hover:text-ink"
           >
             {isDark ? <LuSun className="size-4.5" /> : <LuMoon className="size-4.5" />}
@@ -145,7 +149,7 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
             className="grid size-11 place-items-center rounded-lg text-ink"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? tr("Close menu") : tr("Open menu")}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <CloseIcon /> : <MenuIcon />}
@@ -163,7 +167,7 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
                   onClick={(e) => onSectionClick(e, href)}
                   className="block rounded-lg px-2 py-3 text-base font-medium"
                 >
-                  {label}
+                  {tr(label)}
                 </a>
               </li>
             ))}
@@ -171,15 +175,15 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
           <div className="mt-4 grid grid-cols-2 gap-3">
             {signedIn ? (
               <HomeButton href="/explore" className="col-span-2">
-                Go to workspace
+                {tr("Go to workspace")}
               </HomeButton>
             ) : (
               <>
                 <HomeButton variant="ghost" href="/explore" onClick={() => setSignedIn(true)}>
-                  Sign In
+                  {tr("Sign In")}
                 </HomeButton>
                 <HomeButton href="/explore" onClick={() => setSignedIn(true)}>
-                  Get Started
+                  {tr("Get Started")}
                 </HomeButton>
               </>
             )}
