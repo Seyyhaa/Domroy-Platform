@@ -1,0 +1,21 @@
+{
+ "sangkats": 26,
+ "worldpop_vs_2019": {
+  "median_ratio": 1.17,
+  "lowest": 0.99,
+  "highest": 1.61,
+  "correlation_of_logs": 0.993
+ },
+ "meta_vs_2019": {
+  "median_ratio": 0.74,
+  "lowest": 0.15,
+  "highest": 1.35,
+  "correlation_of_logs": 0.529
+ },
+ "meta_vs_2008": {
+  "median_ratio": 1.3,
+  "lowest": 0.78,
+  "highest": 2.59,
+  "correlation_of_logs": 0.827
+ }
+}

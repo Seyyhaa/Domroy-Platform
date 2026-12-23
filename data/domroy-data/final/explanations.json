@@ -1,0 +1,506 @@
+{
+ "model": "claude-opus-5-6",
+ "khmer_approved_by": null,
+ "sites": [
+  {
+   "service": "health",
+   "rank": 1,
+   "sangkat": "Preaek Ta Sek",
+   "khan": "Chraoy Chongvar",
+   "status": "strong",
+   "facts": {
+    "newly": 14104,
+    "distance": 1760,
+    "kept": 200,
+    "doubtful": 14104
+   },
+   "nearest": "Santepheap Clinic",
+   "en": [
+    {
+     "text": "A new clinic here would bring about 14,104 more people within 1 km of a clinic or hospital.",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "The nearest one in our data is Santepheap Clinic, 1,760 m away in a straight line.",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "This result is steady: the site, or one very close to it, stayed in the Top 5 in 200 of 200 tests that each removed 10% of the mapped places.",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "Check how many homes are occupied, because part of this new housing estate was still empty in the satellite images.",
+     "from": "config/site_review.csv"
+    }
+   ],
+   "km": [
+    {
+     "text": "គ្លីនិកថ្មីនៅទីនេះអាចជួយឱ្យមនុស្សប្រហែល ១៤.១០៤ នាក់បន្ថែមទៀត មានគ្លីនិក ឬមន្ទីរពេទ្យក្នុងចម្ងាយ ១ គីឡូម៉ែត្រ។",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "កន្លែងដែលនៅជិតបំផុតក្នុងទិន្នន័យរបស់យើងគឺ Santepheap Clinic នៅចម្ងាយ ១.៧៦០ ម៉ែត្រជាបន្ទាត់ត្រង់។",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "លទ្ធផលនេះមានស្ថិរភាព៖ ទីតាំងនេះ ឬទីតាំងនៅក្បែរនោះ នៅតែស្ថិតក្នុងចំណោមទីតាំងទាំង ៥ ដែលបានជ្រើសរើស ក្នុងការសាកល្បង ២០០ ដង ក្នុងចំណោម ២០០ ដង ដោយដកកន្លែងចេញ ១០% ក្នុងមួយដង។",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "សូមពិនិត្យថាតើមានផ្ទះប៉ុន្មានដែលមានមនុស្សរស់នៅ ព្រោះផ្នែកខ្លះនៃគម្រោងលំនៅឋានថ្មីនេះនៅទំនេរក្នុងរូបភាពផ្កាយរណប។",
+     "from": "config/site_review.csv"
+    }
+   ]
+  },
+  {
+   "service": "health",
+   "rank": 2,
+   "sangkat": "Kouk Roka",
+   "khan": "Praek Pnov",
+   "status": "strong",
+   "facts": {
+    "newly": 11541,
+    "distance": 1849,
+    "kept": 200,
+    "doubtful": 11541
+   },
+   "nearest": "មន្ទីរសម្រាកព្យាបាល និងសម្ភព ចំប៉ីស - Champey Sor Clinic and Maternity",
+   "en": [
+    {
+     "text": "A new clinic here would bring about 11,541 more people within 1 km of a clinic or hospital.",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "The nearest one in our data is Champey Sor Clinic and Maternity, 1,849 m away in a straight line.",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "This result is steady: the site, or one very close to it, stayed in the Top 5 in 200 of 200 tests that each removed 10% of the mapped places.",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "Homes and factories surround the site, so visit to find suitable land and any clinic missing from the map.",
+     "from": "config/site_review.csv"
+    }
+   ],
+   "km": [
+    {
+     "text": "គ្លីនិកថ្មីនៅទីនេះអាចជួយឱ្យមនុស្សប្រហែល ១១.៥៤១ នាក់បន្ថែមទៀត មានគ្លីនិក ឬមន្ទីរពេទ្យក្នុងចម្ងាយ ១ គីឡូម៉ែត្រ។",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "កន្លែងដែលនៅជិតបំផុតក្នុងទិន្នន័យរបស់យើងគឺ មន្ទីរសម្រាកព្យាបាល និងសម្ភព ចំប៉ីស នៅចម្ងាយ ១.៨៤៩ ម៉ែត្រជាបន្ទាត់ត្រង់។",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "លទ្ធផលនេះមានស្ថិរភាព៖ ទីតាំងនេះ ឬទីតាំងនៅក្បែរនោះ នៅតែស្ថិតក្នុងចំណោមទីតាំងទាំង ៥ ដែលបានជ្រើសរើស ក្នុងការសាកល្បង ២០០ ដង ក្នុងចំណោម ២០០ ដង ដោយដកកន្លែងចេញ ១០% ក្នុងមួយដង។",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "នៅជុំវិញទីតាំងនេះមានផ្ទះ និងរោងចក្រ ដូច្នេះសូមចុះទៅមើលដើម្បីរកដីសមស្រប និងគ្លីនិកដែលអាចខ្វះលើផែនទី។",
+     "from": "config/site_review.csv"
+    }
+   ]
+  },
+  {
+   "service": "health",
+   "rank": 3,
+   "sangkat": "Ponhea Pon",
+   "khan": "Praek Pnov",
+   "status": "strong",
+   "facts": {
+    "newly": 10802,
+    "distance": 2043,
+    "kept": 200,
+    "doubtful": 10802
+   },
+   "nearest": "មណ្ឌលសុខភាព ពញាពន់",
+   "en": [
+    {
+     "text": "A new clinic here would bring about 10,802 more people within 1 km of a clinic or hospital.",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "The nearest one in our data is Ponhea Pon Health Centre, 2,043 m away in a straight line.",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "This result is steady: the site, or one very close to it, stayed in the Top 5 in 200 of 200 tests that each removed 10% of the mapped places.",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "Most homes are to the south and there are fields to the north-west, so visit before choosing the exact plot.",
+     "from": "config/site_review.csv"
+    }
+   ],
+   "km": [
+    {
+     "text": "គ្លីនិកថ្មីនៅទីនេះអាចជួយឱ្យមនុស្សប្រហែល ១០.៨០២ នាក់បន្ថែមទៀត មានគ្លីនិក ឬមន្ទីរពេទ្យក្នុងចម្ងាយ ១ គីឡូម៉ែត្រ។",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "កន្លែងដែលនៅជិតបំផុតក្នុងទិន្នន័យរបស់យើងគឺ មណ្ឌលសុខភាព ពញាពន់ នៅចម្ងាយ ២.០៤៣ ម៉ែត្រជាបន្ទាត់ត្រង់។",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "លទ្ធផលនេះមានស្ថិរភាព៖ ទីតាំងនេះ ឬទីតាំងនៅក្បែរនោះ នៅតែស្ថិតក្នុងចំណោមទីតាំងទាំង ៥ ដែលបានជ្រើសរើស ក្នុងការសាកល្បង ២០០ ដង ក្នុងចំណោម ២០០ ដង ដោយដកកន្លែងចេញ ១០% ក្នុងមួយដង។",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "ផ្ទះភាគច្រើននៅខាងត្បូង ហើយមានវាលស្រែនៅខាងពាយ័ព្យ ដូច្នេះសូមចុះទៅមើលមុនពេលជ្រើសរើសដីជាក់លាក់។",
+     "from": "config/site_review.csv"
+    }
+   ]
+  },
+  {
+   "service": "health",
+   "rank": 4,
+   "sangkat": "Svay Pak",
+   "khan": "Russey Keo",
+   "status": "strong",
+   "facts": {
+    "newly": 10606,
+    "distance": 1430,
+    "kept": 198,
+    "doubtful": 10570
+   },
+   "nearest": "Santepheap Clinic",
+   "en": [
+    {
+     "text": "A new clinic here would bring about 10,606 more people within 1 km of a clinic or hospital.",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "The nearest one in our data is Santepheap Clinic, 1,430 m away in a straight line.",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "This result is steady: the site, or one very close to it, stayed in the Top 5 in 198 of 200 tests that each removed 10% of the mapped places.",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "Homes are dense along the river, so visit to find suitable land and any clinic missing from the map.",
+     "from": "config/site_review.csv"
+    }
+   ],
+   "km": [
+    {
+     "text": "គ្លីនិកថ្មីនៅទីនេះអាចជួយឱ្យមនុស្សប្រហែល ១០.៦០៦ នាក់បន្ថែមទៀត មានគ្លីនិក ឬមន្ទីរពេទ្យក្នុងចម្ងាយ ១ គីឡូម៉ែត្រ។",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "កន្លែងដែលនៅជិតបំផុតក្នុងទិន្នន័យរបស់យើងគឺ Santepheap Clinic នៅចម្ងាយ ១.៤៣០ ម៉ែត្រជាបន្ទាត់ត្រង់។",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "លទ្ធផលនេះមានស្ថិរភាព៖ ទីតាំងនេះ ឬទីតាំងនៅក្បែរនោះ នៅតែស្ថិតក្នុងចំណោមទីតាំងទាំង ៥ ដែលបានជ្រើសរើស ក្នុងការសាកល្បង ១៩៨ ដង ក្នុងចំណោម ២០០ ដង ដោយដកកន្លែងចេញ ១០% ក្នុងមួយដង។",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "ផ្ទះនៅតាមមាត់ទន្លេមានច្រើន ដូច្នេះសូមចុះទៅមើលដើម្បីរកដីសមស្រប និងគ្លីនិកដែលអាចខ្វះលើផែនទី។",
+     "from": "config/site_review.csv"
+    }
+   ]
+  },
+  {
+   "service": "health",
+   "rank": 5,
+   "sangkat": "Preaek Lieb",
+   "khan": "Chraoy Chongvar",
+   "status": "sensitive",
+   "facts": {
+    "newly": 9379,
+    "distance": 1954,
+    "kept": 143,
+    "doubtful": 9379
+   },
+   "nearest": null,
+   "en": [
+    {
+     "text": "A new clinic here would bring about 9,379 more people within 1 km of a clinic or hospital.",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "The nearest one in our data is a clinic with no recorded name, 1,954 m away in a straight line.",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "This result is less certain: the site, or one very close to it, stayed in the Top 5 in 143 of 200 tests that each removed 10% of the mapped places.",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "Only an eye clinic and a dental clinic were found close by, so check on site that no general clinic has opened.",
+     "from": "config/site_review.csv"
+    }
+   ],
+   "km": [
+    {
+     "text": "គ្លីនិកថ្មីនៅទីនេះអាចជួយឱ្យមនុស្សប្រហែល ៩.៣៧៩ នាក់បន្ថែមទៀត មានគ្លីនិក ឬមន្ទីរពេទ្យក្នុងចម្ងាយ ១ គីឡូម៉ែត្រ។",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "កន្លែងដែលនៅជិតបំផុតក្នុងទិន្នន័យរបស់យើងគឺ គ្លីនិកមួយដែលគ្មានឈ្មោះក្នុងទិន្នន័យ នៅចម្ងាយ ១.៩៥៤ ម៉ែត្រជាបន្ទាត់ត្រង់។",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "លទ្ធផលនេះមិនសូវប្រាកដទេ៖ ទីតាំងនេះ ឬទីតាំងនៅក្បែរនោះ នៅតែស្ថិតក្នុងចំណោមទីតាំងទាំង ៥ ដែលបានជ្រើសរើស ក្នុងការសាកល្បង ១៤៣ ដង ក្នុងចំណោម ២០០ ដង ដោយដកកន្លែងចេញ ១០% ក្នុងមួយដង។",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "យើងរកឃើញតែគ្លីនិកភ្នែក និងគ្លីនិកធ្មេញនៅក្បែរនោះ ដូច្នេះសូមពិនិត្យនៅទីតាំងផ្ទាល់ថាមិនមានគ្លីនិកទូទៅទើបបើកថ្មីទេ។",
+     "from": "config/site_review.csv"
+    }
+   ]
+  },
+  {
+   "service": "education",
+   "rank": 1,
+   "sangkat": "Preaek Ta Sek",
+   "khan": "Chraoy Chongvar",
+   "status": "unconfirmed",
+   "facts": {
+    "newly": 3448,
+    "distance": 1329,
+    "kept": 200,
+    "doubtful": 32
+   },
+   "nearest": "Sovannaphumi School, Prek Leap Campus",
+   "en": [
+    {
+     "text": "A new school here would bring about 3,448 more children aged 5 to 17 within 1 km of a school.",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "The nearest one in our data is Sovannaphumi School, Prek Leap Campus, 1,329 m away in a straight line.",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "This site is not confirmed: if the unclear school records nearby are real full-time schools, only about 32 more children would be reached.",
+     "from": "final/top5.json reached_on_its_own.with_doubtful_places"
+    },
+    {
+     "text": "Call E-Growth Education Center and the housing developer first to ask if they teach full-time grades.",
+     "from": "config/site_review.csv"
+    }
+   ],
+   "km": [
+    {
+     "text": "សាលារៀនថ្មីនៅទីនេះអាចជួយឱ្យកុមារអាយុ ៥ ដល់ ១៧ ឆ្នាំ ប្រហែល ៣.៤៤៨ នាក់បន្ថែមទៀត មានសាលារៀនក្នុងចម្ងាយ ១ គីឡូម៉ែត្រ។",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "កន្លែងដែលនៅជិតបំផុតក្នុងទិន្នន័យរបស់យើងគឺ Sovannaphumi School, Prek Leap Campus នៅចម្ងាយ ១.៣២៩ ម៉ែត្រជាបន្ទាត់ត្រង់។",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "ទីតាំងនេះមិនទាន់បានបញ្ជាក់ទេ៖ ប្រសិនបើកន្លែងដែលមិនច្បាស់លាស់នៅជិតនោះ ជាសាលារៀនពេញម៉ោងមែន នោះនឹងមានកុមារបន្ថែមតែប្រហែល ៣២ នាក់ប៉ុណ្ណោះ។",
+     "from": "final/top5.json reached_on_its_own.with_doubtful_places"
+    },
+    {
+     "text": "សូមទូរស័ព្ទទៅ E-Growth Education Center និងក្រុមហ៊ុនលំនៅឋានជាមុនសិន ដើម្បីសួរថាតើពួកគេបង្រៀនថ្នាក់ពេញម៉ោងឬទេ។",
+     "from": "config/site_review.csv"
+    }
+   ]
+  },
+  {
+   "service": "education",
+   "rank": 2,
+   "sangkat": "Ponsang",
+   "khan": "Praek Pnov",
+   "status": "strong",
+   "facts": {
+    "newly": 1325,
+    "distance": 1716,
+    "kept": 200,
+    "doubtful": 1325
+   },
+   "nearest": null,
+   "en": [
+    {
+     "text": "A new school here would bring about 1,325 more children aged 5 to 17 within 1 km of a school.",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "The nearest one in our data is a school with no recorded name, 1,716 m away in a straight line.",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "This result is steady: the site, or one very close to it, stayed in the Top 5 in 200 of 200 tests that each removed 10% of the mapped places.",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "Village homes and factories surround the site, so visit to find suitable land and any school missing from the map.",
+     "from": "config/site_review.csv"
+    }
+   ],
+   "km": [
+    {
+     "text": "សាលារៀនថ្មីនៅទីនេះអាចជួយឱ្យកុមារអាយុ ៥ ដល់ ១៧ ឆ្នាំ ប្រហែល ១.៣២៥ នាក់បន្ថែមទៀត មានសាលារៀនក្នុងចម្ងាយ ១ គីឡូម៉ែត្រ។",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "កន្លែងដែលនៅជិតបំផុតក្នុងទិន្នន័យរបស់យើងគឺ សាលារៀនមួយដែលគ្មានឈ្មោះក្នុងទិន្នន័យ នៅចម្ងាយ ១.៧១៦ ម៉ែត្រជាបន្ទាត់ត្រង់។",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "លទ្ធផលនេះមានស្ថិរភាព៖ ទីតាំងនេះ ឬទីតាំងនៅក្បែរនោះ នៅតែស្ថិតក្នុងចំណោមទីតាំងទាំង ៥ ដែលបានជ្រើសរើស ក្នុងការសាកល្បង ២០០ ដង ក្នុងចំណោម ២០០ ដង ដោយដកកន្លែងចេញ ១០% ក្នុងមួយដង។",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "នៅជុំវិញទីតាំងនេះមានផ្ទះអ្នកភូមិ និងរោងចក្រ ដូច្នេះសូមចុះទៅមើលដើម្បីរកដីសមស្រប និងសាលារៀនដែលអាចខ្វះលើផែនទី។",
+     "from": "config/site_review.csv"
+    }
+   ]
+  },
+  {
+   "service": "education",
+   "rank": 3,
+   "sangkat": "Bak Kaeng",
+   "khan": "Chraoy Chongvar",
+   "status": "strong",
+   "facts": {
+    "newly": 1258,
+    "distance": 1440,
+    "kept": 186,
+    "doubtful": 1258
+   },
+   "nearest": "សាលាបឋមសិក្សាអ្នកឱកញ៉ាមហាភក្ដី ហ៊ុន នាង ល្វា",
+   "en": [
+    {
+     "text": "A new school here would bring about 1,258 more children aged 5 to 17 within 1 km of a school.",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "The nearest one in our data is Hun Neang Lvea Primary School, 1,440 m away in a straight line.",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "This result is steady: the site, or one very close to it, stayed in the Top 5 in 186 of 200 tests that each removed 10% of the mapped places.",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "Homes follow the river road and water covers part of the area, so check the land before choosing a plot.",
+     "from": "config/site_review.csv"
+    }
+   ],
+   "km": [
+    {
+     "text": "សាលារៀនថ្មីនៅទីនេះអាចជួយឱ្យកុមារអាយុ ៥ ដល់ ១៧ ឆ្នាំ ប្រហែល ១.២៥៨ នាក់បន្ថែមទៀត មានសាលារៀនក្នុងចម្ងាយ ១ គីឡូម៉ែត្រ។",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "កន្លែងដែលនៅជិតបំផុតក្នុងទិន្នន័យរបស់យើងគឺ សាលាបឋមសិក្សាអ្នកឱកញ៉ាមហាភក្ដី ហ៊ុន នាង ល្វា នៅចម្ងាយ ១.៤៤០ ម៉ែត្រជាបន្ទាត់ត្រង់។",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "លទ្ធផលនេះមានស្ថិរភាព៖ ទីតាំងនេះ ឬទីតាំងនៅក្បែរនោះ នៅតែស្ថិតក្នុងចំណោមទីតាំងទាំង ៥ ដែលបានជ្រើសរើស ក្នុងការសាកល្បង ១៨៦ ដង ក្នុងចំណោម ២០០ ដង ដោយដកកន្លែងចេញ ១០% ក្នុងមួយដង។",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "ផ្ទះស្ថិតនៅតាមផ្លូវមាត់ទន្លេ ហើយទឹកគ្របដណ្ដប់ផ្នែកខ្លះនៃតំបន់នេះ ដូច្នេះសូមពិនិត្យដីមុនពេលជ្រើសរើស។",
+     "from": "config/site_review.csv"
+    }
+   ]
+  },
+  {
+   "service": "education",
+   "rank": 4,
+   "sangkat": "Kaoh Dach",
+   "khan": "Chraoy Chongvar",
+   "status": "sensitive",
+   "facts": {
+    "newly": 1060,
+    "distance": 1142,
+    "kept": 115,
+    "doubtful": 1060
+   },
+   "nearest": null,
+   "en": [
+    {
+     "text": "A new school here would bring about 1,060 more children aged 5 to 17 within 1 km of a school.",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "The nearest one in our data is a school with no recorded name, 1,142 m away in a straight line.",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "This result is less certain: the site, or one very close to it, stayed in the Top 5 in 115 of 200 tests that each removed 10% of the mapped places.",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "This is an island, so check how children would travel and whether they depend on a ferry or a bridge.",
+     "from": "config/site_review.csv"
+    }
+   ],
+   "km": [
+    {
+     "text": "សាលារៀនថ្មីនៅទីនេះអាចជួយឱ្យកុមារអាយុ ៥ ដល់ ១៧ ឆ្នាំ ប្រហែល ១.០៦០ នាក់បន្ថែមទៀត មានសាលារៀនក្នុងចម្ងាយ ១ គីឡូម៉ែត្រ។",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "កន្លែងដែលនៅជិតបំផុតក្នុងទិន្នន័យរបស់យើងគឺ សាលារៀនមួយដែលគ្មានឈ្មោះក្នុងទិន្នន័យ នៅចម្ងាយ ១.១៤២ ម៉ែត្រជាបន្ទាត់ត្រង់។",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "លទ្ធផលនេះមិនសូវប្រាកដទេ៖ ទីតាំងនេះ ឬទីតាំងនៅក្បែរនោះ នៅតែស្ថិតក្នុងចំណោមទីតាំងទាំង ៥ ដែលបានជ្រើសរើស ក្នុងការសាកល្បង ១១៥ ដង ក្នុងចំណោម ២០០ ដង ដោយដកកន្លែងចេញ ១០% ក្នុងមួយដង។",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "ទីនេះជាកោះ ដូច្នេះសូមពិនិត្យថាតើកុមារនឹងធ្វើដំណើរដោយរបៀបណា និងថាតើពួកគេត្រូវពឹងលើសាឡាង ឬស្ពានឬទេ។",
+     "from": "config/site_review.csv"
+    }
+   ]
+  },
+  {
+   "service": "education",
+   "rank": 5,
+   "sangkat": "Kantaok",
+   "khan": "Pur SenChey",
+   "status": "sensitive",
+   "facts": {
+    "newly": 1031,
+    "distance": 1328,
+    "kept": 90,
+    "doubtful": 934
+   },
+   "nearest": "សាលាបឋមសិក្សា ភ្លើងឆេះរទេះ",
+   "en": [
+    {
+     "text": "A new school here would bring about 1,031 more children aged 5 to 17 within 1 km of a school.",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "The nearest one in our data is Phleung Chheh Roteh Primary School, 1,328 m away in a straight line.",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "This result is less certain: the site, or one very close to it, stayed in the Top 5 in 90 of 200 tests that each removed 10% of the mapped places.",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "The site is beside the special economic zone and is mostly factories, so check how many children really live nearby.",
+     "from": "config/site_review.csv"
+    }
+   ],
+   "km": [
+    {
+     "text": "សាលារៀនថ្មីនៅទីនេះអាចជួយឱ្យកុមារអាយុ ៥ ដល់ ១៧ ឆ្នាំ ប្រហែល ១.០៣១ នាក់បន្ថែមទៀត មានសាលារៀនក្នុងចម្ងាយ ១ គីឡូម៉ែត្រ។",
+     "from": "final/top5.json newly_reached"
+    },
+    {
+     "text": "កន្លែងដែលនៅជិតបំផុតក្នុងទិន្នន័យរបស់យើងគឺ សាលាបឋមសិក្សា ភ្លើងឆេះរទេះ នៅចម្ងាយ ១.៣២៨ ម៉ែត្រជាបន្ទាត់ត្រង់។",
+     "from": "final/top5.json nearest_now"
+    },
+    {
+     "text": "លទ្ធផលនេះមិនសូវប្រាកដទេ៖ ទីតាំងនេះ ឬទីតាំងនៅក្បែរនោះ នៅតែស្ថិតក្នុងចំណោមទីតាំងទាំង ៥ ដែលបានជ្រើសរើស ក្នុងការសាកល្បង ៩០ ដង ក្នុងចំណោម ២០០ ដង ដោយដកកន្លែងចេញ ១០% ក្នុងមួយដង។",
+     "from": "final/top5.json stability"
+    },
+    {
+     "text": "ទីតាំងនេះនៅជាប់តំបន់សេដ្ឋកិច្ចពិសេស ហើយភាគច្រើនជារោងចក្រ ដូច្នេះសូមពិនិត្យថាតើមានកុមារប៉ុន្មាននាក់ពិតជារស់នៅក្បែរនោះ។",
+     "from": "config/site_review.csv"
+    }
+   ]
+  }
+ ]
+}

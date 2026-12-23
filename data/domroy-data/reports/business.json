@@ -1,0 +1,62 @@
+{
+  "coffee_shop": {
+    "places_in_city": 3039,
+    "places_with_lower_confidence": 3777,
+    "score_shown": true,
+    "areas_with_1000_people": 702,
+    "steady_1000m": 642,
+    "no_competitor_but_5000_people": 33,
+    "agreement": {
+      "1000m_vs_500m": {
+        "areas": 423,
+        "rank_correlation": 0.66,
+        "top20_shared": 5
+      },
+      "1000m_vs_2000m": {
+        "areas": 702,
+        "rank_correlation": 0.71,
+        "top20_shared": 9
+      }
+    }
+  },
+  "restaurant": {
+    "places_in_city": 3730,
+    "places_with_lower_confidence": 4923,
+    "score_shown": true,
+    "areas_with_1000_people": 702,
+    "steady_1000m": 623,
+    "no_competitor_but_5000_people": 41,
+    "agreement": {
+      "1000m_vs_500m": {
+        "areas": 423,
+        "rank_correlation": 0.69,
+        "top20_shared": 4
+      },
+      "1000m_vs_2000m": {
+        "areas": 702,
+        "rank_correlation": 0.74,
+        "top20_shared": 5
+      }
+    }
+  },
+  "pharmacy": {
+    "places_in_city": 269,
+    "places_with_lower_confidence": 414,
+    "score_shown": false,
+    "areas_with_1000_people": 702,
+    "steady_1000m": 598,
+    "no_competitor_but_5000_people": 197,
+    "agreement": {
+      "1000m_vs_500m": {
+        "areas": 423,
+        "rank_correlation": 0.54,
+        "top20_shared": 5
+      },
+      "1000m_vs_2000m": {
+        "areas": 702,
+        "rank_correlation": 0.48,
+        "top20_shared": 2
+      }
+    }
+  }
+}
