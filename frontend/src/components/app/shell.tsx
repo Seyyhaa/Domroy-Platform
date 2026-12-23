@@ -12,6 +12,7 @@ import { useGo } from "@/lib/routes"
 import { setSignedIn } from "@/lib/session"
 import { addRecent, allListings, placeName, selectPlace, update, useStore } from "@/lib/store"
 import { useMedia } from "@/lib/use-media"
+import { setWidget } from "@/lib/chat-widget"
 import { cn } from "@/lib/utils"
 import Sidebar from "@/workspace/Sidebar"
 import { areas as mapAreas, type Area as MapArea } from "@/workspace/data"
@@ -155,6 +156,12 @@ export function Shell({ children }: { children: ReactNode }) {
     if (!document.activeElement?.closest("[data-preferences]")) main.current?.focus({ preventScroll: true })
   }, [pathname, route])
 
+  /* The floating chat steps aside while this panel is open. */
+  useEffect(() => {
+    setWidget(chat ? { sidePanel: true, open: false } : { sidePanel: false })
+    return () => setWidget({ sidePanel: false })
+  }, [chat])
+
   // Ctrl/Cmd + B toggles the unified workspace sidebar everywhere
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -241,7 +248,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
         <div className="flex min-h-0 min-w-0 flex-1">
           <main ref={main} id="main" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto outline-none">
-            <div key={pathname} className="animate-page-in">
+            <div key={pathname} className="animate-page-in pb-16">
               {children}
             </div>
           </main>

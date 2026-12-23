@@ -6,7 +6,9 @@ export type Report = { id: string; title: string; place: Place; category: Catego
 export type ItemRef = { kind: "report" | "property" | "area"; id: string; place?: Place }
 export type Project = { id: string; name: string; items: ItemRef[]; created: string }
 export type Search = { id: string; label: string; route: string; placeId?: string }
-export type Message = { from: "you" | "domroy"; text: string; sources?: string[]; link?: { label: string; route: string } }
+/** A spot on the real map. */
+export type MapFocus = { lat: number; lng: number; label: string }
+export type Message = { from: "you" | "domroy"; text: string; sources?: string[]; link?: { label: string; route: string }; listingIds?: string[]; focus?: MapFocus; offline?: boolean }
 export type ListingDraft = { title: string; type: string; deal: string; price: string; size: string; description: string; features: string; areaId: string; x: number; y: number; photos: string[]; agent: string; contact: string }
 
 export type State = {
@@ -25,6 +27,10 @@ export type State = {
   savedAreas: Place[]
   savedProperties: string[]
   myListings: Listing[]
+  /** Everyone else's listings from the API. Null while the sample data is in use. Never saved in the browser. */
+  remote: Listing[] | null
+  /** Listings deleted here that the API still has to delete */
+  pendingDeletes: string[]
   draft: ListingDraft | null
   recent: Search[]
   chat: Message[]
@@ -41,7 +47,7 @@ const initial = (): State => ({
     { id: "sample3", title: "Gym in Olympic", place: area("olympic"), category: "gym", budget: 1200, status: "Draft", created: "2026-12-15" },
   ],
   projects: [{ id: "first", name: "First coffee shop", created: "2026-12-21", items: [{ kind: "report", id: "sample" }, { kind: "property", id: "p4" }] }],
-  savedAreas: [], savedProperties: [], myListings: [], draft: null, recent: [], chat: [], enquiries: [],
+  savedAreas: [], savedProperties: [], myListings: [], remote: null, pendingDeletes: [], draft: null, recent: [], chat: [], enquiries: [],
 })
 
 const KEY = "domroy-v1"
@@ -58,9 +64,9 @@ export const getState = () => state
 export function update(change: Partial<State> | ((s: State) => Partial<State>)) {
   state = { ...state, ...(typeof change === "function" ? change(state) : change) }
   listeners.forEach((fn) => fn())
-  try { localStorage.setItem(KEY, JSON.stringify(state)); return true } catch { return false }
+  try { localStorage.setItem(KEY, JSON.stringify({ ...state, remote: undefined })); return true } catch { return false }
 }
-export const resetAll = () => update({ ...initial(), user: state.user, theme: state.theme, language: state.language })
+export const resetAll = () => update({ ...initial(), remote: state.remote, pendingDeletes: state.pendingDeletes, user: state.user, theme: state.theme, language: state.language })
 export const useStore = () => useSyncExternalStore(subscribe, getState, () => serverState)
 
 export const newId = () => Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36)
@@ -73,7 +79,7 @@ export const dateLabel = (iso: string) => {
   return new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
 }
 
-export const allListings = (s: State) => [...s.myListings, ...sampleListings]
+export const allListings = (s: State) => [...s.myListings, ...(s.remote ?? sampleListings)]
 export const placeName = (p: { name: string; khmer?: string }, language: State["language"]) => (language === "km" ? localName(p) : p.name)
 export const addRecent = (item: Search) => update((s) => ({ recent: [item, ...s.recent.filter((r) => r.id !== item.id)].slice(0, 6) }))
 export const selectPlace = (place: Place) => {

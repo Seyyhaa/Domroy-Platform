@@ -259,8 +259,20 @@ dialog::backdrop {
     stroke: var(--sky);
   }
 }
-.leaflet-control-attribution {
+/* The map credits sit above the phone sheet, never under it. */
+.leaflet-bottom { bottom: var(--map-bottom, 0px); }
+.leaflet-container .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  color: var(--muted);
   font-size: 10px;
+}
+.leaflet-container .leaflet-control-attribution a { color: var(--ink); }
+.dr-outline {
+  fill: var(--bg);
+  fill-opacity: 0.5;
+  stroke: var(--muted);
+  stroke-opacity: 0.6;
+  stroke-width: 1;
 }
 
 @page { size: A4; margin: 16mm; }

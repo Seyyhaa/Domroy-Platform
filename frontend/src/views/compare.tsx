@@ -21,7 +21,7 @@ export function Compare() {
   const state = useStore()
   const { compare, category, language } = state
   const toast = useToast()
-  const list = useMemo(() => compare.map((id) => analyze(placeOf(areaById(id)!), category, undefined, allListings(state))), [compare, category, state.myListings])
+  const list = useMemo(() => compare.map((id) => analyze(placeOf(areaById(id)!), category, undefined, allListings(state))), [compare, category, state.myListings, state.remote])
   const ranked = [...list].sort((a, b) => b.score - a.score)
   const toggle = (id: string) => {
     if (compare.includes(id)) update({ compare: compare.filter((x) => x !== id) })

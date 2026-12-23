@@ -1,4 +1,6 @@
 import { tr } from "@/lib/i18n"
+import { money, type Listing } from "@/data/engine"
+import { toLatLng } from "@/data/latlng"
 // Sample data only. Coordinates are approximate area centers in Phnom Penh.
 
 export type LatLng = [number, number]
@@ -23,6 +25,8 @@ export type Poi = {
   pos: LatLng
   rating?: number
   price?: string
+  /** Page that opens when the pin is clicked */
+  route?: string
 }
 
 export const areas: Area[] = [
@@ -111,17 +115,16 @@ function seeded(seed: number) {
   }
 }
 
-const names: Record<LayerKey, string[]> = {
+const names: Record<Exclude<LayerKey, "properties">, string[]> = {
   competitors: ["Brown Coffee", "Amazon Café", "Tube Coffee", "Starbucks", "Feel Good Café", "Café Yeji", "Costa Coffee", "Kofi", "Java Café", "Café Sentiment"],
   facilities: ["International School", "Royal Hospital", "Bus Stop", "ABA Bank", "Wat Langka", "Lucky Supermarket", "Clinic", "Public Park", "Petrol Station", "University"],
-  properties: ["Shopfront", "Office floor", "Shophouse", "Corner unit", "Ground floor retail", "Villa unit", "Mall kiosk", "Warehouse"],
 }
 
 export function poisAround(center: LatLng, seed = 1): Poi[] {
   const rand = seeded(Math.round(center[0] * 1e5 + center[1] * 1e4) + seed)
   const out: Poi[] = []
-  const counts: Record<LayerKey, number> = { competitors: 14, facilities: 12, properties: 9 }
-  ;(Object.keys(counts) as LayerKey[]).forEach((kind) => {
+  const counts = { competitors: 14, facilities: 12 }
+  ;(Object.keys(counts) as (keyof typeof counts)[]).forEach((kind) => {
     for (let i = 0; i < counts[kind]; i++) {
       const angle = rand() * Math.PI * 2
       const dist = Math.sqrt(rand()) * 2200 // meters
@@ -134,14 +137,20 @@ export function poisAround(center: LatLng, seed = 1): Poi[] {
         kind,
         name,
         pos: [center[0] + dLat, center[1] + dLng],
-        detail: kind === "competitors" ? (rand() > 0.4 ? tr("Direct") : tr("Indirect")) : kind === "facilities" ? tr("Facility") : `${Math.round(60 + rand() * 240)} m²`,
+        detail: kind === "competitors" ? (rand() > 0.4 ? tr("Direct") : tr("Indirect")) : tr("Facility"),
         rating: kind === "competitors" ? Math.round((3.4 + rand() * 1.5) * 10) / 10 : undefined,
-        price: kind === "properties" ? `$${(Math.round((800 + rand() * 3600) / 50) * 50).toLocaleString()}/mo` : undefined,
       })
     }
   })
   return out
 }
+
+/** Marketplace listings as map pins. Every map provider gets the same pins. */
+export const listingPois = (listings: Listing[]): Poi[] =>
+  listings.filter((l) => l.status !== "Draft").map((l) => {
+    const { lat, lng } = toLatLng(l)
+    return { id: l.id, kind: "properties", name: l.title, detail: `${l.size} m²`, pos: [lat, lng], price: money(l.price) + (l.deal === "rent" ? "/mo" : ""), route: `/marketplace/${l.id}` }
+  })
 
 export function distanceM(a: LatLng, b: LatLng) {
   const R = 6371000

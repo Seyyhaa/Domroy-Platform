@@ -31,3 +31,6 @@ desktop.ini
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Local API database and uploaded photos
+backend/storage/

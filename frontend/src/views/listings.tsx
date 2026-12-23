@@ -13,15 +13,18 @@ import { areaById, areas, priceOf, propertyTypes, type Listing, type PropertyTyp
 import { isWater, km, onMap, type Pt } from "@/data/geo"
 import { useGo } from "@/lib/routes"
 import { getState, newId, placeName, update, useStore, type ListingDraft } from "@/lib/store"
+import { config } from "@/lib/config"
+import { pushListing, removeListing } from "@/lib/sync"
 import { cn } from "@/lib/utils"
 
 type Change = { target: { value: string } }
+const offlineNote = () => tr("Saved in this browser only. The Domroy server can't be reached.")
 export function MyProperties() {
   const { myListings, language, draft } = useStore()
   const [remove, setRemove] = useState<Listing | null>(null)
   const toast = useToast()
   return (
-    <Page sample={false} title={tr("My Properties")} text={tr("Listings you've added. They're stored in this browser only.")} action={<LinkButton href="/my-properties/new">{tr("Add property")}</LinkButton>}>
+    <Page sample={false} title={tr("My Properties")} text={config.apiUrl ? tr("Listings you've added. The marketplace shows the published ones to everyone.") : tr("Listings you've added. They're stored in this browser only.")} action={<LinkButton href="/my-properties/new">{tr("Add property")}</LinkButton>}>
       {draft && <p className="mb-4 flex flex-wrap items-center gap-x-4 rounded-lg border border-line bg-panel px-4 py-2.5 text-sm">{tr("You have an unfinished listing.")}{" "}<LinkButton variant="ghost" href="/my-properties/new">{tr("Continue")}</LinkButton></p>}
       {!myListings.length ? <Empty title={tr("No listings yet")} text={tr("Add a property and it will appear here and in the marketplace.")} /> : (
         <ul className="grid gap-3">{myListings.map((l) => (
@@ -29,7 +32,7 @@ export function MyProperties() {
             <ListingPicture listing={l} className="h-24 w-full rounded-lg" />
             <div><p className="font-semibold">{l.title}</p><p className="text-[15px] text-muted">{tr("{0} in {1}, {2} {3}", l.type, placeName(areaById(l.areaId)!, language), priceOf(l).price, priceOf(l).per)}</p><p className="mt-1 text-[15px]">{tr(l.status ?? "Draft")}{l.status === "Published" ? `, ${tr("not verified yet")}` : ""}</p></div>
             <div className="flex flex-wrap gap-1">
-              <Button variant="ghost" onClick={() => { const status = l.status === "Published" ? "Draft" : "Published"; update((s) => ({ myListings: s.myListings.map((x) => (x.id === l.id ? { ...x, status } : x)) })); toast(status === "Published" ? tr("Listing published.") : tr("Listing hidden from the marketplace.")) }}>{l.status === "Published" ? tr("Unpublish") : tr("Publish")}</Button>
+              <Button variant="ghost" onClick={() => { const status = l.status === "Published" ? "Draft" : "Published"; update((s) => ({ myListings: s.myListings.map((x) => (x.id === l.id ? { ...x, status } : x)) })); void pushListing({ ...l, status }).then((ok) => { if (!ok) toast(offlineNote()) }); toast(status === "Published" ? tr("Listing published.") : tr("Listing hidden from the marketplace.")) }}>{l.status === "Published" ? tr("Unpublish") : tr("Publish")}</Button>
               <LinkButton variant="icon" aria-label={tr("View {0}", l.title)} href={`/marketplace/${l.id}`}><LuEye className="size-5" /></LinkButton>
               <LinkButton variant="icon" aria-label={tr("Edit {0}", l.title)} href={`/my-properties/${l.id}/edit`}><LuPencil className="size-5" /></LinkButton>
               <Button variant="icon" aria-label={tr("Delete {0}", l.title)} onClick={() => setRemove(l)}><LuTrash2 className="size-5" /></Button>
@@ -37,7 +40,7 @@ export function MyProperties() {
           </li>))}</ul>
       )}
       {remove && <ConfirmDialog title={tr("Delete this listing?")} text={tr("“{0}” will be removed from the marketplace. This can't be undone.", remove.title)} action={tr("Delete listing")} onClose={() => setRemove(null)}
-        onConfirm={() => { update((s) => ({ myListings: s.myListings.filter((x) => x.id !== remove.id), savedProperties: s.savedProperties.filter((x) => x !== remove.id), projects: s.projects.map((p) => ({ ...p, items: p.items.filter((i) => i.id !== remove.id) })) })); toast(tr("Listing deleted.")) }} />}
+        onConfirm={() => { update((s) => ({ myListings: s.myListings.filter((x) => x.id !== remove.id), savedProperties: s.savedProperties.filter((x) => x !== remove.id), projects: s.projects.map((p) => ({ ...p, items: p.items.filter((i) => i.id !== remove.id) })) })); toast(tr("Listing deleted.")); void removeListing(remove.id) }} />}
     </Page>
   )
 }
@@ -99,6 +102,7 @@ export function ListingForm({ id }: { id?: string }) {
     const listing: Listing = { id: id ?? `mine-${newId()}`, title: d.title.trim(), type: d.type as PropertyType, deal: d.deal as "rent" | "sale", price: Number(d.price), size: Number(d.size), description: d.description.trim() || tr("{0} in {1}.", d.type, areaById(d.areaId)!.name), features: d.features.split(",").map((x) => x.trim()).filter(Boolean), areaId: d.areaId, x: d.x, y: d.y, verified: false, agent: `${d.agent.trim()} | ${d.contact.trim()}`, photos: d.photos, mine: true, status }
     const kept = update((s) => ({ myListings: id ? s.myListings.map((l) => (l.id === id ? listing : l)) : [listing, ...s.myListings], ...(id ? {} : { draft: null }) }))
     toast(!kept ? tr("Saved for now, but this browser is out of space and may forget it. Use fewer photos.") : status === "Published" ? tr("Listing published. It's in the marketplace now.") : tr("Saved as a draft."))
+    void pushListing(listing).then((ok) => { if (!ok) toast(offlineNote()) })
     go("/my-properties")
   }
   const pinPlace = d.areaId ? { id: "pin", name: "Property", x: d.x, y: d.y, radius: 150 } : null

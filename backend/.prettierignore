@@ -2,3 +2,6 @@ dist/
 node_modules/
 coverage/
 package-lock.json
+seed/
+# Copied from the frontend by "npm run seed:export"
+src/chat/rules.ts

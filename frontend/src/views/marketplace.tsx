@@ -12,6 +12,8 @@ import { useToast } from "@/components/ui/toast"
 import { analyze, areaById, areas, categoryById, listingText, pointPlace, priceOf, propertyTypes, type Listing } from "@/data/engine"
 import { useGo } from "@/lib/routes"
 import { allListings, placeName, selectPlace, today, toggleSavedProperty, update, useStore } from "@/lib/store"
+import { config } from "@/lib/config"
+import { pushSaved, sendInquiry } from "@/lib/sync"
 import { cn } from "@/lib/utils"
 
 type Change = { target: { value: string } }
@@ -88,7 +90,7 @@ export function PropertyDetail({ id }: { id: string }) {
             </div>
             <div role="group" aria-label={tr("Gallery")} className="mt-2 flex flex-wrap gap-2">{views.map((v, i) => <button key={v} type="button" aria-pressed={view === i} onClick={() => setView(i)} className={cn("min-h-11 rounded-lg border px-4 text-[15px]", view === i ? "border-link font-medium" : "border-line text-muted")}>{v}</button>)}</div>
           </div>
-          <div><h1 className="text-3xl font-bold tracking-[-0.02em]">{tr(l.title)}</h1><p className="mt-1 text-muted">{tr("{0} in {1}, {2} m²", l.type, placeName(area, language), l.size)}</p>{!l.mine && <SampleTag className="mt-3" />}<p className="mt-4 max-w-[68ch]">{listingText(l)}</p></div>
+          <div><h1 className="text-3xl font-bold tracking-[-0.02em]">{tr(l.title)}</h1><p className="mt-1 text-muted">{tr("{0} in {1}, {2} m²", l.type, placeName(area, language), l.size)}</p>{!l.mine && l.isDemo !== false && <SampleTag className="mt-3" />}<p className="mt-4 max-w-[68ch]">{listingText(l)}</p></div>
           {!!l.features.length && <div><h2 className="text-xl font-bold">{tr("Features")}</h2><ul className="mt-3 grid gap-2 sm:grid-cols-2">{l.features.map((x) => <li key={x} className="flex items-center gap-3"><LuCheck className="size-4 text-link" aria-hidden="true" />{tr(x)}</li>)}</ul></div>}
           <div><h2 className="mb-3 text-xl font-bold">{tr("Location")}</h2><WorkMap className="h-80 rounded-xl border border-line" place={place} /></div>
         </div>
@@ -98,7 +100,7 @@ export function PropertyDetail({ id }: { id: string }) {
             <p className="mt-2 flex items-center gap-2 text-[15px]">{l.verified ? <><LuBadgeCheck className="size-5 text-link" aria-hidden="true" />{tr("Verified listing")}</> : <span className="text-muted">{tr("Not verified yet")}</span>}</p>
             <p className="mt-4 border-t border-line pt-4">{tr("Location score for a {0}", categoryById(category).one)} <strong className="font-head text-xl">{a.score}</strong></p>
             <Button className="mt-4 w-full" onClick={() => { selectPlace(place); update({ analyzed: { place, category } }); go("/analysis") }}>{tr("Analyze this location")}</Button>
-            <div className="mt-2 grid grid-cols-2 gap-2"><Button variant="outline" aria-pressed={saved} onClick={() => toggleSavedProperty(l.id)}><LuHeart className={cn("size-5", saved && "fill-current")} />{saved ? tr("Saved") : tr("Save")}</Button><Button variant="outline" onClick={() => setAdding(true)}><LuFolderPlus className="size-5" />{tr("Project")}</Button></div>
+            <div className="mt-2 grid grid-cols-2 gap-2"><Button variant="outline" aria-pressed={saved} onClick={() => { toggleSavedProperty(l.id); void pushSaved(l.id, !saved) }}><LuHeart className={cn("size-5", saved && "fill-current")} />{saved ? tr("Saved") : tr("Save")}</Button><Button variant="outline" onClick={() => setAdding(true)}><LuFolderPlus className="size-5" />{tr("Project")}</Button></div>
           </Panel>
           <Panel title={l.mine ? tr("Your listing") : tr("Contact the agent")}>
             {l.mine ? <LinkButton variant="outline" href={`/my-properties/${l.id}/edit`}>{tr("Edit listing")}</LinkButton> : (
@@ -106,12 +108,14 @@ export function PropertyDetail({ id }: { id: string }) {
                 e.preventDefault()
                 if (!message.trim()) return setError(tr("Write a message first"))
                 update((s) => ({ enquiries: [{ listingId: l.id, message: message.trim(), sent: today() }, ...s.enquiries] }))
-                setMessage(""); toast(tr("Message kept in this demo. It wasn't sent to anyone."))
+                setMessage("")
+                if (!config.apiUrl) return toast(tr("Message kept in this demo. It wasn't sent to anyone."))
+                void sendInquiry(l.id, message.trim()).then((ok) => toast(ok ? tr("Message saved to the demo server. It wasn't sent to anyone.") : tr("Saved in this browser only. The Domroy server can't be reached.")))
               }}>
                 <p>{tr(l.agent)}</p>
                 <Textarea label={tr("Message")} placeholder={tr("Is this still available? I'd like to visit this week.")} value={message} error={error} onChange={(e: Change) => { setMessage(e.target.value); setError("") }} />
                 <Button type="submit" variant="outline">{tr("Save message")}</Button>
-                <p className="text-sm text-muted">{tr("Demo only. Messages stay in this browser.")}</p>
+                <p className="text-sm text-muted">{config.apiUrl ? tr("Demo only. Messages are saved on the demo server and not sent to anyone.") : tr("Demo only. Messages stay in this browser.")}</p>
                 {sent.map((m, i) => <p key={i} className="rounded-lg bg-panel px-3 py-2 text-[15px]">{m.message}</p>)}
               </form>
             )}

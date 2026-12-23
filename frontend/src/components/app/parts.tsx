@@ -13,6 +13,7 @@ import shopfrontPhoto from "@/assets/shopfront.png"
 import shophousePhoto from "@/assets/shophouse.png"
 import { areaById, areas, categories, localName, placeOf, priceOf, type Analysis, type CategoryId, type Listing } from "@/data/engine"
 import { newId, placeName, today, toggleSavedProperty, update, useStore, type ItemRef } from "@/lib/store"
+import { pushSaved } from "@/lib/sync"
 import { cn } from "@/lib/utils"
 
 export function Page({ title, text, action, children, sample = true }: { title: string; text?: string; action?: ReactNode; children: ReactNode; sample?: boolean }) {
@@ -95,11 +96,13 @@ export function ProsCons({ a }: { a: Analysis }) {
 
 const fallbackPhoto = { Shophouse: shophousePhoto, Office: officePhoto, Retail: shopfrontPhoto } as const
 export function ListingPicture({ listing, className }: { listing: Listing; className?: string }) {
-  const src = listing.photos?.[0] ?? fallbackPhoto[listing.type]
+  const [broken, setBroken] = useState(false)
+  const bundled = fallbackPhoto[listing.type]
+  const src = (!broken && (listing.photos?.[0] ?? listing.imageUrl)) || bundled
   const look = cn("object-cover", className)
-  /* Photos people add are data URLs kept in their browser, so there is nothing for next/image to optimize. */
+  /* Photos people add are data URLs or files on the API, already small, so next/image has nothing to optimize. */
   // eslint-disable-next-line @next/next/no-img-element
-  if (typeof src === "string") return <img src={src} alt={tr(listing.title)} loading="lazy" className={look} />
+  if (typeof src === "string") return <img src={src} alt={tr(listing.title)} loading="lazy" onError={() => setBroken(true)} className={look} />
   return <Image src={src} alt={tr(listing.title)} sizes="(min-width: 1024px) 720px, 100vw" className={look} />
 }
 export function ListingCard({ listing }: { listing: Listing }) {
@@ -119,7 +122,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
           <p className="mt-3 flex justify-between gap-2 border-t border-line pt-3 text-[15px]"><span>{tr("{0}, {1} m²", tr(listing.type), listing.size)}</span><span className={listing.verified ? "font-medium text-link" : "text-muted"}>{listing.verified ? tr("Verified") : tr("Not verified yet")}</span></p>
         </div>
       </Link>
-      <button type="button" aria-pressed={saved} aria-label={`${saved ? tr("Unsave") : tr("Save")} ${tr(listing.title)}`} onClick={() => toggleSavedProperty(listing.id)}
+      <button type="button" aria-pressed={saved} aria-label={`${saved ? tr("Unsave") : tr("Save")} ${tr(listing.title)}`} onClick={() => { toggleSavedProperty(listing.id); void pushSaved(listing.id, !saved) }}
         className="absolute top-2 right-2 grid size-11 place-items-center rounded-full bg-bg text-link"><LuHeart className={cn("size-5", saved && "fill-current")} /></button>
     </li>
   )

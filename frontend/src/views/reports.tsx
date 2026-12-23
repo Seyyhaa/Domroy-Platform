@@ -96,7 +96,7 @@ export function ReportViewer({ id }: { id: string }) {
   const state = useStore()
   const report = state.reports.find((r) => r.id === id)
   const act = useReportActions()
-  const a = useMemo(() => report && analysisOf(report, state), [report, state.myListings])
+  const a = useMemo(() => report && analysisOf(report, state), [report, state.myListings, state.remote])
   if (!report || !a) return <Page title={tr("Report not found")} sample={false}><Empty title={tr("This report isn't here")} text={tr("It may have been deleted, or saved in another browser.")} action={<LinkButton href="/reports">{tr("Back to reports")}</LinkButton>} /></Page>
   const parts = [["summary", tr("Summary")], ["strengths", tr("Strengths and weaknesses")], ["demand", tr("Demand")], ["competition", tr("Competition")], ["property", tr("Properties")], ["sources", tr("Sources")]] as const
   const jump = (part: string) => document.getElementById(`part-${part}`)?.scrollIntoView({ block: "start" })

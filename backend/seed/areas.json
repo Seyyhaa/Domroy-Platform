@@ -1,0 +1,74 @@
+[
+  {
+    "id": "bkk1",
+    "name": "BKK1",
+    "khmer": "បឹងកេងកង ១",
+    "x": 455,
+    "y": 465,
+    "lat": 11.5523,
+    "lng": 104.9256
+  },
+  {
+    "id": "toul-kork",
+    "name": "Toul Kork",
+    "khmer": "ទួលគោក",
+    "x": 320,
+    "y": 235,
+    "lat": 11.5822,
+    "lng": 104.9004
+  },
+  {
+    "id": "chroy-changvar",
+    "name": "Chroy Changvar",
+    "khmer": "ជ្រោយចង្វារ",
+    "x": 618,
+    "y": 125,
+    "lat": 11.5895,
+    "lng": 104.9365
+  },
+  {
+    "id": "daun-penh",
+    "name": "Daun Penh",
+    "khmer": "ដូនពេញ",
+    "x": 505,
+    "y": 300,
+    "lat": 11.5705,
+    "lng": 104.9295
+  },
+  {
+    "id": "toul-tom-poung",
+    "name": "Toul Tom Poung",
+    "khmer": "ទួលទំពូង",
+    "x": 385,
+    "y": 590,
+    "lat": 11.5419,
+    "lng": 104.9178
+  },
+  {
+    "id": "olympic",
+    "name": "Olympic",
+    "khmer": "អូឡាំពិក",
+    "x": 320,
+    "y": 400,
+    "lat": 11.5583,
+    "lng": 104.9118
+  },
+  {
+    "id": "sen-sok",
+    "name": "Sen Sok",
+    "khmer": "សែនសុខ",
+    "x": 130,
+    "y": 130,
+    "lat": 11.6034,
+    "lng": 104.8885
+  },
+  {
+    "id": "chbar-ampov",
+    "name": "Chbar Ampov",
+    "khmer": "ច្បារអំពៅ",
+    "x": 690,
+    "y": 600,
+    "lat": 11.533,
+    "lng": 104.938
+  }
+]

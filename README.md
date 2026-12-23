@@ -12,18 +12,19 @@ Built for the Open Data x AI Venture Hackathon 1.0. The full plan is in [`docs/P
 | `data/raw/` | Downloaded source datasets. **Ignored by Git**, never edited | `docs/01_data.md` |
 | `data/clean/` | Cleaned output files (`hexes.json` and others). Committed | `docs/01_data.md` |
 | `backend/` | Express + TypeScript REST API | `docs/02_backend.md` |
-| `frontend/` | Map UI (placeholder for now) | `docs/03_frontend.md` |
+| `frontend/` | Next.js + TypeScript website | `docs/03_frontend.md`, `docs/06_integration.md` |
 
 Scoring is in `docs/04_scoring_ai.md`, and the Playbook and pitch are in `docs/05_playbook_pitch.md`.
 
-## Quick start (backend)
+## Quick start
 
 ```bash
-cd backend
-npm install
-cp ../.env.example .env
-npm run dev        # open http://localhost:3000/api/health
+npm run dev        # website: http://localhost:5173, API: http://localhost:3000/api/health
 ```
+
+Run it in the main folder. It needs Node 22.13 or newer. The first run installs packages and prepares the database. Settings, API and checks are in [`docs/06_integration.md`](docs/06_integration.md).
+
+`npm run verify` runs every automatic check for both sides.
 
 ## Branch rules
 

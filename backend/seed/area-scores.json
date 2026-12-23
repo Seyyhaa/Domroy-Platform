@@ -1,0 +1,482 @@
+[
+  {
+    "areaId": "bkk1",
+    "category": "coffee",
+    "score": 79,
+    "demand": 89,
+    "access": 84,
+    "room": 64,
+    "competitors": 31,
+    "direct": 20
+  },
+  {
+    "areaId": "bkk1",
+    "category": "restaurant",
+    "score": 79,
+    "demand": 88,
+    "access": 84,
+    "room": 64,
+    "competitors": 34,
+    "direct": 23
+  },
+  {
+    "areaId": "bkk1",
+    "category": "pharmacy",
+    "score": 79,
+    "demand": 85,
+    "access": 84,
+    "room": 68,
+    "competitors": 17,
+    "direct": 12
+  },
+  {
+    "areaId": "bkk1",
+    "category": "minimart",
+    "score": 81,
+    "demand": 85,
+    "access": 84,
+    "room": 73,
+    "competitors": 17,
+    "direct": 16
+  },
+  {
+    "areaId": "bkk1",
+    "category": "gym",
+    "score": 81,
+    "demand": 86,
+    "access": 84,
+    "room": 74,
+    "competitors": 9,
+    "direct": 7
+  },
+  {
+    "areaId": "bkk1",
+    "category": "salon",
+    "score": 78,
+    "demand": 86,
+    "access": 84,
+    "room": 63,
+    "competitors": 24,
+    "direct": 16
+  },
+  {
+    "areaId": "toul-kork",
+    "category": "coffee",
+    "score": 77,
+    "demand": 74,
+    "access": 74,
+    "room": 83,
+    "competitors": 13,
+    "direct": 13
+  },
+  {
+    "areaId": "toul-kork",
+    "category": "restaurant",
+    "score": 77,
+    "demand": 74,
+    "access": 74,
+    "room": 82,
+    "competitors": 18,
+    "direct": 9
+  },
+  {
+    "areaId": "toul-kork",
+    "category": "pharmacy",
+    "score": 79,
+    "demand": 79,
+    "access": 74,
+    "room": 84,
+    "competitors": 9,
+    "direct": 6
+  },
+  {
+    "areaId": "toul-kork",
+    "category": "minimart",
+    "score": 79,
+    "demand": 80,
+    "access": 74,
+    "room": 84,
+    "competitors": 13,
+    "direct": 6
+  },
+  {
+    "areaId": "toul-kork",
+    "category": "gym",
+    "score": 83,
+    "demand": 80,
+    "access": 74,
+    "room": 96,
+    "competitors": 2,
+    "direct": 1
+  },
+  {
+    "areaId": "toul-kork",
+    "category": "salon",
+    "score": 78,
+    "demand": 79,
+    "access": 74,
+    "room": 82,
+    "competitors": 12,
+    "direct": 8
+  },
+  {
+    "areaId": "chroy-changvar",
+    "category": "coffee",
+    "score": 62,
+    "demand": 50,
+    "access": 58,
+    "room": 78,
+    "competitors": 14,
+    "direct": 9
+  },
+  {
+    "areaId": "chroy-changvar",
+    "category": "restaurant",
+    "score": 64,
+    "demand": 55,
+    "access": 58,
+    "room": 78,
+    "competitors": 16,
+    "direct": 12
+  },
+  {
+    "areaId": "chroy-changvar",
+    "category": "pharmacy",
+    "score": 64,
+    "demand": 57,
+    "access": 58,
+    "room": 78,
+    "competitors": 10,
+    "direct": 5
+  },
+  {
+    "areaId": "chroy-changvar",
+    "category": "minimart",
+    "score": 67,
+    "demand": 55,
+    "access": 58,
+    "room": 87,
+    "competitors": 8,
+    "direct": 4
+  },
+  {
+    "areaId": "chroy-changvar",
+    "category": "gym",
+    "score": 65,
+    "demand": 50,
+    "access": 58,
+    "room": 86,
+    "competitors": 3,
+    "direct": 3
+  },
+  {
+    "areaId": "chroy-changvar",
+    "category": "salon",
+    "score": 65,
+    "demand": 54,
+    "access": 58,
+    "room": 84,
+    "competitors": 8,
+    "direct": 6
+  },
+  {
+    "areaId": "daun-penh",
+    "category": "coffee",
+    "score": 82,
+    "demand": 79,
+    "access": 86,
+    "room": 81,
+    "competitors": 16,
+    "direct": 13
+  },
+  {
+    "areaId": "daun-penh",
+    "category": "restaurant",
+    "score": 81,
+    "demand": 78,
+    "access": 86,
+    "room": 79,
+    "competitors": 20,
+    "direct": 14
+  },
+  {
+    "areaId": "daun-penh",
+    "category": "pharmacy",
+    "score": 78,
+    "demand": 69,
+    "access": 86,
+    "room": 78,
+    "competitors": 11,
+    "direct": 7
+  },
+  {
+    "areaId": "daun-penh",
+    "category": "minimart",
+    "score": 78,
+    "demand": 68,
+    "access": 86,
+    "room": 81,
+    "competitors": 13,
+    "direct": 6
+  },
+  {
+    "areaId": "daun-penh",
+    "category": "gym",
+    "score": 79,
+    "demand": 70,
+    "access": 86,
+    "room": 80,
+    "competitors": 6,
+    "direct": 5
+  },
+  {
+    "areaId": "daun-penh",
+    "category": "salon",
+    "score": 80,
+    "demand": 70,
+    "access": 86,
+    "room": 85,
+    "competitors": 10,
+    "direct": 6
+  },
+  {
+    "areaId": "toul-tom-poung",
+    "category": "coffee",
+    "score": 74,
+    "demand": 72,
+    "access": 74,
+    "room": 75,
+    "competitors": 19,
+    "direct": 14
+  },
+  {
+    "areaId": "toul-tom-poung",
+    "category": "restaurant",
+    "score": 76,
+    "demand": 77,
+    "access": 74,
+    "room": 78,
+    "competitors": 20,
+    "direct": 14
+  },
+  {
+    "areaId": "toul-tom-poung",
+    "category": "pharmacy",
+    "score": 77,
+    "demand": 82,
+    "access": 74,
+    "room": 74,
+    "competitors": 13,
+    "direct": 11
+  },
+  {
+    "areaId": "toul-tom-poung",
+    "category": "minimart",
+    "score": 78,
+    "demand": 80,
+    "access": 74,
+    "room": 79,
+    "competitors": 13,
+    "direct": 12
+  },
+  {
+    "areaId": "toul-tom-poung",
+    "category": "gym",
+    "score": 72,
+    "demand": 74,
+    "access": 74,
+    "room": 68,
+    "competitors": 9,
+    "direct": 8
+  },
+  {
+    "areaId": "toul-tom-poung",
+    "category": "salon",
+    "score": 78,
+    "demand": 78,
+    "access": 74,
+    "room": 83,
+    "competitors": 11,
+    "direct": 8
+  },
+  {
+    "areaId": "olympic",
+    "category": "coffee",
+    "score": 77,
+    "demand": 72,
+    "access": 82,
+    "room": 78,
+    "competitors": 18,
+    "direct": 11
+  },
+  {
+    "areaId": "olympic",
+    "category": "restaurant",
+    "score": 75,
+    "demand": 75,
+    "access": 82,
+    "room": 67,
+    "competitors": 28,
+    "direct": 20
+  },
+  {
+    "areaId": "olympic",
+    "category": "pharmacy",
+    "score": 82,
+    "demand": 81,
+    "access": 82,
+    "room": 84,
+    "competitors": 10,
+    "direct": 5
+  },
+  {
+    "areaId": "olympic",
+    "category": "minimart",
+    "score": 78,
+    "demand": 80,
+    "access": 82,
+    "room": 73,
+    "competitors": 16,
+    "direct": 15
+  },
+  {
+    "areaId": "olympic",
+    "category": "gym",
+    "score": 80,
+    "demand": 77,
+    "access": 82,
+    "room": 82,
+    "competitors": 6,
+    "direct": 5
+  },
+  {
+    "areaId": "olympic",
+    "category": "salon",
+    "score": 78,
+    "demand": 79,
+    "access": 82,
+    "room": 73,
+    "competitors": 16,
+    "direct": 13
+  },
+  {
+    "areaId": "sen-sok",
+    "category": "coffee",
+    "score": 65,
+    "demand": 53,
+    "access": 62,
+    "room": 81,
+    "competitors": 12,
+    "direct": 10
+  },
+  {
+    "areaId": "sen-sok",
+    "category": "restaurant",
+    "score": 68,
+    "demand": 57,
+    "access": 62,
+    "room": 84,
+    "competitors": 12,
+    "direct": 10
+  },
+  {
+    "areaId": "sen-sok",
+    "category": "pharmacy",
+    "score": 73,
+    "demand": 69,
+    "access": 62,
+    "room": 87,
+    "competitors": 7,
+    "direct": 5
+  },
+  {
+    "areaId": "sen-sok",
+    "category": "minimart",
+    "score": 72,
+    "demand": 68,
+    "access": 62,
+    "room": 87,
+    "competitors": 9,
+    "direct": 6
+  },
+  {
+    "areaId": "sen-sok",
+    "category": "gym",
+    "score": 72,
+    "demand": 65,
+    "access": 62,
+    "room": 90,
+    "competitors": 4,
+    "direct": 2
+  },
+  {
+    "areaId": "sen-sok",
+    "category": "salon",
+    "score": 74,
+    "demand": 67,
+    "access": 62,
+    "room": 93,
+    "competitors": 6,
+    "direct": 3
+  },
+  {
+    "areaId": "chbar-ampov",
+    "category": "coffee",
+    "score": 61,
+    "demand": 46,
+    "access": 54,
+    "room": 82,
+    "competitors": 10,
+    "direct": 9
+  },
+  {
+    "areaId": "chbar-ampov",
+    "category": "restaurant",
+    "score": 62,
+    "demand": 51,
+    "access": 54,
+    "room": 80,
+    "competitors": 14,
+    "direct": 10
+  },
+  {
+    "areaId": "chbar-ampov",
+    "category": "pharmacy",
+    "score": 68,
+    "demand": 64,
+    "access": 54,
+    "room": 87,
+    "competitors": 7,
+    "direct": 4
+  },
+  {
+    "areaId": "chbar-ampov",
+    "category": "minimart",
+    "score": 67,
+    "demand": 62,
+    "access": 54,
+    "room": 84,
+    "competitors": 10,
+    "direct": 6
+  },
+  {
+    "areaId": "chbar-ampov",
+    "category": "gym",
+    "score": 65,
+    "demand": 57,
+    "access": 54,
+    "room": 85,
+    "competitors": 4,
+    "direct": 3
+  },
+  {
+    "areaId": "chbar-ampov",
+    "category": "salon",
+    "score": 63,
+    "demand": 60,
+    "access": 54,
+    "room": 76,
+    "competitors": 12,
+    "direct": 9
+  }
+]

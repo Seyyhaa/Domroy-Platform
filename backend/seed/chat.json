@@ -1,0 +1,1758 @@
+{
+  "answers": [
+    {
+      "areaId": "bkk1",
+      "category": "coffee",
+      "intent": "score",
+      "en": "BKK1 scores 79 out of 100 for a coffee shop: strong fit. Demand is 89, access is 84 and room to compete is 64. Crowded market. Competitors inside the area: 31, direct: 20.",
+      "km": "បឹងកេងកង ១ បាន 79 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងកាហ្វេ៖ សមស្របខ្លាំង។ តម្រូវការ 89 ភាពងាយទៅដល់ 84 និងឱកាសប្រកួតប្រជែង 64។ ទីផ្សារមានគូប្រជែងច្រើន។ គូប្រជែងក្នុងតំបន់៖ 31 ក្នុងនោះផ្ទាល់៖ 20។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "coffee",
+      "intent": "competitors",
+      "en": "Competitors for a coffee shop in BKK1: 31, and 20 are direct. The closest are Mango Cafe (160 m, rated 4.5), Rumdul Roasters (220 m, rated 3.3), Palm Roasters (370 m, rated 3.8).",
+      "km": "គូប្រជែងសម្រាប់ហាងកាហ្វេនៅបឹងកេងកង ១៖ 31 ក្នុងនោះផ្ទាល់ 20។ នៅជិតបំផុតគឺ Mango Cafe (160 ម វាយតម្លៃ 4.5), Rumdul Roasters (220 ម វាយតម្លៃ 3.3), Palm Roasters (370 ម វាយតម្លៃ 3.8)។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "coffee",
+      "intent": "time",
+      "en": "Streets in BKK1 are busiest at 6pm, with about 650 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅបឹងកេងកង ១ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 650 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "coffee",
+      "intent": "risks",
+      "en": "Crowded market. Competitors inside the area: 31, direct: 20.",
+      "km": "ទីផ្សារមានគូប្រជែងច្រើន។ គូប្រជែងក្នុងតំបន់៖ 31 ក្នុងនោះផ្ទាល់៖ 20។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "coffee",
+      "intent": "customers",
+      "en": "Scores out of 100 in BKK1: Residents 82, Office workers 94, Students 80, Visitors 92. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅបឹងកេងកង ១៖ អ្នករស់នៅ 82, បុគ្គលិកការិយាល័យ 94, សិស្ស និស្សិត 80, ភ្ញៀវ 92។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "restaurant",
+      "intent": "score",
+      "en": "BKK1 scores 79 out of 100 for a restaurant: strong fit. Demand is 88, access is 84 and room to compete is 64. Crowded market. Competitors inside the area: 34, direct: 23.",
+      "km": "បឹងកេងកង ១ បាន 79 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ភោជនីយដ្ឋាន៖ សមស្របខ្លាំង។ តម្រូវការ 88 ភាពងាយទៅដល់ 84 និងឱកាសប្រកួតប្រជែង 64។ ទីផ្សារមានគូប្រជែងច្រើន។ គូប្រជែងក្នុងតំបន់៖ 34 ក្នុងនោះផ្ទាល់៖ 23។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "restaurant",
+      "intent": "competitors",
+      "en": "Competitors for a restaurant in BKK1: 34, and 23 are direct. The closest are Red Lantern Kitchen (140 m, rated 4.2), River Grill (150 m, rated 4.8), River Noodle House (270 m, rated 4.6).",
+      "km": "គូប្រជែងសម្រាប់ភោជនីយដ្ឋាននៅបឹងកេងកង ១៖ 34 ក្នុងនោះផ្ទាល់ 23។ នៅជិតបំផុតគឺ Red Lantern Kitchen (140 ម វាយតម្លៃ 4.2), River Grill (150 ម វាយតម្លៃ 4.8), River Noodle House (270 ម វាយតម្លៃ 4.6)។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "restaurant",
+      "intent": "time",
+      "en": "Streets in BKK1 are busiest at 6pm, with about 650 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅបឹងកេងកង ១ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 650 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "restaurant",
+      "intent": "risks",
+      "en": "Crowded market. Competitors inside the area: 34, direct: 23.",
+      "km": "ទីផ្សារមានគូប្រជែងច្រើន។ គូប្រជែងក្នុងតំបន់៖ 34 ក្នុងនោះផ្ទាល់៖ 23។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "restaurant",
+      "intent": "customers",
+      "en": "Scores out of 100 in BKK1: Residents 82, Office workers 94, Students 80, Visitors 92. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅបឹងកេងកង ១៖ អ្នករស់នៅ 82, បុគ្គលិកការិយាល័យ 94, សិស្ស និស្សិត 80, ភ្ញៀវ 92។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "pharmacy",
+      "intent": "score",
+      "en": "BKK1 scores 79 out of 100 for a pharmacy: strong fit. Demand is 85, access is 84 and room to compete is 68. Crowded market. Competitors inside the area: 17, direct: 12.",
+      "km": "បឹងកេងកង ១ បាន 79 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ឱសថស្ថាន៖ សមស្របខ្លាំង។ តម្រូវការ 85 ភាពងាយទៅដល់ 84 និងឱកាសប្រកួតប្រជែង 68។ ទីផ្សារមានគូប្រជែងច្រើន។ គូប្រជែងក្នុងតំបន់៖ 17 ក្នុងនោះផ្ទាល់៖ 12។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "pharmacy",
+      "intent": "competitors",
+      "en": "Competitors for a pharmacy in BKK1: 17, and 12 are direct. The closest are Garden Care (180 m, rated 4.3), Jasmine Care (300 m, rated 3.5), Jasmine Health (530 m, rated 3.7).",
+      "km": "គូប្រជែងសម្រាប់ឱសថស្ថាននៅបឹងកេងកង ១៖ 17 ក្នុងនោះផ្ទាល់ 12។ នៅជិតបំផុតគឺ Garden Care (180 ម វាយតម្លៃ 4.3), Jasmine Care (300 ម វាយតម្លៃ 3.5), Jasmine Health (530 ម វាយតម្លៃ 3.7)។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "pharmacy",
+      "intent": "time",
+      "en": "Streets in BKK1 are busiest at 6pm, with about 650 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅបឹងកេងកង ១ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 650 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "pharmacy",
+      "intent": "risks",
+      "en": "Crowded market. Competitors inside the area: 17, direct: 12.",
+      "km": "ទីផ្សារមានគូប្រជែងច្រើន។ គូប្រជែងក្នុងតំបន់៖ 17 ក្នុងនោះផ្ទាល់៖ 12។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "pharmacy",
+      "intent": "customers",
+      "en": "Scores out of 100 in BKK1: Residents 82, Office workers 94, Students 80, Visitors 92. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅបឹងកេងកង ១៖ អ្នករស់នៅ 82, បុគ្គលិកការិយាល័យ 94, សិស្ស និស្សិត 80, ភ្ញៀវ 92។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "minimart",
+      "intent": "score",
+      "en": "BKK1 scores 81 out of 100 for a minimart: strong fit. Demand is 85, access is 84 and room to compete is 73. 17 competitors already serve this area, so you need a clear difference.",
+      "km": "បឹងកេងកង ១ បាន 81 ពិន្ទុក្នុងចំណោម 100 សម្រាប់មីនីម៉ាត៖ សមស្របខ្លាំង។ តម្រូវការ 85 ភាពងាយទៅដល់ 84 និងឱកាសប្រកួតប្រជែង 73។ មានគូប្រជែង 17 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "minimart",
+      "intent": "competitors",
+      "en": "Competitors for a minimart in BKK1: 17, and 16 are direct. The closest are River Store (240 m, rated 3.4), Mango Store (250 m, rated 3.3), Sunny Grocery (300 m, rated 4).",
+      "km": "គូប្រជែងសម្រាប់មីនីម៉ាតនៅបឹងកេងកង ១៖ 17 ក្នុងនោះផ្ទាល់ 16។ នៅជិតបំផុតគឺ River Store (240 ម វាយតម្លៃ 3.4), Mango Store (250 ម វាយតម្លៃ 3.3), Sunny Grocery (300 ម វាយតម្លៃ 4)។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "minimart",
+      "intent": "time",
+      "en": "Streets in BKK1 are busiest at 6pm, with about 650 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅបឹងកេងកង ១ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 650 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "minimart",
+      "intent": "risks",
+      "en": "17 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 17 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "minimart",
+      "intent": "customers",
+      "en": "Scores out of 100 in BKK1: Residents 82, Office workers 94, Students 80, Visitors 92. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅបឹងកេងកង ១៖ អ្នករស់នៅ 82, បុគ្គលិកការិយាល័យ 94, សិស្ស និស្សិត 80, ភ្ញៀវ 92។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "gym",
+      "intent": "score",
+      "en": "BKK1 scores 81 out of 100 for a gym: strong fit. Demand is 86, access is 84 and room to compete is 74. 9 competitors already serve this area, so you need a clear difference.",
+      "km": "បឹងកេងកង ១ បាន 81 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ក្លឹបហាត់ប្រាណ៖ សមស្របខ្លាំង។ តម្រូវការ 86 ភាពងាយទៅដល់ 84 និងឱកាសប្រកួតប្រជែង 74។ មានគូប្រជែង 9 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "gym",
+      "intent": "competitors",
+      "en": "Competitors for a gym in BKK1: 9, and 7 are direct. The closest are Green Leaf Fitness (310 m, rated 4.2), Mango Fitness (420 m, rated 3.9), Garden Fitness (500 m, rated 4.7).",
+      "km": "គូប្រជែងសម្រាប់ក្លឹបហាត់ប្រាណនៅបឹងកេងកង ១៖ 9 ក្នុងនោះផ្ទាល់ 7។ នៅជិតបំផុតគឺ Green Leaf Fitness (310 ម វាយតម្លៃ 4.2), Mango Fitness (420 ម វាយតម្លៃ 3.9), Garden Fitness (500 ម វាយតម្លៃ 4.7)។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "gym",
+      "intent": "time",
+      "en": "Streets in BKK1 are busiest at 6pm, with about 650 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅបឹងកេងកង ១ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 650 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "gym",
+      "intent": "risks",
+      "en": "9 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 9 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "gym",
+      "intent": "customers",
+      "en": "Scores out of 100 in BKK1: Residents 82, Office workers 94, Students 80, Visitors 92. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅបឹងកេងកង ១៖ អ្នករស់នៅ 82, បុគ្គលិកការិយាល័យ 94, សិស្ស និស្សិត 80, ភ្ញៀវ 92។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "salon",
+      "intent": "score",
+      "en": "BKK1 scores 78 out of 100 for a hair salon: strong fit. Demand is 86, access is 84 and room to compete is 63. Crowded market. Competitors inside the area: 24, direct: 16.",
+      "km": "បឹងកេងកង ១ បាន 78 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងធ្វើសក់៖ សមស្របខ្លាំង។ តម្រូវការ 86 ភាពងាយទៅដល់ 84 និងឱកាសប្រកួតប្រជែង 63។ ទីផ្សារមានគូប្រជែងច្រើន។ គូប្រជែងក្នុងតំបន់៖ 24 ក្នុងនោះផ្ទាល់៖ 16។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "salon",
+      "intent": "competitors",
+      "en": "Competitors for a hair salon in BKK1: 24, and 16 are direct. The closest are Rumdul Salon (170 m, rated 4.2), Red Lantern Salon (190 m, rated 3.4), Red Lantern Hair (290 m, rated 4.5).",
+      "km": "គូប្រជែងសម្រាប់ហាងធ្វើសក់នៅបឹងកេងកង ១៖ 24 ក្នុងនោះផ្ទាល់ 16។ នៅជិតបំផុតគឺ Rumdul Salon (170 ម វាយតម្លៃ 4.2), Red Lantern Salon (190 ម វាយតម្លៃ 3.4), Red Lantern Hair (290 ម វាយតម្លៃ 4.5)។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "salon",
+      "intent": "time",
+      "en": "Streets in BKK1 are busiest at 6pm, with about 650 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅបឹងកេងកង ១ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 650 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "salon",
+      "intent": "risks",
+      "en": "Crowded market. Competitors inside the area: 24, direct: 16.",
+      "km": "ទីផ្សារមានគូប្រជែងច្រើន។ គូប្រជែងក្នុងតំបន់៖ 24 ក្នុងនោះផ្ទាល់៖ 16។"
+    },
+    {
+      "areaId": "bkk1",
+      "category": "salon",
+      "intent": "customers",
+      "en": "Scores out of 100 in BKK1: Residents 82, Office workers 94, Students 80, Visitors 92. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅបឹងកេងកង ១៖ អ្នករស់នៅ 82, បុគ្គលិកការិយាល័យ 94, សិស្ស និស្សិត 80, ភ្ញៀវ 92។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "coffee",
+      "intent": "score",
+      "en": "Toul Kork scores 77 out of 100 for a coffee shop: strong fit. Demand is 74, access is 74 and room to compete is 83. 13 competitors already serve this area, so you need a clear difference.",
+      "km": "ទួលគោក បាន 77 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងកាហ្វេ៖ សមស្របខ្លាំង។ តម្រូវការ 74 ភាពងាយទៅដល់ 74 និងឱកាសប្រកួតប្រជែង 83។ មានគូប្រជែង 13 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "coffee",
+      "intent": "competitors",
+      "en": "Competitors for a coffee shop in Toul Kork: 13, and 13 are direct. The closest are Old Town Coffee (240 m, rated 3.9), Old Town Brew (350 m, rated 3.8), Blue Door Cafe (360 m, rated 4.2).",
+      "km": "គូប្រជែងសម្រាប់ហាងកាហ្វេនៅទួលគោក៖ 13 ក្នុងនោះផ្ទាល់ 13។ នៅជិតបំផុតគឺ Old Town Coffee (240 ម វាយតម្លៃ 3.9), Old Town Brew (350 ម វាយតម្លៃ 3.8), Blue Door Cafe (360 ម វាយតម្លៃ 4.2)។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "coffee",
+      "intent": "time",
+      "en": "Streets in Toul Kork are busiest at 6pm, with about 510 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅទួលគោក មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 510 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "coffee",
+      "intent": "risks",
+      "en": "13 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 13 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "coffee",
+      "intent": "customers",
+      "en": "Scores out of 100 in Toul Kork: Residents 84, Office workers 74, Students 84, Visitors 62. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅទួលគោក៖ អ្នករស់នៅ 84, បុគ្គលិកការិយាល័យ 74, សិស្ស និស្សិត 84, ភ្ញៀវ 62។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "restaurant",
+      "intent": "score",
+      "en": "Toul Kork scores 77 out of 100 for a restaurant: strong fit. Demand is 74, access is 74 and room to compete is 82. 18 competitors already serve this area, so you need a clear difference.",
+      "km": "ទួលគោក បាន 77 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ភោជនីយដ្ឋាន៖ សមស្របខ្លាំង។ តម្រូវការ 74 ភាពងាយទៅដល់ 74 និងឱកាសប្រកួតប្រជែង 82។ មានគូប្រជែង 18 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "restaurant",
+      "intent": "competitors",
+      "en": "Competitors for a restaurant in Toul Kork: 18, and 9 are direct. The closest are Lucky Kitchen (190 m, rated 3.8), Rumdul Kitchen (240 m, rated 3.8), Old Town Grill (350 m, rated 3.8).",
+      "km": "គូប្រជែងសម្រាប់ភោជនីយដ្ឋាននៅទួលគោក៖ 18 ក្នុងនោះផ្ទាល់ 9។ នៅជិតបំផុតគឺ Lucky Kitchen (190 ម វាយតម្លៃ 3.8), Rumdul Kitchen (240 ម វាយតម្លៃ 3.8), Old Town Grill (350 ម វាយតម្លៃ 3.8)។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "restaurant",
+      "intent": "time",
+      "en": "Streets in Toul Kork are busiest at 6pm, with about 510 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅទួលគោក មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 510 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "restaurant",
+      "intent": "risks",
+      "en": "18 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 18 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "restaurant",
+      "intent": "customers",
+      "en": "Scores out of 100 in Toul Kork: Residents 84, Office workers 74, Students 84, Visitors 62. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅទួលគោក៖ អ្នករស់នៅ 84, បុគ្គលិកការិយាល័យ 74, សិស្ស និស្សិត 84, ភ្ញៀវ 62។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "pharmacy",
+      "intent": "score",
+      "en": "Toul Kork scores 79 out of 100 for a pharmacy: strong fit. Demand is 79, access is 74 and room to compete is 84. 9 competitors already serve this area, so you need a clear difference.",
+      "km": "ទួលគោក បាន 79 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ឱសថស្ថាន៖ សមស្របខ្លាំង។ តម្រូវការ 79 ភាពងាយទៅដល់ 74 និងឱកាសប្រកួតប្រជែង 84។ មានគូប្រជែង 9 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "pharmacy",
+      "intent": "competitors",
+      "en": "Competitors for a pharmacy in Toul Kork: 9, and 6 are direct. The closest are Little Pharmacy (310 m, rated 3.7), Red Lantern Health (490 m, rated 4.8), Blue Door Pharmacy (660 m, rated 4.6).",
+      "km": "គូប្រជែងសម្រាប់ឱសថស្ថាននៅទួលគោក៖ 9 ក្នុងនោះផ្ទាល់ 6។ នៅជិតបំផុតគឺ Little Pharmacy (310 ម វាយតម្លៃ 3.7), Red Lantern Health (490 ម វាយតម្លៃ 4.8), Blue Door Pharmacy (660 ម វាយតម្លៃ 4.6)។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "pharmacy",
+      "intent": "time",
+      "en": "Streets in Toul Kork are busiest at 6pm, with about 510 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅទួលគោក មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 510 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "pharmacy",
+      "intent": "risks",
+      "en": "9 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 9 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "pharmacy",
+      "intent": "customers",
+      "en": "Scores out of 100 in Toul Kork: Residents 84, Office workers 74, Students 84, Visitors 62. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅទួលគោក៖ អ្នករស់នៅ 84, បុគ្គលិកការិយាល័យ 74, សិស្ស និស្សិត 84, ភ្ញៀវ 62។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "minimart",
+      "intent": "score",
+      "en": "Toul Kork scores 79 out of 100 for a minimart: strong fit. Demand is 80, access is 74 and room to compete is 84. 13 competitors already serve this area, so you need a clear difference.",
+      "km": "ទួលគោក បាន 79 ពិន្ទុក្នុងចំណោម 100 សម្រាប់មីនីម៉ាត៖ សមស្របខ្លាំង។ តម្រូវការ 80 ភាពងាយទៅដល់ 74 និងឱកាសប្រកួតប្រជែង 84។ មានគូប្រជែង 13 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "minimart",
+      "intent": "competitors",
+      "en": "Competitors for a minimart in Toul Kork: 13, and 6 are direct. The closest are Lotus Store (240 m, rated 4.1), Moon Store (310 m, rated 3.4), Lotus Store (320 m, rated 4.6).",
+      "km": "គូប្រជែងសម្រាប់មីនីម៉ាតនៅទួលគោក៖ 13 ក្នុងនោះផ្ទាល់ 6។ នៅជិតបំផុតគឺ Lotus Store (240 ម វាយតម្លៃ 4.1), Moon Store (310 ម វាយតម្លៃ 3.4), Lotus Store (320 ម វាយតម្លៃ 4.6)។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "minimart",
+      "intent": "time",
+      "en": "Streets in Toul Kork are busiest at 6pm, with about 510 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅទួលគោក មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 510 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "minimart",
+      "intent": "risks",
+      "en": "13 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 13 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "minimart",
+      "intent": "customers",
+      "en": "Scores out of 100 in Toul Kork: Residents 84, Office workers 74, Students 84, Visitors 62. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅទួលគោក៖ អ្នករស់នៅ 84, បុគ្គលិកការិយាល័យ 74, សិស្ស និស្សិត 84, ភ្ញៀវ 62។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "gym",
+      "intent": "score",
+      "en": "Toul Kork scores 83 out of 100 for a gym: strong fit. Demand is 80, access is 74 and room to compete is 96. 2 competitors already serve this area, so you need a clear difference.",
+      "km": "ទួលគោក បាន 83 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ក្លឹបហាត់ប្រាណ៖ សមស្របខ្លាំង។ តម្រូវការ 80 ភាពងាយទៅដល់ 74 និងឱកាសប្រកួតប្រជែង 96។ មានគូប្រជែង 2 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "gym",
+      "intent": "competitors",
+      "en": "Competitors for a gym in Toul Kork: 2, and 1 are direct. The closest are Mango Studio (430 m, rated 4.6), Morning Studio (500 m, rated 3.4).",
+      "km": "គូប្រជែងសម្រាប់ក្លឹបហាត់ប្រាណនៅទួលគោក៖ 2 ក្នុងនោះផ្ទាល់ 1។ នៅជិតបំផុតគឺ Mango Studio (430 ម វាយតម្លៃ 4.6), Morning Studio (500 ម វាយតម្លៃ 3.4)។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "gym",
+      "intent": "time",
+      "en": "Streets in Toul Kork are busiest at 6pm, with about 510 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅទួលគោក មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 510 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "gym",
+      "intent": "risks",
+      "en": "2 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 2 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "gym",
+      "intent": "customers",
+      "en": "Scores out of 100 in Toul Kork: Residents 84, Office workers 74, Students 84, Visitors 62. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅទួលគោក៖ អ្នករស់នៅ 84, បុគ្គលិកការិយាល័យ 74, សិស្ស និស្សិត 84, ភ្ញៀវ 62។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "salon",
+      "intent": "score",
+      "en": "Toul Kork scores 78 out of 100 for a hair salon: strong fit. Demand is 79, access is 74 and room to compete is 82. 12 competitors already serve this area, so you need a clear difference.",
+      "km": "ទួលគោក បាន 78 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងធ្វើសក់៖ សមស្របខ្លាំង។ តម្រូវការ 79 ភាពងាយទៅដល់ 74 និងឱកាសប្រកួតប្រជែង 82។ មានគូប្រជែង 12 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "salon",
+      "intent": "competitors",
+      "en": "Competitors for a hair salon in Toul Kork: 12, and 8 are direct. The closest are Mango Barbers (170 m, rated 3.7), Old Town Hair (240 m, rated 4), Mango Hair (240 m, rated 3.3).",
+      "km": "គូប្រជែងសម្រាប់ហាងធ្វើសក់នៅទួលគោក៖ 12 ក្នុងនោះផ្ទាល់ 8។ នៅជិតបំផុតគឺ Mango Barbers (170 ម វាយតម្លៃ 3.7), Old Town Hair (240 ម វាយតម្លៃ 4), Mango Hair (240 ម វាយតម្លៃ 3.3)។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "salon",
+      "intent": "time",
+      "en": "Streets in Toul Kork are busiest at 6pm, with about 510 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅទួលគោក មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 510 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "salon",
+      "intent": "risks",
+      "en": "12 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 12 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-kork",
+      "category": "salon",
+      "intent": "customers",
+      "en": "Scores out of 100 in Toul Kork: Residents 84, Office workers 74, Students 84, Visitors 62. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅទួលគោក៖ អ្នករស់នៅ 84, បុគ្គលិកការិយាល័យ 74, សិស្ស និស្សិត 84, ភ្ញៀវ 62។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "coffee",
+      "intent": "score",
+      "en": "Chroy Changvar scores 62 out of 100 for a coffee shop: possible, check the risks. Demand is 50, access is 58 and room to compete is 78. Demand scores only 50, so growth may be slow.",
+      "km": "ជ្រោយចង្វារ បាន 62 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងកាហ្វេ៖ អាចទៅរួច តែត្រូវពិនិត្យហានិភ័យ។ តម្រូវការ 50 ភាពងាយទៅដល់ 58 និងឱកាសប្រកួតប្រជែង 78។ តម្រូវការបានត្រឹម 50 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "coffee",
+      "intent": "competitors",
+      "en": "Competitors for a coffee shop in Chroy Changvar: 14, and 9 are direct. The closest are Palm Cafe (180 m, rated 4.8), River Coffee (510 m, rated 3.4), Morning Coffee (510 m, rated 3.4).",
+      "km": "គូប្រជែងសម្រាប់ហាងកាហ្វេនៅជ្រោយចង្វារ៖ 14 ក្នុងនោះផ្ទាល់ 9។ នៅជិតបំផុតគឺ Palm Cafe (180 ម វាយតម្លៃ 4.8), River Coffee (510 ម វាយតម្លៃ 3.4), Morning Coffee (510 ម វាយតម្លៃ 3.4)។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "coffee",
+      "intent": "time",
+      "en": "Streets in Chroy Changvar are busiest at 6pm, with about 410 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅជ្រោយចង្វារ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 410 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "coffee",
+      "intent": "risks",
+      "en": "Demand scores only 50, so growth may be slow. Harder to reach, with an access score of 58.",
+      "km": "តម្រូវការបានត្រឹម 50 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 58 ពិន្ទុ។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "coffee",
+      "intent": "customers",
+      "en": "Scores out of 100 in Chroy Changvar: Residents 60, Office workers 42, Students 44, Visitors 66. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅជ្រោយចង្វារ៖ អ្នករស់នៅ 60, បុគ្គលិកការិយាល័យ 42, សិស្ស និស្សិត 44, ភ្ញៀវ 66។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "restaurant",
+      "intent": "score",
+      "en": "Chroy Changvar scores 64 out of 100 for a restaurant: possible, check the risks. Demand is 55, access is 58 and room to compete is 78. Demand scores only 55, so growth may be slow.",
+      "km": "ជ្រោយចង្វារ បាន 64 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ភោជនីយដ្ឋាន៖ អាចទៅរួច តែត្រូវពិនិត្យហានិភ័យ។ តម្រូវការ 55 ភាពងាយទៅដល់ 58 និងឱកាសប្រកួតប្រជែង 78។ តម្រូវការបានត្រឹម 55 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "restaurant",
+      "intent": "competitors",
+      "en": "Competitors for a restaurant in Chroy Changvar: 16, and 12 are direct. The closest are Blue Door Noodle House (160 m, rated 3.7), Corner Noodle House (260 m, rated 4.2), Blue Door Kitchen (330 m, rated 3.3).",
+      "km": "គូប្រជែងសម្រាប់ភោជនីយដ្ឋាននៅជ្រោយចង្វារ៖ 16 ក្នុងនោះផ្ទាល់ 12។ នៅជិតបំផុតគឺ Blue Door Noodle House (160 ម វាយតម្លៃ 3.7), Corner Noodle House (260 ម វាយតម្លៃ 4.2), Blue Door Kitchen (330 ម វាយតម្លៃ 3.3)។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "restaurant",
+      "intent": "time",
+      "en": "Streets in Chroy Changvar are busiest at 6pm, with about 410 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅជ្រោយចង្វារ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 410 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "restaurant",
+      "intent": "risks",
+      "en": "Demand scores only 55, so growth may be slow. Harder to reach, with an access score of 58.",
+      "km": "តម្រូវការបានត្រឹម 55 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 58 ពិន្ទុ។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "restaurant",
+      "intent": "customers",
+      "en": "Scores out of 100 in Chroy Changvar: Residents 60, Office workers 42, Students 44, Visitors 66. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅជ្រោយចង្វារ៖ អ្នករស់នៅ 60, បុគ្គលិកការិយាល័យ 42, សិស្ស និស្សិត 44, ភ្ញៀវ 66។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "pharmacy",
+      "intent": "score",
+      "en": "Chroy Changvar scores 64 out of 100 for a pharmacy: possible, check the risks. Demand is 57, access is 58 and room to compete is 78. Demand scores only 57, so growth may be slow.",
+      "km": "ជ្រោយចង្វារ បាន 64 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ឱសថស្ថាន៖ អាចទៅរួច តែត្រូវពិនិត្យហានិភ័យ។ តម្រូវការ 57 ភាពងាយទៅដល់ 58 និងឱកាសប្រកួតប្រជែង 78។ តម្រូវការបានត្រឹម 57 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "pharmacy",
+      "intent": "competitors",
+      "en": "Competitors for a pharmacy in Chroy Changvar: 10, and 5 are direct. The closest are Jasmine Health (250 m, rated 4.5), Sunny Pharmacy (310 m, rated 4.6), Garden Care (350 m, rated 3.8).",
+      "km": "គូប្រជែងសម្រាប់ឱសថស្ថាននៅជ្រោយចង្វារ៖ 10 ក្នុងនោះផ្ទាល់ 5។ នៅជិតបំផុតគឺ Jasmine Health (250 ម វាយតម្លៃ 4.5), Sunny Pharmacy (310 ម វាយតម្លៃ 4.6), Garden Care (350 ម វាយតម្លៃ 3.8)។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "pharmacy",
+      "intent": "time",
+      "en": "Streets in Chroy Changvar are busiest at 6pm, with about 410 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅជ្រោយចង្វារ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 410 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "pharmacy",
+      "intent": "risks",
+      "en": "Demand scores only 57, so growth may be slow. Harder to reach, with an access score of 58.",
+      "km": "តម្រូវការបានត្រឹម 57 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 58 ពិន្ទុ។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "pharmacy",
+      "intent": "customers",
+      "en": "Scores out of 100 in Chroy Changvar: Residents 60, Office workers 42, Students 44, Visitors 66. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅជ្រោយចង្វារ៖ អ្នករស់នៅ 60, បុគ្គលិកការិយាល័យ 42, សិស្ស និស្សិត 44, ភ្ញៀវ 66។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "minimart",
+      "intent": "score",
+      "en": "Chroy Changvar scores 67 out of 100 for a minimart: good fit with some risks. Demand is 55, access is 58 and room to compete is 87. Demand scores only 55, so growth may be slow.",
+      "km": "ជ្រោយចង្វារ បាន 67 ពិន្ទុក្នុងចំណោម 100 សម្រាប់មីនីម៉ាត៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 55 ភាពងាយទៅដល់ 58 និងឱកាសប្រកួតប្រជែង 87។ តម្រូវការបានត្រឹម 55 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "minimart",
+      "intent": "competitors",
+      "en": "Competitors for a minimart in Chroy Changvar: 8, and 4 are direct. The closest are Lotus Grocery (300 m, rated 4.4), Blue Door Mart (430 m, rated 4.3), Sunny Store (470 m, rated 4.5).",
+      "km": "គូប្រជែងសម្រាប់មីនីម៉ាតនៅជ្រោយចង្វារ៖ 8 ក្នុងនោះផ្ទាល់ 4។ នៅជិតបំផុតគឺ Lotus Grocery (300 ម វាយតម្លៃ 4.4), Blue Door Mart (430 ម វាយតម្លៃ 4.3), Sunny Store (470 ម វាយតម្លៃ 4.5)។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "minimart",
+      "intent": "time",
+      "en": "Streets in Chroy Changvar are busiest at 6pm, with about 410 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅជ្រោយចង្វារ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 410 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "minimart",
+      "intent": "risks",
+      "en": "Demand scores only 55, so growth may be slow. Harder to reach, with an access score of 58.",
+      "km": "តម្រូវការបានត្រឹម 55 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 58 ពិន្ទុ។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "minimart",
+      "intent": "customers",
+      "en": "Scores out of 100 in Chroy Changvar: Residents 60, Office workers 42, Students 44, Visitors 66. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅជ្រោយចង្វារ៖ អ្នករស់នៅ 60, បុគ្គលិកការិយាល័យ 42, សិស្ស និស្សិត 44, ភ្ញៀវ 66។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "gym",
+      "intent": "score",
+      "en": "Chroy Changvar scores 65 out of 100 for a gym: good fit with some risks. Demand is 50, access is 58 and room to compete is 86. Demand scores only 50, so growth may be slow.",
+      "km": "ជ្រោយចង្វារ បាន 65 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ក្លឹបហាត់ប្រាណ៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 50 ភាពងាយទៅដល់ 58 និងឱកាសប្រកួតប្រជែង 86។ តម្រូវការបានត្រឹម 50 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "gym",
+      "intent": "competitors",
+      "en": "Competitors for a gym in Chroy Changvar: 3, and 3 are direct. The closest are Lotus Fitness (310 m, rated 4.6), Old Town Gym (860 m, rated 3.7), Green Leaf Gym (950 m, rated 3.5).",
+      "km": "គូប្រជែងសម្រាប់ក្លឹបហាត់ប្រាណនៅជ្រោយចង្វារ៖ 3 ក្នុងនោះផ្ទាល់ 3។ នៅជិតបំផុតគឺ Lotus Fitness (310 ម វាយតម្លៃ 4.6), Old Town Gym (860 ម វាយតម្លៃ 3.7), Green Leaf Gym (950 ម វាយតម្លៃ 3.5)។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "gym",
+      "intent": "time",
+      "en": "Streets in Chroy Changvar are busiest at 6pm, with about 410 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅជ្រោយចង្វារ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 410 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "gym",
+      "intent": "risks",
+      "en": "Demand scores only 50, so growth may be slow. Harder to reach, with an access score of 58.",
+      "km": "តម្រូវការបានត្រឹម 50 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 58 ពិន្ទុ។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "gym",
+      "intent": "customers",
+      "en": "Scores out of 100 in Chroy Changvar: Residents 60, Office workers 42, Students 44, Visitors 66. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅជ្រោយចង្វារ៖ អ្នករស់នៅ 60, បុគ្គលិកការិយាល័យ 42, សិស្ស និស្សិត 44, ភ្ញៀវ 66។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "salon",
+      "intent": "score",
+      "en": "Chroy Changvar scores 65 out of 100 for a hair salon: good fit with some risks. Demand is 54, access is 58 and room to compete is 84. Demand scores only 54, so growth may be slow.",
+      "km": "ជ្រោយចង្វារ បាន 65 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងធ្វើសក់៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 54 ភាពងាយទៅដល់ 58 និងឱកាសប្រកួតប្រជែង 84។ តម្រូវការបានត្រឹម 54 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "salon",
+      "intent": "competitors",
+      "en": "Competitors for a hair salon in Chroy Changvar: 8, and 6 are direct. The closest are Little Salon (200 m, rated 4.6), Morning Hair (200 m, rated 3.9), Palm Hair (220 m, rated 4.3).",
+      "km": "គូប្រជែងសម្រាប់ហាងធ្វើសក់នៅជ្រោយចង្វារ៖ 8 ក្នុងនោះផ្ទាល់ 6។ នៅជិតបំផុតគឺ Little Salon (200 ម វាយតម្លៃ 4.6), Morning Hair (200 ម វាយតម្លៃ 3.9), Palm Hair (220 ម វាយតម្លៃ 4.3)។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "salon",
+      "intent": "time",
+      "en": "Streets in Chroy Changvar are busiest at 6pm, with about 410 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅជ្រោយចង្វារ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 410 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "salon",
+      "intent": "risks",
+      "en": "Demand scores only 54, so growth may be slow. Harder to reach, with an access score of 58.",
+      "km": "តម្រូវការបានត្រឹម 54 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 58 ពិន្ទុ។"
+    },
+    {
+      "areaId": "chroy-changvar",
+      "category": "salon",
+      "intent": "customers",
+      "en": "Scores out of 100 in Chroy Changvar: Residents 60, Office workers 42, Students 44, Visitors 66. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅជ្រោយចង្វារ៖ អ្នករស់នៅ 60, បុគ្គលិកការិយាល័យ 42, សិស្ស និស្សិត 44, ភ្ញៀវ 66។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "coffee",
+      "intent": "score",
+      "en": "Daun Penh scores 82 out of 100 for a coffee shop: strong fit. Demand is 79, access is 86 and room to compete is 81. 16 competitors already serve this area, so you need a clear difference.",
+      "km": "ដូនពេញ បាន 82 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងកាហ្វេ៖ សមស្របខ្លាំង។ តម្រូវការ 79 ភាពងាយទៅដល់ 86 និងឱកាសប្រកួតប្រជែង 81។ មានគូប្រជែង 16 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "coffee",
+      "intent": "competitors",
+      "en": "Competitors for a coffee shop in Daun Penh: 16, and 13 are direct. The closest are Garden Cafe (280 m, rated 3.9), Palm Coffee (310 m, rated 3.5), Red Lantern Brew (350 m, rated 3.7).",
+      "km": "គូប្រជែងសម្រាប់ហាងកាហ្វេនៅដូនពេញ៖ 16 ក្នុងនោះផ្ទាល់ 13។ នៅជិតបំផុតគឺ Garden Cafe (280 ម វាយតម្លៃ 3.9), Palm Coffee (310 ម វាយតម្លៃ 3.5), Red Lantern Brew (350 ម វាយតម្លៃ 3.7)។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "coffee",
+      "intent": "time",
+      "en": "Streets in Daun Penh are busiest at 6pm, with about 600 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅដូនពេញ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 600 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "coffee",
+      "intent": "risks",
+      "en": "16 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 16 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "coffee",
+      "intent": "customers",
+      "en": "Scores out of 100 in Daun Penh: Residents 60, Office workers 84, Students 60, Visitors 96. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅដូនពេញ៖ អ្នករស់នៅ 60, បុគ្គលិកការិយាល័យ 84, សិស្ស និស្សិត 60, ភ្ញៀវ 96។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "restaurant",
+      "intent": "score",
+      "en": "Daun Penh scores 81 out of 100 for a restaurant: strong fit. Demand is 78, access is 86 and room to compete is 79. 20 competitors already serve this area, so you need a clear difference.",
+      "km": "ដូនពេញ បាន 81 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ភោជនីយដ្ឋាន៖ សមស្របខ្លាំង។ តម្រូវការ 78 ភាពងាយទៅដល់ 86 និងឱកាសប្រកួតប្រជែង 79។ មានគូប្រជែង 20 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "restaurant",
+      "intent": "competitors",
+      "en": "Competitors for a restaurant in Daun Penh: 20, and 14 are direct. The closest are Garden Kitchen (300 m, rated 3.4), Mango Kitchen (440 m, rated 4.1), Red Lantern Grill (460 m, rated 3.3).",
+      "km": "គូប្រជែងសម្រាប់ភោជនីយដ្ឋាននៅដូនពេញ៖ 20 ក្នុងនោះផ្ទាល់ 14។ នៅជិតបំផុតគឺ Garden Kitchen (300 ម វាយតម្លៃ 3.4), Mango Kitchen (440 ម វាយតម្លៃ 4.1), Red Lantern Grill (460 ម វាយតម្លៃ 3.3)។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "restaurant",
+      "intent": "time",
+      "en": "Streets in Daun Penh are busiest at 6pm, with about 600 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅដូនពេញ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 600 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "restaurant",
+      "intent": "risks",
+      "en": "20 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 20 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "restaurant",
+      "intent": "customers",
+      "en": "Scores out of 100 in Daun Penh: Residents 60, Office workers 84, Students 60, Visitors 96. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅដូនពេញ៖ អ្នករស់នៅ 60, បុគ្គលិកការិយាល័យ 84, សិស្ស និស្សិត 60, ភ្ញៀវ 96។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "pharmacy",
+      "intent": "score",
+      "en": "Daun Penh scores 78 out of 100 for a pharmacy: strong fit. Demand is 69, access is 86 and room to compete is 78. Demand scores only 69, so growth may be slow.",
+      "km": "ដូនពេញ បាន 78 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ឱសថស្ថាន៖ សមស្របខ្លាំង។ តម្រូវការ 69 ភាពងាយទៅដល់ 86 និងឱកាសប្រកួតប្រជែង 78។ តម្រូវការបានត្រឹម 69 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "pharmacy",
+      "intent": "competitors",
+      "en": "Competitors for a pharmacy in Daun Penh: 11, and 7 are direct. The closest are River Pharmacy (310 m, rated 3.9), Sunny Care (420 m, rated 4.3), Red Lantern Pharmacy (430 m, rated 3.5).",
+      "km": "គូប្រជែងសម្រាប់ឱសថស្ថាននៅដូនពេញ៖ 11 ក្នុងនោះផ្ទាល់ 7។ នៅជិតបំផុតគឺ River Pharmacy (310 ម វាយតម្លៃ 3.9), Sunny Care (420 ម វាយតម្លៃ 4.3), Red Lantern Pharmacy (430 ម វាយតម្លៃ 3.5)។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "pharmacy",
+      "intent": "time",
+      "en": "Streets in Daun Penh are busiest at 6pm, with about 600 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅដូនពេញ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 600 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "pharmacy",
+      "intent": "risks",
+      "en": "Demand scores only 69, so growth may be slow.",
+      "km": "តម្រូវការបានត្រឹម 69 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "pharmacy",
+      "intent": "customers",
+      "en": "Scores out of 100 in Daun Penh: Residents 60, Office workers 84, Students 60, Visitors 96. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅដូនពេញ៖ អ្នករស់នៅ 60, បុគ្គលិកការិយាល័យ 84, សិស្ស និស្សិត 60, ភ្ញៀវ 96។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "minimart",
+      "intent": "score",
+      "en": "Daun Penh scores 78 out of 100 for a minimart: strong fit. Demand is 68, access is 86 and room to compete is 81. Demand scores only 68, so growth may be slow.",
+      "km": "ដូនពេញ បាន 78 ពិន្ទុក្នុងចំណោម 100 សម្រាប់មីនីម៉ាត៖ សមស្របខ្លាំង។ តម្រូវការ 68 ភាពងាយទៅដល់ 86 និងឱកាសប្រកួតប្រជែង 81។ តម្រូវការបានត្រឹម 68 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "minimart",
+      "intent": "competitors",
+      "en": "Competitors for a minimart in Daun Penh: 13, and 6 are direct. The closest are Morning Store (170 m, rated 3.5), Lucky Store (230 m, rated 3.7), Old Town Store (350 m, rated 4).",
+      "km": "គូប្រជែងសម្រាប់មីនីម៉ាតនៅដូនពេញ៖ 13 ក្នុងនោះផ្ទាល់ 6។ នៅជិតបំផុតគឺ Morning Store (170 ម វាយតម្លៃ 3.5), Lucky Store (230 ម វាយតម្លៃ 3.7), Old Town Store (350 ម វាយតម្លៃ 4)។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "minimart",
+      "intent": "time",
+      "en": "Streets in Daun Penh are busiest at 6pm, with about 600 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅដូនពេញ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 600 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "minimart",
+      "intent": "risks",
+      "en": "Demand scores only 68, so growth may be slow.",
+      "km": "តម្រូវការបានត្រឹម 68 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "minimart",
+      "intent": "customers",
+      "en": "Scores out of 100 in Daun Penh: Residents 60, Office workers 84, Students 60, Visitors 96. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅដូនពេញ៖ អ្នករស់នៅ 60, បុគ្គលិកការិយាល័យ 84, សិស្ស និស្សិត 60, ភ្ញៀវ 96។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "gym",
+      "intent": "score",
+      "en": "Daun Penh scores 79 out of 100 for a gym: strong fit. Demand is 70, access is 86 and room to compete is 80. 6 competitors already serve this area, so you need a clear difference.",
+      "km": "ដូនពេញ បាន 79 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ក្លឹបហាត់ប្រាណ៖ សមស្របខ្លាំង។ តម្រូវការ 70 ភាពងាយទៅដល់ 86 និងឱកាសប្រកួតប្រជែង 80។ មានគូប្រជែង 6 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "gym",
+      "intent": "competitors",
+      "en": "Competitors for a gym in Daun Penh: 6, and 5 are direct. The closest are Blue Door Studio (440 m, rated 4.6), Little Gym (570 m, rated 4.6), Old Town Fitness (630 m, rated 3.9).",
+      "km": "គូប្រជែងសម្រាប់ក្លឹបហាត់ប្រាណនៅដូនពេញ៖ 6 ក្នុងនោះផ្ទាល់ 5។ នៅជិតបំផុតគឺ Blue Door Studio (440 ម វាយតម្លៃ 4.6), Little Gym (570 ម វាយតម្លៃ 4.6), Old Town Fitness (630 ម វាយតម្លៃ 3.9)។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "gym",
+      "intent": "time",
+      "en": "Streets in Daun Penh are busiest at 6pm, with about 600 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅដូនពេញ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 600 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "gym",
+      "intent": "risks",
+      "en": "6 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 6 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "gym",
+      "intent": "customers",
+      "en": "Scores out of 100 in Daun Penh: Residents 60, Office workers 84, Students 60, Visitors 96. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅដូនពេញ៖ អ្នករស់នៅ 60, បុគ្គលិកការិយាល័យ 84, សិស្ស និស្សិត 60, ភ្ញៀវ 96។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "salon",
+      "intent": "score",
+      "en": "Daun Penh scores 80 out of 100 for a hair salon: strong fit. Demand is 70, access is 86 and room to compete is 85. 10 competitors already serve this area, so you need a clear difference.",
+      "km": "ដូនពេញ បាន 80 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងធ្វើសក់៖ សមស្របខ្លាំង។ តម្រូវការ 70 ភាពងាយទៅដល់ 86 និងឱកាសប្រកួតប្រជែង 85។ មានគូប្រជែង 10 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "salon",
+      "intent": "competitors",
+      "en": "Competitors for a hair salon in Daun Penh: 10, and 6 are direct. The closest are River Hair (480 m, rated 4), Little Hair (480 m, rated 3.7), Corner Barbers (520 m, rated 4.1).",
+      "km": "គូប្រជែងសម្រាប់ហាងធ្វើសក់នៅដូនពេញ៖ 10 ក្នុងនោះផ្ទាល់ 6។ នៅជិតបំផុតគឺ River Hair (480 ម វាយតម្លៃ 4), Little Hair (480 ម វាយតម្លៃ 3.7), Corner Barbers (520 ម វាយតម្លៃ 4.1)។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "salon",
+      "intent": "time",
+      "en": "Streets in Daun Penh are busiest at 6pm, with about 600 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅដូនពេញ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 600 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "salon",
+      "intent": "risks",
+      "en": "10 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 10 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "daun-penh",
+      "category": "salon",
+      "intent": "customers",
+      "en": "Scores out of 100 in Daun Penh: Residents 60, Office workers 84, Students 60, Visitors 96. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅដូនពេញ៖ អ្នករស់នៅ 60, បុគ្គលិកការិយាល័យ 84, សិស្ស និស្សិត 60, ភ្ញៀវ 96។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "coffee",
+      "intent": "score",
+      "en": "Toul Tom Poung scores 74 out of 100 for a coffee shop: good fit with some risks. Demand is 72, access is 74 and room to compete is 75. 19 competitors already serve this area, so you need a clear difference.",
+      "km": "ទួលទំពូង បាន 74 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងកាហ្វេ៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 72 ភាពងាយទៅដល់ 74 និងឱកាសប្រកួតប្រជែង 75។ មានគូប្រជែង 19 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "coffee",
+      "intent": "competitors",
+      "en": "Competitors for a coffee shop in Toul Tom Poung: 19, and 14 are direct. The closest are Palm Roasters (180 m, rated 3.4), Old Town Roasters (250 m, rated 4.2), Jasmine Roasters (420 m, rated 4).",
+      "km": "គូប្រជែងសម្រាប់ហាងកាហ្វេនៅទួលទំពូង៖ 19 ក្នុងនោះផ្ទាល់ 14។ នៅជិតបំផុតគឺ Palm Roasters (180 ម វាយតម្លៃ 3.4), Old Town Roasters (250 ម វាយតម្លៃ 4.2), Jasmine Roasters (420 ម វាយតម្លៃ 4)។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "coffee",
+      "intent": "time",
+      "en": "Streets in Toul Tom Poung are busiest at 6pm, with about 560 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅទួលទំពូង មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 560 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "coffee",
+      "intent": "risks",
+      "en": "19 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 19 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "coffee",
+      "intent": "customers",
+      "en": "Scores out of 100 in Toul Tom Poung: Residents 88, Office workers 60, Students 72, Visitors 84. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅទួលទំពូង៖ អ្នករស់នៅ 88, បុគ្គលិកការិយាល័យ 60, សិស្ស និស្សិត 72, ភ្ញៀវ 84។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "restaurant",
+      "intent": "score",
+      "en": "Toul Tom Poung scores 76 out of 100 for a restaurant: strong fit. Demand is 77, access is 74 and room to compete is 78. 20 competitors already serve this area, so you need a clear difference.",
+      "km": "ទួលទំពូង បាន 76 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ភោជនីយដ្ឋាន៖ សមស្របខ្លាំង។ តម្រូវការ 77 ភាពងាយទៅដល់ 74 និងឱកាសប្រកួតប្រជែង 78។ មានគូប្រជែង 20 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "restaurant",
+      "intent": "competitors",
+      "en": "Competitors for a restaurant in Toul Tom Poung: 20, and 14 are direct. The closest are Sunny Noodle House (260 m, rated 3.5), Mango Table (290 m, rated 4.8), Jasmine Noodle House (320 m, rated 3.6).",
+      "km": "គូប្រជែងសម្រាប់ភោជនីយដ្ឋាននៅទួលទំពូង៖ 20 ក្នុងនោះផ្ទាល់ 14។ នៅជិតបំផុតគឺ Sunny Noodle House (260 ម វាយតម្លៃ 3.5), Mango Table (290 ម វាយតម្លៃ 4.8), Jasmine Noodle House (320 ម វាយតម្លៃ 3.6)។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "restaurant",
+      "intent": "time",
+      "en": "Streets in Toul Tom Poung are busiest at 6pm, with about 560 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅទួលទំពូង មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 560 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "restaurant",
+      "intent": "risks",
+      "en": "20 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 20 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "restaurant",
+      "intent": "customers",
+      "en": "Scores out of 100 in Toul Tom Poung: Residents 88, Office workers 60, Students 72, Visitors 84. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅទួលទំពូង៖ អ្នករស់នៅ 88, បុគ្គលិកការិយាល័យ 60, សិស្ស និស្សិត 72, ភ្ញៀវ 84។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "pharmacy",
+      "intent": "score",
+      "en": "Toul Tom Poung scores 77 out of 100 for a pharmacy: strong fit. Demand is 82, access is 74 and room to compete is 74. 13 competitors already serve this area, so you need a clear difference.",
+      "km": "ទួលទំពូង បាន 77 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ឱសថស្ថាន៖ សមស្របខ្លាំង។ តម្រូវការ 82 ភាពងាយទៅដល់ 74 និងឱកាសប្រកួតប្រជែង 74។ មានគូប្រជែង 13 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "pharmacy",
+      "intent": "competitors",
+      "en": "Competitors for a pharmacy in Toul Tom Poung: 13, and 11 are direct. The closest are Sunny Pharmacy (340 m, rated 3.9), Mango Health (400 m, rated 4.8), Green Leaf Pharmacy (600 m, rated 4.1).",
+      "km": "គូប្រជែងសម្រាប់ឱសថស្ថាននៅទួលទំពូង៖ 13 ក្នុងនោះផ្ទាល់ 11។ នៅជិតបំផុតគឺ Sunny Pharmacy (340 ម វាយតម្លៃ 3.9), Mango Health (400 ម វាយតម្លៃ 4.8), Green Leaf Pharmacy (600 ម វាយតម្លៃ 4.1)។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "pharmacy",
+      "intent": "time",
+      "en": "Streets in Toul Tom Poung are busiest at 6pm, with about 560 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅទួលទំពូង មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 560 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "pharmacy",
+      "intent": "risks",
+      "en": "13 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 13 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "pharmacy",
+      "intent": "customers",
+      "en": "Scores out of 100 in Toul Tom Poung: Residents 88, Office workers 60, Students 72, Visitors 84. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅទួលទំពូង៖ អ្នករស់នៅ 88, បុគ្គលិកការិយាល័យ 60, សិស្ស និស្សិត 72, ភ្ញៀវ 84។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "minimart",
+      "intent": "score",
+      "en": "Toul Tom Poung scores 78 out of 100 for a minimart: strong fit. Demand is 80, access is 74 and room to compete is 79. 13 competitors already serve this area, so you need a clear difference.",
+      "km": "ទួលទំពូង បាន 78 ពិន្ទុក្នុងចំណោម 100 សម្រាប់មីនីម៉ាត៖ សមស្របខ្លាំង។ តម្រូវការ 80 ភាពងាយទៅដល់ 74 និងឱកាសប្រកួតប្រជែង 79។ មានគូប្រជែង 13 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "minimart",
+      "intent": "competitors",
+      "en": "Competitors for a minimart in Toul Tom Poung: 13, and 12 are direct. The closest are Golden Grocery (190 m, rated 4), Lucky Store (340 m, rated 4.3), Old Town Mart (430 m, rated 4).",
+      "km": "គូប្រជែងសម្រាប់មីនីម៉ាតនៅទួលទំពូង៖ 13 ក្នុងនោះផ្ទាល់ 12។ នៅជិតបំផុតគឺ Golden Grocery (190 ម វាយតម្លៃ 4), Lucky Store (340 ម វាយតម្លៃ 4.3), Old Town Mart (430 ម វាយតម្លៃ 4)។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "minimart",
+      "intent": "time",
+      "en": "Streets in Toul Tom Poung are busiest at 6pm, with about 560 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅទួលទំពូង មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 560 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "minimart",
+      "intent": "risks",
+      "en": "13 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 13 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "minimart",
+      "intent": "customers",
+      "en": "Scores out of 100 in Toul Tom Poung: Residents 88, Office workers 60, Students 72, Visitors 84. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅទួលទំពូង៖ អ្នករស់នៅ 88, បុគ្គលិកការិយាល័យ 60, សិស្ស និស្សិត 72, ភ្ញៀវ 84។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "gym",
+      "intent": "score",
+      "en": "Toul Tom Poung scores 72 out of 100 for a gym: good fit with some risks. Demand is 74, access is 74 and room to compete is 68. Crowded market. Competitors inside the area: 9, direct: 8.",
+      "km": "ទួលទំពូង បាន 72 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ក្លឹបហាត់ប្រាណ៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 74 ភាពងាយទៅដល់ 74 និងឱកាសប្រកួតប្រជែង 68។ ទីផ្សារមានគូប្រជែងច្រើន។ គូប្រជែងក្នុងតំបន់៖ 9 ក្នុងនោះផ្ទាល់៖ 8។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "gym",
+      "intent": "competitors",
+      "en": "Competitors for a gym in Toul Tom Poung: 9, and 8 are direct. The closest are Jasmine Gym (180 m, rated 3.9), Green Leaf Gym (260 m, rated 4.7), Sunny Gym (350 m, rated 4.4).",
+      "km": "គូប្រជែងសម្រាប់ក្លឹបហាត់ប្រាណនៅទួលទំពូង៖ 9 ក្នុងនោះផ្ទាល់ 8។ នៅជិតបំផុតគឺ Jasmine Gym (180 ម វាយតម្លៃ 3.9), Green Leaf Gym (260 ម វាយតម្លៃ 4.7), Sunny Gym (350 ម វាយតម្លៃ 4.4)។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "gym",
+      "intent": "time",
+      "en": "Streets in Toul Tom Poung are busiest at 6pm, with about 560 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅទួលទំពូង មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 560 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "gym",
+      "intent": "risks",
+      "en": "Crowded market. Competitors inside the area: 9, direct: 8.",
+      "km": "ទីផ្សារមានគូប្រជែងច្រើន។ គូប្រជែងក្នុងតំបន់៖ 9 ក្នុងនោះផ្ទាល់៖ 8។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "gym",
+      "intent": "customers",
+      "en": "Scores out of 100 in Toul Tom Poung: Residents 88, Office workers 60, Students 72, Visitors 84. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅទួលទំពូង៖ អ្នករស់នៅ 88, បុគ្គលិកការិយាល័យ 60, សិស្ស និស្សិត 72, ភ្ញៀវ 84។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "salon",
+      "intent": "score",
+      "en": "Toul Tom Poung scores 78 out of 100 for a hair salon: strong fit. Demand is 78, access is 74 and room to compete is 83. 11 competitors already serve this area, so you need a clear difference.",
+      "km": "ទួលទំពូង បាន 78 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងធ្វើសក់៖ សមស្របខ្លាំង។ តម្រូវការ 78 ភាពងាយទៅដល់ 74 និងឱកាសប្រកួតប្រជែង 83។ មានគូប្រជែង 11 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "salon",
+      "intent": "competitors",
+      "en": "Competitors for a hair salon in Toul Tom Poung: 11, and 8 are direct. The closest are Moon Hair (230 m, rated 3.6), Red Lantern Barbers (330 m, rated 4.8), Lotus Salon (410 m, rated 4.1).",
+      "km": "គូប្រជែងសម្រាប់ហាងធ្វើសក់នៅទួលទំពូង៖ 11 ក្នុងនោះផ្ទាល់ 8។ នៅជិតបំផុតគឺ Moon Hair (230 ម វាយតម្លៃ 3.6), Red Lantern Barbers (330 ម វាយតម្លៃ 4.8), Lotus Salon (410 ម វាយតម្លៃ 4.1)។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "salon",
+      "intent": "time",
+      "en": "Streets in Toul Tom Poung are busiest at 6pm, with about 560 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅទួលទំពូង មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 560 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "salon",
+      "intent": "risks",
+      "en": "11 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 11 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "toul-tom-poung",
+      "category": "salon",
+      "intent": "customers",
+      "en": "Scores out of 100 in Toul Tom Poung: Residents 88, Office workers 60, Students 72, Visitors 84. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅទួលទំពូង៖ អ្នករស់នៅ 88, បុគ្គលិកការិយាល័យ 60, សិស្ស និស្សិត 72, ភ្ញៀវ 84។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "coffee",
+      "intent": "score",
+      "en": "Olympic scores 77 out of 100 for a coffee shop: strong fit. Demand is 72, access is 82 and room to compete is 78. 18 competitors already serve this area, so you need a clear difference.",
+      "km": "អូឡាំពិក បាន 77 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងកាហ្វេ៖ សមស្របខ្លាំង។ តម្រូវការ 72 ភាពងាយទៅដល់ 82 និងឱកាសប្រកួតប្រជែង 78។ មានគូប្រជែង 18 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "coffee",
+      "intent": "competitors",
+      "en": "Competitors for a coffee shop in Olympic: 18, and 11 are direct. The closest are Sunny Roasters (220 m, rated 4.3), Morning Coffee (250 m, rated 4.1), River Brew (360 m, rated 3.4).",
+      "km": "គូប្រជែងសម្រាប់ហាងកាហ្វេនៅអូឡាំពិក៖ 18 ក្នុងនោះផ្ទាល់ 11។ នៅជិតបំផុតគឺ Sunny Roasters (220 ម វាយតម្លៃ 4.3), Morning Coffee (250 ម វាយតម្លៃ 4.1), River Brew (360 ម វាយតម្លៃ 3.4)។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "coffee",
+      "intent": "time",
+      "en": "Streets in Olympic are busiest at 6pm, with about 530 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅអូឡាំពិក មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 530 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "coffee",
+      "intent": "risks",
+      "en": "18 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 18 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "coffee",
+      "intent": "customers",
+      "en": "Scores out of 100 in Olympic: Residents 88, Office workers 66, Students 76, Visitors 70. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅអូឡាំពិក៖ អ្នករស់នៅ 88, បុគ្គលិកការិយាល័យ 66, សិស្ស និស្សិត 76, ភ្ញៀវ 70។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "restaurant",
+      "intent": "score",
+      "en": "Olympic scores 75 out of 100 for a restaurant: strong fit. Demand is 75, access is 82 and room to compete is 67. Crowded market. Competitors inside the area: 28, direct: 20.",
+      "km": "អូឡាំពិក បាន 75 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ភោជនីយដ្ឋាន៖ សមស្របខ្លាំង។ តម្រូវការ 75 ភាពងាយទៅដល់ 82 និងឱកាសប្រកួតប្រជែង 67។ ទីផ្សារមានគូប្រជែងច្រើន។ គូប្រជែងក្នុងតំបន់៖ 28 ក្នុងនោះផ្ទាល់៖ 20។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "restaurant",
+      "intent": "competitors",
+      "en": "Competitors for a restaurant in Olympic: 28, and 20 are direct. The closest are Golden Grill (270 m, rated 4.1), Green Leaf Kitchen (270 m, rated 4.5), Lucky Kitchen (310 m, rated 4.2).",
+      "km": "គូប្រជែងសម្រាប់ភោជនីយដ្ឋាននៅអូឡាំពិក៖ 28 ក្នុងនោះផ្ទាល់ 20។ នៅជិតបំផុតគឺ Golden Grill (270 ម វាយតម្លៃ 4.1), Green Leaf Kitchen (270 ម វាយតម្លៃ 4.5), Lucky Kitchen (310 ម វាយតម្លៃ 4.2)។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "restaurant",
+      "intent": "time",
+      "en": "Streets in Olympic are busiest at 6pm, with about 530 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅអូឡាំពិក មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 530 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "restaurant",
+      "intent": "risks",
+      "en": "Crowded market. Competitors inside the area: 28, direct: 20.",
+      "km": "ទីផ្សារមានគូប្រជែងច្រើន។ គូប្រជែងក្នុងតំបន់៖ 28 ក្នុងនោះផ្ទាល់៖ 20។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "restaurant",
+      "intent": "customers",
+      "en": "Scores out of 100 in Olympic: Residents 88, Office workers 66, Students 76, Visitors 70. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅអូឡាំពិក៖ អ្នករស់នៅ 88, បុគ្គលិកការិយាល័យ 66, សិស្ស និស្សិត 76, ភ្ញៀវ 70។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "pharmacy",
+      "intent": "score",
+      "en": "Olympic scores 82 out of 100 for a pharmacy: strong fit. Demand is 81, access is 82 and room to compete is 84. 10 competitors already serve this area, so you need a clear difference.",
+      "km": "អូឡាំពិក បាន 82 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ឱសថស្ថាន៖ សមស្របខ្លាំង។ តម្រូវការ 81 ភាពងាយទៅដល់ 82 និងឱកាសប្រកួតប្រជែង 84។ មានគូប្រជែង 10 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "pharmacy",
+      "intent": "competitors",
+      "en": "Competitors for a pharmacy in Olympic: 10, and 5 are direct. The closest are Garden Care (160 m, rated 4.5), Morning Pharmacy (410 m, rated 3.7), Green Leaf Health (490 m, rated 3.7).",
+      "km": "គូប្រជែងសម្រាប់ឱសថស្ថាននៅអូឡាំពិក៖ 10 ក្នុងនោះផ្ទាល់ 5។ នៅជិតបំផុតគឺ Garden Care (160 ម វាយតម្លៃ 4.5), Morning Pharmacy (410 ម វាយតម្លៃ 3.7), Green Leaf Health (490 ម វាយតម្លៃ 3.7)។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "pharmacy",
+      "intent": "time",
+      "en": "Streets in Olympic are busiest at 6pm, with about 530 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅអូឡាំពិក មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 530 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "pharmacy",
+      "intent": "risks",
+      "en": "10 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 10 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "pharmacy",
+      "intent": "customers",
+      "en": "Scores out of 100 in Olympic: Residents 88, Office workers 66, Students 76, Visitors 70. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅអូឡាំពិក៖ អ្នករស់នៅ 88, បុគ្គលិកការិយាល័យ 66, សិស្ស និស្សិត 76, ភ្ញៀវ 70។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "minimart",
+      "intent": "score",
+      "en": "Olympic scores 78 out of 100 for a minimart: strong fit. Demand is 80, access is 82 and room to compete is 73. 16 competitors already serve this area, so you need a clear difference.",
+      "km": "អូឡាំពិក បាន 78 ពិន្ទុក្នុងចំណោម 100 សម្រាប់មីនីម៉ាត៖ សមស្របខ្លាំង។ តម្រូវការ 80 ភាពងាយទៅដល់ 82 និងឱកាសប្រកួតប្រជែង 73។ មានគូប្រជែង 16 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "minimart",
+      "intent": "competitors",
+      "en": "Competitors for a minimart in Olympic: 16, and 15 are direct. The closest are Garden Mart (250 m, rated 4.8), Moon Store (530 m, rated 3.4), Lucky Store (540 m, rated 4.8).",
+      "km": "គូប្រជែងសម្រាប់មីនីម៉ាតនៅអូឡាំពិក៖ 16 ក្នុងនោះផ្ទាល់ 15។ នៅជិតបំផុតគឺ Garden Mart (250 ម វាយតម្លៃ 4.8), Moon Store (530 ម វាយតម្លៃ 3.4), Lucky Store (540 ម វាយតម្លៃ 4.8)។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "minimart",
+      "intent": "time",
+      "en": "Streets in Olympic are busiest at 6pm, with about 530 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅអូឡាំពិក មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 530 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "minimart",
+      "intent": "risks",
+      "en": "16 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 16 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "minimart",
+      "intent": "customers",
+      "en": "Scores out of 100 in Olympic: Residents 88, Office workers 66, Students 76, Visitors 70. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅអូឡាំពិក៖ អ្នករស់នៅ 88, បុគ្គលិកការិយាល័យ 66, សិស្ស និស្សិត 76, ភ្ញៀវ 70។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "gym",
+      "intent": "score",
+      "en": "Olympic scores 80 out of 100 for a gym: strong fit. Demand is 77, access is 82 and room to compete is 82. 6 competitors already serve this area, so you need a clear difference.",
+      "km": "អូឡាំពិក បាន 80 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ក្លឹបហាត់ប្រាណ៖ សមស្របខ្លាំង។ តម្រូវការ 77 ភាពងាយទៅដល់ 82 និងឱកាសប្រកួតប្រជែង 82។ មានគូប្រជែង 6 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "gym",
+      "intent": "competitors",
+      "en": "Competitors for a gym in Olympic: 6, and 5 are direct. The closest are Red Lantern Gym (290 m, rated 3.5), Little Studio (410 m, rated 4.6), Morning Studio (890 m, rated 3.8).",
+      "km": "គូប្រជែងសម្រាប់ក្លឹបហាត់ប្រាណនៅអូឡាំពិក៖ 6 ក្នុងនោះផ្ទាល់ 5។ នៅជិតបំផុតគឺ Red Lantern Gym (290 ម វាយតម្លៃ 3.5), Little Studio (410 ម វាយតម្លៃ 4.6), Morning Studio (890 ម វាយតម្លៃ 3.8)។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "gym",
+      "intent": "time",
+      "en": "Streets in Olympic are busiest at 6pm, with about 530 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅអូឡាំពិក មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 530 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "gym",
+      "intent": "risks",
+      "en": "6 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 6 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "gym",
+      "intent": "customers",
+      "en": "Scores out of 100 in Olympic: Residents 88, Office workers 66, Students 76, Visitors 70. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅអូឡាំពិក៖ អ្នករស់នៅ 88, បុគ្គលិកការិយាល័យ 66, សិស្ស និស្សិត 76, ភ្ញៀវ 70។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "salon",
+      "intent": "score",
+      "en": "Olympic scores 78 out of 100 for a hair salon: strong fit. Demand is 79, access is 82 and room to compete is 73. 16 competitors already serve this area, so you need a clear difference.",
+      "km": "អូឡាំពិក បាន 78 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងធ្វើសក់៖ សមស្របខ្លាំង។ តម្រូវការ 79 ភាពងាយទៅដល់ 82 និងឱកាសប្រកួតប្រជែង 73។ មានគូប្រជែង 16 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "salon",
+      "intent": "competitors",
+      "en": "Competitors for a hair salon in Olympic: 16, and 13 are direct. The closest are Palm Barbers (290 m, rated 4.7), Garden Salon (410 m, rated 4.5), River Salon (420 m, rated 4.1).",
+      "km": "គូប្រជែងសម្រាប់ហាងធ្វើសក់នៅអូឡាំពិក៖ 16 ក្នុងនោះផ្ទាល់ 13។ នៅជិតបំផុតគឺ Palm Barbers (290 ម វាយតម្លៃ 4.7), Garden Salon (410 ម វាយតម្លៃ 4.5), River Salon (420 ម វាយតម្លៃ 4.1)។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "salon",
+      "intent": "time",
+      "en": "Streets in Olympic are busiest at 6pm, with about 530 people passing an hour. The quietest hour counted is 6am.",
+      "km": "ផ្លូវនៅអូឡាំពិក មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 530 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 6 ព្រឹក។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "salon",
+      "intent": "risks",
+      "en": "16 competitors already serve this area, so you need a clear difference.",
+      "km": "មានគូប្រជែង 16 ក្នុងតំបន់នេះរួចហើយ ដូច្នេះអ្នកត្រូវមានចំណុចខុសប្លែកច្បាស់លាស់។"
+    },
+    {
+      "areaId": "olympic",
+      "category": "salon",
+      "intent": "customers",
+      "en": "Scores out of 100 in Olympic: Residents 88, Office workers 66, Students 76, Visitors 70. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅអូឡាំពិក៖ អ្នករស់នៅ 88, បុគ្គលិកការិយាល័យ 66, សិស្ស និស្សិត 76, ភ្ញៀវ 70។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "coffee",
+      "intent": "score",
+      "en": "Sen Sok scores 65 out of 100 for a coffee shop: good fit with some risks. Demand is 53, access is 62 and room to compete is 81. Demand scores only 53, so growth may be slow.",
+      "km": "សែនសុខ បាន 65 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងកាហ្វេ៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 53 ភាពងាយទៅដល់ 62 និងឱកាសប្រកួតប្រជែង 81។ តម្រូវការបានត្រឹម 53 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "coffee",
+      "intent": "competitors",
+      "en": "Competitors for a coffee shop in Sen Sok: 12, and 10 are direct. The closest are Little Cafe (170 m, rated 4.7), Golden Coffee (210 m, rated 4.2), Golden Cafe (260 m, rated 4).",
+      "km": "គូប្រជែងសម្រាប់ហាងកាហ្វេនៅសែនសុខ៖ 12 ក្នុងនោះផ្ទាល់ 10។ នៅជិតបំផុតគឺ Little Cafe (170 ម វាយតម្លៃ 4.7), Golden Coffee (210 ម វាយតម្លៃ 4.2), Golden Cafe (260 ម វាយតម្លៃ 4)។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "coffee",
+      "intent": "time",
+      "en": "Streets in Sen Sok are busiest at 6pm, with about 370 people passing an hour. The quietest hour counted is 2pm.",
+      "km": "ផ្លូវនៅសែនសុខ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 370 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 2 រសៀល។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "coffee",
+      "intent": "risks",
+      "en": "Demand scores only 53, so growth may be slow. Harder to reach, with an access score of 62.",
+      "km": "តម្រូវការបានត្រឹម 53 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 62 ពិន្ទុ។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "coffee",
+      "intent": "customers",
+      "en": "Scores out of 100 in Sen Sok: Residents 82, Office workers 48, Students 66, Visitors 38. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅសែនសុខ៖ អ្នករស់នៅ 82, បុគ្គលិកការិយាល័យ 48, សិស្ស និស្សិត 66, ភ្ញៀវ 38។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "restaurant",
+      "intent": "score",
+      "en": "Sen Sok scores 68 out of 100 for a restaurant: good fit with some risks. Demand is 57, access is 62 and room to compete is 84. Demand scores only 57, so growth may be slow.",
+      "km": "សែនសុខ បាន 68 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ភោជនីយដ្ឋាន៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 57 ភាពងាយទៅដល់ 62 និងឱកាសប្រកួតប្រជែង 84។ តម្រូវការបានត្រឹម 57 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "restaurant",
+      "intent": "competitors",
+      "en": "Competitors for a restaurant in Sen Sok: 12, and 10 are direct. The closest are Moon Grill (380 m, rated 4), Jasmine Table (410 m, rated 4), Rumdul Grill (420 m, rated 4.5).",
+      "km": "គូប្រជែងសម្រាប់ភោជនីយដ្ឋាននៅសែនសុខ៖ 12 ក្នុងនោះផ្ទាល់ 10។ នៅជិតបំផុតគឺ Moon Grill (380 ម វាយតម្លៃ 4), Jasmine Table (410 ម វាយតម្លៃ 4), Rumdul Grill (420 ម វាយតម្លៃ 4.5)។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "restaurant",
+      "intent": "time",
+      "en": "Streets in Sen Sok are busiest at 6pm, with about 370 people passing an hour. The quietest hour counted is 2pm.",
+      "km": "ផ្លូវនៅសែនសុខ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 370 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 2 រសៀល។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "restaurant",
+      "intent": "risks",
+      "en": "Demand scores only 57, so growth may be slow. Harder to reach, with an access score of 62.",
+      "km": "តម្រូវការបានត្រឹម 57 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 62 ពិន្ទុ។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "restaurant",
+      "intent": "customers",
+      "en": "Scores out of 100 in Sen Sok: Residents 82, Office workers 48, Students 66, Visitors 38. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅសែនសុខ៖ អ្នករស់នៅ 82, បុគ្គលិកការិយាល័យ 48, សិស្ស និស្សិត 66, ភ្ញៀវ 38។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "pharmacy",
+      "intent": "score",
+      "en": "Sen Sok scores 73 out of 100 for a pharmacy: good fit with some risks. Demand is 69, access is 62 and room to compete is 87. Demand scores only 69, so growth may be slow.",
+      "km": "សែនសុខ បាន 73 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ឱសថស្ថាន៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 69 ភាពងាយទៅដល់ 62 និងឱកាសប្រកួតប្រជែង 87។ តម្រូវការបានត្រឹម 69 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "pharmacy",
+      "intent": "competitors",
+      "en": "Competitors for a pharmacy in Sen Sok: 7, and 5 are direct. The closest are Morning Pharmacy (190 m, rated 4.1), Little Care (450 m, rated 4.7), Sunny Health (510 m, rated 3.9).",
+      "km": "គូប្រជែងសម្រាប់ឱសថស្ថាននៅសែនសុខ៖ 7 ក្នុងនោះផ្ទាល់ 5។ នៅជិតបំផុតគឺ Morning Pharmacy (190 ម វាយតម្លៃ 4.1), Little Care (450 ម វាយតម្លៃ 4.7), Sunny Health (510 ម វាយតម្លៃ 3.9)។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "pharmacy",
+      "intent": "time",
+      "en": "Streets in Sen Sok are busiest at 6pm, with about 370 people passing an hour. The quietest hour counted is 2pm.",
+      "km": "ផ្លូវនៅសែនសុខ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 370 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 2 រសៀល។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "pharmacy",
+      "intent": "risks",
+      "en": "Demand scores only 69, so growth may be slow. Harder to reach, with an access score of 62.",
+      "km": "តម្រូវការបានត្រឹម 69 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 62 ពិន្ទុ។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "pharmacy",
+      "intent": "customers",
+      "en": "Scores out of 100 in Sen Sok: Residents 82, Office workers 48, Students 66, Visitors 38. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅសែនសុខ៖ អ្នករស់នៅ 82, បុគ្គលិកការិយាល័យ 48, សិស្ស និស្សិត 66, ភ្ញៀវ 38។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "minimart",
+      "intent": "score",
+      "en": "Sen Sok scores 72 out of 100 for a minimart: good fit with some risks. Demand is 68, access is 62 and room to compete is 87. Demand scores only 68, so growth may be slow.",
+      "km": "សែនសុខ បាន 72 ពិន្ទុក្នុងចំណោម 100 សម្រាប់មីនីម៉ាត៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 68 ភាពងាយទៅដល់ 62 និងឱកាសប្រកួតប្រជែង 87។ តម្រូវការបានត្រឹម 68 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "minimart",
+      "intent": "competitors",
+      "en": "Competitors for a minimart in Sen Sok: 9, and 6 are direct. The closest are Rumdul Grocery (140 m, rated 4.1), Old Town Mart (520 m, rated 4.6), Lotus Grocery (530 m, rated 3.7).",
+      "km": "គូប្រជែងសម្រាប់មីនីម៉ាតនៅសែនសុខ៖ 9 ក្នុងនោះផ្ទាល់ 6។ នៅជិតបំផុតគឺ Rumdul Grocery (140 ម វាយតម្លៃ 4.1), Old Town Mart (520 ម វាយតម្លៃ 4.6), Lotus Grocery (530 ម វាយតម្លៃ 3.7)។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "minimart",
+      "intent": "time",
+      "en": "Streets in Sen Sok are busiest at 6pm, with about 370 people passing an hour. The quietest hour counted is 2pm.",
+      "km": "ផ្លូវនៅសែនសុខ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 370 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 2 រសៀល។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "minimart",
+      "intent": "risks",
+      "en": "Demand scores only 68, so growth may be slow. Harder to reach, with an access score of 62.",
+      "km": "តម្រូវការបានត្រឹម 68 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 62 ពិន្ទុ។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "minimart",
+      "intent": "customers",
+      "en": "Scores out of 100 in Sen Sok: Residents 82, Office workers 48, Students 66, Visitors 38. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅសែនសុខ៖ អ្នករស់នៅ 82, បុគ្គលិកការិយាល័យ 48, សិស្ស និស្សិត 66, ភ្ញៀវ 38។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "gym",
+      "intent": "score",
+      "en": "Sen Sok scores 72 out of 100 for a gym: good fit with some risks. Demand is 65, access is 62 and room to compete is 90. Demand scores only 65, so growth may be slow.",
+      "km": "សែនសុខ បាន 72 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ក្លឹបហាត់ប្រាណ៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 65 ភាពងាយទៅដល់ 62 និងឱកាសប្រកួតប្រជែង 90។ តម្រូវការបានត្រឹម 65 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "gym",
+      "intent": "competitors",
+      "en": "Competitors for a gym in Sen Sok: 4, and 2 are direct. The closest are Jasmine Studio (360 m, rated 4.1), Morning Studio (580 m, rated 3.3), River Studio (660 m, rated 4.4).",
+      "km": "គូប្រជែងសម្រាប់ក្លឹបហាត់ប្រាណនៅសែនសុខ៖ 4 ក្នុងនោះផ្ទាល់ 2។ នៅជិតបំផុតគឺ Jasmine Studio (360 ម វាយតម្លៃ 4.1), Morning Studio (580 ម វាយតម្លៃ 3.3), River Studio (660 ម វាយតម្លៃ 4.4)។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "gym",
+      "intent": "time",
+      "en": "Streets in Sen Sok are busiest at 6pm, with about 370 people passing an hour. The quietest hour counted is 2pm.",
+      "km": "ផ្លូវនៅសែនសុខ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 370 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 2 រសៀល។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "gym",
+      "intent": "risks",
+      "en": "Demand scores only 65, so growth may be slow. Harder to reach, with an access score of 62.",
+      "km": "តម្រូវការបានត្រឹម 65 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 62 ពិន្ទុ។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "gym",
+      "intent": "customers",
+      "en": "Scores out of 100 in Sen Sok: Residents 82, Office workers 48, Students 66, Visitors 38. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅសែនសុខ៖ អ្នករស់នៅ 82, បុគ្គលិកការិយាល័យ 48, សិស្ស និស្សិត 66, ភ្ញៀវ 38។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "salon",
+      "intent": "score",
+      "en": "Sen Sok scores 74 out of 100 for a hair salon: good fit with some risks. Demand is 67, access is 62 and room to compete is 93. Demand scores only 67, so growth may be slow.",
+      "km": "សែនសុខ បាន 74 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងធ្វើសក់៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 67 ភាពងាយទៅដល់ 62 និងឱកាសប្រកួតប្រជែង 93។ តម្រូវការបានត្រឹម 67 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "salon",
+      "intent": "competitors",
+      "en": "Competitors for a hair salon in Sen Sok: 6, and 3 are direct. The closest are Blue Door Barbers (390 m, rated 4.5), Morning Barbers (450 m, rated 4.3), Lucky Hair (460 m, rated 4.3).",
+      "km": "គូប្រជែងសម្រាប់ហាងធ្វើសក់នៅសែនសុខ៖ 6 ក្នុងនោះផ្ទាល់ 3។ នៅជិតបំផុតគឺ Blue Door Barbers (390 ម វាយតម្លៃ 4.5), Morning Barbers (450 ម វាយតម្លៃ 4.3), Lucky Hair (460 ម វាយតម្លៃ 4.3)។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "salon",
+      "intent": "time",
+      "en": "Streets in Sen Sok are busiest at 6pm, with about 370 people passing an hour. The quietest hour counted is 2pm.",
+      "km": "ផ្លូវនៅសែនសុខ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 370 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 2 រសៀល។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "salon",
+      "intent": "risks",
+      "en": "Demand scores only 67, so growth may be slow. Harder to reach, with an access score of 62.",
+      "km": "តម្រូវការបានត្រឹម 67 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 62 ពិន្ទុ។"
+    },
+    {
+      "areaId": "sen-sok",
+      "category": "salon",
+      "intent": "customers",
+      "en": "Scores out of 100 in Sen Sok: Residents 82, Office workers 48, Students 66, Visitors 38. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅសែនសុខ៖ អ្នករស់នៅ 82, បុគ្គលិកការិយាល័យ 48, សិស្ស និស្សិត 66, ភ្ញៀវ 38។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "coffee",
+      "intent": "score",
+      "en": "Chbar Ampov scores 61 out of 100 for a coffee shop: possible, check the risks. Demand is 46, access is 54 and room to compete is 82. Demand scores only 46, so growth may be slow.",
+      "km": "ច្បារអំពៅ បាន 61 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងកាហ្វេ៖ អាចទៅរួច តែត្រូវពិនិត្យហានិភ័យ។ តម្រូវការ 46 ភាពងាយទៅដល់ 54 និងឱកាសប្រកួតប្រជែង 82។ តម្រូវការបានត្រឹម 46 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "coffee",
+      "intent": "competitors",
+      "en": "Competitors for a coffee shop in Chbar Ampov: 10, and 9 are direct. The closest are Golden Roasters (320 m, rated 3.4), River Coffee (480 m, rated 4), Lucky Coffee (560 m, rated 4.3).",
+      "km": "គូប្រជែងសម្រាប់ហាងកាហ្វេនៅច្បារអំពៅ៖ 10 ក្នុងនោះផ្ទាល់ 9។ នៅជិតបំផុតគឺ Golden Roasters (320 ម វាយតម្លៃ 3.4), River Coffee (480 ម វាយតម្លៃ 4), Lucky Coffee (560 ម វាយតម្លៃ 4.3)។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "coffee",
+      "intent": "time",
+      "en": "Streets in Chbar Ampov are busiest at 6pm, with about 340 people passing an hour. The quietest hour counted is 2pm.",
+      "km": "ផ្លូវនៅច្បារអំពៅ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 340 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 2 រសៀល។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "coffee",
+      "intent": "risks",
+      "en": "Demand scores only 46, so growth may be slow. Harder to reach, with an access score of 54.",
+      "km": "តម្រូវការបានត្រឹម 46 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 54 ពិន្ទុ។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "coffee",
+      "intent": "customers",
+      "en": "Scores out of 100 in Chbar Ampov: Residents 78, Office workers 36, Students 56, Visitors 38. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅច្បារអំពៅ៖ អ្នករស់នៅ 78, បុគ្គលិកការិយាល័យ 36, សិស្ស និស្សិត 56, ភ្ញៀវ 38។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "restaurant",
+      "intent": "score",
+      "en": "Chbar Ampov scores 62 out of 100 for a restaurant: possible, check the risks. Demand is 51, access is 54 and room to compete is 80. Demand scores only 51, so growth may be slow.",
+      "km": "ច្បារអំពៅ បាន 62 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ភោជនីយដ្ឋាន៖ អាចទៅរួច តែត្រូវពិនិត្យហានិភ័យ។ តម្រូវការ 51 ភាពងាយទៅដល់ 54 និងឱកាសប្រកួតប្រជែង 80។ តម្រូវការបានត្រឹម 51 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "restaurant",
+      "intent": "competitors",
+      "en": "Competitors for a restaurant in Chbar Ampov: 14, and 10 are direct. The closest are Jasmine Kitchen (230 m, rated 3.7), Jasmine Table (240 m, rated 4.2), Sunny Grill (330 m, rated 4.7).",
+      "km": "គូប្រជែងសម្រាប់ភោជនីយដ្ឋាននៅច្បារអំពៅ៖ 14 ក្នុងនោះផ្ទាល់ 10។ នៅជិតបំផុតគឺ Jasmine Kitchen (230 ម វាយតម្លៃ 3.7), Jasmine Table (240 ម វាយតម្លៃ 4.2), Sunny Grill (330 ម វាយតម្លៃ 4.7)។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "restaurant",
+      "intent": "time",
+      "en": "Streets in Chbar Ampov are busiest at 6pm, with about 340 people passing an hour. The quietest hour counted is 2pm.",
+      "km": "ផ្លូវនៅច្បារអំពៅ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 340 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 2 រសៀល។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "restaurant",
+      "intent": "risks",
+      "en": "Demand scores only 51, so growth may be slow. Harder to reach, with an access score of 54.",
+      "km": "តម្រូវការបានត្រឹម 51 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 54 ពិន្ទុ។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "restaurant",
+      "intent": "customers",
+      "en": "Scores out of 100 in Chbar Ampov: Residents 78, Office workers 36, Students 56, Visitors 38. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅច្បារអំពៅ៖ អ្នករស់នៅ 78, បុគ្គលិកការិយាល័យ 36, សិស្ស និស្សិត 56, ភ្ញៀវ 38។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "pharmacy",
+      "intent": "score",
+      "en": "Chbar Ampov scores 68 out of 100 for a pharmacy: good fit with some risks. Demand is 64, access is 54 and room to compete is 87. Demand scores only 64, so growth may be slow.",
+      "km": "ច្បារអំពៅ បាន 68 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ឱសថស្ថាន៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 64 ភាពងាយទៅដល់ 54 និងឱកាសប្រកួតប្រជែង 87។ តម្រូវការបានត្រឹម 64 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "pharmacy",
+      "intent": "competitors",
+      "en": "Competitors for a pharmacy in Chbar Ampov: 7, and 4 are direct. The closest are Lotus Care (220 m, rated 3.7), Moon Health (220 m, rated 4.8), Old Town Care (250 m, rated 4.7).",
+      "km": "គូប្រជែងសម្រាប់ឱសថស្ថាននៅច្បារអំពៅ៖ 7 ក្នុងនោះផ្ទាល់ 4។ នៅជិតបំផុតគឺ Lotus Care (220 ម វាយតម្លៃ 3.7), Moon Health (220 ម វាយតម្លៃ 4.8), Old Town Care (250 ម វាយតម្លៃ 4.7)។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "pharmacy",
+      "intent": "time",
+      "en": "Streets in Chbar Ampov are busiest at 6pm, with about 340 people passing an hour. The quietest hour counted is 2pm.",
+      "km": "ផ្លូវនៅច្បារអំពៅ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 340 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 2 រសៀល។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "pharmacy",
+      "intent": "risks",
+      "en": "Demand scores only 64, so growth may be slow. Harder to reach, with an access score of 54.",
+      "km": "តម្រូវការបានត្រឹម 64 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 54 ពិន្ទុ។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "pharmacy",
+      "intent": "customers",
+      "en": "Scores out of 100 in Chbar Ampov: Residents 78, Office workers 36, Students 56, Visitors 38. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅច្បារអំពៅ៖ អ្នករស់នៅ 78, បុគ្គលិកការិយាល័យ 36, សិស្ស និស្សិត 56, ភ្ញៀវ 38។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "minimart",
+      "intent": "score",
+      "en": "Chbar Ampov scores 67 out of 100 for a minimart: good fit with some risks. Demand is 62, access is 54 and room to compete is 84. Demand scores only 62, so growth may be slow.",
+      "km": "ច្បារអំពៅ បាន 67 ពិន្ទុក្នុងចំណោម 100 សម្រាប់មីនីម៉ាត៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 62 ភាពងាយទៅដល់ 54 និងឱកាសប្រកួតប្រជែង 84។ តម្រូវការបានត្រឹម 62 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "minimart",
+      "intent": "competitors",
+      "en": "Competitors for a minimart in Chbar Ampov: 10, and 6 are direct. The closest are Golden Store (220 m, rated 3.4), River Store (240 m, rated 3.4), River Store (510 m, rated 4.1).",
+      "km": "គូប្រជែងសម្រាប់មីនីម៉ាតនៅច្បារអំពៅ៖ 10 ក្នុងនោះផ្ទាល់ 6។ នៅជិតបំផុតគឺ Golden Store (220 ម វាយតម្លៃ 3.4), River Store (240 ម វាយតម្លៃ 3.4), River Store (510 ម វាយតម្លៃ 4.1)។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "minimart",
+      "intent": "time",
+      "en": "Streets in Chbar Ampov are busiest at 6pm, with about 340 people passing an hour. The quietest hour counted is 2pm.",
+      "km": "ផ្លូវនៅច្បារអំពៅ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 340 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 2 រសៀល។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "minimart",
+      "intent": "risks",
+      "en": "Demand scores only 62, so growth may be slow. Harder to reach, with an access score of 54.",
+      "km": "តម្រូវការបានត្រឹម 62 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 54 ពិន្ទុ។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "minimart",
+      "intent": "customers",
+      "en": "Scores out of 100 in Chbar Ampov: Residents 78, Office workers 36, Students 56, Visitors 38. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅច្បារអំពៅ៖ អ្នករស់នៅ 78, បុគ្គលិកការិយាល័យ 36, សិស្ស និស្សិត 56, ភ្ញៀវ 38។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "gym",
+      "intent": "score",
+      "en": "Chbar Ampov scores 65 out of 100 for a gym: good fit with some risks. Demand is 57, access is 54 and room to compete is 85. Demand scores only 57, so growth may be slow.",
+      "km": "ច្បារអំពៅ បាន 65 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ក្លឹបហាត់ប្រាណ៖ សមស្រប ប៉ុន្តែមានហានិភ័យខ្លះ។ តម្រូវការ 57 ភាពងាយទៅដល់ 54 និងឱកាសប្រកួតប្រជែង 85។ តម្រូវការបានត្រឹម 57 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "gym",
+      "intent": "competitors",
+      "en": "Competitors for a gym in Chbar Ampov: 4, and 3 are direct. The closest are Sunny Gym (520 m, rated 3.9), Old Town Gym (640 m, rated 4.8), Mango Studio (760 m, rated 4.5).",
+      "km": "គូប្រជែងសម្រាប់ក្លឹបហាត់ប្រាណនៅច្បារអំពៅ៖ 4 ក្នុងនោះផ្ទាល់ 3។ នៅជិតបំផុតគឺ Sunny Gym (520 ម វាយតម្លៃ 3.9), Old Town Gym (640 ម វាយតម្លៃ 4.8), Mango Studio (760 ម វាយតម្លៃ 4.5)។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "gym",
+      "intent": "time",
+      "en": "Streets in Chbar Ampov are busiest at 6pm, with about 340 people passing an hour. The quietest hour counted is 2pm.",
+      "km": "ផ្លូវនៅច្បារអំពៅ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 340 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 2 រសៀល។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "gym",
+      "intent": "risks",
+      "en": "Demand scores only 57, so growth may be slow. Harder to reach, with an access score of 54.",
+      "km": "តម្រូវការបានត្រឹម 57 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 54 ពិន្ទុ។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "gym",
+      "intent": "customers",
+      "en": "Scores out of 100 in Chbar Ampov: Residents 78, Office workers 36, Students 56, Visitors 38. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅច្បារអំពៅ៖ អ្នករស់នៅ 78, បុគ្គលិកការិយាល័យ 36, សិស្ស និស្សិត 56, ភ្ញៀវ 38។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "salon",
+      "intent": "score",
+      "en": "Chbar Ampov scores 63 out of 100 for a hair salon: possible, check the risks. Demand is 60, access is 54 and room to compete is 76. Demand scores only 60, so growth may be slow.",
+      "km": "ច្បារអំពៅ បាន 63 ពិន្ទុក្នុងចំណោម 100 សម្រាប់ហាងធ្វើសក់៖ អាចទៅរួច តែត្រូវពិនិត្យហានិភ័យ។ តម្រូវការ 60 ភាពងាយទៅដល់ 54 និងឱកាសប្រកួតប្រជែង 76។ តម្រូវការបានត្រឹម 60 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "salon",
+      "intent": "competitors",
+      "en": "Competitors for a hair salon in Chbar Ampov: 12, and 9 are direct. The closest are Morning Hair (250 m, rated 4.1), Palm Salon (270 m, rated 4.6), Mango Barbers (520 m, rated 4.2).",
+      "km": "គូប្រជែងសម្រាប់ហាងធ្វើសក់នៅច្បារអំពៅ៖ 12 ក្នុងនោះផ្ទាល់ 9។ នៅជិតបំផុតគឺ Morning Hair (250 ម វាយតម្លៃ 4.1), Palm Salon (270 ម វាយតម្លៃ 4.6), Mango Barbers (520 ម វាយតម្លៃ 4.2)។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "salon",
+      "intent": "time",
+      "en": "Streets in Chbar Ampov are busiest at 6pm, with about 340 people passing an hour. The quietest hour counted is 2pm.",
+      "km": "ផ្លូវនៅច្បារអំពៅ មមាញឹកបំផុតនៅម៉ោង 6 ល្ងាច មានមនុស្សឆ្លងកាត់ប្រហែល 340 នាក់ក្នុងមួយម៉ោង។ ម៉ោងស្ងាត់បំផុតដែលបានរាប់គឺ 2 រសៀល។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "salon",
+      "intent": "risks",
+      "en": "Demand scores only 60, so growth may be slow. Harder to reach, with an access score of 54.",
+      "km": "តម្រូវការបានត្រឹម 60 ពិន្ទុ ដូច្នេះការរីកចម្រើនអាចយឺត។ ពិបាកទៅដល់ ដោយបានត្រឹម 54 ពិន្ទុ។"
+    },
+    {
+      "areaId": "chbar-ampov",
+      "category": "salon",
+      "intent": "customers",
+      "en": "Scores out of 100 in Chbar Ampov: Residents 78, Office workers 36, Students 56, Visitors 38. These are scores, not head counts.",
+      "km": "ពិន្ទុលើ 100 នៅច្បារអំពៅ៖ អ្នករស់នៅ 78, បុគ្គលិកការិយាល័យ 36, សិស្ស និស្សិត 56, ភ្ញៀវ 38។ នេះជាពិន្ទុ មិនមែនចំនួនមនុស្សទេ។"
+    }
+  ],
+  "top": [
+    {
+      "category": "coffee",
+      "en": "For a coffee shop, the highest scores within 1 km are Daun Penh (82), BKK1 (79), Toul Kork (77). Daun Penh leads with demand at 79 and access at 86.",
+      "km": "សម្រាប់ហាងកាហ្វេ ពិន្ទុខ្ពស់ជាងគេក្នុងរង្វង់ 1 គីឡូម៉ែត្រគឺ ដូនពេញ (82), បឹងកេងកង ១ (79), ទួលគោក (77)។ ដូនពេញ នាំមុខដោយតម្រូវការ 79 និងភាពងាយទៅដល់ 86។"
+    },
+    {
+      "category": "restaurant",
+      "en": "For a restaurant, the highest scores within 1 km are Daun Penh (81), BKK1 (79), Toul Kork (77). Daun Penh leads with demand at 78 and access at 86.",
+      "km": "សម្រាប់ភោជនីយដ្ឋាន ពិន្ទុខ្ពស់ជាងគេក្នុងរង្វង់ 1 គីឡូម៉ែត្រគឺ ដូនពេញ (81), បឹងកេងកង ១ (79), ទួលគោក (77)។ ដូនពេញ នាំមុខដោយតម្រូវការ 78 និងភាពងាយទៅដល់ 86។"
+    },
+    {
+      "category": "pharmacy",
+      "en": "For a pharmacy, the highest scores within 1 km are Olympic (82), BKK1 (79), Toul Kork (79). Olympic leads with demand at 81 and access at 82.",
+      "km": "សម្រាប់ឱសថស្ថាន ពិន្ទុខ្ពស់ជាងគេក្នុងរង្វង់ 1 គីឡូម៉ែត្រគឺ អូឡាំពិក (82), បឹងកេងកង ១ (79), ទួលគោក (79)។ អូឡាំពិក នាំមុខដោយតម្រូវការ 81 និងភាពងាយទៅដល់ 82។"
+    },
+    {
+      "category": "minimart",
+      "en": "For a minimart, the highest scores within 1 km are BKK1 (81), Toul Kork (79), Daun Penh (78). BKK1 leads with demand at 85 and access at 84.",
+      "km": "សម្រាប់មីនីម៉ាត ពិន្ទុខ្ពស់ជាងគេក្នុងរង្វង់ 1 គីឡូម៉ែត្រគឺ បឹងកេងកង ១ (81), ទួលគោក (79), ដូនពេញ (78)។ បឹងកេងកង ១ នាំមុខដោយតម្រូវការ 85 និងភាពងាយទៅដល់ 84។"
+    },
+    {
+      "category": "gym",
+      "en": "For a gym, the highest scores within 1 km are Toul Kork (83), BKK1 (81), Olympic (80). Toul Kork leads with demand at 80 and access at 74.",
+      "km": "សម្រាប់ក្លឹបហាត់ប្រាណ ពិន្ទុខ្ពស់ជាងគេក្នុងរង្វង់ 1 គីឡូម៉ែត្រគឺ ទួលគោក (83), បឹងកេងកង ១ (81), អូឡាំពិក (80)។ ទួលគោក នាំមុខដោយតម្រូវការ 80 និងភាពងាយទៅដល់ 74។"
+    },
+    {
+      "category": "salon",
+      "en": "For a hair salon, the highest scores within 1 km are Daun Penh (80), BKK1 (78), Toul Kork (78). Daun Penh leads with demand at 70 and access at 86.",
+      "km": "សម្រាប់ហាងធ្វើសក់ ពិន្ទុខ្ពស់ជាងគេក្នុងរង្វង់ 1 គីឡូម៉ែត្រគឺ ដូនពេញ (80), បឹងកេងកង ១ (78), ទួលគោក (78)។ ដូនពេញ នាំមុខដោយតម្រូវការ 70 និងភាពងាយទៅដល់ 86។"
+    }
+  ],
+  "phrases": {
+    "Hello! Ask me about an area, its competitors, or places to rent or buy.": "សួស្តី! សូមសួរខ្ញុំអំពីតំបន់ គូប្រជែង ឬកន្លែងសម្រាប់ជួល ឬទិញ។",
+    "I don't have data for that. I can answer questions about scores, competitors, busy times, customers, properties and risks for an area.": "ខ្ញុំគ្មានទិន្នន័យសម្រាប់សំណួរនេះទេ។ ខ្ញុំអាចឆ្លើយអំពីពិន្ទុ គូប្រជែង ម៉ោងមមាញឹក អតិថិជន អចលនទ្រព្យ និងហានិភ័យនៃតំបន់។",
+    "Choose a location first, or name an area such as BKK1 or Toul Kork, and ask again.": "សូមជ្រើសទីតាំងជាមុនសិន ឬសរសេរឈ្មោះតំបន់ ដូចជា បឹងកេងកង ១ ឬទួលគោក រួចសួរម្តងទៀត។",
+    "{0} and {1} both score {2} for a {3}. Competitors: {4} in {0} and {5} in {1}.": "{0} និង{1} បាន {2} ពិន្ទុដូចគ្នាសម្រាប់{3}។ គូប្រជែង៖ {4} នៅ{0} និង {5} នៅ{1}។",
+    "{0} scores {1} and {2} scores {3} for a {4}. Demand is {5} against {6}, and competitors number {7} against {8}.": "សម្រាប់{4} {0} បាន {1} ពិន្ទុ ហើយ{2} បាន {3} ពិន្ទុ។ តម្រូវការ {5} ធៀបនឹង {6} ហើយគូប្រជែង {7} ធៀបនឹង {8}។",
+    "No property matches that. Try a higher price, another area or fewer details.": "គ្មានអចលនទ្រព្យត្រូវនឹងសំណើនេះទេ។ សូមសាកតម្លៃខ្ពស់ជាងនេះ តំបន់ផ្សេង ឬបន្ថយលក្ខខណ្ឌ។",
+    "Nothing in {0} matches. Matches in other areas: {1}. {2}.": "គ្មានអ្វីត្រូវគ្នានៅ{0}ទេ។ អចលនទ្រព្យត្រូវគ្នានៅតំបន់ផ្សេង៖ {1}។ {2}។",
+    "Properties listed inside this area: {0}. {1}.": "អចលនទ្រព្យប្រកាសក្នុងតំបន់នេះ៖ {0}។ {1}។",
+    "Properties that match: {0}. {1}.": "អចលនទ្រព្យត្រូវគ្នា៖ {0}។ {1}។",
+    "a month": "ក្នុងមួយខែ",
+    "for sale": "សម្រាប់លក់",
+    "Area profile": "ព័ត៌មានតំបន់",
+    "Map places": "ទីកន្លែងលើផែនទី",
+    "Street counts": "ការរាប់មនុស្សតាមផ្លូវ",
+    "Property listings": "ការប្រកាសអចលនទ្រព្យ",
+    "See the analysis": "មើលការវិភាគ",
+    "See competitors": "មើលគូប្រជែង",
+    "Compare areas": "ប្រៀបធៀបតំបន់",
+    "Open the marketplace": "បើកទីផ្សារ",
+    "Open the map": "បើកផែនទី",
+    "coffee shop": "ហាងកាហ្វេ",
+    "restaurant": "ភោជនីយដ្ឋាន",
+    "pharmacy": "ឱសថស្ថាន",
+    "minimart": "មីនីម៉ាត",
+    "gym": "ក្លឹបហាត់ប្រាណ",
+    "hair salon": "ហាងធ្វើសក់",
+    "Corner shophouse": "ផ្ទះល្វែងកាច់ជ្រុង",
+    "Third-floor office": "ការិយាល័យជាន់ទី 3",
+    "Riverside retail unit": "ហាងលក់រាយក្បែរទន្លេ",
+    "Ground-floor cafe space": "កន្លែងបើកហាងកាហ្វេជាន់ផ្ទាល់ដី",
+    "Small shop near the market": "ហាងតូចក្បែរផ្សារ",
+    "Renovated shophouse": "ផ្ទះល្វែងទើបជួសជុល",
+    "Open-plan office": "ការិយាល័យបើកទូលាយ",
+    "Family shophouse": "ផ្ទះល្វែងសម្រាប់គ្រួសារ",
+    "Stadium-side retail unit": "ហាងលក់រាយក្បែរពហុកីឡដ្ឋាន",
+    "Shophouse by the bridge": "ផ្ទះល្វែងក្បែរស្ពាន",
+    "Serviced office suite": "ការិយាល័យមានសេវាកម្ម",
+    "School-street shop": "ហាងលើផ្លូវជិតសាលា",
+    "Garden shophouse": "ផ្ទះល្វែងមានសួន",
+    "New-build office floor": "ជាន់ការិយាល័យសង់ថ្មី"
+  }
+}

@@ -18,6 +18,10 @@ export type Listing = Pt & {
   id: string; title: string; type: PropertyType; deal: "rent" | "sale"; price: number; size: number
   areaId: string; verified: boolean; features: string[]; description: string; agent: string
   photos?: string[]; mine?: boolean; status?: "Published" | "Draft"
+  /** Only on listings from the API */
+  imageUrl?: string; isDemo?: boolean
+  /** The API has not stored the latest change yet */
+  unsynced?: boolean
 }
 
 const area = (id: string, name: string, khmer: string, x: number, y: number, homes: number, offices: number, students: number, visitors: number, access: number): Area =>
@@ -138,7 +142,7 @@ export function reportTitle(r: { title: string; place: Place; category: Category
   if (r.title.replaceAll(" (copy)", "") !== base) return r.title
   return tr("{0} in {1}", categoryById(r.category).name, localName(r.place)) + ` ${tr("(copy)")}`.repeat(copies)
 }
-export const listingText = (l: Listing) => (l.mine ? l.description : tr("{0} in {1}, {2} m², close to the main road. Suits a business that needs street access and a flexible layout.", l.title, localName(areaById(l.areaId)!), l.size))
+export const listingText = (l: Listing) => (l.mine || l.isDemo === false ? l.description : tr("{0} in {1}, {2} m², close to the main road. Suits a business that needs street access and a flexible layout.", l.title, localName(areaById(l.areaId)!), l.size))
 
 function profileAt(q: Pt) {
   const keys = ["homes", "offices", "students", "visitors", "access"] as const

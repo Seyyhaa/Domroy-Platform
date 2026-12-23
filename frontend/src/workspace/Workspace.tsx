@@ -1,7 +1,6 @@
 import { tr } from "@/lib/i18n"
-import type L from "leaflet"
 import dynamic from "next/dynamic"
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { PreferencesMenu } from "@/components/ui/preferences-menu"
 import {
   CloseIcon,
@@ -13,10 +12,13 @@ import {
   SearchIcon,
   SidebarIcon,
 } from "@/components/home/icons"
+import { ChatLauncher, ChatWindow } from "@/components/app/chat-widget"
+import { setWidget, takeFocus, useWidget } from "@/lib/chat-widget"
 import { areaById, placeOf } from "@/data/engine"
 import { useGo } from "@/lib/routes"
 import { useMedia } from "@/lib/use-media"
-import { selectPlace, update, useStore } from "@/lib/store"
+import { allListings, selectPlace, update, useStore } from "@/lib/store"
+import type { MapHandle } from "./map-types"
 import LocationPanel, { type PanelData } from "./LocationPanel"
 import Sidebar from "./Sidebar"
 import {
@@ -24,6 +26,7 @@ import {
   areas,
   distanceM,
   inPolygon,
+  listingPois,
   nearestArea,
   poisAround,
   type Area,
@@ -33,7 +36,7 @@ import {
 } from "./data"
 
 /* Leaflet needs a browser, so the map is never rendered on the server. */
-const MapView = dynamic(() => import("./MapView"), {
+const MapCanvas = dynamic(() => import("./MapCanvas"), {
   ssr: false,
   loading: () => <div className="absolute inset-0 animate-pulse bg-panel" role="status" aria-label={tr("Loading map")} />,
 })
@@ -53,13 +56,18 @@ const layerMeta: { key: LayerKey; label: string; swatch: string }[] = [
   { key: "properties", label: "Properties", swatch: "rounded-sm bg-ink" },
 ]
 
+/** Leaves room above the sheet for the search bar and the map controls, even on short phones. */
+const CHAT_SHEET = "clamp(220px, calc(100dvh - 330px), 460px)"
+
 const chip = "rounded-lg border border-line bg-bg shadow-[0_8px_24px_-12px_rgb(0_0_0/0.35)]"
 
 export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
   const go = useGo()
   const isDesktop = useMedia("(min-width: 1024px)")
   const systemDark = useMedia("(prefers-color-scheme: dark)")
-  const { theme, category, place, sidebar } = useStore()
+  const store = useStore()
+  const { theme, category, place, sidebar } = store
+  const { open: chatOpen, focus } = useWidget()
   const dark = theme === "dark" || (theme === "system" && systemDark)
 
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
@@ -75,7 +83,8 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
     },
     [isDesktop, sidebar],
   )
-  const [map, setMap] = useState<L.Map | null>(null)
+  const [map, setMap] = useState<MapHandle | null>(null)
+  const [notice, setNotice] = useState("")
   const [radius, setRadius] = useState<Radius>(() => {
     const r = place && !place.polygon ? place.radius : 1000
     return r === 500 || r === 2000 ? r : 1000
@@ -142,6 +151,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
 
   const select = useCallback(
     (s: Selection, r: Radius = radius) => {
+      setWidget({ open: false })
       setSelection(s)
       setPanelCollapsed(false)
       setRecent((prev) => [s.area, ...prev.filter((a) => a.id !== s.area.id)].slice(0, 4))
@@ -149,6 +159,17 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
     },
     [radius, syncStorePlace],
   )
+
+  /* "Show on map" in the chat. The chat stays open beside the map. */
+  useEffect(() => {
+    if (!focus) return
+    const to = takeFocus()
+    if (!to) return
+    const p: LatLng = [to.lat, to.lng]
+    const near = nearestArea(p)
+    select({ center: p, area: near, label: to.label, polygon: null, near: distanceM(p, near.center) >= 900 })
+    setWidget({ open: true })
+  }, [focus, select])
 
   const pickArea = useCallback(
     (a: Area) => {
@@ -194,7 +215,8 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
     go("/analysis")
   }
 
-  const pois = useMemo(() => poisAround(selection?.area.center ?? PHNOM_PENH), [selection?.area.center])
+  const listings = useMemo(() => allListings(store), [store.myListings, store.remote])
+  const pois = useMemo(() => [...poisAround(selection?.area.center ?? PHNOM_PENH), ...listingPois(listings)], [selection?.area.center, listings])
 
   const withDist = useMemo(() => {
     if (!selection) return []
@@ -227,6 +249,11 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
 
   const showSuggestions = searchFocused
 
+  /* The chat and the location details share one place: the right side on computers, the bottom sheet on phones.
+     The map controls and the map credits sit beside or above whatever is open there, never under it. */
+  const panelOpen = chatOpen || (selection !== null && !panelCollapsed)
+  const sheet = isDesktop ? "0px" : chatOpen ? CHAT_SHEET : selection ? "260px" : "0px"
+
   return (
     <div className="flex h-dvh overflow-hidden bg-bg text-ink">
       <Sidebar
@@ -239,8 +266,8 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
         onSignOut={onSignOut}
       />
 
-      <main id="main" tabIndex={-1} className="relative min-w-0 flex-1 outline-none" aria-label={tr("Explore map")}>
-        <MapView
+      <main id="main" tabIndex={-1} className="relative min-w-0 flex-1 outline-none" aria-label={tr("Explore map")} style={{ "--map-bottom": sheet } as CSSProperties}>
+        <MapCanvas
           dark={dark}
           center={selection?.center ?? null}
           radius={radius}
@@ -253,7 +280,9 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
           activeId={hovered}
           onMapClick={onMapClick}
           onPoiHover={setHovered}
+          onPoiClick={(p) => p.route && go(p.route)}
           onReady={setMap}
+          onNotice={setNotice}
         />
 
         {/* Top bar: sidebar toggle, search, radius, polygon tool */}
@@ -370,6 +399,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
             <button
               type="button"
               onClick={() => {
+                setWidget({ open: false })
                 setDrawing((v) => !v)
                 setDraft([])
               }}
@@ -383,6 +413,14 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
             </button>
             <PreferencesMenu className="ml-auto sm:ml-0" buttonClassName={`h-12 sm:px-3 ${chip}`} />
           </div>
+          {notice && !drawing && (isDesktop || !layersOpen) && (
+            <div role="status" className="w-full">
+              <p className={`pointer-events-auto flex w-fit max-w-[min(24rem,calc(100%-3.75rem))] items-center gap-2 py-1 pl-4 pr-1 text-sm text-muted ${chip}`}>
+                {notice}
+                <button type="button" onClick={() => setNotice("")} aria-label={tr("Close")} className="grid size-9 shrink-0 place-items-center rounded-md hover:text-ink"><CloseIcon size={16} /></button>
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Drawing helper */}
@@ -416,9 +454,9 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
         )}
 
         {/* Layers + legend */}
-        <div className={`absolute left-4 z-20 ${selection && !isDesktop ? "bottom-[276px]" : "bottom-8"}`}>
+        <div data-map-layers className="absolute bottom-[calc(var(--map-bottom)+2rem)] left-4 z-20">
           {layersOpen || isDesktop ? (
-            <div className={`w-56 p-4 ${chip}`}>
+            <div className={`max-h-[calc(100dvh-var(--map-bottom)-10.5rem)] w-56 overflow-y-auto p-4 ${chip}`}>
               <div className="flex items-center justify-between">
                 <p className="flex items-center gap-2 text-sm font-bold text-ink">
                   <LayersIcon size={16} />{" "}{tr("Layers")}
@@ -454,7 +492,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
           ) : (
             <button
               type="button"
-              onClick={() => setLayersOpen(true)}
+              onClick={() => { setLayersOpen(true); setWidget({ open: false }) }}
               className={`flex h-11 items-center gap-2 px-4 text-sm font-semibold text-ink ${chip}`}
             >
               <LayersIcon size={18} />{" "}{tr("Layers")}
@@ -464,13 +502,25 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
 
         {/* Zoom + locate */}
         <div
-          className={`absolute z-20 flex flex-col gap-2 transition-[right] duration-300 ${
-            selection && isDesktop && !panelCollapsed ? "right-[412px]" : "right-4"
-          } ${selection && !isDesktop ? "bottom-[276px]" : "bottom-8"}`}
+          data-map-controls
+          className={`absolute bottom-[calc(var(--map-bottom)+2rem)] z-20 flex flex-col gap-2 transition-[right] duration-300 ${
+            panelOpen && isDesktop ? "right-[412px]" : "right-4"
+          }`}
         >
+          {/* The chat button is part of this column, so it can't cover the buttons under it. */}
+          {!chatOpen && (
+            <ChatLauncher
+              className="size-11 rounded-lg"
+              onOpen={() => {
+                setLayersOpen(false)
+                setDrawing(false)
+                setDraft([])
+              }}
+            />
+          )}
           <button
             type="button"
-            onClick={() => map?.flyTo(selection?.center ?? PHNOM_PENH, 14, { duration: 0.6 })}
+            onClick={() => map?.flyTo(selection?.center ?? PHNOM_PENH, 14)}
             className={`grid size-11 place-items-center text-ink hover:bg-panel ${chip}`}
             aria-label={tr("Recenter map")}
             title={tr("Recenter")}
@@ -489,13 +539,24 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
         </div>
 
         {/* Empty-state hint */}
-        {!selection && !drawing && (
+        {!selection && !drawing && !chatOpen && (
           <div className={`absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-2 px-4 py-2.5 text-sm text-muted md:flex ${chip}`}>
             {tr("Search an area or click anywhere on the map to see its score")}
           </div>
         )}
 
-        {selection && panelData && (
+        {chatOpen && (
+          <ChatWindow
+            compact={!isDesktop}
+            className={
+              isDesktop
+                ? "absolute bottom-6 right-4 top-20 z-10 w-[380px] rounded-lg border shadow-[0_24px_64px_-24px_rgb(0_0_0/0.45)]"
+                : "fixed inset-x-0 bottom-0 z-30 h-(--map-bottom) rounded-t-2xl border-t shadow-[0_-16px_48px_-16px_rgb(0_0_0/0.4)]"
+            }
+          />
+        )}
+
+        {selection && panelData && !chatOpen && (
           <LocationPanel
             data={panelData}
             loading={loading}

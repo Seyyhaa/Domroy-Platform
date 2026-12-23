@@ -98,7 +98,7 @@ function Row({ p, onHover, right }: { p: Poi & { dist: number }; onHover: (id: s
         aria-hidden="true"
       />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium text-ink">{tr(p.name)}</p>
+        <p className="truncate text-sm font-medium text-ink">{p.route ? <Link href={p.route} className="hover:underline">{tr(p.name)}</Link> : tr(p.name)}</p>
         <p className="text-xs text-muted">{tr("{0} away", formatDistance(p.dist))}</p>
       </div>
       <div className="shrink-0 text-right text-xs">{right}</div>
@@ -275,7 +275,7 @@ export default function LocationPanel({
         <aside
           aria-label={tr("Location details")}
           inert={collapsed}
-          className={`absolute bottom-4 right-4 top-20 z-10 flex w-[380px] flex-col overflow-hidden rounded-lg border border-line bg-bg shadow-[0_24px_64px_-24px_rgb(0_0_0/0.45)] transition-[transform,opacity] duration-300 ease-out ${
+          className={`absolute bottom-6 right-4 top-20 z-10 flex w-[380px] flex-col overflow-hidden rounded-lg border border-line bg-bg shadow-[0_24px_64px_-24px_rgb(0_0_0/0.45)] transition-[transform,opacity] duration-300 ease-out ${
             collapsed ? "pointer-events-none translate-x-[calc(100%+1rem)] opacity-0" : "translate-x-0 opacity-100"
           }`}
         >

@@ -5,12 +5,14 @@
   "description": "Domroy REST API (Express + TypeScript)",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
   },
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/index.js",
+    "db:setup": "tsx src/db/setup.ts",
+    "seed:export": "tsx --tsconfig ../frontend/tsconfig.json scripts/export-seed.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",

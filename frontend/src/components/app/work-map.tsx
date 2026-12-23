@@ -137,7 +137,7 @@ export function WorkMap({ place, markers = [], active, onActive, onPick, onArea,
           </>}
         </g>
       </svg>
-      <div className={cn("absolute right-3 bottom-3 grid overflow-hidden rounded-lg border border-line bg-bg", controlsClass)}>
+      <div data-map-controls className={cn("absolute right-3 bottom-3 grid overflow-hidden rounded-lg border border-line bg-bg", controlsClass)}>
         {([[tr("Zoom in"), LuPlus, () => zoomAt(1.5)], [tr("Zoom out"), LuMinus, () => zoomAt(1 / 1.5)], [tr("Reset map"), LuLocateFixed, () => setView(home())]] as const).map(([name, Icon, act]) => (
           <button key={name} type="button" aria-label={name} onClick={act} className="grid size-11 place-items-center border-b border-line last:border-0 hover:bg-panel"><Icon className="size-5" /></button>
         ))}

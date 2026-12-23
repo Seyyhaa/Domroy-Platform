@@ -24,7 +24,7 @@ export function AnalysisPage() {
   const [error, setError] = useState("")
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
-  const a = useMemo(() => analyzed && analyze(analyzed.place, analyzed.category, analyzed.budget, allListings(state)), [analyzed, state.myListings])
+  const a = useMemo(() => analyzed && analyze(analyzed.place, analyzed.category, analyzed.budget, allListings(state)), [analyzed, state.myListings, state.remote])
   const changed = !!analyzed && (analyzed.place.id !== place?.id || analyzed.place.radius !== place?.radius || analyzed.category !== category || (analyzed.budget ?? 0) !== Number(budget || 0))
 
   const run = (e: { preventDefault: () => void }) => {

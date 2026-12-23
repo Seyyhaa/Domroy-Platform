@@ -183,4 +183,18 @@ export const km: Record<string, string> = {
   "Changes are kept in this browser.": "ការកែប្រែត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។", "Profile": "ប្រវត្តិរូប", "Save profile": "រក្សាទុកប្រវត្តិរូប", "Profile saved.": "បានរក្សាទុកប្រវត្តិរូប។", "You're using Domroy as a guest.": "អ្នកកំពុងប្រើ Domroy ជាភ្ញៀវ។", "Language and theme": "ភាសា និងផ្ទៃពណ៌", "Theme": "ផ្ទៃពណ៌", "Same as device": "តាមឧបករណ៍", "Light": "ភ្លឺ", "Dark": "ងងឹត",
   "Notifications": "ការជូនដំណឹង", "Report updates": "បច្ចុប្បន្នភាពរបាយការណ៍", "When data in a saved report changes": "ពេលទិន្នន័យក្នុងរបាយការណ៍ដែលបានរក្សាទុកមានការផ្លាស់ប្តូរ", "New properties": "អចលនទ្រព្យថ្មី", "When a property is listed in a saved area": "ពេលមានអចលនទ្រព្យប្រកាសក្នុងតំបន់ដែលបានរក្សាទុក", "Tips": "គន្លឹះ", "Short guides to using Domroy": "ការណែនាំខ្លីៗអំពីការប្រើ Domroy", "Your choices are saved, but this demo doesn't send notifications.": "ជម្រើសរបស់អ្នកត្រូវបានរក្សាទុក ប៉ុន្តែគំរូនេះមិនផ្ញើការជូនដំណឹងទេ។",
   "Clear my data": "សម្អាតទិន្នន័យរបស់ខ្ញុំ", "Clear your data?": "សម្អាតទិន្នន័យរបស់អ្នក?", "Clear data": "សម្អាតទិន្នន័យ", "Your data was cleared.": "បានសម្អាតទិន្នន័យរបស់អ្នក។", "Your reports, projects, saved items, listings and chat in this browser will go back to the sample set. This can't be undone.": "របាយការណ៍ គម្រោង អ្វីដែលបានរក្សាទុក ការប្រកាស និងការសន្ទនាក្នុងកម្មវិធីរុករកនេះ នឹងត្រឡប់ទៅទិន្នន័យគំរូវិញ។ មិនអាចត្រឡប់វិញបានទេ។",
+
+  /* Floating assistant, map providers and saving to the server */
+  "Hello! Ask me about an area, its competitors, or places to rent or buy.": "សួស្តី! សូមសួរខ្ញុំអំពីតំបន់ គូប្រជែង ឬកន្លែងសម្រាប់ជួល ឬទិញ។",
+  "No property matches that. Try a higher price, another area or fewer details.": "គ្មានអចលនទ្រព្យត្រូវនឹងសំណើនេះទេ។ សូមសាកតម្លៃខ្ពស់ជាងនេះ តំបន់ផ្សេង ឬបន្ថយលក្ខខណ្ឌ។",
+  "Nothing in {0} matches. Matches in other areas: {1}. {2}.": "គ្មានអ្វីត្រូវគ្នានៅ{0}ទេ។ អចលនទ្រព្យត្រូវគ្នានៅតំបន់ផ្សេង៖ {1}។ {2}។",
+  "Properties that match: {0}. {1}.": "អចលនទ្រព្យត្រូវគ្នា៖ {0}។ {1}។",
+  "Chat with Domroy": "ជជែកជាមួយ Domroy", "Close chat": "បិទការជជែក", "Show on map": "បង្ហាញលើផែនទី", "Suggested properties": "អចលនទ្រព្យដែលណែនាំ",
+  "The server didn't answer, so this comes from the sample data in your browser.": "ម៉ាស៊ីនមេមិនឆ្លើយតបទេ ដូច្នេះចម្លើយនេះមកពីទិន្នន័យគំរូក្នុងកម្មវិធីរុករករបស់អ្នក។",
+  "Google Maps isn't available, so you're seeing the standard map.": "Google Maps មិនអាចប្រើបានទេ ដូច្នេះអ្នកកំពុងឃើញផែនទីធម្មតា។",
+  "The street map couldn't load. Showing commune borders instead.": "ផែនទីផ្លូវមិនអាចបង្ហាញបានទេ។ កំពុងបង្ហាញព្រំប្រទល់សង្កាត់ជំនួសវិញ។",
+  "Saved in this browser only. The Domroy server can't be reached.": "រក្សាទុកតែក្នុងកម្មវិធីរុករកនេះប៉ុណ្ណោះ។ មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេ Domroy បានទេ។",
+  "Message saved to the demo server. It wasn't sent to anyone.": "បានរក្សាទុកសារនៅម៉ាស៊ីនមេសាកល្បង។ សារនេះមិនបានផ្ញើទៅនរណាទេ។",
+  "Demo only. Messages are saved on the demo server and not sent to anyone.": "សម្រាប់សាកល្បងប៉ុណ្ណោះ។ សាររក្សាទុកនៅម៉ាស៊ីនមេសាកល្បង និងមិនផ្ញើទៅនរណាទេ។",
+  "Listings you've added. The marketplace shows the published ones to everyone.": "អចលនទ្រព្យដែលអ្នកបានបន្ថែម។ ទីផ្សារបង្ហាញការប្រកាសដែលបានផ្សាយដល់អ្នកគ្រប់គ្នា។",
 }

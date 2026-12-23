@@ -15,7 +15,8 @@ import { useToast } from "@/components/ui/toast"
 import { analyze, areaById, categoryById, localName, placeOf, priceOf, radiusLabel, reportTitle } from "@/data/engine"
 import { useGo } from "@/lib/routes"
 import { setSignedIn } from "@/lib/session"
-import { allListings, dateLabel, newId, placeName, resetAll, selectPlace, today, toggleSavedArea, update, useStore, type ItemRef, type Project, type State } from "@/lib/store"
+import { allListings, dateLabel, getState, newId, placeName, resetAll, selectPlace, today, toggleSavedArea, update, useStore, type ItemRef, type Project, type State } from "@/lib/store"
+import { pushSaved, removeListing } from "@/lib/sync"
 
 type Change = { target: { value: string } }
 
@@ -486,7 +487,10 @@ export function Account() {
           action={tr("Clear data")}
           onClose={() => setClearing(false)}
           onConfirm={() => {
+            const { myListings, savedProperties } = getState()
             resetAll()
+            myListings.forEach((l) => void removeListing(l.id))
+            savedProperties.forEach((id) => void pushSaved(id, false))
             toast(tr("Your data was cleared."))
           }}
         />
