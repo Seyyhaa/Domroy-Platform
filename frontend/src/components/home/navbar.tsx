@@ -87,7 +87,7 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
               <a
                 href={href}
                 onClick={(e) => onSectionClick(e, href)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink"
+                className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink"
               >
                 {tr(label)}
               </a>
@@ -112,9 +112,9 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
                 <span className="grid size-8 place-items-center rounded-full bg-blue font-heading text-xs font-bold text-sky">
                   {initialsOf(displayName)}
                 </span>
-                {displayName}
+                <span className="hidden xl:inline">{displayName}</span>
               </span>
-              <HomeButton href="/explore" className="!px-5 !py-2.5 text-sm">
+              <HomeButton href="/explore" className="whitespace-nowrap !px-5 !py-2.5 text-sm">
                 {tr("Go to workspace")}
               </HomeButton>
             </>
@@ -127,7 +127,7 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
               >
                 {tr("Sign In")}
               </Link>
-              <HomeButton href="/explore" onClick={() => setSignedIn(true)} className="!px-5 !py-2.5 text-sm">
+              <HomeButton href="/explore" onClick={() => setSignedIn(true)} className="whitespace-nowrap !px-5 !py-2.5 text-sm">
                 {tr("Get Started")}
               </HomeButton>
             </>

@@ -1,5 +1,6 @@
 "use client"
 
+import { LanguageToggle } from "@/components/ui/language-toggle"
 import { tr } from "@/lib/i18n"
 import Link from "next/link"
 import { useState } from "react"
@@ -391,7 +392,7 @@ export function ProjectDetail({ id }: { id: string }) {
 
 export function Account() {
   const go = useGo()
-  const { user, theme, language, notifications } = useStore()
+  const { user, theme, notifications } = useStore()
   const [form, setForm] = useState({ name: user?.name ?? "", email: user?.email ?? "" })
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({})
   const [clearing, setClearing] = useState(false)
@@ -431,16 +432,8 @@ export function Account() {
         <Panel title={tr("Language and theme")}>
           <div className="grid gap-6">
             <div>
-              <Choice
-                label={tr("Language")}
-                value={language}
-                onChange={(v) => update({ language: v })}
-                options={[
-                  { value: "en", label: "English" },
-                  { value: "km", label: "ខ្មែរ" },
-                ]}
-              />
-              
+              <p className="mb-1 text-[15px] font-medium">{tr("Language")}</p>
+              <LanguageToggle text="full" />
             </div>
             <Choice
               label={tr("Theme")}

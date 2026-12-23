@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 import office from "@/assets/office.png"
 import shopfront from "@/assets/shopfront.png"
 import shophouse from "@/assets/shophouse.png"
-import { update, useStore } from "@/lib/store"
+import { LanguageToggle } from "@/components/ui/language-toggle"
 import HomeButton from "./home-button"
 import {
   ArrowRightIcon,
@@ -93,9 +93,6 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
 
 /* ---------------- Hero ---------------- */
 export function Hero({ signedIn }: { signedIn: boolean }) {
-  const { user } = useStore()
-  const firstName = (user?.name ?? "Sokha").split(/\s+/)[0] || "Sokha"
-
   return (
     <section id="top" className="relative overflow-hidden bg-deep [color-scheme:dark]">
       <div
@@ -104,11 +101,7 @@ export function Hero({ signedIn }: { signedIn: boolean }) {
       />
       <Container className="relative grid items-center gap-12 pb-24 pt-16 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:pb-32 lg:pt-24">
         <div className="hero-copy">
-          <p className="hero-fade inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-sm text-muted">
-            <span className="size-1.5 rounded-full bg-acc" />
-            {signedIn ? tr("Welcome back, {0}", firstName) : tr("Location intelligence for Cambodia")}
-          </p>
-          <h1 className="hero-title mt-6 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="hero-title text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
             {tr("Know the location before you commit")}
           </h1>
           <p className="hero-fade mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted">
@@ -532,7 +525,6 @@ export function FinalCta() {
 
 /* ---------------- Footer ---------------- */
 export function Footer() {
-  const { language } = useStore()
   const cols: { title: string; links: [string, string][] }[] = [
     {
       title: tr("Product"),
@@ -571,29 +563,7 @@ export function Footer() {
           <p className="mt-4 max-w-xs leading-relaxed text-muted">
             {tr("Location intelligence and property discovery for Cambodia, built in Phnom Penh.")}
           </p>
-          <div className="mt-6 inline-flex rounded-lg border border-line p-1 text-sm" role="group" aria-label={tr("Language")}>
-            <button
-              type="button"
-              aria-pressed={language === "en"}
-              onClick={() => update({ language: "en" })}
-              className={`rounded-md px-3 py-1.5 transition-colors ${
-                language === "en" ? "bg-panel font-semibold text-ink" : "text-muted hover:text-ink"
-              }`}
-            >
-              {"English"}
-            </button>
-            <button
-              type="button"
-              aria-pressed={language === "km"}
-              onClick={() => update({ language: "km" })}
-              lang="km"
-              className={`rounded-md px-3 py-1.5 transition-colors ${
-                language === "km" ? "bg-panel font-semibold text-ink" : "text-muted hover:text-ink"
-              }`}
-            >
-              ខ្មែរ
-            </button>
-          </div>
+          <LanguageToggle text="full" className="mt-6" />
         </div>
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title}>

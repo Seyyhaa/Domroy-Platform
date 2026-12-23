@@ -97,7 +97,7 @@ export default function Sidebar({
         <Link href="/" aria-label={tr("Domroy homepage")} className="rounded-lg">
           <LogoMark className="text-ink" />
         </Link>
-        <LanguageToggle className="ml-auto mr-1" />
+        <LanguageToggle text="none" className="ml-auto mr-1" />
         <button
           type="button"
           onClick={onClose}
