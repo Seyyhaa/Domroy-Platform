@@ -2,6 +2,8 @@
 
 **Owner:** Eang Lang · **Delivers by:** mock API at checkpoint A, real endpoints at B, listings at C
 
+**Status (20 Dec):** scaffold merged (PR 1: Express 5 + TypeScript strict, ESLint, Prettier, Vitest + Supertest, `GET /api/health`). Real `data/clean/hexes.json` is ready (PR 2), so the API can read real data from the start instead of a mock for hexes.
+
 ## Goal
 An Express + TypeScript API on MongoDB that serves hex data, point analysis, Top-5 recommendations, and listings, exactly as defined in PARENT.md section 5.
 
@@ -18,11 +20,15 @@ Express, TypeScript (strict), MongoDB (free cluster) with a `2dsphere` index, Vi
 |---|---|---|
 | GET | `/api/hexes?vertical=` | reads `hexes.json` (cache in memory) |
 | GET | `/api/analyze?lat=&lon=&radius=` | aggregates hexes within radius (1, 2 or 3 km) |
-| GET | `/api/recommend?vertical=&limit=5` | calls the scoring module from `04_scoring_ai.md`, returns score breakdown |
+| GET | `/api/recommend?vertical=&limit=5` | the Top 5 sites from `top5.json`, in their order, with numbers, status and explanation |
 | GET | `/api/listings?hex_id=&usage=` | listings in or near the hex |
 | POST | `/api/listings` | validate and save (MUST: no login) |
 | POST | `/api/reports` | SHOULD |
-| GET | `/api/health` | for deploy checks |
+| GET | `/api/health` | for deploy checks (done) |
+| GET | `/api/place-types` | proposed, Business finder: coffee shop, restaurant, pharmacy (no score) |
+| GET | `/api/opportunity?type=&limit=5` | proposed, Business finder: reads `data/domroy-data/final/business_areas.json`, returns the score and competitor count |
+
+`hexes.json` is `{ meta, hexes }`. Serve `meta.data_updated`, `meta.sources` and `meta.notes` too, so the UI can show the "Data updated" stamp, the attribution and the land-value note. Read the files once at startup.
 
 ## Listing validation
 - lat/lon inside the Phnom Penh boundary
@@ -44,6 +50,7 @@ At checkpoint A, return contract-shaped fake JSON so the frontend can build in p
 - [ ] A POSTed listing appears in GET after reload
 - [ ] Invalid coordinates are rejected with a clear error
 - [ ] `npm run check` passes
+- [ ] Gap scores come from the data files or the scoring module, never from an LLM
 
 ## Deploy
 Free tier host, set env vars, enable CORS for the frontend domain only. Redeploy daily from `main`. Add the public URL to PARENT.md.
