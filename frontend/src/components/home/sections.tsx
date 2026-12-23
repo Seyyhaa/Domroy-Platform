@@ -456,7 +456,7 @@ export function PropertyPreview() {
               <li key={p.id} data-prop-card>
                 <Link
                   href={p.route}
-                  className="group block overflow-hidden rounded-lg border border-line bg-bg transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-32px_rgb(0_0_0/0.4)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-bg transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-32px_rgb(0_0_0/0.4)]"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image
@@ -469,12 +469,12 @@ export function PropertyPreview() {
                       {tr(p.type)}
                     </span>
                   </div>
-                  <div className="p-6">
+                  <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-start justify-between gap-4">
                       <h3 className="font-semibold text-ink">{tr(p.title)}</h3>
                       <p className="shrink-0 font-heading font-bold text-ink">{p.price.replace("/mo", tr("/mo"))}</p>
                     </div>
-                    <div className="mt-3 flex items-center gap-3 text-sm text-muted">
+                    <div className="mt-auto flex items-center gap-3 pt-3 text-sm text-muted">
                       <span>{areaLabel(p.area)}</span>
                       <span aria-hidden="true">·</span>
                       <span>{p.size}</span>
