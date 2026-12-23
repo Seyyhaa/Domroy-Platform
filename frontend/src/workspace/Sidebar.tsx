@@ -1,4 +1,3 @@
-import { LanguageToggle } from "@/components/ui/language-toggle"
 import { tr } from "@/lib/i18n"
 import Link from "next/link"
 import type { ComponentType, SVGProps } from "react"
@@ -97,7 +96,6 @@ export default function Sidebar({
         <Link href="/" aria-label={tr("Domroy homepage")} className="rounded-lg">
           <LogoMark className="text-ink" />
         </Link>
-        <LanguageToggle text="none" className="ml-auto mr-1" />
         <button
           type="button"
           onClick={onClose}

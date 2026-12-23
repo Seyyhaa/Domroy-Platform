@@ -1,11 +1,9 @@
-import { LanguageToggle } from "@/components/ui/language-toggle"
+import { PreferencesMenu } from "@/components/ui/preferences-menu"
 import { tr } from "@/lib/i18n"
 import Link from "next/link"
 import { useEffect, useState, type MouseEvent } from "react"
-import { LuMoon, LuSun } from "react-icons/lu"
 import { setSignedIn } from "@/lib/session"
-import { update, useStore } from "@/lib/store"
-import { useMedia } from "@/lib/use-media"
+import { useStore } from "@/lib/store"
 import HomeButton from "./home-button"
 import { CloseIcon, LogoMark, MenuIcon } from "./icons"
 import { scrollToElement } from "./motion"
@@ -38,10 +36,8 @@ function initialsOf(name: string) {
 export function Navbar({ signedIn }: { signedIn: boolean }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { user, theme } = useStore()
+  const { user } = useStore()
   const displayName = user?.name ?? "Sokha Dara"
-  const sysDark = useMedia("(prefers-color-scheme: dark)")
-  const isDark = theme === "dark" || (theme === "system" && sysDark)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -96,16 +92,7 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
         </ul>
 
         <div className="hidden items-center gap-2.5 lg:flex">
-          <LanguageToggle />
-          <button
-            type="button"
-            onClick={() => update({ theme: isDark ? "light" : "dark" })}
-            aria-label={isDark ? tr("Switch to light mode") : tr("Switch to dark mode")}
-            title={isDark ? tr("Light mode") : tr("Dark mode")}
-            className="grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-blue/60 hover:text-ink"
-          >
-            {isDark ? <LuSun className="size-4.5" /> : <LuMoon className="size-4.5" />}
-          </button>
+          <PreferencesMenu />
           {signedIn ? (
             <>
               <span className="flex items-center gap-2 text-sm text-muted">
@@ -135,15 +122,7 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
-          <LanguageToggle />
-          <button
-            type="button"
-            onClick={() => update({ theme: isDark ? "light" : "dark" })}
-            aria-label={isDark ? tr("Switch to light mode") : tr("Switch to dark mode")}
-            className="grid size-10 place-items-center rounded-lg text-muted hover:text-ink"
-          >
-            {isDark ? <LuSun className="size-4.5" /> : <LuMoon className="size-4.5" />}
-          </button>
+          <PreferencesMenu />
           <button
             type="button"
             className="grid size-11 place-items-center rounded-lg text-ink"

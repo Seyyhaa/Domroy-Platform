@@ -2,7 +2,7 @@ import { tr } from "@/lib/i18n"
 import type L from "leaflet"
 import dynamic from "next/dynamic"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { LuMoon, LuSun } from "react-icons/lu"
+import { PreferencesMenu } from "@/components/ui/preferences-menu"
 import {
   CloseIcon,
   LayersIcon,
@@ -257,7 +257,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
         />
 
         {/* Top bar: sidebar toggle, search, radius, polygon tool */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-wrap items-start gap-2 p-4">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-[25] flex flex-wrap items-start gap-2 p-4">
           {!sidebarOpen && (
             <button
               type="button"
@@ -359,7 +359,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
                       if (selection.polygon) setSelection({ ...selection, polygon: null, label: selection.area.name })
                     }
                   }}
-                  className={`h-full rounded-md px-3 text-sm font-semibold transition-colors ${
+                  className={`h-full rounded-md px-2.5 text-sm sm:px-3 font-semibold transition-colors ${
                     radius === r && !selection?.polygon ? "bg-blue text-sky on-navy" : "text-muted hover:text-ink"
                   }`}
                 >
@@ -381,15 +381,7 @@ export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
               <PolygonIcon size={18} />
               <span className="hidden sm:inline">{tr("Draw area")}</span>
             </button>
-            <button
-              type="button"
-              onClick={() => update({ theme: dark ? "light" : "dark" })}
-              aria-label={dark ? tr("Switch to light mode") : tr("Switch to dark mode")}
-              title={dark ? tr("Light mode") : tr("Dark mode")}
-              className={`ml-auto grid size-12 shrink-0 place-items-center text-ink transition-colors hover:bg-panel sm:ml-0 ${chip}`}
-            >
-              {dark ? <LuSun className="size-4.5" /> : <LuMoon className="size-4.5" />}
-            </button>
+            <PreferencesMenu className="ml-auto sm:ml-0" buttonClassName={`h-12 sm:px-3 ${chip}`} />
           </div>
         </div>
 

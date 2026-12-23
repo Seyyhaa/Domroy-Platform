@@ -3,8 +3,9 @@
 import { tr } from "@/lib/i18n"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { LuMoon, LuSearch, LuSparkles, LuSun, LuUser, LuX } from "react-icons/lu"
+import { LuSearch, LuSparkles, LuUser, LuX } from "react-icons/lu"
 import { SidebarIcon } from "@/components/home/icons"
+import { PreferencesMenu } from "@/components/ui/preferences-menu"
 import { Button, LinkButton } from "@/components/ui/button"
 import { areaById, areas as engineAreas, localName, placeOf, priceOf } from "@/data/engine"
 import { useGo } from "@/lib/routes"
@@ -15,27 +16,6 @@ import { cn } from "@/lib/utils"
 import Sidebar from "@/workspace/Sidebar"
 import { areas as mapAreas, type Area as MapArea } from "@/workspace/data"
 import { AssistantChat } from "./assistant"
-
-export function ThemeToggle({ className = "" }: { className?: string }) {
-  const { theme } = useStore()
-  const systemDark = useMedia("(prefers-color-scheme: dark)")
-  const dark = theme === "dark" || (theme === "system" && systemDark)
-
-  return (
-    <button
-      type="button"
-      onClick={() => update({ theme: dark ? "light" : "dark" })}
-      aria-label={dark ? tr("Switch to light mode") : tr("Switch to dark mode")}
-      title={dark ? tr("Light mode") : tr("Dark mode")}
-      className={cn(
-        "grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-panel hover:text-ink",
-        className,
-      )}
-    >
-      {dark ? <LuSun className="size-4.5" /> : <LuMoon className="size-4.5" />}
-    </button>
-  )
-}
 
 function Search() {
   const state = useStore()
@@ -171,7 +151,8 @@ export function Shell({ children }: { children: ReactNode }) {
     setMobileOpen(false)
     if (route === "assistant") setChat(false)
     main.current?.scrollTo({ top: 0, behavior: "instant" })
-    main.current?.focus({ preventScroll: true })
+    /* Keep focus on the language button after a language change, which draws this page again. */
+    if (!document.activeElement?.closest("[data-preferences]")) main.current?.focus({ preventScroll: true })
   }, [pathname, route])
 
   // Ctrl/Cmd + B toggles the unified workspace sidebar everywhere
@@ -237,7 +218,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <Search />
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5">
-            <ThemeToggle />
+            <PreferencesMenu />
             {route !== "assistant" && (
               <Button
                 variant={chat ? "outline" : "ghost"}

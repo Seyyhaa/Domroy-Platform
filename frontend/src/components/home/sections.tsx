@@ -563,7 +563,7 @@ export function Footer() {
           <p className="mt-4 max-w-xs leading-relaxed text-muted">
             {tr("Location intelligence and property discovery for Cambodia, built in Phnom Penh.")}
           </p>
-          <LanguageToggle text="full" className="mt-6" />
+          <LanguageToggle className="mt-6" />
         </div>
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title}>

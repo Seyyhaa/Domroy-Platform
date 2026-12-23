@@ -433,7 +433,7 @@ export function Account() {
           <div className="grid gap-6">
             <div>
               <p className="mb-1 text-[15px] font-medium">{tr("Language")}</p>
-              <LanguageToggle text="full" />
+              <LanguageToggle />
             </div>
             <Choice
               label={tr("Theme")}

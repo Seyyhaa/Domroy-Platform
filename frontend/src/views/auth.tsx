@@ -1,6 +1,6 @@
 "use client"
 
-import { LanguageToggle } from "@/components/ui/language-toggle"
+import { PreferencesMenu } from "@/components/ui/preferences-menu"
 import { tr } from "@/lib/i18n"
 import Link from "next/link"
 import { useState, type ReactNode } from "react"
@@ -24,7 +24,7 @@ function Frame({ title, text, children }: { title: string; text: string; childre
       <div className="flex flex-col px-6 py-6 sm:px-10">
         <div className="flex items-center justify-between">
           <Logo />
-          <LanguageToggle className="ml-auto mr-2" />
+          <PreferencesMenu className="ml-auto mr-2" />
           <LinkButton variant="ghost" href="/">
             <LuArrowLeft className="size-4" />
             <span className="sr-only sm:not-sr-only">{tr("Home")}</span>
