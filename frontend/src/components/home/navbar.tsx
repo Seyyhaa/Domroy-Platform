@@ -92,7 +92,7 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
         </ul>
 
         <div className="hidden items-center gap-2.5 lg:flex">
-          <PreferencesMenu />
+          <PreferencesMenu buttonClassName="h-9" />
           {signedIn ? (
             <>
               <span className="flex items-center gap-2 text-sm text-muted">
@@ -101,7 +101,7 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
                 </span>
                 <span className="hidden xl:inline">{displayName}</span>
               </span>
-              <HomeButton href="/explore" className="whitespace-nowrap !px-5 !py-2.5 text-sm">
+              <HomeButton href="/explore" className="whitespace-nowrap !px-4 !py-2 text-sm">
                 {tr("Go to workspace")}
               </HomeButton>
             </>
@@ -114,7 +114,7 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
               >
                 {tr("Sign In")}
               </Link>
-              <HomeButton href="/explore" onClick={() => setSignedIn(true)} className="whitespace-nowrap !px-5 !py-2.5 text-sm">
+              <HomeButton href="/explore" onClick={() => setSignedIn(true)} className="whitespace-nowrap !px-4 !py-2 text-sm">
                 {tr("Get Started")}
               </HomeButton>
             </>
