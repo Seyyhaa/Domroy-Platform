@@ -271,6 +271,9 @@ dialog::backdrop {
   section, tr { break-inside: avoid; }
 }
 
+/* Headline words rise from behind a mask. The extra room keeps the tails of g, p and y from being cut off. */
+.split-word-mask { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+
 /* ---------- Khmer ----------
    Khmer letters stack above and below the line and join up, so they need taller lines and no letter spacing. */
 html[data-wait] body { visibility: hidden; }

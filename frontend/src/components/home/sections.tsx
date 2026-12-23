@@ -99,7 +99,7 @@ export function Hero({ signedIn }: { signedIn: boolean }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-60 [background:radial-gradient(60%_60%_at_80%_20%,color-mix(in_oklab,var(--blue)_100%,transparent),transparent)]"
       />
-      <Container className="relative grid items-center gap-12 pb-24 pt-16 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:pb-32 lg:pt-24">
+      <Container className="relative grid items-center gap-12 pb-16 pt-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:pb-20 lg:pt-14">
         <div className="hero-copy">
           <h1 className="hero-title text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
             {tr("Know the location before you commit")}
@@ -127,7 +127,9 @@ export function Hero({ signedIn }: { signedIn: boolean }) {
             ))}
           </dl>
         </div>
-        <MapPreview />
+        <div className="hero-map">
+          <MapPreview />
+        </div>
       </Container>
     </section>
   )
