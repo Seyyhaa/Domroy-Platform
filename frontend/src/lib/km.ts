@@ -370,6 +370,7 @@ export const km: Record<string, string> = {
   "Thida is checking the data...": "ធីតាកំពុងពិនិត្យទិន្នន័យ...",
   "I'm still looking it up. One moment, please!": "អូនកំពុងរកមើលបន្តិចទៀត។ សូមបងរង់ចាំបន្តិចណា៎!",
   "AI answers are written by Claude from Anthropic, using Domroy's data. Please don't share private details.": "ចម្លើយ AI សរសេរដោយ Claude របស់ Anthropic ដោយប្រើទិន្នន័យ Domroy។ សូមបងកុំសរសេរព័ត៌មានផ្ទាល់ខ្លួនណា៎។",
+  "AI answers are written by Gemini from Google, using Domroy's data. Google may read and use what you write, so please don't share private details.": "ចម្លើយ AI សរសេរដោយ Gemini របស់ Google ដោយប្រើទិន្នន័យ Domroy។ Google អាចអាន និងប្រើអ្វីដែលបងសរសេរ ដូច្នេះសូមបងកុំសរសេរព័ត៌មានផ្ទាល់ខ្លួនណា៎។",
   "Written by AI": "សរសេរដោយ AI",
   "Marketplace listings": "ការផ្សាយក្នុងទីផ្សារអចលនទ្រព្យ",
   "The server is waking up. One moment, please!": "ម៉ាស៊ីនមេកំពុងចាប់ផ្តើម។ សូមបងរង់ចាំបន្តិចណា៎!",

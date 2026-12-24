@@ -10,15 +10,16 @@ import { mapHref } from "./map-link"
 import { loadSangkats, type Item, type Reply } from "./thida"
 import type { Message } from "./thida-chat"
 
-let status: boolean | undefined
-/** Asks once per visit. A server that didn't answer is asked again. */
-export async function hasAi() {
-  try { status ??= (await getThidaStatus()).ai } catch { return false }
+export type AiProvider = "gemini" | "anthropic"
+let status: AiProvider | false | undefined
+/** The company whose model writes the answers, or false. Asks once per visit, and a server that didn't answer again. */
+export async function aiProvider(): Promise<AiProvider | false> {
+  try { status ??= (await getThidaStatus()).provider ?? false } catch { return false }
   return status
 }
 
 export async function askAi(question: string, page: Language, hex_id: string | null, before: Message[]): Promise<Reply | undefined> {
-  if (!(await hasAi())) return
+  if (!(await aiProvider())) return
   const history = before.slice(-6).map((m) => ({ from: m.from, text: (m.from === "you" ? m.text : m.lines.join("\n")).slice(0, 600) }))
   try {
     const answer = await askThidaAi({ question, language: page, hex_id, history })
