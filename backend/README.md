@@ -40,12 +40,12 @@ The tests start their own MongoDB, which is downloaded the first time. To use on
 src/app.ts        puts the parts together
 src/index.ts      starts the server
 src/data/         reads the open data once, at the start
-src/modules/      infrastructure (gap scores), business, explain, auth, marketplace
+src/modules/      infrastructure (gap scores), business, explain, auth, marketplace, alerts
 src/middleware/   errors, logging, and refusing changes sent from other websites
 migrations/       database changes, one file each. Never edit one that already ran live
 tests/
 ```
 
-Scores are read from the files and never calculated here. `marketplace` never touches scores.
+Scores are read from the files and never calculated here. `marketplace` never touches scores. Telegram alerts: `docs/08_telegram_alerts.md`.
 
 Write the test first, then the endpoint. Each endpoint needs a success test and a bad-input test.

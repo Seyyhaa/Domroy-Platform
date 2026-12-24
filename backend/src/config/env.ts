@@ -19,6 +19,9 @@ const schema = z
     MONGODB_URI: optional,
     BETTER_AUTH_SECRET: optional,
     BETTER_AUTH_URL: z.url().default("http://localhost:5173"),
+    TELEGRAM_BOT_TOKEN: optional,
+    // Render sets this itself. Without it, the bot asks Telegram for messages instead.
+    RENDER_EXTERNAL_URL: optional,
     CLIENT_IP_HEADER: z.string().default("x-forwarded-for"),
   })
   .superRefine((env, ctx) => {

@@ -27,6 +27,8 @@ export type PanelData = {
   competitors: Found
   facilities: Found
   properties: Found
+  /** Turns Telegram alerts on or off, below the competitors. */
+  alert?: ReactNode
 }
 
 type Props = {
@@ -219,6 +221,7 @@ export default function LocationPanel({
             ))}
           </ul>
         )}
+        {data.alert}
       </Group>
 
       <Group title={tr("Facilities")} count={data.facilities.total}>

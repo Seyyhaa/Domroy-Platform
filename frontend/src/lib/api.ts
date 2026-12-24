@@ -151,6 +151,14 @@ export const deleteListing = (id: string) => send("DELETE", `/api/listings/${enc
 export const setListingPhotos = (id: string, photos: string[]) => send("PUT", `/api/listings/${encodeURIComponent(id)}/photos`, { photos: photos.map((p) => p.slice((p.startsWith("data:") ? p.indexOf(",") : p.lastIndexOf("/")) + 1)) })
 export const changeListing = (id: string, change: Partial<ListingInput & Pick<Listing, "status">>) => send("PATCH", `/api/listings/${encodeURIComponent(id)}`, change)
 
+/** Telegram alerts about new competitors. Without a bot on the server, every call answers 503. */
+export type AlertArea = { hex_id: string; radius: Radius } | { sangkat_id: string }
+export type Alert = { id: string; type: string; area: { kind: "hex"; id: string; radius: string } | { kind: "sangkat"; id: string } }
+export const getAlerts = () => request<{ connected: boolean; alerts: Alert[] }>("/api/alerts")
+export const addAlert = (type: string, area: AlertArea) => send("POST", "/api/alerts", { type, ...area, ...("radius" in area && { radius: String(area.radius) }) })
+export const removeAlert = (id: string) => send("DELETE", `/api/alerts/${encodeURIComponent(id)}`)
+export const getTelegramLink = async () => (await send<{ url: string }>("POST", "/api/telegram/link")).url
+
 export const getMe = async () => (await request<{ user: User | null }>("/api/me")).user
 export const setRole = async (role: Exclude<Role, "admin">) => (await send<{ user: User }>("PATCH", "/api/me/role", { role })).user
 export const signIn = (email: string, password: string) => send("POST", "/api/auth/sign-in/email", { email, password })

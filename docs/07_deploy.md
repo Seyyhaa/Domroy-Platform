@@ -13,6 +13,8 @@ Do the steps in this order. Merge to `main` first, because both hosts deploy fro
 2. Fill in `MONGODB_URI`, and `BETTER_AUTH_URL` with the website address from step 3, for example `https://domroy.vercel.app`. If the final address is different, change it here afterwards, or sign-in is refused.
 3. Open `https://<your-api>.onrender.com/api/health`. It should say `ok`.
 
+4. Optional: Telegram alerts need a bot token in `TELEGRAM_BOT_TOKEN`. Steps in `08_telegram_alerts.md`.
+
 ## 3. Website: Vercel (free)
 1. **Add New > Project**, choose this repository, and set **Root Directory** to `frontend`. Keep "Include files outside the root directory in the Build Step" on.
 2. Add the environment variables **before the first build**. After a change, redeploy.

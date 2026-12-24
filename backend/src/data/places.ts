@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { parse } from "csv-parse/sync";
@@ -85,6 +86,7 @@ export async function loadPlaces(dataDir: string) {
 
   const byType = new Map(types.place_types.map((t): [string, Place[]] => [t.id, []]));
   // One row at a time, so the whole file never sits in memory twice. The free server is small.
+  const sourceIds = new Map<string, string[]>();
   parse(csv, {
     columns: true,
     on_record: (record: unknown) => {
@@ -92,6 +94,10 @@ export async function loadPlaces(dataDir: string) {
       const places = byType.get(row.type);
       if (!places) throw new Error(`places.csv has the unknown type ${row.type}`);
       places.push(row);
+      sourceIds.set(
+        row.id,
+        z.object({ source_ids: z.string() }).parse(record).source_ids.split(";"),
+      );
       return null;
     },
   });
@@ -101,6 +107,10 @@ export async function loadPlaces(dataDir: string) {
     types: types.place_types,
     typeById: new Map(types.place_types.map((t) => [t.id, t])),
     byType,
+    /** The records each place was made from. They change less between releases than place ids. */
+    sourceIds,
+    /** Changes whenever places.csv changes. */
+    release: createHash("sha256").update(csv).digest("hex").slice(0, 16),
     areas,
     cellIndex: new Map(areas.cells.map((cell, i) => [cell, i])),
     sources,
