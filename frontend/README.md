@@ -31,9 +31,14 @@ Settings go in `.env.local`. Copy `.env.example`.
 
 A new shop type needs no change here: the list comes from `/api/place-types`.
 
-## Hidden screens
+## Only real data
 
-Overview, analysis, competitors, compare, reports and projects still run on **invented** data (`src/data/engine.ts`), so `next.config.ts` sends their addresses to the map. To bring one back, connect it to the API first, then remove it from `notReady`.
+Overview, analysis, competitors, compare, reports and projects keep their original design and read everything through `src/data/engine.ts`, which only collects answers from the API. Scores are never calculated there. A figure without an open source shows "No data".
+
+- No open data has ratings, people passing by or an access score. Their blocks show the data source, people living nearby and "No data"
+- The small maps draw the real rivers and roads from `public/data/basemap.json`
+- The eight areas in `src/data/areas.json` are each measured from the middle of one Sangkat. The build checks them
+- The only invented content is the example listings. They come from the API with `is_demo` and always show "Demo data"
 
 ## Thida, the assistant
 

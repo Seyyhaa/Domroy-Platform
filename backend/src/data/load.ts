@@ -29,6 +29,10 @@ const sangkat = z.object({
   name: z.string(),
   name_km: z.string(),
   khan: z.string(),
+  area_km2: z.number(),
+  population: z.number(),
+  clinic_count: z.number(),
+  school_count: z.number(),
   label_lat: z.number(),
   label_lon: z.number(),
 });

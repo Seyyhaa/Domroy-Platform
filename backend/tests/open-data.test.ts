@@ -38,7 +38,13 @@ describe("GET /api/sangkats", () => {
   it("returns the 96 Sangkats with both names", async () => {
     const res = await api.get("/api/sangkats");
     expect(res.body.sangkats).toHaveLength(96);
-    expect(res.body.sangkats[0]).toMatchObject({ name: "Tonle Basak", khan: "Chamkar Mon" });
+    expect(res.body.sangkats[0]).toMatchObject({
+      name: "Tonle Basak",
+      khan: "Chamkar Mon",
+      population: 35054,
+      clinic_count: 18,
+      school_count: 22,
+    });
     expect(res.body.sangkats[0].name_km).toBeTruthy();
   });
 });
