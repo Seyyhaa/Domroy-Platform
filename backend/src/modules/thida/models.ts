@@ -4,8 +4,9 @@ type Prices = { input: number; cacheWrite: number; cacheRead: number; output: nu
 const free: Prices = { input: 0, cacheWrite: 0, cacheRead: 0, output: 0 };
 
 /**
- * The only providers and models Thida may use. The hackathon forbids Chinese AI, so anything
- * that is not on this list is refused. A model needs its price here, or the cost cap can't work.
+ * The only providers and models Thida may use. The hackathon forbids Chinese AI, so anything that
+ * is not on this list is refused. DeepSeek is the one exception: Seyha asked the organizers, and
+ * they allowed it (24 Dec 2026). A model needs its price here, or the cost cap can't work.
  */
 export const allowed: Record<string, Record<string, Prices>> = {
   // Free in a Google project without billing: https://aistudio.google.com/docs/pricing (24 Dec 2026).
@@ -17,11 +18,18 @@ export const allowed: Record<string, Record<string, Prices>> = {
     "claude-sonnet-5-6": { input: 2, cacheWrite: 2.5, cacheRead: 0.1, output: 10 },
     "claude-haiku-5-5": { input: 0.1, cacheWrite: 0.125, cacheRead: 0.01, output: 0.5 },
   },
+  // https://api-docs.deepseek.com/quick_start/pricing (24 Dec 2026). These are the prices of the
+  // busy hours. At other times it costs half, so the cap stops a little early and never late.
+  deepseek: {
+    "deepseek-flash": { input: 0.3, cacheWrite: 0.3, cacheRead: 0.006, output: 1.2 },
+    "deepseek-v4-pro": { input: 1.32, cacheWrite: 1.32, cacheRead: 0.044, output: 3.96 },
+  },
 };
 export const DEFAULT_PROVIDER = "gemini";
 export const defaultModel: Record<string, string> = {
   gemini: "gemini-3.5-flash-lite",
   anthropic: "claude-opus-5-6",
+  deepseek: "deepseek-flash",
 };
 
 export type Usage = {

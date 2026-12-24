@@ -8,6 +8,7 @@ import { buildContext } from "../src/modules/thida/context.js";
 import { collect, unproven } from "../src/modules/thida/evidence.js";
 import { allowed } from "../src/modules/thida/models.js";
 import { claude, type Messages } from "../src/modules/thida/claude.js";
+import { deepseek } from "../src/modules/thida/deepseek.js";
 import { gemini } from "../src/modules/thida/gemini.js";
 import { thidaService } from "../src/modules/thida/service.js";
 import type { Provider } from "../src/modules/thida/provider.js";
@@ -146,8 +147,10 @@ describe("without a key", () => {
       createThida(readEnv({ ...key, ...extra }), openData)?.thida.model;
     expect(model({})).toBe("gemini-3.5-flash-lite");
     expect(model({ LLM_PROVIDER: "anthropic" })).toBe("claude-opus-5-6");
+    expect(model({ LLM_PROVIDER: "deepseek" })).toBe("deepseek-flash");
+    expect(model({ LLM_PROVIDER: "deepseek", LLM_MODEL: "deepseek-chat" })).toBeUndefined();
     expect(model({ LLM_PROVIDER: "anthropic", LLM_MODEL: "gemini-3.8-flash" })).toBeUndefined();
-    for (const LLM_PROVIDER of ["deepseek", "qwen", "constructor"]) {
+    for (const LLM_PROVIDER of ["DeepSeek", "qwen", "constructor"]) {
       expect(createThida(readEnv({ ...key, LLM_PROVIDER }), openData)).toBeUndefined();
     }
     for (const LLM_MODEL of ["deepseek-chat", "toString"]) {
@@ -516,5 +519,140 @@ describe("Gemini, the free provider", () => {
     expect(res.status).toBe(502);
     expect(JSON.stringify(res.body)).not.toContain("secret detail");
     expect(bodies).toHaveLength(1);
+  });
+});
+
+describe("DeepSeek", () => {
+  type Message = { role: string; content: string; tool_call_id?: string; tool_calls?: Block[] };
+  type Body = {
+    messages: Message[];
+    thinking: { type: string };
+    tool_choice: string | object;
+    tools: { function: { name: string } }[];
+  };
+  const price = allowed.deepseek?.["deepseek-flash"];
+  if (!price) throw new Error("DeepSeek has no price.");
+  let asked: { url: string; body: Body; headers: Record<string, string> }[] = [];
+  const use = (name: string, input: object | string, id = "call-1") => ({
+    id,
+    type: "function",
+    function: { name, arguments: typeof input === "string" ? input : JSON.stringify(input) },
+  });
+  const calls = (tool_calls: object[], finish_reason = "tool_calls") =>
+    Response.json({
+      choices: [{ finish_reason, message: { role: "assistant", content: null, tool_calls } }],
+      usage: { prompt_tokens: 11_000, completion_tokens: 500, prompt_cache_hit_tokens: 10_000 },
+    });
+  const answer = (paragraphs: string[], map_refs: string[] = []) =>
+    calls([use("give_answer", { in_scope: true, language: "en", paragraphs, map_refs })]);
+  const broken = (status: number) =>
+    Response.json({ error: { message: "secret detail", type: "unknown_error" } }, { status });
+  const withDeepSeek = (answers: Response[], usd = 5) => {
+    asked = [];
+    const fake = async (url: unknown, init?: RequestInit) => {
+      asked.push({
+        url: String(url),
+        body: JSON.parse(String(init?.body)) as Body,
+        headers: init?.headers as Record<string, string>,
+      });
+      const next = answers.shift();
+      if (!next) throw new Error("The test has no answer left.");
+      return next;
+    };
+    const model = "deepseek-flash";
+    const budget = dailyBudget(usd);
+    return appWith({
+      provider: deepseek({ key: "test-key", model, price, budget, ask: fake, pauseMs: 0 }),
+    });
+  };
+
+  it("looks things up and answers, and gets a result for every call", async () => {
+    const app = withDeepSeek([
+      calls([
+        use("rank_areas", { goal: "coffee_shop", khan: "Saensokh", limit: 1 }, "a"),
+        use("area_details", { place: "nowhere" }, "b"),
+        use("area_details", "{broken", "c"),
+      ]),
+      answer(["Go to number 1."], ["m1", "clinic-1"]),
+    ]);
+    const res = await ask("Coffee in Sen Sok?", {}, app);
+    expect(res.status).toBe(200);
+    expect(res.body.cards.map((c: { kind: string }) => c.kind)).toEqual(["room", "clinic"]);
+    const [call, ...results] = asked[1]?.body.messages.slice(-4) ?? [];
+    expect(call?.tool_calls).toHaveLength(3);
+    expect(results.map((r) => [r.role, r.tool_call_id])).toEqual([
+      ["tool", "a"],
+      ["tool", "b"],
+      ["tool", "c"],
+    ]);
+    expect(results[0]?.content).toContain("room_score");
+    expect(results[1]?.content).toContain("Unknown place");
+    expect(results[2]?.content).toContain("Invalid input");
+  });
+
+  it("goes to DeepSeek's own address, with the key only in the header", async () => {
+    await ask("Hi", {}, withDeepSeek([answer(["Hello!"])]));
+    expect(asked[0]?.url).toBe("https://api.deepseek.com/chat/completions");
+    expect(asked[0]?.headers.Authorization).toBe("Bearer test-key");
+    expect(JSON.stringify(asked[0]?.body)).not.toContain("test-key");
+  });
+
+  it("writes an answer with an invented number again", async () => {
+    const app = withDeepSeek([answer(["23,456 people."]), answer(["14,104 people."])]);
+    const res = await ask("Best place for a clinic?", {}, app);
+    expect(res.body.paragraphs).toEqual(["14,104 people."]);
+    expect(asked[1]?.body.messages.at(-1)).toMatchObject({ role: "tool", tool_call_id: "call-1" });
+    expect(asked[1]?.body.messages.at(-1)?.content).toContain("23,456");
+  });
+
+  it("has to answer after four lookups, also when that ends with stop", async () => {
+    const lookup = () => calls([use("area_details", { place: "clinic-1" })]);
+    const hello = { in_scope: true, language: "en", paragraphs: ["Hello!"], map_refs: [] };
+    const last = calls([use("give_answer", hello)], "stop");
+    const app = withDeepSeek([lookup(), lookup(), lookup(), lookup(), last]);
+    expect((await ask("Everything!", {}, app)).status).toBe(200);
+    expect(asked[3]?.body.tool_choice).toBe("required");
+    expect(asked[4]?.body.tool_choice).toEqual({
+      type: "function",
+      function: { name: "give_answer" },
+    });
+    // DeepSeek refuses both choices while it is thinking.
+    expect(asked.every((a) => a.body.thinking.type === "disabled")).toBe(true);
+  });
+
+  it("tries a busy moment again", async () => {
+    expect((await ask("Hi", {}, withDeepSeek([broken(503), answer(["Hello!"])]))).status).toBe(200);
+  });
+
+  it("stops when the money for the day is used up", async () => {
+    // One question costs about 0.1 cents, and up to about 2 cents are set aside for it.
+    const app = withDeepSeek(
+      [1, 2, 3].map(() => answer(["Hello!"])),
+      0.001,
+    );
+    expect((await ask("Hi", {}, app)).status).toBe(503);
+    expect(asked).toHaveLength(0);
+  });
+
+  it("counts what an answer really costs", async () => {
+    await ask("Hi", {}, withDeepSeek([answer(["Hello!"])]));
+    const line = vi.mocked(console.log).mock.calls.find(([l]) => String(l).includes("answered"));
+    // 1,000 new tokens, 10,000 from the cache and 500 written.
+    expect(JSON.parse(String(line?.[0])).usd).toBeCloseTo(0.0003 + 0.00006 + 0.0006, 8);
+  });
+
+  it.each([
+    ["the credit is used up", () => broken(402), "NO_CREDIT"],
+    ["the key is wrong", () => broken(401), "WRONG_KEY"],
+    ["the answer is cut off", () => calls([use("give_answer", '{"in_')], "length"), ""],
+    ["the answer is broken", () => calls([use("give_answer", '{"in_')]), ""],
+    ["there is no call", () => calls([], "stop"), ""],
+  ])("falls back when %s", async (_, reply, reason) => {
+    const res = await ask("Hi", {}, withDeepSeek([reply()]));
+    expect(res.status).toBe(502);
+    expect(asked).toHaveLength(1);
+    const logged = JSON.stringify(vi.mocked(console.error).mock.calls);
+    expect(logged).toContain(reason);
+    expect(logged + JSON.stringify(res.body)).not.toContain("secret detail");
   });
 });

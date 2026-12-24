@@ -52,7 +52,7 @@ Flow: **Explore → Analyze → Recommend (Top-5) → see listings in that area 
 | Demo day | 26 Dec, 3-minute pitch |
 | Feature freeze | evening of 24 Dec |
 | Team | 4 people |
-| AI tools | one refundable $20 subscription, **no Chinese AI** |
+| AI tools | one refundable $20 subscription, **no Chinese AI**. Exception: the organizers allowed DeepSeek for Thida (Seyha asked, 24 Dec) |
 | Scoring | Open data 30, Innovation 20, Business 20, Problem 15, Impact 10, Pitch 5 |
 | Deliverables | public MVP, pitching slides, digital Playbook, signed AI invoice |
 
@@ -182,7 +182,7 @@ Full detail in `04_scoring_ai.md`.
 
 The LLM must not invent facility capacity, travel times, traffic, footfall, revenue or success odds, property prices, availability or verification. **Marketplace facts come only from listing records.**
 
-Settings are the env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY_USD` (`docs/09_thida_ai.md`), checked against an **allowlist of non-Chinese providers**. Keys stay in env vars; never commit `.env`.
+Settings are the env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY_USD` (`docs/09_thida_ai.md`), checked against an **allowlist of providers** (non-Chinese, and DeepSeek as the allowed exception). Keys stay in env vars; never commit `.env`.
 
 ## 6b. Labelling and trust rules
 - Sample listings: "Demo data", always. Never imply real, verified or currently available.

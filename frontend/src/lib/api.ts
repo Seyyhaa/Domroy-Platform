@@ -80,7 +80,7 @@ export type ThidaAnswer = { in_scope: false } | {
 }
 export type ThidaQuestion = { question: string; language: "en" | "km"; hex_id: string | null; history: { from: "you" | "thida"; text: string }[] }
 /** Short, so the fixed rules can answer while a sleeping server wakes up. */
-export const getThidaStatus = () => request<{ ai: boolean; provider: "gemini" | "anthropic" | null }>("/api/thida", {}, 6000)
+export const getThidaStatus = () => request<{ ai: boolean; provider: "gemini" | "anthropic" | "deepseek" | null }>("/api/thida", {}, 6000)
 export const askThidaAi = (question: ThidaQuestion) => request<ThidaAnswer>("/api/thida", { method: "POST", body: JSON.stringify(question) }, 50_000)
 
 /** Frozen answers never change during a visit, so every screen shares one request. */

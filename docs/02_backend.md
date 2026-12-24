@@ -72,7 +72,7 @@ Script that loads 15–20 clearly labelled demo listings (`is_demo: true`) in re
 ## LLM configuration
 **Built for Thida: see `09_thida_ai.md`.** There is no `LLM_BASE_URL`, because it could get around the allowlist.
 
-Env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY_USD`. Check `LLM_PROVIDER` against an allowlist of non-Chinese providers at startup; if missing, not allowed, slow or invalid, return the deterministic template. Cache by evidence object. Keys only in env vars; `.env` stays git-ignored.
+Env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY_USD`. Check `LLM_PROVIDER` against the allowlist at startup (non-Chinese providers, and DeepSeek as the exception that the organizers allowed); if missing, not allowed, slow or invalid, return the deterministic template. Cache by evidence object. Keys only in env vars; `.env` stays git-ignored.
 
 ## After the hackathon (do not build now)
 Accounts and login, moderation queue, photos, owner vs agent verification, reporting bad listings, radius search, rented/sold/expired/rejected statuses, payments, featured listings.
