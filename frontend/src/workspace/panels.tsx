@@ -10,6 +10,7 @@ import {
 import { tr } from "@/lib/i18n"
 import { count, meters, nameOf, radiusName, sangkatName } from "@/lib/labels"
 import { useStore } from "@/lib/store"
+import { AlertControl } from "./alert-control"
 import { gapScore, isGap, type LayerId } from "./layers"
 
 const link = "font-semibold text-link underline decoration-line underline-offset-4 hover:decoration-current"
@@ -165,6 +166,7 @@ export function AreaPanel({ hex, sangkat, layer, type, radius, onRadius, site, d
       </div>
       <Choice className="mt-3" label={tr("Radius")} hideLabel value={radius} onChange={onRadius} options={([500, 1000, 2000] as const).map((r) => ({ value: r, label: radiusName(r) }))} />
       {isGap(layer) ? <GapDetails hex={hex} vertical={layer} radius={radius} site={site} draftKhmer={draftKhmer} /> : <BusinessDetails hex={hex} layer={layer} type={type} radius={radius} />}
+      {!isGap(layer) && <AlertControl key={`${hex.hex_id}-${layer}`} hex={hex} sangkat={sangkat} type={layer} radius={radius} />}
       <p className="mt-3 text-xs text-muted">{tr("Measured in a straight line from the centre of the hexagon. The map colors and the Top 5 use 1 km.")} <Link href="/methodology" className={link}>{tr("Sources and limits")}</Link></p>
     </section>
   )

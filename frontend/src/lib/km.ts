@@ -295,4 +295,10 @@ export const km: Record<string, string> = {
   "We have no ratings, visitor numbers or traffic data, and nobody visited the sites.": "យើងគ្មានទិន្នន័យការវាយតម្លៃ ចំនួនអ្នកមកលេង ឬចរាចរណ៍ទេ ហើយគ្មាននរណាបានចុះទៅមើលទីតាំងទេ។", "Listings and AI": "ការផ្សាយ និង AI", "Listings and payments never change a score or the Top 5.": "ការផ្សាយ និងការបង់ប្រាក់ មិនប្តូរពិន្ទុ ឬកន្លែងទាំង ៥ ឡើយ។",
   "Listings marked \"Demo data\" are invented examples. Domroy doesn't check the others.": "ការផ្សាយដែលមានស្លាក \"ទិន្នន័យសាកល្បង\" គឺជាឧទាហរណ៍បង្កើតឡើង។ Domroy មិនពិនិត្យការផ្សាយផ្សេងទៀតទេ។",
   "Scores come from a fixed calculation. AI helped to word the Top 5 explanations, and a script checks every number in them. The Khmer version is a draft until a Khmer reader approves it.": "ពិន្ទុបានមកពីការគណនាថេរ។ AI ជួយសរសេរការពន្យល់អំពីកន្លែងទាំង ៥ ហើយកម្មវិធីពិនិត្យលេខទាំងអស់ក្នុងនោះ។ អត្ថបទខ្មែរនៅជាសេចក្តីព្រាង រហូតដល់អ្នកអានខ្មែរយល់ព្រម។",
+
+  // Telegram alerts
+  "Tell me about new competitors": "ប្រាប់ខ្ញុំពេលមានគូប្រជែងថ្មី", "Alert area": "តំបន់ជូនដំណឹង", "Within {0}": "ក្នុងចម្ងាយ {0}",
+  "A Telegram message when an update of the open data adds one here.": "សារ Telegram នៅពេលទិន្នន័យបើកចំហដែលបានធ្វើបច្ចុប្បន្នភាព បន្ថែមមួយនៅទីនេះ។",
+  "Sign in for Telegram alerts": "ចូលគណនីដើម្បីទទួលការជូនដំណឹងតាម Telegram", "Alert me on Telegram": "ជូនដំណឹងខ្ញុំតាម Telegram", "Turn off alert": "បិទការជូនដំណឹង",
+  "Connect Telegram": "ភ្ជាប់ Telegram", "Last step: open Telegram and press Start.": "ជំហានចុងក្រោយ៖ បើក Telegram រួចចុច Start។", "Alert is on. Messages go to your Telegram.": "ការជូនដំណឹងបានបើក។ សារនឹងផ្ញើទៅ Telegram របស់អ្នក។",
 }
