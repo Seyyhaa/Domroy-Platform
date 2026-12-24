@@ -36,7 +36,7 @@ Location intelligence and property discovery for Phnom Penh, in English and Khme
 | `/marketplace/[id]` | Gallery, floor plan, save, add to project, message, analyze | One listing, similar listings, messages |
 | `/my-properties`, `/new`, `/[id]/edit` | Five-step form, photos, draft, publish, edit, delete confirmation | Your listings, photos |
 | `/analysis`, `/competitors`, `/compare`, `/reports` | Business type, radius, budget, tables, share, print | Scores worked out in the browser, plus listings inside the area |
-| `/assistant`, "Ask Meakea" panel, floating chat | Suggested questions, answers with cards and map links | Chat |
+| `/assistant`, "Ask Thida" panel, floating chat | Suggested questions, answers with cards and map links | Chat |
 | `/projects`, `/overview`, `/settings`, sign-in pages | Dialogs, preferences, clear data | This browser only |
 
 ### Contracts
@@ -119,7 +119,7 @@ Pages use the sample data, the chat answers in the browser and says so, and new 
 
 - **On Explore** the button and the controls share one layout column, so they can't overlap.
 - **On other pages** maps scroll under the corner. The chat measures every element marked `data-map-controls` and moves left of it, or above it. Mark any new map buttons the same way.
-- Picking a place, opening Layers on a phone, or drawing an area closes the chat. "Ask Meakea" and the floating chat are never open together.
+- Picking a place, opening Layers on a phone, or drawing an area closes the chat. "Ask Thida" and the floating chat are never open together.
 - `--map-bottom` in `Workspace.tsx` holds the sheet height, and everything at the bottom of the map uses it.
 
 Stacking on Explore: map 0, side panel 10, controls and layers 20, top bar 25, phone sheet 30. Elsewhere: chat button 35, chat window 40, full-screen chat 50.

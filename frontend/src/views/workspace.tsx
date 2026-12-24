@@ -23,7 +23,7 @@ type Change = { target: { value: string } }
 export function AssistantPage() {
   return (
     <Page
-      title={tr("Meakea")}
+      title={tr("Thida")}
       text={tr("Ask about a location in plain words. This demo answers from sample data with fixed rules, not a live AI.")}
     >
       <div className="h-[max(480px,calc(100dvh-280px))] overflow-hidden rounded-lg border border-line bg-bg">

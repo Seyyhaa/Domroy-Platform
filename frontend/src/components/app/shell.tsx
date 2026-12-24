@@ -234,7 +234,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 onClick={() => setChat(!chat)}
               >
                 <LuSparkles className="size-4 text-link" />
-                <span className="sr-only sm:not-sr-only">{tr("Ask Meakea")}</span>
+                <span className="sr-only sm:not-sr-only">{tr("Ask Thida")}</span>
               </Button>
             )}
             {!user && (
@@ -255,13 +255,13 @@ export function Shell({ children }: { children: ReactNode }) {
 
           {chat && (
             <aside
-              aria-label={tr("Meakea")}
+              aria-label={tr("Thida")}
               className="no-print fixed inset-0 z-40 flex flex-col bg-bg md:left-auto md:w-[380px] md:border-l md:border-line xl:static xl:z-0 xl:h-full xl:shrink-0"
             >
               <div className="flex h-14 shrink-0 items-center justify-between border-b border-line pl-4 pr-2">
                 <h2 className="flex items-center gap-2 text-base font-bold">
                   <LuSparkles className="size-4 text-link" />
-                  {tr("Meakea")}
+                  {tr("Thida")}
                 </h2>
                 <div className="flex items-center">
                   <LinkButton variant="ghost" className="h-9 min-h-9 px-3 text-xs" href="/assistant">

@@ -48,7 +48,7 @@ export function AssistantChat({ className, compact }: { className?: string; comp
         <Link href="/explore" className={cn(textLink, "shrink-0")}>{tr("Change")}</Link>
       </div>}
       <div className="grid min-h-0 flex-1 content-start gap-3 overflow-y-auto p-4" aria-live="polite">
-        {!chat.length && <p className="text-muted">{tr("Hi, I'm Meakea. Ask about the selected location. Answers use sample data only, and I'll say when I don't have the number.")}</p>}
+        {!chat.length && <p className="text-muted">{tr("Hi, I'm Thida. Ask about the selected location. Answers use sample data only, and I'll say when I don't have the number.")}</p>}
         {chat.map((m, i) => (
           <div key={i} className={cn("max-w-[88%] rounded-lg px-4 py-3 text-[15px]", m.from === "you" ? "justify-self-end bg-blue text-white on-navy" : "justify-self-start border border-line bg-panel")}>
             <p>{m.text}</p>

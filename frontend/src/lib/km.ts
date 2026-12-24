@@ -12,7 +12,7 @@ export const km: Record<string, string> = {
  
   "Workspace": "កន្លែងធ្វើការ", "Overview": "ទិដ្ឋភាពទូទៅ", "Explore Map": "ស្វែងរកលើផែនទី", "Explore map": "ស្វែងរកលើផែនទី",
   "Location Analysis": "វិភាគទីតាំង", "Location analysis": "វិភាគទីតាំង", "Competitors": "គូប្រជែង", "Compare Areas": "ប្រៀបធៀបតំបន់", "Compare areas": "ប្រៀបធៀបតំបន់",
-  /* The assistant's name. It means "the way". */ "Meakea": "មាគ៌ា", "Ask Meakea": "សួរមាគ៌ា", "Property": "អចលនទ្រព្យ", "Properties": "អចលនទ្រព្យ", "Marketplace": "ទីផ្សារអចលនទ្រព្យ",
+  /* The assistant's name. */ "Thida": "ធីតា", "Ask Thida": "សួរធីតា", "Property": "អចលនទ្រព្យ", "Properties": "អចលនទ្រព្យ", "Marketplace": "ទីផ្សារអចលនទ្រព្យ",
   "My Properties": "អចលនទ្រព្យរបស់ខ្ញុំ", "My properties": "អចលនទ្រព្យរបស់ខ្ញុំ", "Account": "គណនី", "Saved Projects": "គម្រោងដែលបានរក្សាទុក", "Settings": "ការកំណត់",
   "Save": "រក្សាទុក", "Unsave": "ឈប់រក្សាទុក", "Saved": "បានរក្សាទុក", "Cancel": "បោះបង់", "Close": "បិទ", "Delete": "លុប", "Back": "ថយក្រោយ", "Continue": "បន្ត",
   "Change": "ប្តូរ", "Add": "បន្ថែម", "Send": "ផ្ញើ", "Finish": "បញ្ចប់", "Search": "ស្វែងរក", "See all": "មើលទាំងអស់", "Learn more": "ស្វែងយល់បន្ថែម",
@@ -164,7 +164,7 @@ export const km: Record<string, string> = {
   "Save as draft": "រក្សាទុកជាសេចក្តីព្រាង", "Save changes": "រក្សាទុកការកែប្រែ", "Publish listing": "ផ្សាយការប្រកាស", "Saved as a draft.": "បានរក្សាទុកជាសេចក្តីព្រាង។", "Listing published. It's in the marketplace now.": "បានផ្សាយការប្រកាស។ ឥឡូវវាមាននៅក្នុងទីផ្សារហើយ។", "Saved for now, but this browser is out of space and may forget it. Use fewer photos.": "បានរក្សាទុកបណ្តោះអាសន្ន ប៉ុន្តែកម្មវិធីរុករកអស់ទំហំផ្ទុក ហើយអាចបាត់បាន។ សូមប្រើរូបតិចជាងនេះ។",
 
   // AI assistant
-  "Ask about a location in plain words. This demo answers from sample data with fixed rules, not a live AI.": "សួរអំពីទីតាំងដោយប្រើពាក្យធម្មតា។ គំរូនេះឆ្លើយពីទិន្នន័យគំរូតាមច្បាប់កំណត់ មិនមែន AI ពិតទេ។", "Hi, I'm Meakea. Ask about the selected location. Answers use sample data only, and I'll say when I don't have the number.": "សួស្តី ខ្ញុំឈ្មោះមាគ៌ា។ សួរអំពីទីតាំងដែលបានជ្រើស។ ចម្លើយប្រើតែទិន្នន័យគំរូ ហើយខ្ញុំនឹងប្រាប់ពេលគ្មានតួលេខ។",
+  "Ask about a location in plain words. This demo answers from sample data with fixed rules, not a live AI.": "សួរអំពីទីតាំងដោយប្រើពាក្យធម្មតា។ គំរូនេះឆ្លើយពីទិន្នន័យគំរូតាមច្បាប់កំណត់ មិនមែន AI ពិតទេ។", "Hi, I'm Thida. Ask about the selected location. Answers use sample data only, and I'll say when I don't have the number.": "សួស្តី ខ្ញុំឈ្មោះធីតា។ សួរអំពីទីតាំងដែលបានជ្រើស។ ចម្លើយប្រើតែទិន្នន័យគំរូ ហើយខ្ញុំនឹងប្រាប់ពេលគ្មានតួលេខ។",
   "No location selected": "មិនទាន់ជ្រើសទីតាំង", "Your question": "សំណួររបស់អ្នក", "Ask about this location": "សួរអំពីទីតាំងនេះ", "Checking the data": "កំពុងពិនិត្យទិន្នន័យ", "Clear chat": "សម្អាតការសន្ទនា", "Full page": "ពេញទំព័រ", "Close assistant": "បិទជំនួយការ",
   "Is this area a good fit?": "តើតំបន់នេះសមស្របទេ?", "Who are the closest competitors?": "គូប្រជែងណានៅជិតបំផុត?", "What is the busiest time?": "ម៉ោងណាមមាញឹកបំផុត?", "Which area scores highest?": "តំបន់ណាបានពិន្ទុខ្ពស់ជាងគេ?", "What can I rent here?": "តើមានអ្វីសម្រាប់ជួលនៅទីនេះ?", "What are the risks?": "តើមានហានិភ័យអ្វីខ្លះ?",
   "For a {0}, the highest scores within 1 km are {1}. {2} leads with demand at {3} and access at {4}.": "សម្រាប់{0} ពិន្ទុខ្ពស់ជាងគេក្នុងរង្វង់ 1 គីឡូម៉ែត្រគឺ {1}។ {2} នាំមុខដោយតម្រូវការ {3} និងភាពងាយទៅដល់ {4}។",

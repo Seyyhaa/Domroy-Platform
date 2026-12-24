@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react"
 import type { MapFocus } from "./store"
 
-/** Shared by the floating chat, the "Ask Meakea" panel and Explore Map, so only one of them is open at a time. */
+/** Shared by the floating chat, the "Ask Thida" panel and Explore Map, so only one of them is open at a time. */
 type Widget = { open: boolean; sidePanel: boolean; focus: MapFocus | null }
 
 let widget: Widget = { open: false, sidePanel: false, focus: null }
