@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
+import { loadOpenLayers } from "./open-layers.js";
 import { loadPlaces } from "./places.js";
 import { readJson as read } from "./read-json.js";
 
@@ -128,7 +129,7 @@ export async function loadOpenData(dataDir: string) {
   const clean = (name: string) => path.join(dataDir, "clean", name);
   const final = (name: string) => path.join(dataDir, "domroy-data", "final", name);
 
-  const [hexes, top5, sangkats, geo, areas, businessAreas, hexesGeojson, places] =
+  const [hexes, top5, sangkats, geo, areas, businessAreas, hexesGeojson, places, openLayers] =
     await Promise.all([
       read(clean("hexes.json"), z.object({ meta, hexes: z.array(hex).min(1) })),
       read(
@@ -145,6 +146,7 @@ export async function loadOpenData(dataDir: string) {
       read(final("business_areas.json"), z.array(businessArea).min(1)),
       readFile(clean("hexes.geojson"), "utf8"),
       loadPlaces(dataDir),
+      loadOpenLayers(dataDir),
     ]);
 
   return {
@@ -161,6 +163,7 @@ export async function loadOpenData(dataDir: string) {
     })),
     areaById: new Map(areas.map((a) => [a.cell, a])),
     places,
+    openLayers,
     businessAreas,
     businessById: new Map(businessAreas.map((b) => [b.cell, b])),
   };

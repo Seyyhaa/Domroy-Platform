@@ -5,7 +5,7 @@ import { Choice } from "@/components/ui/form"
 import facts from "@/data/facts.json"
 import {
   PIN_LIMIT, getAnalysis, getBusiness, getExplanation, getListings, useData,
-  type AroundGroup, type BusinessDetail, type PlaceType, type GapMetrics, type HexProps, type Listing, type NearPlace, type Radius, type Sangkat, type Site, type Top5, type Vertical,
+  type AroundGroup, type BusinessDetail, type PlaceType, type GapMetrics, type HexProps, type Listing, type NearPlace, type OpenArea, type OpenCity, type OpenLayer, type Radius, type Sangkat, type Site, type Top5, type Vertical,
 } from "@/lib/api"
 import { tr } from "@/lib/i18n"
 import { count, meters, nameOf, radiusName, sangkatName } from "@/lib/labels"
@@ -198,6 +198,41 @@ export function AroundPanel({ state, shown, onShow, radius, limited }: { state: 
             {total > 0 && <p className="mt-3 text-xs text-muted">{tr("Some places are missing, closed or moved. The scores use the data frozen on 23 December, so their counts can be different.")}</p>}
           </>
         )}
+    </section>
+  )
+}
+
+/* ---------- Layers from Open Development Cambodia ---------- */
+export function OpenDataPanel({ info, shown, onToggle, error, area, radius }: {
+  info: { city: OpenCity; layers: OpenLayer[] }; shown: string[]; onToggle: (id: string) => void; error?: { message: string }
+  area: { data?: OpenArea; error?: { message: string }; loading: boolean; reload: () => void } | null; radius: Radius
+}) {
+  const { language } = useStore()
+  const a = area?.data
+  const within = radiusName(radius)
+  return (
+    <section className={`${card} p-5`} aria-labelledby="open-data">
+      <h2 id="open-data" className="text-lg font-bold">{tr("Data from Open Development Cambodia")}</h2>
+      <p className="mt-1 text-sm text-muted">{tr("Switch a layer on to see it on the map. It never changes a score.")}</p>
+      <ul className="mt-3 flex flex-wrap gap-1.5">
+        {info.layers.map((l) => {
+          const on = shown.includes(l.id)
+          return <li key={l.id}><button type="button" aria-pressed={on} title={`${tr(l.about)} ${tr(l.limit)}`} onClick={() => onToggle(l.id)} className={`flex min-h-9 items-center gap-2 rounded-md border px-2.5 text-left text-sm transition-colors ${on ? "border-ink bg-panel font-semibold" : "border-line hover:bg-panel"}`}><span aria-hidden="true" className={`dr-open-key dr-open-${l.id}`} />{nameOf(l, language)}</button></li>
+        })}
+      </ul>
+      {error && <p role="alert" className="mt-2 text-sm">{tr(error.message)}</p>}
+      {shown.length > 0 && <ul className="mt-3 grid gap-1 text-xs text-muted">{info.layers.filter((l) => shown.includes(l.id)).map((l) => <li key={l.id}><span className="font-semibold">{nameOf(l, language)} ({l.year.replace("to", "–").replaceAll(" ", "")}):</span> {tr(l.limit)}</li>)}</ul>}
+      {area && (area.loading ? <p role="status" className="mt-3 text-sm text-muted">{tr("Loading")}...</p> : area.error || !a ? <div className="mt-3"><LoadError message={area.error?.message ?? "No data"} onRetry={area.reload} /></div> : (
+        <dl className="mt-4">
+          <Row label={tr("Public schools within {0}", within)} value={a.public_schools ? tr("{0} ({1} pupils)", count(a.public_schools), count(a.public_pupils)) : "0"} />
+          {a.primary_pupils_per_class !== null && <Row label={tr("Pupils per class in public primary schools (city: {0})", info.city.primary_pupils_per_class)} value={a.primary_pupils_per_class} />}
+          {a.schools_in_2013_flood_area > 0 && <Row label={tr("Public schools inside the 2013 flood area")} value={count(a.schools_in_2013_flood_area)} />}
+          <Row label={tr("Health places with NSSF insurance within {0}", within)} value={count(a.insured_health)} />
+          <Row label={tr("Nearest one with NSSF insurance")} value={meters(a.nearest_insured_health_m)} />
+          <Row label={tr("City bus lines within {0}", within)} value={a.bus_lines.length ? a.bus_lines.map((n) => n.replace("Line ", "")).join(", ") : tr("None")} />
+          <Row label={tr("Part of this hexagon with piped water in 2017")} value={`${a.piped_water_2017_pct}%`} />
+        </dl>
+      ))}
     </section>
   )
 }

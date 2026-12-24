@@ -94,6 +94,33 @@ export type AroundGroup = { id: string; name: string; name_km: string; types: Ar
 export const getAround = async (hex: Pick<HexProps, "lat" | "lon">, radius: Radius) =>
   (await request<{ groups: AroundGroup[] }>(`/api/nearby?lat=${hex.lat}&lon=${hex.lon}&radius=${radius}`)).groups
 
+/** Layers from Open Development Cambodia. They sit beside the scores and never change them. */
+export type OpenSource = { name: string; publisher: string; dataset: string; licence: string }
+export type OpenLayer = { id: string; name: string; name_km: string; kind: "point" | "line" | "area"; year: string; about: string; limit: string; features: number; source: OpenSource }
+export type OpenCity = { primary_pupils_per_class: number; public_schools: number; public_pupils: number }
+type OpenAround = {
+  public_schools: number; public_pupils: number; primary_schools: number; primary_pupils_per_class: number | null; schools_in_2013_flood_area: number
+  insured_health: number; ev_charging: number; bus_lines: string[]
+}
+type OpenAreaBase = { piped_water_2017_pct: number; nearest_public_school_m: number; nearest_insured_health_m: number }
+export type OpenArea = OpenAreaBase & OpenAround
+export type OpenFeature = { name: string; name_km?: string | null; type: string; year: number; source: string; licence: string; approximate?: boolean; pupils?: number; classes?: number; from?: string; to?: string; every?: string | null; plugs?: string | null; hours?: string | null; flood_2013?: boolean }
+export const getOpenLayers = () => withCopy((t) => request<{ city: OpenCity; layers: OpenLayer[] }>("/api/open-data", {}, t), "/data/odc/layers.json")
+type OpenShapes = GeoJSON.FeatureCollection<GeoJSON.Geometry, OpenFeature>
+const openShapes = new Map<string, OpenShapes>()
+/** Kept after the first load, so switching a layer off and on again is instant. */
+export const getOpenShapes = async (id: string) => {
+  const shapes = openShapes.get(id) ?? await withCopy((t) => request<OpenShapes>(`/api/open-data/layers/${id}`, {}, t), `/data/odc/${id}.geojson`)
+  openShapes.set(id, shapes)
+  return shapes
+}
+export const getOpenArea = async (hexId: string, radius: Radius): Promise<OpenArea> => {
+  try { return await request<OpenArea>(`/api/open-data/areas/${hexId}?radius=${radius}`, {}, 5000) } catch {
+    const { radius: byRadius, ...rest } = (await getStatic<Record<string, OpenAreaBase & { radius: Record<string, OpenAround> }>>("odc/areas.json"))[hexId]
+    return { ...rest, ...byRadius[radius] }
+  }
+}
+
 export const getBusinessMap = async (type: string) => (await request<{ areas: BusinessArea[] }>(`/api/suitability?type=${encodeURIComponent(type)}&limit=1000`)).areas
 export const getBusiness = (hexId: string, type: string, radius: Radius) => request<BusinessDetail>(`/api/suitability/${hexId}?type=${encodeURIComponent(type)}&radius=${radius}`)
 

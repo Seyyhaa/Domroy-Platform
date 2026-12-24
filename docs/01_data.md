@@ -21,7 +21,7 @@
 | WorldPop 2025, 100 m | people and ages |
 | OpenStreetMap (HOT export) | health and education places |
 | Overture Maps, release 2026-12-16.0 | places, businesses, city boundary, water |
-| Open Development Cambodia | official health and school lists, communes, 2011 land tax value |
+| Open Development Cambodia | official health and school lists, communes, 2011 land tax value. Five map layers beside the scores: `data/odc/README.md` |
 
 Licences are in `docs/data_dictionary.md`. No live API calls in production.
 

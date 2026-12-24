@@ -1,0 +1,30 @@
+{
+  "public_schools": {
+    "read": 352,
+    "outside_the_city": 1,
+    "kept": 351,
+    "figures_from_2014": 239,
+    "figures_from_2012": 112,
+    "in_2013_flood_area": 16
+  },
+  "insured_health": {
+    "read": 80,
+    "outside_the_city": 1,
+    "kept": 79,
+    "approximate_position": 6
+  },
+  "bus_lines": {
+    "read": 17,
+    "kept": 17
+  },
+  "piped_water": {
+    "read": 2,
+    "kept": 1,
+    "left_out": "the plan for 2020, because it is a plan"
+  },
+  "ev_charging": {
+    "read": 103,
+    "outside_the_city": 62,
+    "kept": 41
+  }
+}

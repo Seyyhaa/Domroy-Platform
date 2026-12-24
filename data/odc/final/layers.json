@@ -1,0 +1,101 @@
+{
+  "attribution": "Open Development Cambodia",
+  "city": {
+    "primary_pupils_per_class": 37.8,
+    "public_schools": 351,
+    "public_pupils": 229737
+  },
+  "layers": [
+    {
+      "id": "public_schools",
+      "name": "Public schools",
+      "name_km": "សាលារដ្ឋ",
+      "kind": "point",
+      "year": "2012 to 2014",
+      "about": "Every public school of the Ministry of Education list, with pupils, classes and teachers.",
+      "limit": "Private schools are not in this list, and schools built after 2014 are missing.",
+      "also": [
+        "flood_2013"
+      ],
+      "features": 351,
+      "source": {
+        "name": "Basic information of school (2012 and 2014)",
+        "publisher": "Ministry of Education, Youth and Sport, through OCHA and Open Development Cambodia",
+        "dataset": "https://data.opendevelopmentmekong.net/dataset/be36b82c-b7bd-4a75-a20f-4799b5521b46",
+        "licence": "CC-BY"
+      },
+      "also_uses": [
+        {
+          "name": "Schools in flood-prone area 2013",
+          "publisher": "Open Development Cambodia",
+          "dataset": "https://data.opendevelopmentmekong.net/dataset/cad5bddb-3f69-4ba3-b47c-082fefee3aa4",
+          "licence": "CC-BY-SA-4.0"
+        }
+      ]
+    },
+    {
+      "id": "insured_health",
+      "name": "Health places that take NSSF insurance",
+      "name_km": "មូលដ្ឋានសុខាភិបាលទទួល ប.ស.ស.",
+      "kind": "point",
+      "year": "2019",
+      "about": "Hospitals, health centres and clinics with a National Social Security Fund agreement for health care.",
+      "limit": "The list is from July 2019. Ask the place before you rely on it.",
+      "features": 79,
+      "source": {
+        "name": "Health facilities signed agreement for health care scheme (NSSF), July 2019",
+        "publisher": "National Social Security Fund, through Open Development Cambodia",
+        "dataset": "https://data.opendevelopmentmekong.net/dataset/88d09447-c11d-4fc8-82e6-25a18f0057ee",
+        "licence": "CC-BY-SA"
+      }
+    },
+    {
+      "id": "bus_lines",
+      "name": "City bus lines",
+      "name_km": "ខ្សែរថយន្តក្រុង",
+      "kind": "line",
+      "year": "2018",
+      "about": "The 17 city bus lines with start, end and how often they run.",
+      "limit": "Routes are from 2018 and may have changed.",
+      "features": 17,
+      "source": {
+        "name": "Public transportation: city bus lines, 2018",
+        "publisher": "Phnom Penh Capital Hall, through Open Development Cambodia",
+        "dataset": "https://data.opendevelopmentmekong.net/dataset/1c4b0c3a-193e-42a5-b799-cf840f7fdd6e",
+        "licence": "CC-BY"
+      }
+    },
+    {
+      "id": "piped_water",
+      "name": "Piped water area",
+      "name_km": "តំបន់មានទឹកស្អាត",
+      "kind": "area",
+      "year": "2017",
+      "about": "The area the Phnom Penh Water Supply Authority served in 2017.",
+      "limit": "The network has grown since 2017. Outside this area, check the connection first.",
+      "features": 1,
+      "source": {
+        "name": "Clean water supply coverage in Phnom Penh and the surrounding area, 2017",
+        "publisher": "Phnom Penh Water Supply Authority, through Open Development Cambodia",
+        "dataset": "https://data.opendevelopmentmekong.net/dataset/2a82573b-861a-4b56-9725-bea4af25b3bc",
+        "licence": "CC-BY-SA-4.0"
+      }
+    },
+    {
+      "id": "ev_charging",
+      "name": "EV charging stations",
+      "name_km": "ស្ថានីយសាករថយន្តអគ្គិសនី",
+      "kind": "point",
+      "year": "2025",
+      "about": "Places to charge an electric car, with plug type and opening hours.",
+      "limit": "New stations open often, so some are missing.",
+      "features": 41,
+      "source": {
+        "name": "Electric Vehicle (EV) station in Cambodia 2024-2025",
+        "publisher": "Open Development Cambodia",
+        "dataset": "https://data.opendevelopmentmekong.net/dataset/122cae08-5cf7-4eee-9174-8219bab17941",
+        "licence": "CC-BY-SA"
+      }
+    }
+  ]
+}

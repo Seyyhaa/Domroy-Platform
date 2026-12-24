@@ -44,7 +44,7 @@ export function businessRoutes(data: OpenData) {
   });
 
   router.get("/sources", (_req, res) => {
-    res.json({ attribution, sources: data.places.sources });
+    res.json({ attribution, sources: [...data.places.sources, ...data.openLayers.sources] });
   });
 
   // Every place of one type around a point, for pins on the map.

@@ -255,6 +255,17 @@ export const km: Record<string, string> = {
   "Search area": "តំបន់ស្វែងរក", "This hexagon": "ឆកោណនេះ", "No matching active listings in Domroy.": "គ្មានការផ្សាយដែលត្រូវគ្នានៅក្នុង Domroy ទេ។",
   "The server can't be reached right now.": "មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេនៅពេលនេះ។",
 
+  // Layers from Open Development Cambodia
+  "Data from Open Development Cambodia": "ទិន្នន័យពី Open Development Cambodia", "Switch a layer on to see it on the map. It never changes a score.": "បើកស្រទាប់មួយ ដើម្បីមើលលើផែនទី។ វាមិនប្តូរពិន្ទុឡើយ។",
+  "Every public school of the Ministry of Education list, with pupils, classes and teachers.": "សាលារដ្ឋទាំងអស់ក្នុងបញ្ជីក្រសួងអប់រំ ជាមួយចំនួនសិស្ស ថ្នាក់ និងគ្រូ។", "Private schools are not in this list, and schools built after 2014 are missing.": "បញ្ជីនេះគ្មានសាលាឯកជនទេ ហើយខ្វះសាលាដែលសាងសង់ក្រោយឆ្នាំ 2014។",
+  "Hospitals, health centres and clinics with a National Social Security Fund agreement for health care.": "មន្ទីរពេទ្យ មណ្ឌលសុខភាព និងគ្លីនិក ដែលមានកិច្ចព្រមព្រៀងថែទាំសុខភាពជាមួយ ប.ស.ស.។", "The list is from July 2019. Ask the place before you rely on it.": "បញ្ជីនេះចេញនៅខែកក្កដា ឆ្នាំ 2019។ សូមសួរកន្លែងនោះមុននឹងពឹងផ្អែកលើវា។",
+  "The 17 city bus lines with start, end and how often they run.": "ខ្សែរថយន្តក្រុងទាំង 17 ជាមួយចំណុចចាប់ផ្តើម ចំណុចបញ្ចប់ និងភាពញឹកញាប់។", "Routes are from 2018 and may have changed.": "ខ្សែទាំងនេះមកពីឆ្នាំ 2018 ហើយអាចបានផ្លាស់ប្តូរ។",
+  "The area the Phnom Penh Water Supply Authority served in 2017.": "តំបន់ដែលរដ្ឋាករទឹកស្វយ័តក្រុងភ្នំពេញផ្គត់ផ្គង់ក្នុងឆ្នាំ 2017។", "The network has grown since 2017. Outside this area, check the connection first.": "បណ្តាញបានពង្រីកចាប់តាំងពីឆ្នាំ 2017។ នៅក្រៅតំបន់នេះ សូមពិនិត្យការតភ្ជាប់ជាមុន។",
+  "Places to charge an electric car, with plug type and opening hours.": "កន្លែងសាករថយន្តអគ្គិសនី ជាមួយប្រភេទក្បាលសាក និងម៉ោងបើក។", "New stations open often, so some are missing.": "ស្ថានីយថ្មីៗបើកជាញឹកញាប់ ដូច្នេះអាចខ្វះខ្លះ។",
+  "Public schools within {0}": "សាលារដ្ឋក្នុងចម្ងាយ {0}", "{0} ({1} pupils)": "{0} (សិស្ស {1} នាក់)", "Pupils per class in public primary schools (city: {0})": "សិស្សក្នុងមួយថ្នាក់នៅបឋមសិក្សារដ្ឋ (ទូទាំងក្រុង៖ {0})", "Public schools inside the 2013 flood area": "សាលារដ្ឋក្នុងតំបន់ទឹកជំនន់ឆ្នាំ 2013",
+  "Health places with NSSF insurance within {0}": "កន្លែងសុខាភិបាលទទួល ប.ស.ស. ក្នុងចម្ងាយ {0}", "Nearest one with NSSF insurance": "កន្លែងទទួល ប.ស.ស. ជិតបំផុត", "City bus lines within {0}": "ខ្សែរថយន្តក្រុងក្នុងចម្ងាយ {0}",
+  "Part of this hexagon with piped water in 2017": "ផ្នែកនៃឆកោណនេះដែលមានទឹកស្អាតក្នុងឆ្នាំ 2017", "Piped water area": "តំបន់មានទឹកស្អាត", "Every {0}": "រៀងរាល់ {0}", "{0} pupils in {1} classes": "សិស្ស {0} នាក់ក្នុង {1} ថ្នាក់", "Inside the 2013 flood area": "ក្នុងតំបន់ទឹកជំនន់ឆ្នាំ 2013", "The position is not exact.": "ទីតាំងមិនច្បាស់លាស់ទេ។",
+
   // Listings and marketplace
   "House": "ផ្ទះ", "Apartment": "អាផាតមិន", "Land": "ដី", "Shop house": "ផ្ទះល្វែង", "Commercial space": "ទីតាំងពាណិជ្ជកម្ម", "{0} for rent": "{0}សម្រាប់ជួល", "{0} for sale": "{0}សម្រាប់លក់", "{0} a month": "{0} ក្នុងមួយខែ",
   "Demo data": "ទិន្នន័យសាកល្បង", "Posted by a user, not checked by Domroy": "ផ្សាយដោយអ្នកប្រើ មិនបានពិនិត្យដោយ Domroy", "Updated {0}": "ធ្វើបច្ចុប្បន្នភាព {0}", "Last updated": "ធ្វើបច្ចុប្បន្នភាពចុងក្រោយ",
@@ -277,7 +288,8 @@ export const km: Record<string, string> = {
 
   // Data and method
   "Where every number comes from, how the scores work, and what they can't tell you.": "លេខនីមួយៗមកពីណា ពិន្ទុគណនាដូចម្តេច និងអ្វីដែលពិន្ទុមិនអាចប្រាប់បាន។", "Open data sources": "ប្រភពទិន្នន័យបើកចំហ", "Source": "ប្រភព", "Used for": "ប្រើសម្រាប់", "Licence": "អាជ្ញាប័ណ្ណ",
-  "People and ages, 2025 estimate": "ប្រជាជន និងអាយុ ការប៉ាន់ស្មានឆ្នាំ 2025", "Places, businesses, city boundary": "ទីកន្លែង អាជីវកម្ម ព្រំប្រទល់ក្រុង", "Official health and school lists, Sangkats, 2011 land tax value": "បញ្ជីផ្លូវការនៃសុខាភិបាល និងសាលារៀន សង្កាត់ តម្លៃដីសម្រាប់ពន្ធឆ្នាំ 2011",
+  "People and ages, 2025 estimate": "ប្រជាជន និងអាយុ ការប៉ាន់ស្មានឆ្នាំ 2025", "Places, businesses, city boundary": "ទីកន្លែង អាជីវកម្ម ព្រំប្រទល់ក្រុង", "Official health and school lists, Sangkats, 2011 land tax value, and map layers for public schools, NSSF health places, bus lines, piped water and EV charging": "បញ្ជីផ្លូវការនៃសុខាភិបាល និងសាលារៀន សង្កាត់ តម្លៃដីសម្រាប់ពន្ធឆ្នាំ 2011 និងស្រទាប់ផែនទីសម្រាប់សាលារដ្ឋ កន្លែងសុខាភិបាល ប.ស.ស. ខ្សែរថយន្តក្រុង ទឹកស្អាត និងកន្លែងសាករថយន្តអគ្គិសនី",
+  "The map layers from Open Development Cambodia are from 2012 to 2025, and each one shows its year. They never change a score.": "ស្រទាប់ផែនទីពី Open Development Cambodia មានចាប់ពីឆ្នាំ 2012 ដល់ 2025 ហើយស្រទាប់នីមួយៗបង្ហាញឆ្នាំរបស់វា។ វាមិនប្តូរពិន្ទុឡើយ។",
   "Downloaded on {0}. {1} people, {2} health places, {3} education places and {4} hexagons.": "ទាញយកនៅថ្ងៃ {0}។ មនុស្ស {1} នាក់ កន្លែងសុខាភិបាល {2} កន្លែងអប់រំ {3} និងឆកោណ {4}។",
   "How the gap score works": "របៀបគណនាពិន្ទុកង្វះខាត", "We count the people who are not within 1 km of a clinic or hospital today, and would be if one opened at the centre of a hexagon. For schools we count children aged 5 to 17.": "យើងរាប់មនុស្សដែលសព្វថ្ងៃមិននៅក្នុងចម្ងាយ 1 គ.ម. ពីគ្លីនិក ឬមន្ទីរពេទ្យ ប៉ុន្តែនឹងនៅក្នុងចម្ងាយនោះ ប្រសិនបើមានមួយបើកនៅកណ្តាលឆកោណ។ សម្រាប់សាលារៀន យើងរាប់កុមារអាយុ 5 ដល់ 17 ឆ្នាំ។",
   "The hexagon that reaches the most people gets 100. The others are compared with it. There are no hidden weights.": "ឆកោណដែលអាចបម្រើមនុស្សបានច្រើនជាងគេទទួលបាន 100។ ឆកោណផ្សេងប្រៀបធៀបនឹងវា។ គ្មានទម្ងន់លាក់បាំងទេ។",

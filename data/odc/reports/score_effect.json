@@ -1,0 +1,208 @@
+{
+  "health": {
+    "added_places": 73,
+    "farther_than_500m_from_a_counted_place": 7,
+    "farther_than_1km_from_a_counted_place": [
+      "Bro Tas Leang Health",
+      "Choeung Ek Health Center",
+      "Prek Kampues Health Center",
+      "Prek Thmey Health Center",
+      "Snor Health Center"
+    ],
+    "beyond_1km_before": 377792,
+    "beyond_1km_after": 357469,
+    "beyond_1km_before_pct": 14.8,
+    "beyond_1km_after_pct": 14.0,
+    "top5_before": [
+      {
+        "site": "Preaek Ta Sek, Chraoy Chongvar",
+        "cell": "8865846999fffff",
+        "newly_reached": 14104,
+        "alone_before": 14104,
+        "alone_after": 14104,
+        "still_in_top5": true
+      },
+      {
+        "site": "Kouk Roka, Praek Pnov",
+        "cell": "8865846d5bfffff",
+        "newly_reached": 11541,
+        "alone_before": 11541,
+        "alone_after": 11541,
+        "still_in_top5": true
+      },
+      {
+        "site": "Ponhea Pon, Praek Pnov",
+        "cell": "886580d2c7fffff",
+        "newly_reached": 10802,
+        "alone_before": 10802,
+        "alone_after": 10802,
+        "still_in_top5": true
+      },
+      {
+        "site": "Svay Pak, Russey Keo",
+        "cell": "886580d249fffff",
+        "newly_reached": 10606,
+        "alone_before": 10606,
+        "alone_after": 10606,
+        "still_in_top5": true
+      },
+      {
+        "site": "Preaek Lieb, Chraoy Chongvar",
+        "cell": "8865846987fffff",
+        "newly_reached": 9379,
+        "alone_before": 9379,
+        "alone_after": 9379,
+        "still_in_top5": true
+      }
+    ],
+    "top5_after": [
+      {
+        "site": "Preaek Ta Sek, Chraoy Chongvar",
+        "cell": "8865846999fffff",
+        "newly_reached": 14104
+      },
+      {
+        "site": "Kouk Roka, Praek Pnov",
+        "cell": "8865846d5bfffff",
+        "newly_reached": 11541
+      },
+      {
+        "site": "Ponhea Pon, Praek Pnov",
+        "cell": "886580d2c7fffff",
+        "newly_reached": 10802
+      },
+      {
+        "site": "Svay Pak, Russey Keo",
+        "cell": "886580d249fffff",
+        "newly_reached": 10606
+      },
+      {
+        "site": "Preaek Lieb, Chraoy Chongvar",
+        "cell": "8865846987fffff",
+        "newly_reached": 9379
+      }
+    ]
+  },
+  "education": {
+    "added_places": 351,
+    "farther_than_500m_from_a_counted_place": 18,
+    "farther_than_1km_from_a_counted_place": [
+      "Boeung Thom",
+      "Daun Teng Ta Plong",
+      "Hun Sen Boeung Thom",
+      "Kraing Pongror",
+      "Kraing Pongror",
+      "Phoum Ang",
+      "Phoum Ang",
+      "Prek Kampeus",
+      "Sak Sampeuv",
+      "Sak Sampeuv",
+      "Wat Har",
+      "Wat Har"
+    ],
+    "beyond_1km_before": 34660,
+    "beyond_1km_after": 28825,
+    "beyond_1km_before_pct": 5.4,
+    "beyond_1km_after_pct": 4.5,
+    "top5_before": [
+      {
+        "site": "Preaek Ta Sek, Chraoy Chongvar",
+        "cell": "88658469d7fffff",
+        "newly_reached": 3448,
+        "alone_before": 3448,
+        "alone_after": 3420,
+        "still_in_top5": true
+      },
+      {
+        "site": "Ponsang, Praek Pnov",
+        "cell": "8865846c37fffff",
+        "newly_reached": 1325,
+        "alone_before": 1325,
+        "alone_after": 1325,
+        "still_in_top5": true
+      },
+      {
+        "site": "Bak Kaeng, Chraoy Chongvar",
+        "cell": "88658469a1fffff",
+        "newly_reached": 1258,
+        "alone_before": 1258,
+        "alone_after": 1226,
+        "still_in_top5": true
+      },
+      {
+        "site": "Kaoh Dach, Chraoy Chongvar",
+        "cell": "886586a6d5fffff",
+        "newly_reached": 1060,
+        "alone_before": 1060,
+        "alone_after": 1060,
+        "still_in_top5": true
+      },
+      {
+        "site": "Kantaok, Pur SenChey",
+        "cell": "8865846e19fffff",
+        "newly_reached": 1031,
+        "alone_before": 1031,
+        "alone_after": 464,
+        "still_in_top5": false
+      }
+    ],
+    "top5_after": [
+      {
+        "site": "Preaek Ta Sek, Chraoy Chongvar",
+        "cell": "88658469d7fffff",
+        "newly_reached": 3420
+      },
+      {
+        "site": "Ponsang, Praek Pnov",
+        "cell": "8865846c37fffff",
+        "newly_reached": 1325
+      },
+      {
+        "site": "Bak Kaeng, Chraoy Chongvar",
+        "cell": "88658469a1fffff",
+        "newly_reached": 1226
+      },
+      {
+        "site": "Kaoh Dach, Chraoy Chongvar",
+        "cell": "886586a6d5fffff",
+        "newly_reached": 1060
+      },
+      {
+        "site": "Ponhea Pon, Praek Pnov",
+        "cell": "8865846da7fffff",
+        "newly_reached": 947
+      }
+    ],
+    "without_preschools": {
+      "added_places": 230,
+      "beyond_1km_after": 30014,
+      "top5_after": [
+        {
+          "site": "Preaek Ta Sek, Chraoy Chongvar",
+          "cell": "88658469d7fffff",
+          "newly_reached": 3420
+        },
+        {
+          "site": "Ponsang, Praek Pnov",
+          "cell": "8865846c37fffff",
+          "newly_reached": 1325
+        },
+        {
+          "site": "Bak Kaeng, Chraoy Chongvar",
+          "cell": "88658469a1fffff",
+          "newly_reached": 1226
+        },
+        {
+          "site": "Kaoh Dach, Chraoy Chongvar",
+          "cell": "886586a6d5fffff",
+          "newly_reached": 1060
+        },
+        {
+          "site": "Kantaok, Pur SenChey",
+          "cell": "8865846e19fffff",
+          "newly_reached": 1029
+        }
+      ]
+    }
+  }
+}

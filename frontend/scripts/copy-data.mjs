@@ -19,6 +19,7 @@ mkdirSync(target, { recursive: true })
 for (const file of ["hexes.geojson", "top5.json", "sangkats.json", "sangkats.geojson"]) {
   cpSync(from("clean", file), path.join(target, file))
 }
+cpSync(from("odc", "final"), path.join(target, "odc"), { recursive: true })
 
 const facts = json(path.resolve(import.meta.dirname, "../src/data/facts.json"))
 const cells = json(from("domroy-data", "reports", "cells.json"))

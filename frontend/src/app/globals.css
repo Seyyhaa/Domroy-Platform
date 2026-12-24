@@ -335,6 +335,19 @@ dialog::backdrop {
 .dr-popup .leaflet-popup-content p { margin: 0; overflow-wrap: anywhere; }
 .dr-popup .dr-place-name { font-weight: 700; font-size: 14px; }
 .dr-popup .dr-place-source { margin-top: 4px; color: var(--muted); font-size: 11px; }
+/* Open Development Cambodia layers. Each one has its own hue, away from the coral scores and the blue place pins. */
+.dr-open-public_schools { --open: light-dark(#a16207, #fcd34d); }
+.dr-open-insured_health { --open: light-dark(#15803d, #86efac); }
+.dr-open-bus_lines { --open: light-dark(#7e22ce, #d8b4fe); }
+.dr-open-piped_water { --open: light-dark(#0e7490, #67e8f9); }
+.dr-open-ev_charging { --open: light-dark(#334155, #e2e8f0); }
+.dr-open { fill: var(--open); fill-opacity: 1; stroke: var(--bg); stroke-width: 1.5; }
+.dr-open:hover { stroke: var(--ink); }
+.dr-open-bus_lines.dr-open { fill: none; stroke: var(--open); stroke-width: 3; }
+.dr-open-piped_water.dr-open { fill-opacity: 0.18; stroke: var(--open); stroke-width: 2; pointer-events: none; }
+.dr-open-key { flex: none; width: 11px; height: 11px; border-radius: 999px; background: var(--open); box-shadow: 0 0 0 1.5px var(--bg); }
+.dr-open-key.dr-open-bus_lines { height: 4px; border-radius: 2px; }
+.dr-open-key.dr-open-piped_water { border-radius: 3px; }
 .dr-place-dot {
   display: inline-block;
   width: 11px;
