@@ -5,7 +5,7 @@ import { LuMinus, LuPlus, LuSearch } from "react-icons/lu"
 import { SidebarIcon } from "@/components/home/icons"
 import { LoadError } from "@/components/app/listing"
 import facts from "@/data/facts.json"
-import { PIN_LIMIT, getAround, getBusinessMap, getHexes, getOpenArea, getOpenLayers, getOpenShapes, getPlaceTypes, getPlaces, getSangkats, getTop5, useData, type HexProps, type MapPlace, type PlaceTypes, type Radius, type Sangkat, type Site } from "@/lib/api"
+import { PIN_LIMIT, getAround, getBusinessMap, getHexes, getPlaceTypes, getPlaces, getSangkats, getTop5, useData, type HexProps, type MapPlace, type PlaceTypes, type Radius, type Sangkat, type Site } from "@/lib/api"
 import { tr } from "@/lib/i18n"
 import { nameOf, sangkatName } from "@/lib/labels"
 import { useGo } from "@/lib/routes"
@@ -14,7 +14,7 @@ import { useMedia } from "@/lib/use-media"
 import { cn } from "@/lib/utils"
 import Sidebar from "./Sidebar"
 import { gapLayers, gapScore, isGap, pinTypes, steps, type LayerId } from "./layers"
-import { AreaPanel, AroundPanel, BusinessIntro, ListingsPanel, OpenDataPanel, Top5Panel, useAreaListings, type Scope } from "./panels"
+import { AreaPanel, AroundPanel, BusinessIntro, ListingsPanel, Top5Panel, useAreaListings, type Scope } from "./panels"
 
 /* Leaflet needs a browser, so the map is never rendered on the server. */
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="absolute inset-0 animate-pulse bg-panel" role="status" aria-label={tr("Loading map")} /> })
@@ -22,7 +22,6 @@ const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => 
 const chip = "rounded-lg border border-line bg-bg shadow-[0_8px_24px_-12px_rgb(0_0_0/0.35)]"
 const noSites: Site[] = []
 const noPlaces: MapPlace[] = []
-const noOpen: { id: string; shapes: Awaited<ReturnType<typeof getOpenShapes>> }[] = []
 /** The corners of the hexagon map. */
 const cityBounds: L.LatLngBoundsLiteral = [[11.419, 104.721], [11.736, 105.035]]
 
@@ -128,11 +127,6 @@ export default function Workspace() {
   const pins = picked?.layer === layer ? [picked.type] : pinTypes(layer)
   const around = useData(hex && `${hex.hex_id}-${radius}`, () => getAround(hex!, radius))
   const places = useData(hex && `${pins}-${hex.hex_id}-${radius}`, () => getPlaces(pins, hex!, radius))
-  /* Open Development Cambodia layers, off until someone switches them on. */
-  const openLayers = useData("open-layers", getOpenLayers)
-  const [shownOpen, setShownOpen] = useState<string[]>([])
-  const openShapes = useData(shownOpen.length ? shownOpen.join() : null, () => Promise.all(shownOpen.map(async (id) => ({ id, shapes: await getOpenShapes(id) }))))
-  const openArea = useData(hex && `${hex.hex_id}-${radius}`, () => getOpenArea(hex!.hex_id, radius))
   const values = useMemo(() => new Map<string, number | null>(isGap(layer)
     ? hexes.data?.features.map((f) => [f.properties.hex_id, gapScore(f.properties, layer)])
     : business.data?.map((b) => [b.hex_id, b.room_score])), [layer, hexes.data, business.data])
@@ -171,20 +165,17 @@ export default function Workspace() {
   const sites = isGap(layer) ? top5.data?.[layer] ?? noSites : noSites
   const sangkat = hex ? sangkats.get(hex.sangkat_id) : undefined
   const pinName = around.data?.flatMap((g) => g.types).filter((t) => pins.includes(t.id)).map((t) => nameOf(t, language)).join(", ") ?? null
-  const openPanel = openLayers.data && <OpenDataPanel info={openLayers.data} shown={shownOpen} onToggle={(id) => setShownOpen((now) => (now.includes(id) ? now.filter((x) => x !== id) : [...now, id]))} error={openShapes.error} area={hex ? openArea : null} radius={radius} />
   const panels = (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       {hex ? (
         <>
           <AreaPanel hex={hex} sangkat={sangkat} layer={layer} type={type} radius={radius} onRadius={setRadius} site={sites.find((s) => s.hex_id === hex.hex_id)} draftKhmer={!top5.data?.meta.khmer_approved_by} onClose={() => { select(null); showCity() }} />
-          {openPanel}
           <ListingsPanel state={listings} scope={scope} onScope={setScope} sangkat={sangkat} />
           <AroundPanel state={around} shown={pins} onShow={(id) => { setPicked({ layer, type: id }); setSheetOpen(false) }} radius={radius} limited={(places.data?.total ?? 0) > PIN_LIMIT} />
         </>
       ) : !isGap(layer) ? type && <BusinessIntro type={type} />
         : top5.data ? <Top5Panel top5={top5.data} vertical={layer} onOpen={(s) => setHexId(s.hex_id)} />
         : top5.error ? <LoadError message={top5.error.message} onRetry={top5.reload} /> : <div className="skeleton h-96" role="status" aria-label={tr("Loading")} />}
-      {!hex && openPanel}
       {!isGap(layer) && types.error && <LoadError message={types.error.message} onRetry={types.reload} />}
       {business.error && <LoadError message={business.error.message} onRetry={business.reload} />}
     </div>
@@ -194,7 +185,7 @@ export default function Workspace() {
     <div className="flex h-dvh overflow-hidden bg-bg text-ink">
       <Sidebar open={menuOpen} isDesktop={isDesktop} activeRoute="explore" onClose={() => setMenu(false)} />
       <main id="main" tabIndex={-1} className="relative min-w-0 flex-1 outline-none" aria-label={tr("Explore map")}>
-        {hexes.data && <MapView hexes={hexes.data} layer={layer} values={values} selected={hex} radius={radius} sites={sites} listings={hex ? listings.data ?? [] : []} places={places.data?.places ?? noPlaces} open={shownOpen.length ? openShapes.data ?? noOpen : noOpen} label={label} onSelect={select} onOpenListing={(id) => go(`/marketplace/${id}`)} onReady={setMap} />}
+        {hexes.data && <MapView hexes={hexes.data} layer={layer} values={values} selected={hex} radius={radius} sites={sites} listings={hex ? listings.data ?? [] : []} places={places.data?.places ?? noPlaces} label={label} onSelect={select} onOpenListing={(id) => go(`/marketplace/${id}`)} onReady={setMap} />}
         {hexes.error && <div className="grid h-full place-items-center p-6"><LoadError message={hexes.error.message} onRetry={hexes.reload} /></div>}
 
         <div className={cn("pointer-events-none absolute inset-x-0 top-0 z-20 grid gap-2 p-3 sm:p-4", isDesktop && "right-[412px]")}>
