@@ -8,6 +8,9 @@ export const gapLayers: { id: Vertical; label: string }[] = [
 ]
 export const isGap = (layer: LayerId): layer is Vertical => layer === "clinic" || layer === "school"
 
+/** The places whose pins show with a layer. Schools in the gap score include kindergartens. */
+export const pinTypes = (layer: LayerId) => (layer === "clinic" ? ["health_facility"] : layer === "school" ? ["school", "kindergarten"] : [layer])
+
 /** Upper ends of the color steps. Gap scores bunch near 0, business scores are spread evenly. */
 export const steps = { gap: [10, 25, 50, 100], business: [25, 50, 75, 100] } as const
 

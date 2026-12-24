@@ -4,8 +4,8 @@ import { ListingCard, LoadError } from "@/components/app/listing"
 import { Choice } from "@/components/ui/form"
 import facts from "@/data/facts.json"
 import {
-  getAnalysis, getBusiness, getExplanation, getListings, useData,
-  type BusinessDetail, type PlaceType, type GapMetrics, type HexProps, type Listing, type NearPlace, type Radius, type Sangkat, type Site, type Top5, type Vertical,
+  PIN_LIMIT, getAnalysis, getBusiness, getExplanation, getListings, useData,
+  type AroundGroup, type BusinessDetail, type PlaceType, type GapMetrics, type HexProps, type Listing, type NearPlace, type Radius, type Sangkat, type Site, type Top5, type Vertical,
 } from "@/lib/api"
 import { tr } from "@/lib/i18n"
 import { count, meters, nameOf, radiusName, sangkatName } from "@/lib/labels"
@@ -166,6 +166,38 @@ export function AreaPanel({ hex, sangkat, layer, type, radius, onRadius, site, d
       <Choice className="mt-3" label={tr("Radius")} hideLabel value={radius} onChange={onRadius} options={([500, 1000, 2000] as const).map((r) => ({ value: r, label: radiusName(r) }))} />
       {isGap(layer) ? <GapDetails hex={hex} vertical={layer} radius={radius} site={site} draftKhmer={draftKhmer} /> : <BusinessDetails hex={hex} layer={layer} type={type} radius={radius} />}
       <p className="mt-3 text-xs text-muted">{tr("Measured in a straight line from the centre of the hexagon. The map colors and the Top 5 use 1 km.")} <Link href="/methodology" className={link}>{tr("Sources and limits")}</Link></p>
+    </section>
+  )
+}
+
+/* ---------- Every kind of place around the area ---------- */
+export function AroundPanel({ state, shown, onShow, radius, limited }: { state: { data?: AroundGroup[]; error?: { message: string }; loading: boolean; reload: () => void }; shown: string[]; onShow: (type: string) => void; radius: Radius; limited: boolean }) {
+  const { language } = useStore()
+  const groups = state.data?.map((g) => ({ ...g, types: g.types.filter((t) => t.count > 0) })).filter((g) => g.types.length)
+  const total = groups?.flatMap((g) => g.types).reduce((sum, t) => sum + t.count, 0) ?? 0
+  return (
+    <section className={`${card} p-5`} aria-labelledby="around">
+      <h2 id="around" className="text-lg font-bold">{tr("What is around here")}</h2>
+      {state.loading ? <p role="status" className="mt-2 text-sm text-muted">{tr("Loading")}...</p>
+        : state.error ? <div className="mt-2"><LoadError message={state.error.message} onRetry={state.reload} /></div>
+        : (
+          <>
+            <p className="mt-1 text-sm text-muted">{total ? tr("{0} places from open data within {1}. Choose a type to see it on the map.", count(total), radiusName(radius)) : tr("The open data has no places within {0}.", radiusName(radius))}</p>
+            {groups?.map((g) => (
+              <div key={g.id} className="mt-4">
+                <h3 className="text-xs font-semibold text-muted">{nameOf(g, language)}</h3>
+                <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                  {g.types.map((t) => {
+                    const on = shown.includes(t.id)
+                    return <li key={t.id}><button type="button" aria-pressed={on} onClick={() => onShow(t.id)} className={`flex min-h-9 items-center gap-1.5 rounded-md border px-2.5 text-sm transition-colors ${on ? "border-blue bg-blue text-sky on-navy" : "border-line hover:bg-panel"}`}>{nameOf(t, language)}<span className="font-semibold tabular-nums">{count(t.count)}</span></button></li>
+                  })}
+                </ul>
+              </div>
+            ))}
+            {limited && <p className="mt-3 text-xs font-medium">{tr("The map shows the {0} closest.", count(PIN_LIMIT))}</p>}
+            {total > 0 && <p className="mt-3 text-xs text-muted">{tr("Some places are missing, closed or moved. The scores use the data frozen on 23 December, so their counts can be different.")}</p>}
+          </>
+        )}
     </section>
   )
 }

@@ -81,6 +81,19 @@ export const getSangkats = async () => (await withCopy((t) => request<{ sangkats
 export const getAnalysis = (hex: Pick<HexProps, "lat" | "lon">, radius: Radius) => request<AreaAnalysis>(`/api/analyze?lat=${hex.lat}&lon=${hex.lon}&radius=${radius}`)
 export const getExplanation = (hexId: string, vertical: Vertical) => request<{ text: string[] }>(`/api/explain?engine=infrastructure&vertical=${vertical}&id=${hexId}`)
 export const getPlaceTypes = () => request<PlaceTypes>("/api/place-types")
+/** One real place from open data, for a pin on the map. */
+export type MapPlace = { id: string; type: string; name: string | null; name_en: string | null; lat: number; lon: number; distance_m: number; sources: string[]; licences: string[] }
+/** The API sends at most this many pins for one type, closest first. */
+export const PIN_LIMIT = 2000
+export const getPlaces = async (types: string[], hex: Pick<HexProps, "lat" | "lon">, radius: Radius) => {
+  const answers = await Promise.all(types.map((type) => request<{ total: number; places: MapPlace[] }>(`/api/places?type=${encodeURIComponent(type)}&lat=${hex.lat}&lon=${hex.lon}&radius=${radius}&limit=${PIN_LIMIT}`)))
+  return { total: answers.reduce((sum, a) => sum + a.total, 0), places: answers.flatMap((a) => a.places) }
+}
+export type AroundType = { id: string; name: string; name_km: string; count: number; nearest_m: number | null }
+export type AroundGroup = { id: string; name: string; name_km: string; types: AroundType[] }
+export const getAround = async (hex: Pick<HexProps, "lat" | "lon">, radius: Radius) =>
+  (await request<{ groups: AroundGroup[] }>(`/api/nearby?lat=${hex.lat}&lon=${hex.lon}&radius=${radius}`)).groups
+
 export const getBusinessMap = async (type: string) => (await request<{ areas: BusinessArea[] }>(`/api/suitability?type=${encodeURIComponent(type)}&limit=1000`)).areas
 export const getBusiness = (hexId: string, type: string, radius: Radius) => request<BusinessDetail>(`/api/suitability/${hexId}?type=${encodeURIComponent(type)}&radius=${radius}`)
 
