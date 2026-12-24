@@ -16,12 +16,18 @@ let accounts: Accounts | undefined;
 if (env.MONGODB_URI && env.BETTER_AUTH_SECRET) {
   const { client, db } = createDatabase(env.MONGODB_URI);
   void keepConnecting(client);
+  const { GOOGLE_CLIENT_ID: clientId, GOOGLE_CLIENT_SECRET: clientSecret } = env;
+  const google = clientId && clientSecret ? { clientId, clientSecret } : undefined;
+  if (!google) {
+    console.warn("GOOGLE_CLIENT_ID or GOOGLE_CLIENT_SECRET is not set: Google sign-in is off.");
+  }
   const auth = createAuth({
     client,
     db,
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
     ipHeader: env.CLIENT_IP_HEADER,
+    google,
   });
   const siteUrl = env.BETTER_AUTH_URL;
   accounts = { auth, db, siteUrl, ipHeader: env.CLIENT_IP_HEADER };

@@ -531,4 +531,11 @@ export const km: Record<string, string> = {
   "HTML and script code are not allowed here": "មិនអនុញ្ញាតឱ្យប្រើកូដ HTML ឬ script នៅទីនេះទេ",
   "Use a name of 1 to 80 characters": "ប្រើឈ្មោះពី ១ ដល់ ៨០ តួអក្សរ",
   "That was a lot of changes. Please wait a minute.": "មានការផ្លាស់ប្តូរច្រើនពេក។ សូមរង់ចាំមួយនាទី។",
+
+  /* DRAFT, to be checked by a Khmer reader. Sign-in with Google. */
+  "or": "ឬ",
+  "Continue with Google": "បន្តជាមួយ Google",
+  "Google sign-in was cancelled.": "ការចូលតាម Google ត្រូវបានបោះបង់។",
+  "This email already has a Domroy account. Please sign in with your password.": "អ៊ីមែលនេះមានគណនី Domroy រួចហើយ។ សូមចូលដោយប្រើពាក្យសម្ងាត់របស់អ្នក។",
+  "Google sign-in didn't work. Please try again.": "មិនអាចចូលតាម Google បានទេ។ សូមព្យាយាមម្តងទៀត។",
 }

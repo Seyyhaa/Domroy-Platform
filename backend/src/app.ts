@@ -113,7 +113,15 @@ export function createApp({ data, accounts, thida, log = false }: AppOptions): E
     }
   } else {
     app.use(
-      ["/api/auth", "/api/me", "/api/listings", "/api/photos", "/api/alerts", "/api/telegram"],
+      [
+        "/api/auth",
+        "/api/sign-in-options",
+        "/api/me",
+        "/api/listings",
+        "/api/photos",
+        "/api/alerts",
+        "/api/telegram",
+      ],
       () => {
         throw new HttpError(
           503,

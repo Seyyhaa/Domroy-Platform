@@ -29,6 +29,8 @@ services:
       MONGODB_URI: ${MONGODB_URI:-mongodb://db:27017/domroy?replicaSet=rs0}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?is missing in the file .env, see docs/10_docker.md}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:5173}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
       LLM_PROVIDER: ${LLM_PROVIDER:-}
       LLM_API_KEY: ${LLM_API_KEY:-}

@@ -14,6 +14,7 @@ An attacker may type code into a form, hoping that it runs in another visitor's 
 | Listing contact | Must be a phone number or an email, with a name in front if there is one. Never becomes a web link. The address is encoded before the email app opens |
 | Listing photos | JPEG only, at most 4 of 300 KB, refused with web page code inside, always sent as a picture. The website also redraws each photo |
 | Account name | Code refused, 1 to 80 characters. Profile picture addresses are refused, because Domroy has none |
+| Name and picture from Google | Come from Google, not from a form, so they are not checked at the door. The name is shown as text, and the picture is never shown |
 | Sign-in | Email and password must be text, so database commands such as `{"$ne": null}` are refused. Requests over 20 KB are refused |
 | Search and filters | Only known filters with known values. Everything else gets a 400 |
 | Page after sign-in (`?next=`) | Only pages of Domroy |
