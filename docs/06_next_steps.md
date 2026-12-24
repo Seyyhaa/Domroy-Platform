@@ -37,9 +37,14 @@ Labels used below: **MUST** = before 25 Dec 20:00. **SHOULD** = only if every MU
 | Minimart, gym and hair salon | category picker | **Remove.** We have scores only for coffee shops and restaurants |
 | "Street counts" named as a source | `engine.ts` | Replace with the real sources and licences |
 
-### Map tiles: fix first
+### Map background: done, no key needed
 
-The map uses CARTO raster tiles without a key. CARTO says that since 25 September 2026 those tiles [show "API KEY REQUIRED" instead of the map](https://docs.carto.com/faqs/carto-basemaps). [The key is free and needs no account](https://www.carto.com/basemaps/apikey/). We read this in CARTO's documentation and have not tested it, so open `/explore` and look. Put the key in `NEXT_PUBLIC_CARTO_KEY` and add `?key=` to both tile addresses in `src/workspace/MapView.tsx`.
+CARTO needs a key since 25 September 2026, so the map no longer depends on it. It tries these in order, and changes by itself when one does not work:
+
+1. **OpenStreetMap's own tiles.** The [policy](https://operations.osmfoundation.org/policies/tiles/) allows normal viewing with attribution, but lets them block a site without notice. A blocked site gets an "Access blocked" picture, which the app checks for.
+2. **CARTO**, only when `NEXT_PUBLIC_CARTO_KEY` is set.
+3. **[OpenFreeMap](https://openfreemap.org).** OpenStreetMap data, no key, no account, no request limit, commercial use allowed.
+4. **Rivers and main roads** drawn from our own open data.
 
 ## 3. What "all real data" means here
 
@@ -54,7 +59,7 @@ The map uses CARTO raster tiles without a key. CARTO says that since 25 Septembe
 Rules that keep it true:
 - The app reads scores only from the frozen files. No score is written in the frontend or calculated in the backend.
 - A missing value shows "no data", never 0 and never a guess.
-- Every map shows its attribution: © OpenStreetMap contributors, © CARTO, Overture Maps Foundation, WorldPop, Open Development Cambodia.
+- Every map shows its attribution: © OpenStreetMap contributors, the background in use (OpenFreeMap © OpenMapTiles, or © CARTO), Overture Maps Foundation, WorldPop, Open Development Cambodia.
 - CI fails if a frozen score changes (section 10).
 
 ## 4. Target structure
