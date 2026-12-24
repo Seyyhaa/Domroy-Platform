@@ -563,7 +563,7 @@ export default function Workspace() {
                   <Switch
                     key={l.id}
                     swatch={`${l.kind === "point" ? "rounded-full" : "rounded-sm"} dr-open-${l.id} bg-(--open)`}
-                    label={`${nameOf(l, language)} (${l.year.slice(-4)})`}
+                    label={nameOf(l, language)}
                     hint={`${tr(l.about)} ${tr(l.limit)}`}
                     on={shownOpen.includes(l.id)}
                     onChange={(on) => setShownOpen((now) => (on ? [...now, l.id] : now.filter((id) => id !== l.id)))}
