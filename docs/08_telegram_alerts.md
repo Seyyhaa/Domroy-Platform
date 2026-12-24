@@ -26,7 +26,9 @@ Without a token, the button is hidden and everything else works. The steps for t
 So before the pitch no real alert will arrive. In a demo, show the first message from the bot, with the real count, and `/test`, which is marked TEST.
 
 ## Bot commands
-`/alerts` list · `/remove 1` delete one · `/test` example · `/stop` disconnect · `/help`
+`/alerts` list · `/remove_1` delete the first one · `/test` example · `/stop` disconnect · `/help`
+
+People can also tap: the bot has a menu with **My alerts**, **See an example** and **Help**, and each alert has a button that opens the map. Every shop type has its own emoji, in `backend/src/modules/alerts/emoji.ts`. On a laptop the map is a plain link, because Telegram refuses buttons that open `localhost`.
 
 ## Privacy and limits
 - Stored: the account id, the Telegram chat id and the alerts. No phone number, name or message text.

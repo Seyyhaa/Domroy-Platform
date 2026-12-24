@@ -7,10 +7,16 @@ import { isDuplicate } from "../marketplace/repo.js";
 import { areaKey, centreOf, compare, placesIn, remember, type AlertArea } from "./area.js";
 import { alertOn, example, help, newPlaces, subject } from "./messages.js";
 import { alertRepo, type AlertDoc } from "./repo.js";
-import { TelegramError, type Telegram, type Update } from "./telegram.js";
+import { menu, TelegramError, type Message, type Telegram, type Update } from "./telegram.js";
 
 export const MAX_ALERTS = 10;
 const CODE_MINUTES = 15;
+/** What the menu buttons do. */
+const tapped: Record<string, string> = {
+  [menu.alerts]: "/alerts",
+  [menu.example]: "/test",
+  [menu.help]: "/help",
+};
 
 const hash = (code: string) => createHash("sha256").update(code).digest("hex");
 
@@ -35,9 +41,9 @@ export function alertService({ db, data, telegram, siteUrl }: Options) {
   const offered = new Set(businessTypes(data).map((t) => t.id));
 
   /** Sends a message, and forgets the chat when the person has blocked the bot. */
-  async function send(chatId: number, text: string) {
+  async function send(chatId: number, message: Message) {
     try {
-      await telegram.send(chatId, text);
+      await telegram.send(chatId, message);
       return true;
     } catch (error) {
       if (!(error instanceof TelegramError)) throw error;
@@ -72,33 +78,33 @@ export function alertService({ db, data, telegram, siteUrl }: Options) {
     return sent;
   }
 
-  const list = (alerts: AlertDoc[]) =>
-    alerts.length
-      ? [
-          "Your alerts:",
-          ...alerts.map((a, i) => {
-            const count = placesIn(data, a.type, a.area).length;
-            return `${i + 1}. ${subject(data, a)} (${count} in the open data now)`;
-          }),
-        ].join("\n")
-      : `You have no alerts yet. Choose a shop type and an area on ${siteUrl}/explore`;
+  const map = { label: "🗺️ Open the map", url: `${siteUrl}/explore` };
+  /** "/remove_1" is one word, so Telegram makes it a link that people can tap. */
+  const list = (alerts: AlertDoc[]): Message => {
+    const lines = alerts.map((a, i) => {
+      const count = placesIn(data, a.type, a.area).length;
+      return `\n${i + 1}. ${subject(data, a)}\n📊 ${count} in the open data now\n🗑️ /remove_${i + 1}`;
+    });
+    const text = lines.length
+      ? ["📋 Your alerts", ...lines].join("\n")
+      : "🔍 You have no alerts yet. Choose a shop type and an area on the map.";
+    return { text, link: map };
+  };
 
   async function start(chatId: number, code: string | undefined) {
     const link = code ? await repo.useCode(hash(code), chatId) : null;
     if (link) {
-      await send(
-        chatId,
-        `Connected to Domroy.\n\n${list(await repo.ownedBy(link._id))}\n\n${help}`,
-      );
+      await send(chatId, { text: `🎉 Connected to Domroy!\n\n${help}`, menu: "show" });
+      await send(chatId, list(await repo.ownedBy(link._id)));
       await check(link._id);
     } else if ((await repo.byChat(chatId)).length) {
-      await send(chatId, `This chat is connected.\n\n${help}`);
+      await send(chatId, { text: `✅ This chat is connected.\n\n${help}`, menu: "show" });
     } else {
-      const reason = code ? "This link has expired or was already used. " : "";
-      await send(
-        chatId,
-        `${reason}To connect, choose an area on ${siteUrl}/explore and press the Telegram button there.`,
-      );
+      const reason = code ? "⌛ This link has expired or was already used.\n" : "";
+      await send(chatId, {
+        text: `${reason}👋 To connect, choose a shop type and an area on the map, and press the Telegram button there.`,
+        link: map,
+      });
     }
   }
 
@@ -180,14 +186,18 @@ export function alertService({ db, data, telegram, siteUrl }: Options) {
     async receive({ message }: Update) {
       if (message?.chat.type !== "private" || !message.text) return;
       const chatId = message.chat.id;
-      const [command, argument] = message.text.trim().split(/\s+/);
+      const text = message.text.trim();
+      // "/remove_1" is the same as "/remove 1".
+      const wanted = tapped[text] ?? text.replace(/^\/remove_/, "/remove ");
+      const [command, argument] = wanted.split(/\s+/);
       if (command === "/start") return start(chatId, argument);
 
       const links = await repo.byChat(chatId);
       if (!links.length) return start(chatId, undefined);
       if (command === "/stop") {
         await repo.forgetChat(chatId);
-        await send(chatId, "Disconnected. You will get no more alerts here.");
+        const text = "👋 Disconnected. You will get no more alerts here.";
+        await send(chatId, { text, menu: "hide" });
         return;
       }
       const alerts = (await Promise.all(links.map((l) => repo.ownedBy(l._id)))).flat();
@@ -196,12 +206,11 @@ export function alertService({ db, data, telegram, siteUrl }: Options) {
       } else if (command === "/remove") {
         const alert = /^\d+$/.test(argument ?? "") ? alerts[Number(argument) - 1] : undefined;
         if (alert) await repo.remove(alert.user_id, alert._id.toHexString());
-        await send(
-          chatId,
-          alert
-            ? `Removed: ${subject(data, alert)}`
-            : "Send the number of an alert, for example /remove 1. See /alerts",
-        );
+        await send(chatId, {
+          text: alert
+            ? `🗑️ Removed: ${subject(data, alert)}`
+            : "🤔 That number is not in your list. See /alerts",
+        });
       } else if (command === "/test") {
         const [alert] = alerts.slice(-1);
         await send(
@@ -211,7 +220,7 @@ export function alertService({ db, data, telegram, siteUrl }: Options) {
             : list(alerts),
         );
       } else {
-        await send(chatId, help);
+        await send(chatId, { text: help, menu: "show" });
       }
     },
   };

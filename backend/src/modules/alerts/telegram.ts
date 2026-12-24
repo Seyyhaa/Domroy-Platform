@@ -27,6 +27,31 @@ export const update = z.object({
 });
 export type Update = z.infer<typeof update>;
 
+/** The buttons under the text box. Telegram sends their text back as a normal message. */
+export const menu = { alerts: "📋 My alerts", example: "🧪 See an example", help: "❓ Help" };
+const commands = [
+  { command: "alerts", description: "📋 My alerts" },
+  { command: "test", description: "🧪 See an example alert" },
+  { command: "help", description: "❓ How this bot works" },
+  { command: "stop", description: "👋 Disconnect this chat" },
+];
+
+export type Message = {
+  text: string;
+  /** A button under the message that opens a page. */
+  link?: { label: string; url: string };
+  /** Shows or hides the menu. It stays until the next message that changes it. */
+  menu?: "show" | "hide";
+};
+
+function buttons({ link, menu: change }: Message) {
+  if (link) return { inline_keyboard: [[{ text: link.label, url: link.url }]] };
+  if (change === "hide") return { remove_keyboard: true };
+  if (change !== "show") return undefined;
+  const keyboard = [[{ text: menu.alerts }, { text: menu.example }], [{ text: menu.help }]];
+  return { keyboard, resize_keyboard: true, is_persistent: true };
+}
+
 export type Telegram = ReturnType<typeof createTelegram>;
 
 /** The few parts of the Telegram Bot API that Domroy uses. */
@@ -60,12 +85,20 @@ export function createTelegram(token: string, ask: typeof fetch = fetch) {
       return username;
     },
     /** Plain text, so a place name can never add formatting or links. */
-    async send(chatId: number, text: string) {
+    async send(chatId: number, message: Message) {
+      const { link } = message;
+      // Telegram refuses a whole message when a button opens a laptop's own address.
+      const asText = link !== undefined && !link.url.startsWith("https://");
       await call("sendMessage", {
         chat_id: chatId,
-        text,
+        text: asText ? `${message.text}\n${link.label}: ${link.url}` : message.text,
         link_preview_options: { is_disabled: true },
+        reply_markup: buttons(asText ? { ...message, link: undefined } : message),
       });
+    },
+    /** The list that opens next to the text box in Telegram. */
+    async setCommands() {
+      await call("setMyCommands", { commands });
     },
     async setWebhook(url: string) {
       await call("setWebhook", {
