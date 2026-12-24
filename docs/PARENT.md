@@ -74,7 +74,7 @@ Radius listing search, more business types, PDF report.
 **Drop order if behind:** Simulate, LLM layer (keep the deterministic reason), more business types, Business Location Intelligence. Never drop MUST items.
 
 ## 3a. Minimum marketplace (5-day build)
-- **Listing form, no login.** One pin on the map at the property's actual location.
+- **Listing form.** One pin on the map at the property's actual location. *Changed 24 Dec: posting needs an account with the landlord or broker role; browsing never does. See `06_next_steps.md` section 5, including the fallback.*
 - Fields: transaction type (rent or sale), property type (house, apartment, land, shop house, commercial space), price (USD), size (m²), contact.
 - Saved to the database. `h3_id` and `sangkat_id` are **derived from the pin's coordinates** on the server, never typed by the user.
 - **Status:** `active` or `inactive`. Only `active` listings appear in search.
@@ -82,7 +82,7 @@ Radius listing search, more business types, PDF report.
 - Every sample or seeded listing is labelled **"Demo data"**. Nothing is labelled "verified".
 - Empty result says "No matching active listings in Domroy", never "no properties exist".
 
-**After the hackathon (not in this build):** seller and agent accounts, moderation and review queue, photos, owner vs authorized-agent verification, reporting path for bad listings, radius search, statuses rented / sold / expired / rejected, payment and subscriptions, featured listings, real-time inventory sync, automated valuation, travel-time modelling, revenue prediction.
+**After the hackathon (not in this build):** moderation and review queue, photos, owner vs authorized-agent verification, reporting path for bad listings, radius search, statuses rented / sold / expired / rejected, payment and subscriptions, featured listings, real-time inventory sync, automated valuation, travel-time modelling, revenue prediction.
 
 ## 4. Architecture overview
 - **Shared geospatial data layer:** H3 grid, population, Sangkats, facilities, places with normalized categories (static JSON/GeoJSON in `data/clean`).
@@ -122,13 +122,17 @@ Replaces the old `type` and `usage` fields and the `approved` status.
 **API (v1)**
 | Method | Path | Returns |
 |---|---|---|
-| GET | `/api/hexes?vertical=clinic` | hex array |
-| GET | `/api/analyze?lat=&lon=&radius=` | metrics for a point |
+| GET | `/api/hexes?vertical=clinic` | hex array. `/api/hexes.geojson` has the shapes for the map |
+| GET | `/api/sangkats` | Sangkat names in English and Khmer, Khan and label position |
+| GET | `/api/analyze?lat=&lon=&radius=` | metrics of the hexagon that holds the point. Looked up, never added up again |
 | GET | `/api/recommend?vertical=&limit=5` | the Top 5 sites from `top5.json`, in their order, with numbers, status and explanation |
 | GET | `/api/explain?engine=&id=` | evidence object and explanation text (LLM or fallback) |
 | GET | `/api/listings?h3_id=` or `?sangkat_id=` | active listings in that cell or Sangkat (plus filters below) |
-| POST | `/api/listings` | create listing (no login) |
-| PATCH | `/api/listings/:id` | set status active/inactive |
+| POST | `/api/listings` | create listing (landlord or broker account) |
+| PATCH | `/api/listings/:id` | change a listing or set status active/inactive (owner or admin) |
+| GET | `/api/me`, `/api/me/listings` | the signed-in account and its listings |
+| PATCH | `/api/me/role` | choose user, landlord or broker |
+| any | `/api/auth/*` | sign up, sign in, sign out (Better Auth) |
 | POST | `/api/reports` | report missing/closed facility (SHOULD) |
 | GET | `/api/place-types` | business types users can pick: coffee shop, restaurant, pharmacy (no score) (SHOULD) |
 | GET | `/api/suitability?type=coffee_shop&limit=5` | hexes with the highest business score, with competitor count (SHOULD) |
@@ -184,10 +188,12 @@ Provider is swappable through env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY
 | Child | Owner | Status |
 |---|---|---|
 | `01_data.md` | Lean Sokkong | done and frozen 23 Dec |
-| `02_backend.md` | Eang Lang | in progress: scaffold and `/api/health` merged (PR 1) |
-| `03_frontend.md` | Sophat Panhaseth + Eang Lang | todo |
+| `02_backend.md` | Eang Lang | built 24 Dec (PR 7): data, accounts, listings. `/api/reports` not built |
+| `03_frontend.md` | Sophat Panhaseth + Eang Lang | built 24 Dec (PR 7); Khmer text needs a reader |
 | `04_scoring_ai.md` | Lean Sokkong | scores done and frozen 23 Dec; live AI text in the app open |
 | `05_playbook_pitch.md` | Kruy Seyha | todo |
+| `06_next_steps.md` | Kruy Seyha | plan to the deadlines and beyond, 24 Dec |
+| `07_deploy.md` | Eang Lang | steps to put it online, todo |
 
 ## 9. Schedule and integration checkpoints
 | Date | Priority | Checkpoint test |

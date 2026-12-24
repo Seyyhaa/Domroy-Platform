@@ -3,7 +3,7 @@ import { tr } from "@/lib/i18n"
 import Link from "next/link"
 import { useEffect, useState, type MouseEvent } from "react"
 import { LuMoon, LuSun } from "react-icons/lu"
-import { setSignedIn } from "@/lib/session"
+import { useSession } from "@/lib/session"
 import { update, useStore } from "@/lib/store"
 import { useMedia } from "@/lib/use-media"
 import HomeButton from "./home-button"
@@ -14,7 +14,7 @@ export const navLinks = [
   ["Features", "#features"],
   ["How It Works", "#how-it-works"],
   ["Solutions", "#solutions"],
-  ["Reports", "#reports"],
+  ["Top 5", "#top-site"],
   ["About", "#about"],
 ] as const
 
@@ -32,14 +32,14 @@ function initialsOf(name: string) {
     .filter(Boolean)
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("") || "SD"
+    .join("") || "?"
 }
 
-export function Navbar({ signedIn }: { signedIn: boolean }) {
+export function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { user, theme } = useStore()
-  const displayName = user?.name ?? "Sokha Dara"
+  const { theme } = useStore()
+  const user = useSession()
   const sysDark = useMedia("(prefers-color-scheme: dark)")
   const isDark = theme === "dark" || (theme === "system" && sysDark)
 
@@ -106,29 +106,28 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
           >
             {isDark ? <LuSun className="size-4.5" /> : <LuMoon className="size-4.5" />}
           </button>
-          {signedIn ? (
+          {user ? (
             <>
               <span className="flex items-center gap-2 text-sm text-muted">
                 <span className="grid size-8 place-items-center rounded-full bg-blue font-heading text-xs font-bold text-sky">
-                  {initialsOf(displayName)}
+                  {initialsOf(user.name)}
                 </span>
-                <span className="hidden xl:inline">{displayName}</span>
+                <span className="hidden xl:inline">{user.name}</span>
               </span>
               <HomeButton href="/explore" className="whitespace-nowrap !px-5 !py-2.5 text-sm">
-                {tr("Go to workspace")}
+                {tr("Open the map")}
               </HomeButton>
             </>
           ) : (
             <>
               <Link
-                href="/explore"
-                onClick={() => setSignedIn(true)}
+                href="/sign-in"
                 className="rounded-lg px-4 py-2 text-sm font-semibold text-link hover:underline"
               >
                 {tr("Sign In")}
               </Link>
-              <HomeButton href="/explore" onClick={() => setSignedIn(true)} className="whitespace-nowrap !px-5 !py-2.5 text-sm">
-                {tr("Get Started")}
+              <HomeButton href="/explore" className="whitespace-nowrap !px-5 !py-2.5 text-sm">
+                {tr("Open the map")}
               </HomeButton>
             </>
           )}
@@ -173,17 +172,17 @@ export function Navbar({ signedIn }: { signedIn: boolean }) {
             ))}
           </ul>
           <div className="mt-4 grid grid-cols-2 gap-3">
-            {signedIn ? (
+            {user ? (
               <HomeButton href="/explore" className="col-span-2">
-                {tr("Go to workspace")}
+                {tr("Open the map")}
               </HomeButton>
             ) : (
               <>
-                <HomeButton variant="ghost" href="/explore" onClick={() => setSignedIn(true)}>
+                <HomeButton variant="ghost" href="/sign-in">
                   {tr("Sign In")}
                 </HomeButton>
-                <HomeButton href="/explore" onClick={() => setSignedIn(true)}>
-                  {tr("Get Started")}
+                <HomeButton href="/explore">
+                  {tr("Open the map")}
                 </HomeButton>
               </>
             )}

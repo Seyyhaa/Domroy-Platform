@@ -1,0 +1,25 @@
+# The API on Render. Steps: docs/07_deploy.md
+services:
+  - type: web
+    name: domroy-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: checksPass
+    # The commands run from the top folder, because the API also reads data/.
+    buildCommand: cd backend && npm ci --include=dev && npm run build
+    # If the database is down, the map and scores still start.
+    startCommand: cd backend && (npm run migrate || echo "Migrations did not run"); node dist/index.js
+    healthCheckPath: /api/health
+    buildFilter:
+      paths: [backend/**, data/clean/**, data/domroy-data/**, render.yaml]
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false
+      - key: BETTER_AUTH_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        generateValue: true

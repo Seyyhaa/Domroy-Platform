@@ -1,27 +1,39 @@
 # frontend
 
-Location intelligence and property discovery for Cambodia. Next.js (App Router), TypeScript, Tailwind CSS. Design rules are in `DESIGN.md`.
+The Domroy website. Next.js (App Router), TypeScript, Tailwind CSS, Leaflet. Design rules are in `DESIGN.md`.
 
-Needs Node.js 20.9 or newer.
+Needs Node.js 22 or newer, and the API running on port 3000 (see `backend/README.md`).
 
 ```
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # production build
-npm run check      # typecheck only for now, no lint or tests yet
+npm run check      # typecheck
 ```
+
+Settings go in `.env.local`. Copy `.env.example`.
+
+## How it gets data
+
+- The browser only calls `/api/...` on this website. `next.config.ts` passes it on to the API at `API_ORIGIN`, so sign-in cookies work without extra setup
+- Every request goes through `src/lib/api.ts`
+- `npm run data` copies the frozen files from `data/` to `public/data`. It runs before `dev` and `build`. When the API doesn't answer in 5 seconds, the map and the Top 5 use this copy
+- Numbers in the page text come from `src/data/facts.json`. The build stops if they differ from the frozen data
 
 ## Where things are
 
 - `src/app`: one folder per page. `(auth)` and `(workspace)` only group pages, they don't appear in the address
-- `src/app/layout.tsx`: fonts, page titles and theme
-- `src/app/globals.css`: color tokens and theme
-- `src/views`: the workspace and sign in screens. Don't rename this folder to `pages`: Next.js would treat every file in it as a page
-- `src/workspace`: the Explore map (Leaflet)
+- `src/app/globals.css`: color tokens, theme and map colors
+- `src/workspace`: the Explore map. `Workspace.tsx` is the screen, `panels.tsx` the side panels, `layers.ts` the score steps
+- `src/views`: the other screens. Don't rename this folder to `pages`: Next.js would treat every file in it as a page
 - `src/components`: homepage, shared app parts and UI parts in shadcn/ui style
-- `src/data/engine.ts`: sample data and scoring. Replace it with your API
-- `src/lib/store.ts`: saved state, kept in localStorage
-- `src/lib/routes.ts`: `useGo()` for moving between pages, and support for old `#` links
+- `src/lib/session.ts`: who is signed in
+
+A new shop type needs no change here: the list comes from `/api/place-types`.
+
+## Hidden screens
+
+Overview, analysis, competitors, compare, assistant, reports and projects still run on **invented** data (`src/data/engine.ts`), so `next.config.ts` sends their addresses to the map. To bring one back, connect it to the API first, then remove it from `notReady`.
 
 ## English and Khmer
 
@@ -30,11 +42,6 @@ Every text goes through `tr("English text")` from `src/lib/i18n.ts`. The Khmer i
 - To correct a translation, edit only the Khmer side in `km.ts`
 - To add new text, write `tr("New text")` and add `"New text": "..."` to `km.ts`. Until you do, it shows in English
 - For numbers and names, use `tr("{0} competitors", count)` and keep `{0}` in the Khmer
+- The part marked DRAFT still has to be checked by a Khmer reader
 
-Everything runs on sample data. There is no database, real sign in or live AI yet.
-
-## Working with the backend
-
-The backend runs on port 3000 and allows calls from `http://localhost:5173`, so this app runs on 5173. It doesn't call the API yet.
-
-Spec: `docs/03_frontend.md`. API contract: `docs/PARENT.md` section 5.
+API contract: `docs/PARENT.md` section 5. Putting it online: `docs/07_deploy.md`.

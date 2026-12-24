@@ -12,25 +12,34 @@ Built for the Open Data x AI Venture Hackathon 1.0. The full plan is in [`docs/P
 | `data/raw/` | Downloaded source datasets. **Ignored by Git**, never edited | `docs/01_data.md` |
 | `data/clean/` | Cleaned output files (`hexes.json` and others). Committed | `docs/01_data.md` |
 | `backend/` | Express + TypeScript REST API | `docs/02_backend.md` |
-| `frontend/` | Map UI (placeholder for now) | `docs/03_frontend.md` |
+| `frontend/` | The website: map, Top 5, marketplace | `docs/03_frontend.md` |
 
 Scoring is in `docs/04_scoring_ai.md`, and the Playbook and pitch are in `docs/05_playbook_pitch.md`.
 
-## Quick start (backend)
+## Quick start
+
+Use two terminals. The map and scores need no database. Accounts and listings do, see [`backend/README.md`](backend/README.md).
 
 ```bash
 cd backend
 npm install
-cp ../.env.example .env
-npm run dev        # open http://localhost:3000/api/health
+npm run dev        # http://localhost:3000/api/health
 ```
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173
+```
+
+To put it online, follow [`docs/07_deploy.md`](docs/07_deploy.md).
 
 ## Branch rules
 
 1. **`main` is always deployable.** Nobody pushes straight to `main`.
 2. **Work on short feature branches**, one task each, named like `data/hex-grid`, `backend/listings-api`, `frontend/top5-panel`. Merge within a day or two.
 3. **Open a pull request before merging.** Someone else on the team looks at it first.
-4. **Run `npm run check` first** (inside `backend/`, and later `frontend/`). It runs typecheck, lint, format check and tests. Only open or merge a PR when it is green.
+4. **Run `npm run check` first** inside `backend/` or `frontend/`. GitHub runs the same checks on every pull request. Only open or merge a PR when it is green.
 5. If you change a shared contract (PARENT.md section 5), update `docs/PARENT.md` in the same PR and tell the team.
 
 ## Never commit

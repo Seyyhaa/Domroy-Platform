@@ -1,520 +1,210 @@
-import { tr } from "@/lib/i18n"
 import type L from "leaflet"
 import dynamic from "next/dynamic"
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { LuMoon, LuSun } from "react-icons/lu"
-import {
-  CloseIcon,
-  LayersIcon,
-  LocateIcon,
-  MinusIcon,
-  PlusIcon,
-  PolygonIcon,
-  SearchIcon,
-  SidebarIcon,
-} from "@/components/home/icons"
-import { areaById, placeOf } from "@/data/engine"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { LuMinus, LuPlus, LuSearch } from "react-icons/lu"
+import { SidebarIcon } from "@/components/home/icons"
+import { LoadError } from "@/components/app/listing"
+import facts from "@/data/facts.json"
+import { getBusinessMap, getHexes, getPlaceTypes, getSangkats, getTop5, useData, type HexProps, type PlaceTypes, type Radius, type Sangkat, type Site } from "@/lib/api"
+import { tr } from "@/lib/i18n"
+import { nameOf, sangkatName } from "@/lib/labels"
 import { useGo } from "@/lib/routes"
+import { update, useStore } from "@/lib/store"
 import { useMedia } from "@/lib/use-media"
-import { selectPlace, update, useStore } from "@/lib/store"
-import LocationPanel, { type PanelData } from "./LocationPanel"
+import { cn } from "@/lib/utils"
 import Sidebar from "./Sidebar"
-import {
-  PHNOM_PENH,
-  areas,
-  distanceM,
-  inPolygon,
-  nearestArea,
-  poisAround,
-  type Area,
-  type LatLng,
-  type LayerKey,
-  type Radius,
-} from "./data"
+import { gapLayers, gapScore, isGap, steps, type LayerId } from "./layers"
+import { AreaPanel, BusinessIntro, ListingsPanel, Top5Panel, useAreaListings, type Scope } from "./panels"
 
 /* Leaflet needs a browser, so the map is never rendered on the server. */
-const MapView = dynamic(() => import("./MapView"), {
-  ssr: false,
-  loading: () => <div className="absolute inset-0 animate-pulse bg-panel" role="status" aria-label={tr("Loading map")} />,
-})
-
-type Selection = {
-  center: LatLng
-  area: Area
-  label: string
-  polygon: LatLng[] | null
-  /** The point is outside every known area, so its score is a little lower. */
-  near?: boolean
-}
-
-const layerMeta: { key: LayerKey; label: string; swatch: string }[] = [
-  { key: "competitors", label: "Competitors", swatch: "rounded-full bg-acc" },
-  { key: "facilities", label: "Facilities", swatch: "rounded-sm bg-sky" },
-  { key: "properties", label: "Properties", swatch: "rounded-sm bg-ink" },
-]
+const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="absolute inset-0 animate-pulse bg-panel" role="status" aria-label={tr("Loading map")} /> })
 
 const chip = "rounded-lg border border-line bg-bg shadow-[0_8px_24px_-12px_rgb(0_0_0/0.35)]"
+const noSites: Site[] = []
+/** The corners of the hexagon map. */
+const cityBounds: L.LatLngBoundsLiteral = [[11.419, 104.721], [11.736, 105.035]]
 
-export default function Workspace({ onSignOut }: { onSignOut: () => void }) {
+function Search({ sangkats, onPick }: { sangkats: Sangkat[]; onPick: (s: Sangkat) => void }) {
+  const { language } = useStore()
+  const [text, setText] = useState("")
+  const [open, setOpen] = useState(false)
+  const [cursor, setCursor] = useState(0)
+  const q = text.trim().toLowerCase()
+  const results = q ? sangkats.filter((s) => [s.name, s.name_km, s.khan].join(" ").toLowerCase().includes(q)).slice(0, 7) : []
+  const pick = (s?: Sangkat) => { if (!s) return; onPick(s); setText(""); setOpen(false) }
+  return (
+    <div className="relative min-w-0 flex-1 sm:max-w-xs" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}>
+      <LuSearch className="pointer-events-none absolute top-3.5 left-3.5 size-4.5 text-muted" aria-hidden="true" />
+      <input
+        type="search" role="combobox" aria-label={tr("Search a Sangkat or Khan")} placeholder={tr("Search a Sangkat or Khan")} aria-expanded={open && !!q} aria-controls="places" aria-activedescendant={open && results[cursor] ? `place-${cursor}` : undefined}
+        value={text} onFocus={() => setOpen(true)} onChange={(e) => { setText(e.target.value); setOpen(true); setCursor(0) }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown") { e.preventDefault(); setCursor((c) => Math.min(c + 1, results.length - 1)) }
+          if (e.key === "ArrowUp") { e.preventDefault(); setCursor((c) => Math.max(c - 1, 0)) }
+          if (e.key === "Enter") pick(results[cursor])
+          if (e.key === "Escape") setOpen(false)
+        }}
+        className={cn("h-12 w-full pr-3 pl-10 text-[15px] placeholder:text-muted", chip)}
+      />
+      {open && q && (
+        <ul id="places" role="listbox" className={cn("absolute inset-x-0 top-full z-10 mt-1 overflow-hidden py-1", chip)}>
+          {results.map((s, i) => (
+            <li key={s.sangkat_id} id={`place-${i}`} role="option" aria-selected={i === cursor} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(s)} onMouseEnter={() => setCursor(i)} className={cn("flex min-h-11 cursor-pointer items-center justify-between gap-3 px-4 text-sm", i === cursor && "bg-panel")}>
+              <span className="font-medium">{sangkatName(s, language)}</span><span className="text-xs text-muted">{s.khan}</span>
+            </li>
+          ))}
+          {!results.length && <li className="px-4 py-3 text-sm text-muted">{tr("No Sangkat or Khan matches \"{0}\".", text)}</li>}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+function Legend({ layer }: { layer: LayerId }) {
+  const ends = steps[isGap(layer) ? "gap" : "business"]
+  const rows = [...(isGap(layer) ? [["0", "0"]] : [["none", tr("No data")]]), ...ends.map((end, i) => [String(i + 1), `${i ? ends[i - 1] + 1 : isGap(layer) ? 1 : 0}–${end}`])]
+  const title = layer === "clinic" ? tr("Healthcare gap score") : layer === "school" ? tr("Education gap score") : tr("Room to compete")
+  return (
+    <div className={cn("w-fit px-3 py-2.5 text-xs", chip)}>
+      <p className="font-bold">{title}</p>
+      <ul className="mt-1.5 flex flex-wrap gap-x-2.5 gap-y-1">{rows.map(([step, text]) => <li key={step} className="flex items-center gap-1"><span aria-hidden="true" className={`dr-swatch dr-step-${step}`} />{text}</li>)}</ul>
+      <p className="mt-1.5 text-muted max-sm:hidden">{isGap(layer) ? tr("Higher: a new site would reach more people") : tr("Higher: more residents per shop")}</p>
+      <p className="text-muted max-sm:hidden">{tr("Open data, updated {0}", facts.data_date)}</p>
+    </div>
+  )
+}
+
+/** Shops come from the API, so a new type shows here without a change to the website. */
+function TypePicker({ types, layer, onPick }: { types: PlaceTypes; layer: LayerId; onPick: (id: string) => void }) {
+  const { language } = useStore()
+  const option = (t: PlaceTypes["place_types"][number]) => <option key={t.id} value={t.id}>{nameOf(t, language)}{t.has_score ? "" : ` (${tr("no score")})`}</option>
+  const loose = types.place_types.filter((t) => !types.groups?.some((g) => g.id === t.group))
+  return (
+    <select aria-label={tr("Shop or business")} value={isGap(layer) ? "" : layer} onChange={(e) => onPick(e.target.value)} className={cn("min-h-10 max-w-52 min-w-0 cursor-pointer rounded-md px-2 text-sm font-semibold", isGap(layer) ? "bg-bg text-muted hover:text-ink" : "bg-blue text-sky on-navy")}>
+      <option value="" disabled>{tr("Shop or business")}</option>
+      {types.groups?.map((g) => <optgroup key={g.id} label={nameOf(g, language)}>{types.place_types.filter((t) => t.group === g.id).map(option)}</optgroup>)}
+      {loose.map(option)}
+    </select>
+  )
+}
+
+const fromAddress = () => {
+  const q = new URLSearchParams(window.location.search)
+  return { layer: q.get("layer") ?? "clinic", hex: q.get("hex") }
+}
+
+export default function Workspace() {
   const go = useGo()
   const isDesktop = useMedia("(min-width: 1024px)")
-  const systemDark = useMedia("(prefers-color-scheme: dark)")
-  const { theme, category, place, sidebar } = useStore()
-  const dark = theme === "dark" || (theme === "system" && systemDark)
+  const { sidebar, language } = useStore()
+  const [mobileMenu, setMobileMenu] = useState(false)
+  const menuOpen = isDesktop ? sidebar : mobileMenu
+  const setMenu = (open: boolean) => { if (isDesktop) update({ sidebar: open }); else setMobileMenu(open) }
 
-  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
-  const sidebarOpen = isDesktop ? sidebar : mobileSidebarOpen
-  const setSidebarOpen = useCallback(
-    (next: boolean | ((prev: boolean) => boolean)) => {
-      if (isDesktop) {
-        const val = typeof next === "function" ? next(sidebar) : next
-        update({ sidebar: val })
-      } else {
-        setMobileSidebarOpen(next)
-      }
-    },
-    [isDesktop, sidebar],
-  )
+  const [wanted, setLayer] = useState<LayerId>(() => fromAddress().layer)
+  const [hexId, setHexId] = useState(() => fromAddress().hex)
+  const [radius, setRadius] = useState<Radius>(1000)
+  const [scope, setScope] = useState<Scope>("sangkat")
+  const [sheetOpen, setSheetOpen] = useState(false)
   const [map, setMap] = useState<L.Map | null>(null)
-  const [radius, setRadius] = useState<Radius>(() => {
-    const r = place && !place.polygon ? place.radius : 1000
-    return r === 500 || r === 2000 ? r : 1000
-  })
-  const [layers, setLayers] = useState<Record<LayerKey, boolean>>({ competitors: true, facilities: true, properties: true })
-  const [layersOpen, setLayersOpen] = useState(false)
-  const [selection, setSelection] = useState<Selection | null>(() => {
-    if (!place) return null
-    const matched = areas.find((a) => a.id === place.id || a.engineId === place.id)
-    return matched ? { center: matched.center, area: matched, label: matched.name, polygon: null } : null
-  })
-  const [panelCollapsed, setPanelCollapsed] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [hovered, setHovered] = useState<string | null>(null)
-  const [drawing, setDrawing] = useState(false)
-  const [draft, setDraft] = useState<LatLng[]>([])
-  const [recent, setRecent] = useState<Area[]>([areas[0], areas[3]])
 
-  // Search
-  const [query, setQuery] = useState("")
-  const [searchFocused, setSearchFocused] = useState(false)
-  const [cursor, setCursor] = useState(0)
-  const inputRef = useRef<HTMLInputElement>(null)
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return areas.slice(0, 5)
-    return areas.filter((a) => [a.name, tr(a.name), a.district, tr(a.district), a.id].join(" ").toLowerCase().includes(q))
-  }, [query])
+  const hexes = useData("hexes", getHexes)
+  const sangkatList = useData("sangkats", getSangkats)
+  const top5 = useData("top5", getTop5)
+  const types = useData("types", getPlaceTypes)
+  const type = types.data?.place_types.find((t) => t.id === wanted)
+  /* An unknown type in the address falls back to healthcare once the list is here. */
+  const layer = isGap(wanted) || type || !types.data ? wanted : "clinic"
+  const business = useData(type?.has_score ? type.id : null, () => getBusinessMap(layer))
+
+  const sangkats = useMemo(() => new Map(sangkatList.data?.map((s) => [s.sangkat_id, s])), [sangkatList.data])
+  const hex = useMemo(() => hexes.data?.features.find((f) => f.properties.hex_id === hexId)?.properties ?? null, [hexes.data, hexId])
+  const listings = useAreaListings(hex, scope)
+  const values = useMemo(() => new Map<string, number | null>(isGap(layer)
+    ? hexes.data?.features.map((f) => [f.properties.hex_id, gapScore(f.properties, layer)])
+    : business.data?.map((b) => [b.hex_id, b.room_score])), [layer, hexes.data, business.data])
 
   useEffect(() => {
-    if (!isDesktop) setMobileSidebarOpen(false)
-  }, [isDesktop])
+    const q = new URLSearchParams({ layer, ...(hexId && { hex: hexId }) })
+    window.history.replaceState(null, "", `/explore?${q}`)
+  }, [layer, hexId])
 
-  // Ctrl/Cmd + B toggles the sidebar
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
-        e.preventDefault()
-        setSidebarOpen((v) => !v)
-      }
-      if (e.key === "Escape") {
-        if (drawing) {
-          setDrawing(false)
-          setDraft([])
-        } else if (!isDesktop) setSidebarOpen(false)
-      }
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [drawing, isDesktop, setSidebarOpen])
+  /* The panel covers part of the map, so both moves aim at the part that stays visible. */
+  const flyTo = useCallback((lat: number, lon: number, zoom: number) => {
+    if (!map) return
+    const { x, y } = map.getSize()
+    const shift: [number, number] = isDesktop ? [206, 0] : [0, y * 0.19 - 60]
+    map.flyTo(map.unproject(map.project([lat, lon], zoom).add(x > shift[0] * 2 ? shift : [0, 0]), zoom), zoom, { duration: 0.6 })
+  }, [map, isDesktop])
+  const showCity = useCallback((animate = true) => {
+    const { y } = map?.getSize() ?? { y: 0 }
+    map?.fitBounds(cityBounds, { animate, paddingTopLeft: isDesktop ? [16, 16] : [8, 124], paddingBottomRight: isDesktop ? [420, 16] : [8, y * 0.38 + 80] })
+  }, [map, isDesktop])
+  useEffect(() => { showCity(false) }, [showCity])
+  useEffect(() => { if (map && hex) flyTo(hex.lat, hex.lon, Math.max(map.getZoom(), 13)) }, [map, hex, flyTo])
 
-  // Short simulated load whenever the selection or radius changes.
-  useEffect(() => {
-    if (!selection) return
-    setLoading(true)
-    const t = setTimeout(() => setLoading(false), 550)
-    return () => clearTimeout(t)
-  }, [selection, radius])
-
-  const syncStorePlace = useCallback((area: Area, r: Radius) => {
-    const eng = areaById(area.engineId)
-    if (eng) selectPlace(placeOf(eng, r))
-  }, [])
-
-  const select = useCallback(
-    (s: Selection, r: Radius = radius) => {
-      setSelection(s)
-      setPanelCollapsed(false)
-      setRecent((prev) => [s.area, ...prev.filter((a) => a.id !== s.area.id)].slice(0, 4))
-      syncStorePlace(s.area, r)
-    },
-    [radius, syncStorePlace],
-  )
-
-  const pickArea = useCallback(
-    (a: Area) => {
-      select({ center: a.center, area: a, label: a.name, polygon: null })
-      setQuery("")
-      setSearchFocused(false)
-      inputRef.current?.blur()
-      if (!isDesktop) setSidebarOpen(false)
-    },
-    [select, isDesktop],
-  )
-
-  const onMapClick = useCallback(
-    (p: LatLng) => {
-      if (drawing) {
-        setDraft((d) => [...d, p])
-        return
-      }
-      const near = nearestArea(p)
-      const close = distanceM(p, near.center) < 900
-      select({ center: p, area: near, label: close ? near.name : tr("Near {0}", near.name), polygon: null, near: !close })
-    },
-    [drawing, select],
-  )
-
-  const finishPolygon = () => {
-    if (draft.length < 3) return
-    const c: LatLng = [draft.reduce((s, p) => s + p[0], 0) / draft.length, draft.reduce((s, p) => s + p[1], 0) / draft.length]
-    const near = nearestArea(c)
-    select({ center: c, area: near, label: tr("Custom area near {0}", near.name), polygon: draft })
-    setDrawing(false)
-    setDraft([])
+  const select = useCallback((h: HexProps | null) => { setHexId(h?.hex_id ?? null) }, [])
+  const label = useCallback((h: HexProps) => {
+    const value = values.get(h.hex_id)
+    const place = sangkatName(sangkats.get(h.sangkat_id), language)
+    return `${place}: ${value === undefined || value === null ? tr("No data") : `${value}/100`}`
+  }, [values, sangkats, language])
+  const pickSangkat = (s: Sangkat) => {
+    const inside = hexes.data?.features.map((f) => f.properties).filter((h) => h.sangkat_id === s.sangkat_id) ?? []
+    if (inside.length) select(inside.reduce((best, h) => (h.population > best.population ? h : best)))
+    else { select(null); flyTo(s.label_lat, s.label_lon, 14) }
   }
 
-  const handleAnalyze = () => {
-    if (!selection) return
-    const eng = areaById(selection.area.engineId)
-    if (eng) {
-      const nextPlace = placeOf(eng, radius)
-      selectPlace(nextPlace)
-      update({ analyzed: { place: nextPlace, category } })
-    }
-    go("/analysis")
-  }
-
-  const pois = useMemo(() => poisAround(selection?.area.center ?? PHNOM_PENH), [selection?.area.center])
-
-  const withDist = useMemo(() => {
-    if (!selection) return []
-    return pois
-      .map((p) => ({ ...p, dist: distanceM(selection.center, p.pos) }))
-      .filter((p) => (selection.polygon ? inPolygon(p.pos, selection.polygon) : p.dist <= radius))
-      .sort((a, b) => a.dist - b.dist)
-  }, [pois, selection, radius])
-
-  const inRange = useMemo(() => new Set(withDist.map((p) => p.id)), [withDist])
-
-  const panelData: PanelData | null = selection
-    ? {
-        name: tr(selection.label),
-        district: selection.area.district,
-        score: Math.max(
-          40,
-          Math.min(
-            98,
-            selection.area.score + (radius === 500 ? -3 : radius === 2000 ? 2 : 0) - (selection.near ? 4 : 0),
-          ),
-        ),
-        reasons: selection.area.reasons,
-        scopeLabel: selection.polygon ? tr("Drawn area") : radius === 500 ? tr("{0} m radius", 500) : tr("{0} km radius", radius / 1000),
-        competitors: withDist.filter((p) => p.kind === "competitors"),
-        facilities: withDist.filter((p) => p.kind === "facilities"),
-        properties: withDist.filter((p) => p.kind === "properties"),
-      }
-    : null
-
-  const showSuggestions = searchFocused
+  const sites = isGap(layer) ? top5.data?.[layer] ?? noSites : noSites
+  const sangkat = hex ? sangkats.get(hex.sangkat_id) : undefined
+  const panels = (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
+      {hex ? (
+        <>
+          <AreaPanel hex={hex} sangkat={sangkat} layer={layer} type={type} radius={radius} onRadius={setRadius} site={sites.find((s) => s.hex_id === hex.hex_id)} draftKhmer={!top5.data?.meta.khmer_approved_by} onClose={() => { select(null); showCity() }} />
+          <ListingsPanel state={listings} scope={scope} onScope={setScope} sangkat={sangkat} />
+        </>
+      ) : !isGap(layer) ? type && <BusinessIntro type={type} />
+        : top5.data ? <Top5Panel top5={top5.data} vertical={layer} onOpen={(s) => setHexId(s.hex_id)} />
+        : top5.error ? <LoadError message={top5.error.message} onRetry={top5.reload} /> : <div className="skeleton h-96" role="status" aria-label={tr("Loading")} />}
+      {!isGap(layer) && types.error && <LoadError message={types.error.message} onRetry={types.reload} />}
+      {business.error && <LoadError message={business.error.message} onRetry={business.reload} />}
+    </div>
+  )
 
   return (
     <div className="flex h-dvh overflow-hidden bg-bg text-ink">
-      <Sidebar
-        open={sidebarOpen}
-        isDesktop={isDesktop}
-        activeRoute="explore"
-        onClose={() => setSidebarOpen(false)}
-        recent={recent}
-        onPickArea={pickArea}
-        onSignOut={onSignOut}
-      />
-
+      <Sidebar open={menuOpen} isDesktop={isDesktop} activeRoute="explore" onClose={() => setMenu(false)} />
       <main id="main" tabIndex={-1} className="relative min-w-0 flex-1 outline-none" aria-label={tr("Explore map")}>
-        <MapView
-          dark={dark}
-          center={selection?.center ?? null}
-          radius={radius}
-          polygon={selection?.polygon ?? null}
-          draft={draft}
-          drawing={drawing}
-          pois={pois}
-          inRange={inRange}
-          layers={layers}
-          activeId={hovered}
-          onMapClick={onMapClick}
-          onPoiHover={setHovered}
-          onReady={setMap}
-        />
+        {hexes.data && <MapView hexes={hexes.data} layer={layer} values={values} selected={hex} radius={radius} sites={sites} listings={hex ? listings.data ?? [] : []} label={label} onSelect={select} onOpenListing={(id) => go(`/marketplace/${id}`)} onReady={setMap} />}
+        {hexes.error && <div className="grid h-full place-items-center p-6"><LoadError message={hexes.error.message} onRetry={hexes.reload} /></div>}
 
-        {/* Top bar: sidebar toggle, search, radius, polygon tool */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-wrap items-start gap-2 p-4">
-          {!sidebarOpen && (
-            <button
-              type="button"
-              onClick={() => setSidebarOpen(true)}
-              className={`pointer-events-auto grid size-12 place-items-center text-ink transition-colors hover:bg-panel ${chip}`}
-              aria-label={tr("Show sidebar")}
-              title={tr("Show sidebar (Ctrl+B)")}
-            >
-              <SidebarIcon size={20} />
-            </button>
-          )}
-
-          <div className="pointer-events-auto relative min-w-0 flex-1 sm:max-w-md">
-            <div className={`flex h-12 items-center gap-2 px-4 ${chip} ${showSuggestions ? "rounded-b-none" : ""}`}>
-              <SearchIcon size={18} className="shrink-0 text-muted" />
-              <input
-                ref={inputRef}
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value)
-                  setCursor(0)
-                }}
-                onFocus={() => setSearchFocused(true)}
-                onBlur={() => setTimeout(() => setSearchFocused(false), 120)}
-                onKeyDown={(e) => {
-                  if (e.key === "ArrowDown") {
-                    e.preventDefault()
-                    setCursor((c) => Math.min(c + 1, results.length - 1))
-                  } else if (e.key === "ArrowUp") {
-                    e.preventDefault()
-                    setCursor((c) => Math.max(c - 1, 0))
-                  } else if (e.key === "Enter" && results[cursor]) {
-                    pickArea(results[cursor])
-                  } else if (e.key === "Escape") {
-                    inputRef.current?.blur()
-                  }
-                }}
-                placeholder={tr("Search an area in Phnom Penh")}
-                aria-label={tr("Search location")}
-                role="combobox"
-                aria-expanded={showSuggestions}
-                aria-controls="search-results"
-                aria-activedescendant={showSuggestions && results[cursor] ? `opt-${results[cursor].id}` : undefined}
-                className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-muted"
-              />
-              {query && (
-                <button type="button" onClick={() => setQuery("")} aria-label={tr("Clear search")} className="grid size-8 place-items-center rounded-lg text-muted hover:text-ink">
-                  <CloseIcon size={16} />
-                </button>
-              )}
-            </div>
-            {showSuggestions && (
-              <ul
-                id="search-results"
-                role="listbox"
-                className="absolute inset-x-0 top-full max-h-80 overflow-y-auto rounded-b-lg border border-t-0 border-line bg-bg py-2 shadow-[0_16px_32px_-16px_rgb(0_0_0/0.4)]"
-              >
-                {!query && <li className="px-4 pb-1 pt-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted">{tr("Popular areas")}</li>}
-                {results.length === 0 ? (
-                  <li className="px-4 py-3 text-sm text-muted">{tr("No area matches \"{0}\". Try BKK1, Toul Kork or Riverside.", query)}</li>
-                ) : (
-                  results.map((a, i) => (
-                    <li
-                      key={a.id}
-                      id={`opt-${a.id}`}
-                      role="option"
-                      aria-selected={i === cursor}
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => pickArea(a)}
-                      onMouseEnter={() => setCursor(i)}
-                      className={`flex cursor-pointer items-center gap-3 px-4 py-2.5 ${i === cursor ? "bg-panel" : ""}`}
-                    >
-                      <span className="grid size-8 shrink-0 place-items-center rounded-md bg-panel font-heading text-xs font-bold text-ink">
-                        {a.score}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block truncate text-sm font-medium text-ink">{tr(a.name)}</span>
-                        <span className="block truncate text-xs text-muted">{tr("{0}, Phnom Penh", a.district)}</span>
-                      </span>
-                    </li>
-                  ))
-                )}
-              </ul>
-            )}
+        <div className={cn("pointer-events-none absolute inset-x-0 top-0 z-20 grid gap-2 p-3 sm:p-4", isDesktop && "right-[412px]")}>
+          <div className="pointer-events-auto flex gap-2">
+            {!menuOpen && <button type="button" onClick={() => setMenu(true)} aria-label={tr("Show sidebar")} className={cn("grid size-12 shrink-0 place-items-center hover:bg-panel", chip)}><SidebarIcon size={20} /></button>}
+            <Search sangkats={sangkatList.data ?? []} onPick={pickSangkat} />
           </div>
-
-          <div className="pointer-events-auto flex w-full gap-2 sm:w-auto">
-            <div role="radiogroup" aria-label={tr("Radius")} className={`flex h-12 items-center gap-1 p-1 ${chip}`}>
-              {([500, 1000, 2000] as Radius[]).map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  role="radio"
-                  aria-checked={radius === r && !selection?.polygon}
-                  onClick={() => {
-                    setRadius(r)
-                    if (selection) {
-                      syncStorePlace(selection.area, r)
-                      if (selection.polygon) setSelection({ ...selection, polygon: null, label: selection.area.name })
-                    }
-                  }}
-                  className={`h-full rounded-md px-3 text-sm font-semibold transition-colors ${
-                    radius === r && !selection?.polygon ? "bg-blue text-sky on-navy" : "text-muted hover:text-ink"
-                  }`}
-                >
-                  {r === 500 ? "500m" : r === 1000 ? "1km" : "2km"}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setDrawing((v) => !v)
-                setDraft([])
-              }}
-              aria-pressed={drawing}
-              className={`flex h-12 items-center gap-2 px-4 text-sm font-semibold transition-colors ${chip} ${
-                drawing ? "!bg-blue text-sky on-navy" : "text-ink hover:bg-panel"
-              }`}
-            >
-              <PolygonIcon size={18} />
-              <span className="hidden sm:inline">{tr("Draw area")}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => update({ theme: dark ? "light" : "dark" })}
-              aria-label={dark ? tr("Switch to light mode") : tr("Switch to dark mode")}
-              title={dark ? tr("Light mode") : tr("Dark mode")}
-              className={`ml-auto grid size-12 shrink-0 place-items-center text-ink transition-colors hover:bg-panel sm:ml-0 ${chip}`}
-            >
-              {dark ? <LuSun className="size-4.5" /> : <LuMoon className="size-4.5" />}
-            </button>
+          <div role="group" aria-label={tr("What to look for")} className={cn("no-scrollbar pointer-events-auto flex w-fit max-w-full gap-1 overflow-x-auto p-1", chip)}>
+            {gapLayers.map((l) => (
+              <button key={l.id} type="button" aria-pressed={layer === l.id} onClick={() => setLayer(l.id)} className={cn("min-h-10 rounded-md px-3 text-sm font-semibold whitespace-nowrap transition-colors", layer === l.id ? "bg-blue text-sky on-navy" : "text-muted hover:text-ink")}>{tr(l.label)}</button>
+            ))}
+            {types.data && <TypePicker types={types.data} layer={layer} onPick={setLayer} />}
           </div>
         </div>
 
-        {/* Drawing helper */}
-        {drawing && (
-          <div
-            role="status"
-            className={`absolute left-1/2 top-36 z-20 flex -translate-x-1/2 items-center gap-3 py-2 pl-4 pr-2 text-sm sm:top-20 ${chip}`}
-          >
-            <span className="text-muted">
-              {draft.length < 3 ? tr("Click the map to add points ({0}/3 minimum)", draft.length) : tr("{0} points", draft.length)}
-            </span>
-            <button
-              type="button"
-              onClick={finishPolygon}
-              disabled={draft.length < 3}
-              className="rounded-md bg-acc px-3 py-1.5 font-semibold text-deep disabled:opacity-50"
-            >
-              {tr("Finish")}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setDrawing(false)
-                setDraft([])
-              }}
-              className="rounded-md px-3 py-1.5 font-semibold text-muted hover:text-ink"
-            >
-              {tr("Cancel")}
-            </button>
+        <div className={cn("absolute left-3 z-10 sm:left-4", isDesktop ? "bottom-4" : "bottom-[calc(38dvh+12px)]")}><Legend layer={layer} /></div>
+        {isDesktop && (
+          <div className={cn("absolute right-[412px] bottom-8 z-10 flex flex-col overflow-hidden", chip)}>
+            <button type="button" onClick={() => map?.zoomIn()} aria-label={tr("Zoom in")} className="grid size-11 place-items-center hover:bg-panel"><LuPlus className="size-4.5" /></button>
+            <button type="button" onClick={() => map?.zoomOut()} aria-label={tr("Zoom out")} className="grid size-11 place-items-center border-t border-line hover:bg-panel"><LuMinus className="size-4.5" /></button>
           </div>
         )}
 
-        {/* Layers + legend */}
-        <div className={`absolute left-4 z-20 ${selection && !isDesktop ? "bottom-[276px]" : "bottom-8"}`}>
-          {layersOpen || isDesktop ? (
-            <div className={`w-56 p-4 ${chip}`}>
-              <div className="flex items-center justify-between">
-                <p className="flex items-center gap-2 text-sm font-bold text-ink">
-                  <LayersIcon size={16} />{" "}{tr("Layers")}
-                </p>
-                {!isDesktop && (
-                  <button type="button" onClick={() => setLayersOpen(false)} aria-label={tr("Close layers")} className="grid size-7 place-items-center rounded-md text-muted">
-                    <CloseIcon size={16} />
-                  </button>
-                )}
-              </div>
-              <ul className="mt-3 space-y-1">
-                {layerMeta.map((l) => (
-                  <li key={l.key}>
-                    <label className="flex cursor-pointer items-center gap-3 rounded-md px-1 py-1.5 text-sm text-ink">
-                      <span className={`size-3 ${l.swatch}`} aria-hidden="true" />
-                      <span className="flex-1">{tr(l.label)}</span>
-                      <input
-                        type="checkbox"
-                        checked={layers[l.key]}
-                        onChange={(e) => setLayers((s) => ({ ...s, [l.key]: e.target.checked }))}
-                        className="peer sr-only"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="relative h-5 w-9 rounded-full bg-line transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-4 after:rounded-full after:bg-bg after:shadow after:transition-transform peer-checked:bg-acc peer-checked:after:translate-x-4 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-current"
-                      />
-                    </label>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 border-t border-line pt-3 text-[11px] text-muted">{tr("Sample data · Click the map to select a spot")}</p>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setLayersOpen(true)}
-              className={`flex h-11 items-center gap-2 px-4 text-sm font-semibold text-ink ${chip}`}
-            >
-              <LayersIcon size={18} />{" "}{tr("Layers")}
-            </button>
-          )}
-        </div>
-
-        {/* Zoom + locate */}
-        <div
-          className={`absolute z-20 flex flex-col gap-2 transition-[right] duration-300 ${
-            selection && isDesktop && !panelCollapsed ? "right-[412px]" : "right-4"
-          } ${selection && !isDesktop ? "bottom-[276px]" : "bottom-8"}`}
-        >
-          <button
-            type="button"
-            onClick={() => map?.flyTo(selection?.center ?? PHNOM_PENH, 14, { duration: 0.6 })}
-            className={`grid size-11 place-items-center text-ink hover:bg-panel ${chip}`}
-            aria-label={tr("Recenter map")}
-            title={tr("Recenter")}
-          >
-            <LocateIcon size={18} />
-          </button>
-          <div className={`flex flex-col overflow-hidden ${chip}`}>
-            <button type="button" onClick={() => map?.zoomIn()} className="grid size-11 place-items-center text-ink hover:bg-panel" aria-label={tr("Zoom in")}>
-              <PlusIcon size={18} />
-            </button>
-            <span className="h-px bg-line" aria-hidden="true" />
-            <button type="button" onClick={() => map?.zoomOut()} className="grid size-11 place-items-center text-ink hover:bg-panel" aria-label={tr("Zoom out")}>
-              <MinusIcon size={18} />
-            </button>
+        {isDesktop ? <div className="absolute inset-y-0 right-0 z-10 w-[404px] overflow-y-auto p-4">{panels}</div> : (
+          <div className={cn("absolute inset-x-0 bottom-0 z-30 flex flex-col rounded-t-2xl border-t border-line bg-panel transition-[height] duration-300", sheetOpen ? "h-[82dvh]" : "h-[38dvh]")}>
+            <button type="button" onClick={() => setSheetOpen(!sheetOpen)} aria-expanded={sheetOpen} aria-label={sheetOpen ? tr("Collapse details") : tr("Expand details")} className="grid h-8 shrink-0 place-items-center"><span className="h-1.5 w-10 rounded-full bg-muted/50" /></button>
+            <div className="flex-1 overflow-y-auto px-3 pb-6">{panels}</div>
           </div>
-        </div>
-
-        {/* Empty-state hint */}
-        {!selection && !drawing && (
-          <div className={`absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-2 px-4 py-2.5 text-sm text-muted md:flex ${chip}`}>
-            {tr("Search an area or click anywhere on the map to see its score")}
-          </div>
-        )}
-
-        {selection && panelData && (
-          <LocationPanel
-            data={panelData}
-            loading={loading}
-            radius={radius}
-            isDesktop={isDesktop}
-            collapsed={panelCollapsed}
-            onCollapse={setPanelCollapsed}
-            onClose={() => setSelection(null)}
-            onHover={setHovered}
-            onAnalyze={handleAnalyze}
-          />
         )}
       </main>
     </div>

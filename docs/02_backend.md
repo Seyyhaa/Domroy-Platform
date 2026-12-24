@@ -2,7 +2,7 @@
 
 **Owner:** Eang Lang · **Delivers by:** mock API at checkpoint A, real endpoints at B, listings at C
 
-**Status (20 Dec):** scaffold merged (PR 1: Express 5 + TypeScript strict, ESLint, Prettier, Vitest + Supertest, `GET /api/health`). Real `data/clean/hexes.json` is ready (PR 2), so the API can read real data from the start instead of a mock for hexes.
+**Status (24 Dec):** built in PR 7. Where this file differs, `06_next_steps.md` wins: posting needs a landlord or broker account, `/api/analyze` looks up a hexagon and doesn't add hexagons up, and no CORS is needed. `/api/reports` and live AI text are not built. Hosting steps are in `07_deploy.md`.
 
 ## Goal
 An Express + TypeScript API on MongoDB that serves hex data, point analysis, Top-5 recommendations, explanations and listings, exactly as defined in PARENT.md section 5.

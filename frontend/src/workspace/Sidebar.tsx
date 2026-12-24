@@ -4,23 +4,16 @@ import Link from "next/link"
 import type { ComponentType, SVGProps } from "react"
 import {
   BuildingIcon,
-  ChartIcon,
-  ChatIcon,
-  FileIcon,
-  FolderIcon,
-  HomeIcon,
+  LayersIcon,
   LogoMark,
   LogoutIcon,
   MapIcon,
-  ScaleIcon,
   SettingsIcon,
   SidebarIcon,
   StoreIcon,
-  TargetIcon,
 } from "@/components/home/icons"
-import { DEMO_USER } from "@/lib/session"
-import { useStore } from "@/lib/store"
-import type { Area } from "./data"
+import { useToast } from "@/components/ui/toast"
+import { signOut, useSession } from "@/lib/session"
 
 type NavItem = {
   id: string
@@ -31,15 +24,10 @@ type NavItem = {
 
 export const workspaceNavGroups: { title: string; items: NavItem[] }[] = [
   {
-    title: "Workspace",
+    title: "Map",
     items: [
-      { id: "overview", label: "Overview", href: "/overview", icon: HomeIcon },
       { id: "explore", label: "Explore Map", href: "/explore", icon: MapIcon },
-      { id: "analysis", label: "Location Analysis", href: "/analysis", icon: ChartIcon },
-      { id: "competitors", label: "Competitors", href: "/competitors", icon: TargetIcon },
-      { id: "compare", label: "Compare Areas", href: "/compare", icon: ScaleIcon },
-      { id: "reports", label: "Reports", href: "/reports", icon: FileIcon },
-      { id: "assistant", label: "AI Assistant", href: "/assistant", icon: ChatIcon },
+      { id: "methodology", label: "Data and method", href: "/methodology", icon: LayersIcon },
     ],
   },
   {
@@ -51,10 +39,7 @@ export const workspaceNavGroups: { title: string; items: NavItem[] }[] = [
   },
   {
     title: "Account",
-    items: [
-      { id: "projects", label: "Saved Projects", href: "/projects", icon: FolderIcon },
-      { id: "settings", label: "Settings", href: "/settings", icon: SettingsIcon },
-    ],
+    items: [{ id: "settings", label: "Settings", href: "/settings", icon: SettingsIcon }],
   },
 ]
 
@@ -65,7 +50,7 @@ function initialsOf(name: string) {
       .filter(Boolean)
       .slice(0, 2)
       .map((part) => part[0]?.toUpperCase() ?? "")
-      .join("") || "SD"
+      .join("") || "?"
   )
 }
 
@@ -74,9 +59,6 @@ type Props = {
   isDesktop: boolean
   activeRoute?: string
   onClose: () => void
-  recent: Area[]
-  onPickArea: (a: Area) => void
-  onSignOut: () => void
 }
 
 export default function Sidebar({
@@ -84,12 +66,9 @@ export default function Sidebar({
   isDesktop,
   activeRoute = "explore",
   onClose,
-  recent,
-  onPickArea,
-  onSignOut,
 }: Props) {
-  const { user } = useStore()
-  const account = user ?? DEMO_USER
+  const user = useSession()
+  const toast = useToast()
 
   const panel = (
     <div className="flex h-full w-72 flex-col border-r border-line bg-bg">
@@ -134,58 +113,33 @@ export default function Sidebar({
             </ul>
           </div>
         ))}
-
-        <div className="mt-6">
-          <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted">{tr("Recent areas")}</p>
-          {recent.length === 0 ? (
-            <p className="px-3 text-sm text-muted">{tr("Areas you open will show here.")}</p>
-          ) : (
-            <ul className="space-y-0.5">
-              {recent.map((a) => (
-                <li key={a.id}>
-                  <button
-                    type="button"
-                    onClick={() => onPickArea(a)}
-                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-muted transition-colors hover:bg-panel hover:text-ink"
-                  >
-                    <span className="grid size-7 shrink-0 place-items-center rounded-md bg-panel font-heading text-xs font-bold text-ink">
-                      {a.score}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate font-medium text-ink">{tr(a.name)}</span>
-                      <span className="block truncate text-xs">{tr(a.district)}</span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
       </nav>
 
       <div className="shrink-0 border-t border-line p-3">
-        <div className="flex items-center gap-3 rounded-lg px-2 py-2">
-          <Link
-            href="/settings"
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-blue font-heading text-sm font-bold text-sky on-navy"
-            aria-label={tr("Account settings for {0}", account.name)}
-          >
-            {initialsOf(account.name)}
-          </Link>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-ink">{account.name}</p>
-            <p className="truncate text-xs text-muted">{account.email}</p>
+        {user ? (
+          <div className="flex items-center gap-3 rounded-lg px-2 py-2">
+            <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-blue font-heading text-sm font-bold text-sky on-navy">
+              {initialsOf(user.name)}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold text-ink">{user.name}</p>
+              <p className="truncate text-xs text-muted">{user.email}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => signOut().then(() => toast(tr("You're signed out.")), () => toast(tr("Signing out didn't work. Please try again.")))}
+              className="grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-panel hover:text-ink"
+              aria-label={tr("Sign out")}
+              title={tr("Sign out")}
+            >
+              <LogoutIcon size={18} />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={onSignOut}
-            className="grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-panel hover:text-ink"
-            aria-label={tr("Sign out")}
-            title={tr("Sign out")}
-          >
-            <LogoutIcon size={18} />
-          </button>
-        </div>
+        ) : (
+          <Link href="/sign-in" className="grid min-h-11 place-items-center rounded-lg border border-line text-sm font-semibold hover:bg-panel">
+            {tr("Sign In")}
+          </Link>
+        )}
       </div>
     </div>
   )

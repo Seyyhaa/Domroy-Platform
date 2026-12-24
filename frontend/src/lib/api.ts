@@ -1,0 +1,122 @@
+/** Every request to the API goes through this file. Contract: docs/PARENT.md section 5. */
+import { useCallback, useEffect, useState } from "react"
+
+export type Vertical = "clinic" | "school"
+/** A kind of shop or business, such as "coffee_shop". The API lists them all. */
+export type PlaceType = { id: string; name: string; name_km?: string; group?: string; has_score: boolean; note?: string }
+export type PlaceTypes = { groups?: { id: string; name: string; name_km?: string }[]; place_types: PlaceType[] }
+export type Radius = 500 | 1000 | 2000
+export type Role = "user" | "landlord" | "broker" | "admin"
+export type User = { id: string; name: string; email: string; role: Role }
+
+export type HexProps = {
+  hex_id: string; sangkat_id: string; population: number; lat: number; lon: number
+  nearest_clinic_km: number; clinic_count_1km: number; newly_reached_clinic: number; gap_score_clinic: number
+  nearest_school_km: number; school_count_1km: number; newly_reached_school: number; gap_score_school: number
+  land_price_band: "low" | "mid" | "high" | "no data"
+}
+export type HexMap = { type: "FeatureCollection"; features: { type: "Feature"; properties: HexProps; geometry: { type: "Polygon"; coordinates: number[][][] } }[] }
+export type Sangkat = { sangkat_id: string; name: string; name_km: string; khan: string; label_lat: number; label_lon: number }
+
+export type Site = {
+  rank: number; hex_id: string; lat: number; lon: number; sangkat: string; khan: string
+  newly_reached: number; newly_reached_running_total: number; status: "strong" | "sensitive" | "unconfirmed"
+  explanation_en: string[]; explanation_km: string[]
+}
+export type Top5 = { meta: { khmer_approved_by: string | null }; clinic: Site[]; school: Site[] }
+
+export type NearPlace = { id: string; name: string | null; type?: string; lat: number; lon: number; distance_m: number }
+export type GapMetrics = { gap_score: number; people_within: number; newly_reached: number; facility_count: number; nearest: NearPlace[] }
+export type AreaAnalysis = { hex_id: string; radius_m: number; clinic: GapMetrics; school: GapMetrics }
+export type BusinessArea = {
+  hex_id: string; people_within: number; competitors: number; residents_per_shop: number | null
+  room_score: number | null; room_steady: boolean | null; demand_score: number | null
+}
+export type BusinessDetail = BusinessArea & { nearest: NearPlace[] }
+
+export const propertyTypes = ["house", "apartment", "land", "shop_house", "commercial"] as const
+export type PropertyType = (typeof propertyTypes)[number]
+export type Deal = "rent" | "sale"
+export type ListingInput = { transaction_type: Deal; property_type: PropertyType; price_usd: number; size_m2: number; lat: number; lon: number; contact: string }
+export type Listing = ListingInput & {
+  id: string; h3_id: string; sangkat_id: string; is_demo: boolean; status: "active" | "inactive"; created_at: string; updated_at: string
+}
+
+export class ApiError extends Error {
+  constructor(readonly status: number, readonly code: string, message: string) { super(message) }
+}
+
+/** The free API host sleeps when nobody visits and needs about a minute to wake up. */
+const WAKE_UP = 75_000
+
+async function request<T>(path: string, init: RequestInit = {}, timeout = WAKE_UP): Promise<T> {
+  let res: Response
+  try {
+    res = await fetch(path, { ...init, headers: init.body ? { "Content-Type": "application/json" } : undefined, signal: AbortSignal.timeout(timeout) })
+  } catch {
+    throw new ApiError(0, "offline", "The server can't be reached right now.")
+  }
+  const body = await res.json().catch(() => null) as (T & { error?: { code: string; message: string }; code?: string; message?: string }) | null
+  if (res.ok && body !== null) return body
+  /* Our API sends { error }, and the sign-in library sends { code, message }. */
+  throw new ApiError(res.status, body?.error?.code ?? body?.code ?? "offline", body?.error?.message ?? body?.message ?? "The server can't be reached right now.")
+}
+const send = <T,>(method: string, path: string, body: object = {}) => request<T>(path, { method, body: JSON.stringify(body) })
+
+/** Asks the API first. After 5 seconds it uses the copy of the same frozen file on this website. */
+async function withCopy<T>(ask: (timeout: number) => Promise<T>, copy: string): Promise<T> {
+  try { return await ask(5000) } catch { return request<T>(copy) }
+}
+
+/** The frozen files on this website, without asking the API. */
+export const getStatic = <T,>(file: string) => request<T>(`/data/${file}`)
+
+export const getHexes = () => withCopy((t) => request<HexMap>("/api/hexes.geojson", {}, t), "/data/hexes.geojson")
+export const getTop5 = () => withCopy(async (t): Promise<Top5> => {
+  const [clinic, school] = await Promise.all((["clinic", "school"] as const).map((v) => request<{ meta: Top5["meta"]; sites: Site[] }>(`/api/recommend?vertical=${v}`, {}, t)))
+  return { meta: clinic.meta, clinic: clinic.sites, school: school.sites }
+}, "/data/top5.json")
+export const getSangkats = async () => (await withCopy((t) => request<{ sangkats: Sangkat[] }>("/api/sangkats", {}, t), "/data/sangkats.json")).sangkats
+
+export const getAnalysis = (hex: Pick<HexProps, "lat" | "lon">, radius: Radius) => request<AreaAnalysis>(`/api/analyze?lat=${hex.lat}&lon=${hex.lon}&radius=${radius}`)
+export const getExplanation = (hexId: string, vertical: Vertical) => request<{ text: string[] }>(`/api/explain?engine=infrastructure&vertical=${vertical}&id=${hexId}`)
+export const getPlaceTypes = () => request<PlaceTypes>("/api/place-types")
+export const getBusinessMap = async (type: string) => (await request<{ areas: BusinessArea[] }>(`/api/suitability?type=${encodeURIComponent(type)}&limit=1000`)).areas
+export const getBusiness = (hexId: string, type: string, radius: Radius) => request<BusinessDetail>(`/api/suitability/${hexId}?type=${encodeURIComponent(type)}&radius=${radius}`)
+
+export type ListingFilter = Partial<{ h3_id: string; sangkat_id: string; transaction_type: Deal; property_type: PropertyType; max_price: string }>
+export const getListings = async (filter: ListingFilter = {}) => {
+  const query = new URLSearchParams(Object.entries(filter).filter((e): e is [string, string] => Boolean(e[1])))
+  return (await request<{ listings: Listing[] }>(`/api/listings?${query}`)).listings
+}
+export const getListing = async (id: string) => (await request<{ listing: Listing }>(`/api/listings/${encodeURIComponent(id)}`)).listing
+export const getMyListings = async () => (await request<{ listings: Listing[] }>("/api/me/listings")).listings
+export const addListing = (listing: ListingInput) => send("POST", "/api/listings", listing)
+export const changeListing = (id: string, change: Partial<ListingInput & Pick<Listing, "status">>) => send("PATCH", `/api/listings/${encodeURIComponent(id)}`, change)
+
+export const getMe = async () => (await request<{ user: User | null }>("/api/me")).user
+export const setRole = async (role: Exclude<Role, "admin">) => (await send<{ user: User }>("PATCH", "/api/me/role", { role })).user
+export const signIn = (email: string, password: string) => send("POST", "/api/auth/sign-in/email", { email, password })
+export const signUp = (name: string, email: string, password: string) => send("POST", "/api/auth/sign-up/email", { name, email, password })
+export const signOut = () => send("POST", "/api/auth/sign-out")
+
+type State<T> = { key: string; data?: T; error?: ApiError }
+/** Loads data for a page. A null key loads nothing. A new key drops the old answer. */
+export function useData<T>(key: string | null, load: () => Promise<T>) {
+  const [state, setState] = useState<State<T> | null>(null)
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    if (key === null) return
+    let current = true
+    load().then(
+      (data) => { if (current) setState({ key, data }) },
+      (error: unknown) => { if (current) setState({ key, error: error instanceof ApiError ? error : new ApiError(0, "offline", String(error)) }) },
+    )
+    return () => { current = false }
+    // The key says what to load, so a new load function alone must not start another request.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, attempt])
+  const reload = useCallback(() => { setState(null); setAttempt((n) => n + 1) }, [])
+  const mine = state?.key === key ? state : null
+  return { data: mine?.data, error: mine?.error, loading: key !== null && !mine, reload }
+}

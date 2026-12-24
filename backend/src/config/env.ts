@@ -1,0 +1,42 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { z } from "zod";
+
+// src/config and dist/config are both three levels below the repository root.
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+
+const optional = z
+  .string()
+  .trim()
+  .optional()
+  .transform((value) => value || undefined);
+
+const schema = z
+  .object({
+    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    PORT: z.coerce.number().int().positive().default(3000),
+    DATA_DIR: z.string().default(path.join(repoRoot, "data")),
+    MONGODB_URI: optional,
+    BETTER_AUTH_SECRET: optional,
+    BETTER_AUTH_URL: z.url().default("http://localhost:5173"),
+    CLIENT_IP_HEADER: z.string().default("x-forwarded-for"),
+  })
+  .superRefine((env, ctx) => {
+    if (env.MONGODB_URI && (env.BETTER_AUTH_SECRET?.length ?? 0) < 32) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["BETTER_AUTH_SECRET"],
+        message: "must be at least 32 characters when MONGODB_URI is set",
+      });
+    }
+  });
+
+export type Env = z.infer<typeof schema>;
+
+/** Reads the settings and stops with a clear message when one is missing or wrong. */
+export function readEnv(source: NodeJS.ProcessEnv = process.env): Env {
+  const result = schema.safeParse(source);
+  if (result.success) return result.data;
+  const problems = result.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
+  throw new Error(`Settings are not valid. ${problems.join("; ")}`);
+}
