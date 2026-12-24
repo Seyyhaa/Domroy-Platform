@@ -61,6 +61,7 @@ For example Render with Docker, Railway, Fly.io or Google Cloud Run. Make two se
 | `COMPOSE_PROFILES` | on a server | `https` turns on nginx, with HTTPS |
 | `MONGODB_URI` | optional | Use Atlas instead of the database in Docker. It doesn't move the data |
 | `LLM_API_KEY` and the other `LLM_` settings | optional | Thida's AI, see `09_thida_ai.md` |
+| `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` | optional | "Continue with Google", see `11_google_login.md` |
 | `TELEGRAM_BOT_TOKEN` | optional | Alerts, see `08_telegram_alerts.md` |
 | `NEXT_PUBLIC_CARTO_KEY` | optional | Another background map |
 

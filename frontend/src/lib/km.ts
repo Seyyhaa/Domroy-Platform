@@ -527,4 +527,11 @@ export const km: Record<string, string> = {
   "You only need an account to add listings. The map and the marketplace are open to everyone.": "អ្នកត្រូវការគណនីសម្រាប់តែបន្ថែមការផ្សាយប៉ុណ្ណោះ។ ផែនទី និងទីផ្សារបើកសម្រាប់អ្នកទាំងអស់គ្នា។",
   "Domroy can't send emails yet.": "Domroy មិនទាន់អាចផ្ញើអ៊ីមែលបានទេ។",
   "Please make a new account with another email, or ask the Domroy team for help. The map works without an account.": "សូមបង្កើតគណនីថ្មីដោយប្រើអ៊ីមែលផ្សេង ឬសុំជំនួយពីក្រុម Domroy។ ផែនទីប្រើបានដោយមិនចាំបាច់មានគណនី។",
+
+  /* DRAFT, to be checked by a Khmer reader. Sign-in with Google. */
+  "or": "ឬ",
+  "Continue with Google": "បន្តជាមួយ Google",
+  "Google sign-in was cancelled.": "ការចូលតាម Google ត្រូវបានបោះបង់។",
+  "This email already has a Domroy account. Please sign in with your password.": "អ៊ីមែលនេះមានគណនី Domroy រួចហើយ។ សូមចូលដោយប្រើពាក្យសម្ងាត់របស់អ្នក។",
+  "Google sign-in didn't work. Please try again.": "មិនអាចចូលតាម Google បានទេ។ សូមព្យាយាមម្តងទៀត។",
 }

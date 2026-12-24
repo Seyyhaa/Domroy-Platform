@@ -14,7 +14,8 @@ Do the steps in this order. Merge to `main` first, because both hosts deploy fro
 3. Open `https://<your-api>.onrender.com/api/health`. It should say `ok`.
 
 4. Optional: Thida's AI needs a key in `LLM_API_KEY`. Steps in `09_thida_ai.md`.
-5. Optional: Telegram alerts need a bot token in `TELEGRAM_BOT_TOKEN`. Steps in `08_telegram_alerts.md`.
+5. Optional: "Continue with Google" needs `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Steps in `11_google_login.md`.
+6. Optional: Telegram alerts need a bot token in `TELEGRAM_BOT_TOKEN`. Steps in `08_telegram_alerts.md`.
 
 ## 3. Website: Vercel (free)
 1. **Add New > Project**, choose this repository, and set **Root Directory** to `frontend`. Keep "Include files outside the root directory in the Build Step" on.

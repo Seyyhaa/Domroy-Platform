@@ -14,10 +14,13 @@ type AuthOptions = {
   baseURL: string;
   ipHeader?: string;
   rateLimit?: boolean;
+  /** Only when there is an OAuth client for "Continue with Google". */
+  google?: { clientId: string; clientSecret: string };
 };
 
 export function createAuth(options: AuthOptions) {
-  const { client, db, secret, baseURL, ipHeader = "x-forwarded-for", rateLimit = true } = options;
+  const { client, db, secret, baseURL, google } = options;
+  const { ipHeader = "x-forwarded-for", rateLimit = true } = options;
   return betterAuth({
     appName: "Domroy",
     secret,
@@ -27,6 +30,14 @@ export function createAuth(options: AuthOptions) {
     database: mongodbAdapter(db, { client }),
     // 15 characters is the OWASP minimum when there is no second factor.
     emailAndPassword: { enabled: true, minPasswordLength: 15, maxPasswordLength: 128 },
+    // People can choose the Google account each time, because phones and computers are shared.
+    socialProviders: google ? { google: { ...google, prompt: "select_account" } } : {},
+    account: {
+      encryptOAuthTokens: true,
+      // Emails of password accounts are never checked. Without this rule, someone could sign up
+      // with another person's email and share the account when that person comes in with Google.
+      accountLinking: { requireLocalEmailVerified: true },
+    },
     user: {
       additionalFields: {
         // input: false means that nobody can send a role when signing up or updating a profile.
@@ -39,10 +50,15 @@ export function createAuth(options: AuthOptions) {
       max: 100,
       customRules: {
         "/sign-in/email": { window: 60, max: 10 },
+        "/sign-in/social": { window: 60, max: 20 },
         "/sign-up/email": { window: 3600, max: 20 },
       },
     },
-    advanced: { ipAddress: { ipAddressHeaders: [ipHeader] } },
+    advanced: {
+      ipAddress: { ipAddressHeaders: [ipHeader] },
+      // Already the default, except in tests. Said here so the tests check the same rules.
+      disableOriginCheck: false,
+    },
     telemetry: { enabled: false },
   });
 }
