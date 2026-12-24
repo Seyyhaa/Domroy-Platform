@@ -1,8 +1,9 @@
 import { useMemo } from "react"
-import { getBusinessMap, getHexes, getPlaceTypes, getSangkats, useData, type HexProps, type PlaceType, type Sangkat } from "@/lib/api"
+import { getBusinessMap, getHexes, getPlaceTypes, getSangkats, useData, type HexProps, type PlaceType, type Radius, type Sangkat } from "@/lib/api"
 import { tr, type Language } from "@/lib/i18n"
 import { nameOf } from "@/lib/labels"
-import type { Place, Search } from "@/lib/store"
+import type { Place } from "@/data/engine"
+import type { Search } from "@/lib/store"
 import { gapScore, isGap, type LayerId } from "./layers"
 
 export type LatLng = [number, number]
@@ -47,10 +48,8 @@ export function hexAt(hexes: HexProps[], p: LatLng) {
   return nearest && nearest.m <= REACH_M ? nearest.hex : null
 }
 
-export const placeId = (hexId: string) => `hex-${hexId}`
-export const hexIdOf = (id?: string) => (id?.startsWith("hex-") ? id.slice(4) : null)
-export const placeAt = (hex: HexProps, sangkat: Sangkat | undefined, radius: number): Place =>
-  ({ id: placeId(hex.hex_id), name: sangkat?.name ?? "Phnom Penh", khmer: sangkat?.name_km, lat: hex.lat, lon: hex.lon, radius })
+export const placeAt = (hex: HexProps, sangkat: Sangkat | undefined, radius: Radius): Place =>
+  ({ id: `hex-${hex.hex_id}`, name: sangkat?.name ?? "Phnom Penh", khmer: sangkat?.name_km, lat: hex.lat, lon: hex.lon, radius })
 
 /** People write the same place in many ways: BKK1, Toul Kork, Tuol Kouk. */
 const simple = (text: string) => text.toLowerCase()
@@ -91,16 +90,18 @@ export type City = ReturnType<typeof useCity>
 
 /** Areas opened before, for the sidebar. */
 export function recentAreas(city: City, recent: Search[]): Area[] {
-  return recent.flatMap((r): Area[] => {
-    const hex = city.byId.get(hexIdOf(r.place?.id) ?? "")
+  const found = recent.flatMap((r): Area[] => {
+    const hex = r.place && hexAt(city.hexes, [r.place.lat, r.place.lon])
     const s = hex && city.sangkatOf.get(hex.sangkat_id)
     return s ? [{ id: hex.hex_id, name: s.name, khmer: s.name_km, khan: s.khan, hex, score: city.scores.get(hex.hex_id) ?? null }] : []
-  }).slice(0, 4)
+  })
+  /* Two spots in one Sangkat would look the same in the list, so only the latest shows. */
+  return found.filter((a, i) => found.findIndex((b) => b.name === a.name) === i).slice(0, 4)
 }
 
-/** What a score is about, such as "Score for a coffee shop, out of 100". */
+/** What a score is about, such as "Score for: Coffee shop, out of 100". */
 export function scoreTitle(layer: LayerId, type: PlaceType | undefined, language: Language) {
-  if (layer === "clinic") return tr("Healthcare gap score, out of 100")
-  if (layer === "school") return tr("Education gap score, out of 100")
-  return tr("Room to compete score, out of 100: {0}", type ? nameOf(type, language) : "")
+  if (layer === "clinic") return tr("Healthcare gap, out of 100")
+  if (layer === "school") return tr("Education gap, out of 100")
+  return tr("Score for: {0}, out of 100", type ? nameOf(type, language) : "")
 }

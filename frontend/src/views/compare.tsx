@@ -2,7 +2,7 @@
 
 import { tr } from "@/lib/i18n"
 import { LuCheck } from "react-icons/lu"
-import { LoadError } from "@/components/app/listing"
+import { LoadError } from "@/components/app/load-error"
 import { Empty, Meter, Page, Panel, TypeOptions } from "@/components/app/parts"
 import { WorkMap } from "@/components/app/work-map"
 import { Select } from "@/components/ui/form"

@@ -37,9 +37,12 @@ export type BusinessDetail = BusinessArea & { nearest: NearPlace[] }
 export const propertyTypes = ["house", "apartment", "land", "shop_house", "commercial"] as const
 export type PropertyType = (typeof propertyTypes)[number]
 export type Deal = "rent" | "sale"
-export type ListingInput = { transaction_type: Deal; property_type: PropertyType; price_usd: number; size_m2: number; lat: number; lon: number; contact: string }
+export type ListingInput = { transaction_type: Deal; property_type: PropertyType; price_usd: number; size_m2: number; lat: number; lon: number; contact: string; title: string; description: string; features: string[] }
+export type ListingStatus = "active" | "inactive"
 export type Listing = ListingInput & {
-  id: string; h3_id: string; sangkat_id: string; is_demo: boolean; status: "active" | "inactive"; created_at: string; updated_at: string
+  /** Addresses of the photos people added, at most four. */
+  photos: string[]
+  id: string; h3_id: string; sangkat_id: string; is_demo: boolean; status: ListingStatus; created_at: string; updated_at: string
 }
 
 export class ApiError extends Error {
@@ -115,13 +118,17 @@ export const getListings = async (filter: ListingFilter = {}) => {
 }
 export const getListing = async (id: string) => (await request<{ listing: Listing }>(`/api/listings/${encodeURIComponent(id)}`)).listing
 export const getMyListings = async () => (await request<{ listings: Listing[] }>("/api/me/listings")).listings
-export const addListing = (listing: ListingInput) => send("POST", "/api/listings", listing)
+export const addListing = async (listing: ListingInput & Pick<Listing, "status">) => (await send<{ listing: Listing }>("POST", "/api/listings", listing)).listing
+export const deleteListing = (id: string) => send("DELETE", `/api/listings/${encodeURIComponent(id)}`)
+/** Takes the photos in order: an address from the API stays, and a new JPEG data URL is uploaded. */
+export const setListingPhotos = (id: string, photos: string[]) => send("PUT", `/api/listings/${encodeURIComponent(id)}/photos`, { photos: photos.map((p) => p.slice((p.startsWith("data:") ? p.indexOf(",") : p.lastIndexOf("/")) + 1)) })
 export const changeListing = (id: string, change: Partial<ListingInput & Pick<Listing, "status">>) => send("PATCH", `/api/listings/${encodeURIComponent(id)}`, change)
 
 export const getMe = async () => (await request<{ user: User | null }>("/api/me")).user
 export const setRole = async (role: Exclude<Role, "admin">) => (await send<{ user: User }>("PATCH", "/api/me/role", { role })).user
 export const signIn = (email: string, password: string) => send("POST", "/api/auth/sign-in/email", { email, password })
 export const signUp = (name: string, email: string, password: string) => send("POST", "/api/auth/sign-up/email", { name, email, password })
+export const changeName = (name: string) => send("POST", "/api/auth/update-user", { name })
 export const signOut = () => send("POST", "/api/auth/sign-out")
 
 type State<T> = { key: string; data?: T; error?: ApiError }

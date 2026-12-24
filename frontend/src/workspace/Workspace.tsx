@@ -13,7 +13,7 @@ import {
   SearchIcon,
   SidebarIcon,
 } from "@/components/home/icons"
-import { LoadError } from "@/components/app/listing"
+import { LoadError } from "@/components/app/load-error"
 import { useToast } from "@/components/ui/toast"
 import facts from "@/data/facts.json"
 import { getAnalysis, getBusiness, getExplanation, getListings, getPlaces, getTop5, useData, type HexProps, type MapPlace, type Radius, type Vertical } from "@/lib/api"
@@ -24,7 +24,7 @@ import { useMedia } from "@/lib/use-media"
 import { selectPlace, update, useStore } from "@/lib/store"
 import LocationPanel, { type PanelData } from "./LocationPanel"
 import Sidebar from "./Sidebar"
-import { PHNOM_PENH, areaName, distanceM, facilityTypes, findAreas, hexAt, hexIdOf, inPolygon, placeAt, recentAreas, scoreTitle, useCity, type Area, type LatLng, type LayerKey, type Poi } from "./data"
+import { PHNOM_PENH, areaName, distanceM, facilityTypes, findAreas, hexAt, inPolygon, placeAt, recentAreas, scoreTitle, useCity, type Area, type LatLng, type LayerKey, type Poi } from "./data"
 import { isGap, pinTypes, type LayerId } from "./layers"
 
 /* Leaflet needs a browser, so the map is never rendered on the server. */
@@ -105,12 +105,12 @@ export default function Workspace() {
   const city = useCity(layer)
   /** undefined: nothing chosen yet, so the last place opens. null: closed by the visitor. */
   const [chosen, setChosen] = useState<Selection | null | undefined>(undefined)
-  const [startHex] = useState(() => fromAddress().hex ?? hexIdOf(place?.id))
+  const [start] = useState(() => ({ hex: fromAddress().hex, place }))
   const selection = useMemo<Selection | null>(() => {
     if (chosen !== undefined) return chosen
-    const hex = city.byId.get(startHex ?? "") ?? city.byId.get(FIRST_HEX)
+    const hex = city.byId.get(start.hex ?? "") ?? (start.place && hexAt(city.hexes, [start.place.lat, start.place.lon])) ?? city.byId.get(FIRST_HEX)
     return hex ? { center: [hex.lat, hex.lon], hex, polygon: null } : null
-  }, [chosen, city.byId, startHex])
+  }, [chosen, city.byId, city.hexes, start])
   const [panelCollapsed, setPanelCollapsed] = useState(false)
   const [hovered, setHovered] = useState<string | null>(null)
   const [drawing, setDrawing] = useState(false)
@@ -450,7 +450,7 @@ export default function Workspace() {
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-medium text-ink">{areaName(a, language)}</span>
-                        <span className="block truncate text-xs text-muted">{tr("{0}, Phnom Penh", a.khan)}</span>
+                        <span className="block truncate text-xs text-muted">{tr("{0}, Phnom Penh", tr(a.khan))}</span>
                       </span>
                     </li>
                   ))
@@ -548,7 +548,7 @@ export default function Workspace() {
                 {layerMeta.map((l) => <Switch key={l.key} swatch={l.swatch} label={tr(l.label)} on={layers[l.key]} onChange={(on) => setLayers((s) => ({ ...s, [l.key]: on }))} />)}
                 {gapMeta.map((g) => <Switch key={g.id} swatch="rounded-sm dr-step-3 bg-(--fill)" label={tr(g.label)} on={gap === g.id} onChange={(on) => switchGap(g.id, on)} />)}
               </ul>
-              <p className="mt-3 border-t border-line pt-3 text-[11px] text-muted">{gap ? tr("Stronger color: a new site would reach more people") : tr("Open data, {0} · Click the map to select a spot", facts.data_date)}</p>
+              <p className="mt-3 border-t border-line pt-3 text-[11px] text-muted max-lg:hidden">{gap ? tr("Stronger color: a new site would reach more people") : tr("Open data, {0} · Click the map to select a spot", facts.data_date)}</p>
             </div>
           ) : (
             <button
@@ -601,7 +601,6 @@ export default function Workspace() {
             data={panelData}
             loading={loading}
             error={failed?.error && { message: failed.error.message, retry: failed.reload }}
-            radius={radius}
             isDesktop={isDesktop}
             collapsed={panelCollapsed}
             onCollapse={setPanelCollapsed}

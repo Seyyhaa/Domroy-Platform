@@ -95,11 +95,16 @@ export function ProsCons({ a }: { a: Analysis }) {
 }
 
 /* Pictures of a kind of building, not of the property itself. Land has none. */
-const kindPhoto = { shop_house: shophousePhoto, house: shophousePhoto, apartment: officePhoto, commercial: shopfrontPhoto, land: null } as const
+const kindPhoto = { shophouse: shophousePhoto, office: officePhoto, shopfront: shopfrontPhoto }
+export const pictureKind = (l: Listing): keyof typeof kindPhoto | null =>
+  l.property_type === "land" ? null : l.property_type === "apartment" || /office|clinic/i.test(l.title) ? "office" : l.property_type === "commercial" ? "shopfront" : "shophouse"
 export function ListingPicture({ listing, className }: { listing: Listing; className?: string }) {
-  const src = kindPhoto[listing.property_type]
-  if (!src) return <div className={cn("grid place-items-center bg-panel text-muted", className)}>{propertyName(listing.property_type)}</div>
-  return <Image src={src} alt={tr("Example picture of a {0}", propertyName(listing.property_type))} sizes="(min-width: 1024px) 720px, 100vw" className={cn("object-cover", className)} />
+  /* The API sends people's own photos already small, so there is nothing for next/image to do. */
+  // eslint-disable-next-line @next/next/no-img-element
+  if (listing.photos[0]) return <img src={listing.photos[0]} alt={listingTitle(listing)} loading="lazy" className={cn("object-cover", className)} />
+  const kind = pictureKind(listing)
+  if (!kind) return <div className={cn("grid place-items-center bg-panel text-muted", className)}>{propertyName(listing.property_type)}</div>
+  return <Image src={kindPhoto[kind]} alt={tr("Example picture of a {0}", propertyName(listing.property_type))} sizes="(min-width: 1024px) 720px, 100vw" className={cn("object-cover", className)} />
 }
 export function ListingCard({ listing }: { listing: Listing }) {
   const { savedProperties, language } = useStore()

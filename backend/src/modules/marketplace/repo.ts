@@ -1,4 +1,4 @@
-import { MongoServerError, ObjectId, type Db, type Filter } from "mongodb";
+import { Binary, MongoServerError, ObjectId, type Db, type Filter } from "mongodb";
 import type { ListingSearch, NewListing } from "./schema.js";
 
 export type ListingDoc = {
@@ -13,6 +13,11 @@ export type ListingDoc = {
   h3_id: string;
   sangkat_id: string;
   contact: string;
+  /** Missing on listings made before these fields existed. */
+  title?: string;
+  description?: string;
+  features?: string[];
+  photo_ids?: ObjectId[];
   status: "active" | "inactive";
   /** Set when an admin takes a listing down, so its owner cannot put it back. */
   locked: boolean;
@@ -22,6 +27,9 @@ export type ListingDoc = {
   created_at: Date;
   updated_at: Date;
 };
+
+/** Photos live apart from listings, so a search never loads them. */
+export type PhotoDoc = { _id: ObjectId; listing_id: ObjectId; data: Binary };
 
 const PAGE = 100;
 const range = (min?: number, max?: number) =>
@@ -34,6 +42,7 @@ export const isDuplicate = (error: unknown) =>
 
 export function listingRepo(db: Db) {
   const listings = db.collection<ListingDoc>("listings");
+  const photos = db.collection<PhotoDoc>("listing_photos");
   return {
     search(query: ListingSearch) {
       const price = range(query.min_price, query.max_price);
@@ -56,6 +65,24 @@ export function listingRepo(db: Db) {
     countSince: (ownerId: string, since: Date) =>
       listings.countDocuments({ owner_id: ownerId, created_at: { $gte: since } }),
     insert: (doc: ListingDoc) => listings.insertOne(doc),
+    findPhoto: (id: string) =>
+      ObjectId.isValid(id) ? photos.findOne({ _id: new ObjectId(id) }) : Promise.resolve(null),
+    async addPhotos(listingId: ObjectId, images: Map<string, Buffer>) {
+      if (!images.size) return;
+      await photos.insertMany(
+        [...images].map(([id, bytes]) => ({
+          _id: new ObjectId(id),
+          listing_id: listingId,
+          data: new Binary(bytes),
+        })),
+      );
+    },
+    async remove(id: ObjectId) {
+      await listings.deleteOne({ _id: id });
+      await photos.deleteMany({ listing_id: id });
+    },
+    removePhotos: (listingId: ObjectId, ids: ObjectId[]) =>
+      photos.deleteMany({ listing_id: listingId, _id: { $in: ids } }),
     /** Saves only if nobody changed the listing since it was read. */
     async replace(doc: ListingDoc, readAt: Date) {
       const result = await listings.replaceOne({ _id: doc._id, updated_at: readAt }, doc);

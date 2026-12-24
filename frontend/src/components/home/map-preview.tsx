@@ -92,7 +92,7 @@ export default function MapPreview() {
         <div className="flex items-start justify-between">
           <div>
             <p className="text-xs text-muted">{tr("Location score")}</p>
-            <p className="font-heading text-sm font-bold text-ink">{tr("{0} · Coffee shop", place)}</p>
+            <p className="font-heading text-sm font-bold text-ink">{tr("Coffee shop")}</p>
           </div>
           <p className="font-heading text-3xl font-extrabold leading-none text-ink">
             {example.room_score}<span className="text-sm font-semibold text-muted">/100</span>

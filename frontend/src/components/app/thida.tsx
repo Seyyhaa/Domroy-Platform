@@ -120,7 +120,7 @@ export function FloatingThida() {
       className={cn(
         "no-print fixed right-4 z-[25] rounded-full border-2 border-bg bg-bg shadow-[0_10px_28px_-10px_rgb(0_0_0/0.55)] transition-transform hover:scale-105",
         /* On the map she sits above the zoom buttons, or above the sheet on phones. */
-        map ? "bottom-[calc(38dvh+12px)] lg:right-[408px] lg:bottom-36" : "bottom-4",
+        map ? "bottom-[432px] lg:right-[406px] lg:bottom-[196px]" : "bottom-4",
       )}
     >
       <ThidaPicture className="size-14" />

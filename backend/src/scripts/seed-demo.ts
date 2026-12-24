@@ -29,9 +29,17 @@ const { items } = file.parse(JSON.parse(await readFile(source, "utf8")));
 const data = await loadOpenData(env.DATA_DIR);
 const { client, db } = createDatabase(env.MONGODB_URI);
 
+/** Mixes the kinds, so the newest listings are not all shops: shop, shophouse, office, shop... */
+const kindOf = (kind: string) =>
+  kind === "Shophouse" ? 1 : ["Office floor", "Clinic space"].includes(kind) ? 2 : 0;
+const turnOf = (item: (typeof items)[number]) =>
+  items.filter((other) => kindOf(other.kind) === kindOf(item.kind)).indexOf(item);
+const mixed = [...items].sort((a, b) => turnOf(a) - turnOf(b) || kindOf(a.kind) - kindOf(b.kind));
+const startedAt = Date.now();
+
 try {
   let added = 0;
-  for (const item of items) {
+  for (const [i, item] of mixed.entries()) {
     const sangkat = data.sangkats.find((s) => s.name === item.in);
     if (!sangkat) throw new Error(`Unknown Sangkat: ${item.in}`);
     // Put the pin in the Sangkat's most populated hexagon, or on its label point.
@@ -54,7 +62,7 @@ try {
       size_m2: item.size_m2,
       ...place,
     } as const;
-    const now = new Date();
+    const now = new Date(startedAt - i * 60_000);
     const dedupe_key = dedupeKey(details);
     const result = await db.collection<ListingDoc>("listings").updateOne(
       { dedupe_key },
@@ -63,6 +71,7 @@ try {
           _id: new ObjectId(),
           ...details,
           contact: "Example only, no contact",
+          title: item.kind,
           status: "active",
           locked: false,
           is_demo: true,

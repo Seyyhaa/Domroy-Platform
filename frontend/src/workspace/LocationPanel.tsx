@@ -8,8 +8,7 @@ import {
   CloseIcon,
   PanelRightIcon,
 } from "@/components/home/icons"
-import { LoadError } from "@/components/app/listing"
-import type { Radius } from "@/lib/api"
+import { LoadError } from "@/components/app/load-error"
 import { formatDistance, type Poi } from "./data"
 
 type Found = { total: number; rows: (Poi & { dist: number })[] }
@@ -34,7 +33,6 @@ type Props = {
   data: PanelData
   loading: boolean
   error?: { message: string; retry: () => void }
-  radius: Radius
   isDesktop: boolean
   collapsed: boolean
   onCollapse: (v: boolean) => void
@@ -129,7 +127,6 @@ export default function LocationPanel({
   data,
   loading,
   error,
-  radius,
   isDesktop,
   collapsed,
   onCollapse,
@@ -202,7 +199,7 @@ export default function LocationPanel({
 
       <Group title={data.competitorsTitle} count={data.competitors.total} actionHref="/competitors">
         {data.competitors.total === 0 ? (
-          <Empty>{tr("The open data has no places within {0}.", formatDistance(radius))}</Empty>
+          <Empty>{tr("The open data has no places in this area.")}</Empty>
         ) : (
           <ul>
             {data.competitors.rows.slice(0, 4).map((p) => (

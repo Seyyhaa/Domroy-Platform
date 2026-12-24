@@ -1,10 +1,9 @@
 import { tr } from "@/lib/i18n"
-import Image from "next/image"
 import Link from "next/link"
 import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { listingPhoto } from "@/components/app/listing"
+import { ListingPicture, pictureKind } from "@/components/app/parts"
 import { LanguageToggle } from "@/components/ui/language-toggle"
 import example from "@/data/example.json"
 import facts from "@/data/facts.json"
@@ -372,12 +371,11 @@ export function Audience() {
 }
 
 /* ---------------- Property preview ---------------- */
-/** The newest listing of three different kinds, so the cards don't look the same. */
+/** The newest listing of up to three kinds, so the cards don't look the same. */
 function firstOfEachKind(listings: Listing[]) {
-  const kinds = new Map<string, Listing>()
-  for (const l of listings) if (!kinds.has(l.property_type)) kinds.set(l.property_type, l)
-  const order = ["commercial", "shop_house", "apartment", "house", "land"]
-  return order.flatMap((k) => kinds.get(k) ?? []).slice(0, 3)
+  const kinds = new Map<string | null, Listing>()
+  for (const l of listings) if (!kinds.has(pictureKind(l))) kinds.set(pictureKind(l), l)
+  return [...kinds.values()].slice(0, 3)
 }
 
 export function PropertyPreview() {
@@ -450,12 +448,7 @@ export function PropertyPreview() {
                   className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-bg transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-32px_rgb(0_0_0/0.4)]"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
-                    <Image
-                      src={listingPhoto[p.property_type]}
-                      alt=""
-                      sizes="(min-width: 768px) 33vw, 100vw"
-                      className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                    />
+                    <ListingPicture listing={p} className="size-full transition-transform duration-500 group-hover:scale-[1.04]" />
                     <span className="absolute left-4 top-4 rounded-md bg-bg/90 px-3 py-1 text-xs font-semibold text-ink backdrop-blur">
                       {propertyName(p.property_type)}
                     </span>
