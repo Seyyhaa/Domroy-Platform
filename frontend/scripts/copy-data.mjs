@@ -1,7 +1,7 @@
 /**
  * Runs before every start and build.
  * 1. Copies the frozen open data into public/data, so the map still works when the API is down.
- * 2. Writes the rivers and roads of the small maps, from the frozen open data.
+ * 2. Writes the city border, rivers and roads of the small maps, from the frozen open data.
  * 3. Stops the build when a number written on a page (src/data/facts.json) is not in the frozen data.
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
@@ -22,8 +22,8 @@ for (const file of ["hexes.geojson", "top5.json", "sangkats.json", "sangkats.geo
 }
 cpSync(from("odc", "final"), path.join(target, "odc"), { recursive: true })
 
-const { water, big_roads, roads } = json(from("domroy-data", "demo", "site", "map.json"))
-writeFileSync(path.join(target, "basemap.json"), JSON.stringify({ water, big_roads, roads }))
+const { city, water, big_roads, roads } = json(from("domroy-data", "demo", "site", "map.json"))
+writeFileSync(path.join(target, "basemap.json"), JSON.stringify({ city, water, big_roads, roads }))
 
 const { sangkats } = json(from("clean", "sangkats.json"))
 for (const a of json(path.resolve(import.meta.dirname, "../src/data/areas.json"))) {

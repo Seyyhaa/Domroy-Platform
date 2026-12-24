@@ -311,6 +311,7 @@ dialog::backdrop {
 .dr-open-piped_water.dr-open { fill-opacity: 0.18; stroke: var(--open); stroke-width: 2; pointer-events: none; }
 .dr-water { fill: var(--water); fill-opacity: 1; stroke: none; }
 .dr-road { fill: none; stroke: var(--street); stroke-opacity: 1; }
+.dr-outside { fill: var(--panel); fill-opacity: 1; stroke: var(--muted); stroke-width: 1.5; }
 .dr-border {
   fill: none;
   stroke: var(--muted);

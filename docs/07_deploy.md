@@ -20,7 +20,7 @@ Do the steps in this order. Merge to `main` first, because both hosts deploy fro
 1. **Add New > Project**, choose this repository, and set **Root Directory** to `frontend`. Keep "Include files outside the root directory in the Build Step" on.
 2. Add the environment variables **before the first build**. After a change, redeploy.
    - `API_ORIGIN`: the Render address, without `/api` at the end
-   - `NEXT_PUBLIC_CARTO_KEY`: free key from https://www.carto.com/basemaps/apikey/. Without it, the map has no streets in the background
+   - `NEXT_PUBLIC_CARTO_KEY`: free key from https://www.carto.com/basemaps/apikey/. Optional: without it, the streets come from OpenFreeMap, which needs no key
 
 ## 4. Demo listings, once
 On a laptop, with `MONGODB_URI` for the live database in `backend/.env`:
