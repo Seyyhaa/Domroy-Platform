@@ -11,6 +11,7 @@ import { getListing, getListings, getMyListings, getSangkats, propertyTypes, use
 import { tr } from "@/lib/i18n"
 import { count, day, listingPrice, listingTitle, nameOf, propertyName, sangkatName } from "@/lib/labels"
 import { useGo } from "@/lib/routes"
+import { contactHref } from "@/lib/safe"
 import { useSession } from "@/lib/session"
 import { selectPlace, toggleSavedProperty, update, useStore } from "@/lib/store"
 import { cn } from "@/lib/utils"
@@ -123,7 +124,7 @@ export function PropertyDetail({ id }: { id: string }) {
               <div className="grid gap-3">
                 <p className="break-words">{agent && <span className="block font-medium">{agent}</span>}{contact}</p>
                 {email && <Textarea label={tr("Message")} placeholder={tr("Is this still available? I'd like to visit this week.")} value={message} onChange={(e: Change) => setMessage(e.target.value)} />}
-                <Button variant="outline" onClick={() => { window.location.href = email ? `mailto:${contact}?subject=${encodeURIComponent(listingTitle(l))}&body=${encodeURIComponent(message)}` : `tel:${contact.replace(/[^+\d]/g, "")}` }}>{email ? tr("Write an email") : tr("Call")}</Button>
+                <Button variant="outline" onClick={() => { window.location.href = contactHref(contact, listingTitle(l), message) }}>{email ? tr("Write an email") : tr("Call")}</Button>
               </div>
             )}
           </Panel>

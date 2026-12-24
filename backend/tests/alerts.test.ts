@@ -56,7 +56,10 @@ beforeAll(async () => {
   database = await testDatabase();
   const { client, db } = database;
   auth = createAuth({ client, db, secret, baseURL: siteUrl, rateLimit: false });
-  app = createApp({ data: openData, accounts: { auth, db, siteUrl, alerts: service() } });
+  app = createApp({
+    data: openData,
+    accounts: { auth, db, siteUrl, alerts: service(), changesPerMinute: 10_000 },
+  });
 }, 120_000);
 afterAll(() => database.stop());
 beforeEach(async () => {

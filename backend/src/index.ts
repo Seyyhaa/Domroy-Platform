@@ -24,7 +24,7 @@ if (env.MONGODB_URI && env.BETTER_AUTH_SECRET) {
     ipHeader: env.CLIENT_IP_HEADER,
   });
   const siteUrl = env.BETTER_AUTH_URL;
-  accounts = { auth, db, siteUrl };
+  accounts = { auth, db, siteUrl, ipHeader: env.CLIENT_IP_HEADER };
   if (env.TELEGRAM_BOT_TOKEN) {
     const telegram = createTelegram(env.TELEGRAM_BOT_TOKEN);
     accounts.alerts = alertService({ db, data, telegram, siteUrl });

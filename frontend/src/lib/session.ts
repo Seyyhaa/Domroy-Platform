@@ -32,5 +32,4 @@ export async function signOut() {
 
 export const canPost = (user: Session) => user?.role === "landlord" || user?.role === "broker" || user?.role === "admin"
 
-/** Only pages of this website, so a link can't send people somewhere else after signing in. */
-export const safeNext = (next: string | null) => (next && /^\/(?![/\\])/.test(next) ? next : "/explore")
+export { safeNext } from "./safe"

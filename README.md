@@ -14,7 +14,7 @@ Built for the Open Data x AI Venture Hackathon 1.0. The full plan is in [`docs/P
 | `backend/` | Express + TypeScript REST API | `docs/02_backend.md` |
 | `frontend/` | The website: map, Top 5, marketplace | `docs/03_frontend.md` |
 
-Scoring is in `docs/04_scoring_ai.md`, and the Playbook and pitch are in `docs/05_playbook_pitch.md`.
+How Domroy keeps scripts and other attacks out is in `docs/12_security.md`. Scoring is in `docs/04_scoring_ai.md`, and the Playbook and pitch are in `docs/05_playbook_pitch.md`.
 
 ## Quick start
 

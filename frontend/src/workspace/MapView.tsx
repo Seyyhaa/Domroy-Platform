@@ -37,10 +37,10 @@ const zoomFor: Record<Radius, number> = { 500: 16, 1000: 15, 2000: 14 }
 
 function iconFor(p: Poi, active: boolean, dim: boolean) {
   const cls = `${active ? " is-active" : ""}${dim ? " is-dim" : ""}`
-  const html =
-    p.kind === "properties"
-      ? `<span class="dr-price${cls}">${p.price}</span>`
-      : `<span class="dr-dot ${p.kind === "competitors" ? "dr-comp" : "dr-fac"}${cls}"></span>`
+  /* The text goes in as text, never as HTML. */
+  const html = document.createElement("span")
+  html.className = p.kind === "properties" ? `dr-price${cls}` : `dr-dot ${p.kind === "competitors" ? "dr-comp" : "dr-fac"}${cls}`
+  if (p.kind === "properties") html.textContent = p.price ?? ""
   return L.divIcon({ html, className: "dr-icon", iconSize: [0, 0] })
 }
 

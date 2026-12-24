@@ -5,6 +5,7 @@ import helmet from "helmet";
 import type { Db } from "mongodb";
 import type { OpenData } from "./data/load.js";
 import { errorHandler, HttpError, notFound } from "./middleware/errors.js";
+import { limitRequests, visitorFrom } from "./middleware/limit.js";
 import { requestLog } from "./middleware/log.js";
 import { sameOrigin } from "./middleware/origin.js";
 import type { Auth } from "./modules/auth/auth.js";
@@ -24,6 +25,10 @@ export type Accounts = {
   auth: Auth;
   db: Db;
   siteUrl: string;
+  /** The header with the visitor's address. */
+  ipHeader?: string;
+  /** Saves, edits and deletes that one visitor may do in a minute. */
+  changesPerMinute?: number;
   /** Only when there is a Telegram bot. */
   alerts?: Alerts;
 };
@@ -41,11 +46,31 @@ export type AppOptions = {
  */
 export function createApp({ data, accounts, thida, log = false }: AppOptions): Express {
   const app = express();
-  app.use(helmet());
+  // The API sends data, never pages. If a browser opens an answer as a page, nothing in it runs.
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        useDefaults: false,
+        directives: {
+          defaultSrc: ["'none'"],
+          styleSrc: ["'unsafe-inline'"],
+          baseUri: ["'none'"],
+          formAction: ["'none'"],
+          frameAncestors: ["'none'"],
+        },
+      },
+    }),
+  );
   app.use(compression());
   if (log) app.use(requestLog);
-  // Sign-in reads the raw request, so it has to come before express.json().
-  if (accounts) app.all("/api/auth/*splat", toNodeHandler(accounts.auth));
+  if (accounts) {
+    // Sign-in has no size limit of its own.
+    const small = [
+      express.json({ limit: "20kb" }),
+      express.urlencoded({ limit: "20kb", extended: false }),
+    ];
+    app.all("/api/auth/*splat", ...small, toNodeHandler(accounts.auth));
+  }
   // Telegram's messages can be larger than the limit for everyone else.
   if (accounts?.alerts) app.use("/api/telegram/webhook", telegramWebhook(accounts.alerts));
   app.put("/api/listings/:id/photos", express.json({ limit: PHOTO_BODY_LIMIT }));
@@ -67,7 +92,18 @@ export function createApp({ data, accounts, thida, log = false }: AppOptions): E
 
   if (accounts) {
     const { auth, db, siteUrl, alerts } = accounts;
-    app.use("/api", sameOrigin(siteUrl));
+    const { ipHeader = "x-forwarded-for", changesPerMinute = 60 } = accounts;
+    app.use(
+      "/api",
+      sameOrigin(siteUrl),
+      limitRequests({
+        windowMs: 60_000,
+        max: changesPerMinute,
+        key: visitorFrom(ipHeader),
+        message: "That was a lot of changes. Please wait a minute.",
+        skip: (req) => req.method === "GET" || req.method === "HEAD",
+      }),
+    );
     app.use("/api", accountRoutes(auth), marketplaceRoutes(auth, db, data.sangkatShapes));
     if (alerts) app.use("/api", alertRoutes(auth, alerts));
     else {

@@ -26,7 +26,7 @@ export function reportHtml(r: Report, a: Analysis) {
   const budget = a.budget ? ` ${esc(tr("Budget {0} a month.", money(a.budget)))}` : ""
   const competitors = a.competitors.slice(0, 10).map((c) => row([c.label, c.typeName, c.direct ? tr("Direct") : tr("Indirect"), meters(c.distance_m), sourceOf(c)])).join("")
   const properties = a.properties.map((l) => row([listingLine(l).title, propertyName(l.property_type), `${count(l.size_m2)} m²`, listingLine(l).price])).join("")
-  return `<!DOCTYPE html><html lang="${getLanguage()}"><head><meta charset="utf-8"><title>${title}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+  return `<!DOCTYPE html><html lang="${getLanguage()}"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${title}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 @page{size:A4;margin:16mm}body{font:15px/1.55 Inter,"Kantumruy Pro","Khmer OS","Noto Sans Khmer",Arial,sans-serif;color:#0c1a2e;max-width:178mm;margin:32px auto;padding:0 16px}h1{font-size:28px;margin:0}h2{font-size:18px;margin:28px 0 8px;break-after:avoid}
 .score{font-size:56px;font-weight:800;line-height:1.1}.m{color:#4a5a70}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #d3dce7}tr{break-inside:avoid}ul{padding-left:20px}:lang(km){line-height:1.8}</style></head><body>
 <h1>${title}</h1><p class="m">${esc(radiusLabel(a.place))}. ${esc(tr("Created {0}", dateLabel(r.created)))}</p>

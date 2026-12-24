@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { hexId, queryNumber } from "../../data/params.js";
+import { isContact, plainText } from "../../middleware/plain-text.js";
 
 export const transactionTypes = ["rent", "sale"] as const;
 export const propertyTypes = ["house", "apartment", "land", "shop_house", "commercial"] as const;
@@ -7,11 +8,14 @@ export const statuses = ["active", "inactive"] as const;
 
 const price = z.number().positive().max(1_000_000_000);
 const size = z.number().positive().max(10_000_000);
-const contact = z.string().trim().min(5, "is too short").max(120);
+const contact = plainText(z.string().trim().max(120)).refine(
+  isContact,
+  "must be an email or a phone number",
+);
 
-const title = z.string().trim().max(100);
-const description = z.string().trim().max(1000);
-const features = z.array(z.string().trim().min(1).max(40)).max(12);
+const title = plainText(z.string().trim().max(100));
+const description = plainText(z.string().trim().max(1000));
+const features = z.array(plainText(z.string().trim().min(1).max(40))).max(12);
 
 const fields = {
   transaction_type: z.enum(transactionTypes),
