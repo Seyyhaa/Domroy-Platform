@@ -1,4 +1,5 @@
 import type { SVGProps } from "react"
+import { logoLetter, logoShape, logoWordmark } from "./logo-paths"
 
 export type IconProps = SVGProps<SVGSVGElement> & { size?: number }
 
@@ -118,22 +119,20 @@ export const QuestionIcon = (p: IconProps) => (
   </Base>
 )
 
+/** The full logo, or only its mark when `short`. Both are cropped to the artwork. */
 export function LogoMark({ className = "", short }: { className?: string; short?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" className="shrink-0">
-        <rect width="28" height="28" rx="8" fill="var(--blue)" />
-        <path
-          d="M14 6.5c-3.6 0-6.5 2.8-6.5 6.3C7.5 17.6 14 22 14 22s6.5-4.4 6.5-9.2c0-3.5-2.9-6.3-6.5-6.3Z"
-          fill="var(--acc)"
-        />
-        <circle cx="14" cy="12.8" r="2.4" fill="var(--blue)" />
+    <span className={`inline-flex items-center align-top ${className}`}>
+      <svg
+        viewBox={short ? "106.67 52.39 135.2 135.2" : "106.67 52.39 361.91 149.2"}
+        aria-hidden="true"
+        className={`w-auto shrink-0 ${short ? "h-9" : "h-11"}`}
+      >
+        <path d={logoShape} fill="var(--logo)" />
+        <path d={logoLetter} fill="var(--logo-letter)" />
+        {!short && <path d={logoWordmark} fill="var(--logo)" />}
       </svg>
-      {short ? (
-        <span className="sr-only">Domroy</span>
-      ) : (
-        <span className="font-heading text-lg font-extrabold tracking-tight">Domroy</span>
-      )}
+      <span className="sr-only">Domroy</span>
     </span>
   )
 }
