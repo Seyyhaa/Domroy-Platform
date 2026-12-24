@@ -22,6 +22,7 @@ import { onShowOnMap } from "@/lib/map-link"
 import { useGo } from "@/lib/routes"
 import { useMedia } from "@/lib/use-media"
 import { selectPlace, update, useStore } from "@/lib/store"
+import { AlertControl } from "./alert-control"
 import LocationPanel, { type PanelData } from "./LocationPanel"
 import Sidebar from "./Sidebar"
 import { PHNOM_PENH, areaName, distanceM, facilityTypes, findAreas, hexAt, inPolygon, placeAt, recentAreas, scoreTitle, useCity, type Area, type LatLng, type LayerKey, type Poi } from "./data"
@@ -336,6 +337,7 @@ export default function Workspace() {
         competitors: found("competitors"),
         facilities: found("facilities"),
         properties: found("properties"),
+        alert: !vertical && !selection.polygon && <AlertControl key={`${hexId}-${layer}`} hex={selection.hex} sangkat={sangkat ?? undefined} type={layer} radius={radius} />,
       }
     : null
   const loading = rivals.loading || others.loading || business.loading || gapDetail.loading || explained.loading

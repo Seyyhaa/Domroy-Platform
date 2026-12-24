@@ -1,6 +1,7 @@
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
+import { promisify } from "node:util";
 import { MongoMemoryReplSet } from "mongodb-memory-server";
 import { createDatabase } from "../../src/db/client.js";
 
@@ -17,7 +18,9 @@ export async function testDatabase() {
 
   const cwd = path.resolve(import.meta.dirname, "../..");
   const env = { ...process.env, MONGODB_URI: uri.href };
-  execFileSync("npx", ["migrate-mongo", "up"], { cwd, env });
+  // Not execFileSync: this process also reads MongoDB's log. If it stops reading,
+  // the log fills up, MongoDB waits, and the migration never ends.
+  await promisify(execFile)("npx", ["migrate-mongo", "up"], { cwd, env, timeout: 60_000 });
 
   const { client, db } = createDatabase(uri.href);
   return {

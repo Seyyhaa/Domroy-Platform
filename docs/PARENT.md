@@ -137,6 +137,11 @@ Replaces the old `type` and `usage` fields and the `approved` status. *Added 24 
 | GET | `/api/photos/:id` | one photo. A draft's photos are as private as the draft |
 | GET | `/api/me`, `/api/me/listings` | the signed-in account and its listings |
 | PATCH | `/api/me/role` | choose user, landlord or broker |
+| GET | `/api/alerts` | the signed-in account's competitor alerts, and if Telegram is connected |
+| POST | `/api/alerts` | turn an alert on: `type` with `hex_id` and `radius`, or with `sangkat_id` |
+| DELETE | `/api/alerts/:id` | turn an alert off |
+| POST, DELETE | `/api/telegram/link` | get the link that connects Telegram, or disconnect |
+| POST | `/api/telegram/webhook` | only for Telegram: messages sent to the bot |
 | any | `/api/auth/*` | sign up, sign in, sign out (Better Auth) |
 | POST | `/api/reports` | report missing/closed facility (SHOULD) |
 | GET | `/api/place-types` | `{groups, place_types}`: 63 types users can pick, with `has_score` and a `note` that says why a type has no score |
@@ -202,6 +207,7 @@ Provider is swappable through env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY
 | `05_playbook_pitch.md` | Kruy Seyha | todo |
 | `06_next_steps.md` | Kruy Seyha | plan to the deadlines and beyond, 24 Dec |
 | `07_deploy.md` | Eang Lang | steps to put it online, todo |
+| `08_telegram_alerts.md` | Eang Lang | Telegram competitor alerts: setup, rules, limits |
 
 ## 9. Schedule and integration checkpoints
 | Date | Priority | Checkpoint test |
