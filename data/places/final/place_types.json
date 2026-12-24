@@ -1,0 +1,623 @@
+{
+ "groups": [
+  {
+   "id": "food",
+   "name": "Food and drink",
+   "name_km": "អាហារ និងភេសជ្ជៈ"
+  },
+  {
+   "id": "shops",
+   "name": "Shops",
+   "name_km": "ហាង"
+  },
+  {
+   "id": "services",
+   "name": "Services",
+   "name_km": "សេវាកម្ម"
+  },
+  {
+   "id": "vehicles",
+   "name": "Vehicles and fuel",
+   "name_km": "យានយន្ត និងប្រេងឥន្ធនៈ"
+  },
+  {
+   "id": "health",
+   "name": "Health",
+   "name_km": "សុខភាព"
+  },
+  {
+   "id": "education",
+   "name": "Education",
+   "name_km": "អប់រំ"
+  },
+  {
+   "id": "money",
+   "name": "Money",
+   "name_km": "ហិរញ្ញវត្ថុ"
+  },
+  {
+   "id": "leisure",
+   "name": "Stay and leisure",
+   "name_km": "ស្នាក់នៅ និងកម្សាន្ត"
+  },
+  {
+   "id": "public",
+   "name": "Public places and transport",
+   "name_km": "ទីសាធារណៈ និងដឹកជញ្ជូន"
+  }
+ ],
+ "place_types": [
+  {
+   "id": "coffee_shop",
+   "name": "Coffee shop",
+   "name_km": "ហាងកាហ្វេ",
+   "group": "food",
+   "places": 3578,
+   "has_score": true,
+   "note": "The score was frozen on 23 December 2026 and counts 3,039 places. 539 more, mostly from OpenStreetMap, are on the map but not in the score."
+  },
+  {
+   "id": "restaurant",
+   "name": "Restaurant",
+   "name_km": "ភោជនីយដ្ឋាន",
+   "group": "food",
+   "places": 4954,
+   "has_score": true,
+   "note": "The score was frozen on 23 December 2026 and counts 3,730 places. 1,224 more, mostly from OpenStreetMap, are on the map but not in the score."
+  },
+  {
+   "id": "bakery",
+   "name": "Bakery",
+   "name_km": "ហាងនំប៉័ង",
+   "group": "food",
+   "places": 282,
+   "has_score": true
+  },
+  {
+   "id": "dessert_shop",
+   "name": "Dessert and ice cream",
+   "name_km": "បង្អែម និងការ៉េម",
+   "group": "food",
+   "places": 151,
+   "has_score": false,
+   "note": "Only one source covers this type, so its coverage can't be checked. Shown as a count only."
+  },
+  {
+   "id": "bar",
+   "name": "Bar and nightlife",
+   "name_km": "បារ និងកម្សាន្តពេលយប់",
+   "group": "food",
+   "places": 748,
+   "has_score": true
+  },
+  {
+   "id": "convenience_store",
+   "name": "Convenience store",
+   "name_km": "ម៉ាតលក់ទំនិញ",
+   "group": "shops",
+   "places": 301,
+   "has_score": false,
+   "note": "Too many of these are missing from the open data to score this type."
+  },
+  {
+   "id": "supermarket",
+   "name": "Supermarket and grocery",
+   "name_km": "ផ្សារទំនើប និងគ្រឿងទេស",
+   "group": "shops",
+   "places": 449,
+   "has_score": false,
+   "note": "Too many of these are missing from the open data to score this type."
+  },
+  {
+   "id": "fresh_food_shop",
+   "name": "Butcher, fish and food shop",
+   "name_km": "ហាងសាច់ ត្រី និងម្ហូប",
+   "group": "shops",
+   "places": 159,
+   "has_score": false,
+   "note": "Only one source covers this type, so its coverage can't be checked. Shown as a count only."
+  },
+  {
+   "id": "drinks_shop",
+   "name": "Drinks and liquor store",
+   "name_km": "ហាងលក់ភេសជ្ជៈ",
+   "group": "shops",
+   "places": 116,
+   "has_score": false,
+   "note": "Too many of these are missing from the open data to score this type."
+  },
+  {
+   "id": "clothing_store",
+   "name": "Clothing store",
+   "name_km": "ហាងសម្លៀកបំពាក់",
+   "group": "shops",
+   "places": 815,
+   "has_score": true
+  },
+  {
+   "id": "shoes_and_accessories",
+   "name": "Shoes, bags and accessories",
+   "name_km": "ស្បែកជើង កាបូប និងគ្រឿងតុបតែង",
+   "group": "shops",
+   "places": 239,
+   "has_score": true
+  },
+  {
+   "id": "jewelry_store",
+   "name": "Jewelry and watches",
+   "name_km": "គ្រឿងអលង្ការ និងនាឡិកា",
+   "group": "shops",
+   "places": 301,
+   "has_score": true
+  },
+  {
+   "id": "phone_shop",
+   "name": "Phone shop",
+   "name_km": "ហាងទូរស័ព្ទ",
+   "group": "shops",
+   "places": 546,
+   "has_score": true
+  },
+  {
+   "id": "electronics_store",
+   "name": "Electronics and computers",
+   "name_km": "អេឡិចត្រូនិក និងកុំព្យូទ័រ",
+   "group": "shops",
+   "places": 854,
+   "has_score": true
+  },
+  {
+   "id": "furniture_store",
+   "name": "Furniture and home",
+   "name_km": "គ្រឿងសង្ហារិម និងប្រើប្រាស់ក្នុងផ្ទះ",
+   "group": "shops",
+   "places": 672,
+   "has_score": true
+  },
+  {
+   "id": "hardware_store",
+   "name": "Hardware and building supplies",
+   "name_km": "គ្រឿងសំណង់",
+   "group": "shops",
+   "places": 255,
+   "has_score": false,
+   "note": "Only one source covers this type, so its coverage can't be checked. Shown as a count only."
+  },
+  {
+   "id": "beauty_products",
+   "name": "Beauty products",
+   "name_km": "គ្រឿងសម្អាង",
+   "group": "shops",
+   "places": 254,
+   "has_score": false,
+   "note": "Too many of these are missing from the open data to score this type."
+  },
+  {
+   "id": "bookstore",
+   "name": "Books and stationery",
+   "name_km": "សៀវភៅ និងសម្ភារៈសិក្សា",
+   "group": "shops",
+   "places": 114,
+   "has_score": true
+  },
+  {
+   "id": "gift_shop",
+   "name": "Flowers and gifts",
+   "name_km": "ផ្កា និងវត្ថុអនុស្សាវរីយ៍",
+   "group": "shops",
+   "places": 233,
+   "has_score": true
+  },
+  {
+   "id": "baby_and_toys",
+   "name": "Baby, children and toys",
+   "name_km": "ទារក កុមារ និងប្រដាប់ក្មេងលេង",
+   "group": "shops",
+   "places": 177,
+   "has_score": true
+  },
+  {
+   "id": "optician",
+   "name": "Optician",
+   "name_km": "ហាងវ៉ែនតា",
+   "group": "shops",
+   "places": 156,
+   "has_score": true
+  },
+  {
+   "id": "sports_shop",
+   "name": "Sports and bicycle shop",
+   "name_km": "ហាងកីឡា និងកង់",
+   "group": "shops",
+   "places": 194,
+   "has_score": true
+  },
+  {
+   "id": "pet_shop",
+   "name": "Pet shop and vet",
+   "name_km": "ហាងសត្វចិញ្ចឹម និងពេទ្យសត្វ",
+   "group": "shops",
+   "places": 101,
+   "has_score": false,
+   "note": "Only one source covers this type, so its coverage can't be checked. Shown as a count only."
+  },
+  {
+   "id": "plant_shop",
+   "name": "Plants and garden",
+   "name_km": "រុក្ខជាតិ និងសួនច្បារ",
+   "group": "shops",
+   "places": 28,
+   "has_score": false,
+   "note": "Too few of these are in the open data to score this type."
+  },
+  {
+   "id": "market",
+   "name": "Market",
+   "name_km": "ផ្សារ",
+   "group": "shops",
+   "places": 197,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "shopping_mall",
+   "name": "Shopping mall",
+   "name_km": "ផ្សារទំនើបធំ",
+   "group": "shops",
+   "places": 151,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "hair_and_beauty_salon",
+   "name": "Hair and beauty salon",
+   "name_km": "ហាងអ៊ុតសក់ និងកែសម្ផស្ស",
+   "group": "services",
+   "places": 1277,
+   "has_score": true
+  },
+  {
+   "id": "spa_and_massage",
+   "name": "Spa and massage",
+   "name_km": "ស្ប៉ា និងម៉ាស្សា",
+   "group": "services",
+   "places": 538,
+   "has_score": true
+  },
+  {
+   "id": "laundry",
+   "name": "Laundry",
+   "name_km": "បោកអ៊ុត",
+   "group": "services",
+   "places": 137,
+   "has_score": false,
+   "note": "Too many of these are missing from the open data to score this type."
+  },
+  {
+   "id": "tailor",
+   "name": "Tailor and fabric",
+   "name_km": "ជាងកាត់ដេរ និងក្រណាត់",
+   "group": "services",
+   "places": 131,
+   "has_score": false,
+   "note": "Only one source covers this type, so its coverage can't be checked. Shown as a count only."
+  },
+  {
+   "id": "gym",
+   "name": "Gym and fitness",
+   "name_km": "ក្លឹបហាត់ប្រាណ",
+   "group": "services",
+   "places": 281,
+   "has_score": false,
+   "note": "Only one source covers this type, so its coverage can't be checked. Shown as a count only."
+  },
+  {
+   "id": "print_and_photo",
+   "name": "Printing and photo",
+   "name_km": "បោះពុម្ព និងថតរូប",
+   "group": "services",
+   "places": 330,
+   "has_score": false,
+   "note": "Too many of these are missing from the open data to score this type."
+  },
+  {
+   "id": "travel_agency",
+   "name": "Travel agency",
+   "name_km": "ទីភ្នាក់ងារទេសចរណ៍",
+   "group": "services",
+   "places": 329,
+   "has_score": false,
+   "note": "Too many of these are missing from the open data to score this type."
+  },
+  {
+   "id": "car_dealer",
+   "name": "Car dealer",
+   "name_km": "កន្លែងលក់រថយន្ត",
+   "group": "vehicles",
+   "places": 664,
+   "has_score": true
+  },
+  {
+   "id": "motorcycle_shop",
+   "name": "Motorcycle shop and repair",
+   "name_km": "ហាងម៉ូតូ និងជួសជុល",
+   "group": "vehicles",
+   "places": 441,
+   "has_score": true
+  },
+  {
+   "id": "car_repair",
+   "name": "Car repair, parts and tyres",
+   "name_km": "ជួសជុលរថយន្ត និងគ្រឿងបន្លាស់",
+   "group": "vehicles",
+   "places": 917,
+   "has_score": true
+  },
+  {
+   "id": "vehicle_rental",
+   "name": "Vehicle rental",
+   "name_km": "ជួលយានយន្ត",
+   "group": "vehicles",
+   "places": 54,
+   "has_score": false,
+   "note": "Too few of these are in the open data to score this type."
+  },
+  {
+   "id": "delivery_and_freight",
+   "name": "Delivery and freight",
+   "name_km": "ដឹកជញ្ជូនទំនិញ",
+   "group": "services",
+   "places": 217,
+   "has_score": false,
+   "note": "Only one source covers this type, so its coverage can't be checked. Shown as a count only."
+  },
+  {
+   "id": "real_estate_office",
+   "name": "Real estate office",
+   "name_km": "ការិយាល័យអចលនទ្រព្យ",
+   "group": "services",
+   "places": 158,
+   "has_score": false,
+   "note": "Only one source covers this type, so its coverage can't be checked. Shown as a count only."
+  },
+  {
+   "id": "insurance_office",
+   "name": "Insurance office",
+   "name_km": "ការិយាល័យធានារ៉ាប់រង",
+   "group": "money",
+   "places": 47,
+   "has_score": false,
+   "note": "Too few of these are in the open data to score this type."
+  },
+  {
+   "id": "car_wash",
+   "name": "Car wash",
+   "name_km": "លាងរថយន្ត",
+   "group": "vehicles",
+   "places": 212,
+   "has_score": true
+  },
+  {
+   "id": "fuel_station",
+   "name": "Fuel station",
+   "name_km": "ស្ថានីយប្រេងឥន្ធនៈ",
+   "group": "vehicles",
+   "places": 483,
+   "has_score": false,
+   "note": "Too many of these are missing from the open data to score this type."
+  },
+  {
+   "id": "pharmacy",
+   "name": "Pharmacy",
+   "name_km": "ឱសថស្ថាន",
+   "group": "health",
+   "places": 695,
+   "has_score": false,
+   "note": "Too many pharmacies are missing from the open data to score this type."
+  },
+  {
+   "id": "dental_clinic",
+   "name": "Dental clinic",
+   "name_km": "គ្លីនិកធ្មេញ",
+   "group": "health",
+   "places": 526,
+   "has_score": true
+  },
+  {
+   "id": "health_facility",
+   "name": "Clinic, hospital or doctor",
+   "name_km": "គ្លីនិក មន្ទីរពេទ្យ ឬវេជ្ជបណ្ឌិត",
+   "group": "health",
+   "places": 752,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "school",
+   "name": "School",
+   "name_km": "សាលារៀន",
+   "group": "education",
+   "places": 1029,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "kindergarten",
+   "name": "Kindergarten",
+   "name_km": "សាលាមត្តេយ្យ",
+   "group": "education",
+   "places": 50,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "language_and_training",
+   "name": "Language and training centre",
+   "name_km": "មជ្ឈមណ្ឌលភាសា និងបណ្តុះបណ្តាល",
+   "group": "education",
+   "places": 224,
+   "has_score": false,
+   "note": "Only one source covers this type, so its coverage can't be checked. Shown as a count only."
+  },
+  {
+   "id": "university",
+   "name": "University and college",
+   "name_km": "សាកលវិទ្យាល័យ",
+   "group": "education",
+   "places": 136,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "bank",
+   "name": "Bank and microfinance",
+   "name_km": "ធនាគារ និងមីក្រូហិរញ្ញវត្ថុ",
+   "group": "money",
+   "places": 518,
+   "has_score": true
+  },
+  {
+   "id": "atm",
+   "name": "ATM",
+   "name_km": "ម៉ាស៊ីនដកប្រាក់",
+   "group": "money",
+   "places": 272,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "money_services",
+   "name": "Money exchange, transfer and pawn",
+   "name_km": "ប្តូរប្រាក់ ផ្ញើប្រាក់ និងបញ្ចាំ",
+   "group": "money",
+   "places": 148,
+   "has_score": false,
+   "note": "Too many of these are missing from the open data to score this type."
+  },
+  {
+   "id": "hotel",
+   "name": "Hotel and guesthouse",
+   "name_km": "សណ្ឋាគារ និងផ្ទះសំណាក់",
+   "group": "leisure",
+   "places": 1238,
+   "has_score": true
+  },
+  {
+   "id": "karaoke",
+   "name": "Karaoke",
+   "name_km": "ខារ៉ាអូខេ",
+   "group": "leisure",
+   "places": 59,
+   "has_score": false,
+   "note": "Too few of these are in the open data to score this type."
+  },
+  {
+   "id": "cinema_and_theatre",
+   "name": "Cinema and theatre",
+   "name_km": "រោងកុន និងមហោស្រព",
+   "group": "leisure",
+   "places": 38,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "sports_ground",
+   "name": "Sports ground",
+   "name_km": "ទីលានកីឡា",
+   "group": "leisure",
+   "places": 303,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "park",
+   "name": "Park and playground",
+   "name_km": "សួនច្បារ និងកន្លែងលេង",
+   "group": "leisure",
+   "places": 156,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "museum_and_sight",
+   "name": "Museum and sight",
+   "name_km": "សារមន្ទីរ និងទីទេសចរណ៍",
+   "group": "leisure",
+   "places": 127,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "place_of_worship",
+   "name": "Pagoda, church or mosque",
+   "name_km": "វត្ត ព្រះវិហារ ឬវិហារឥស្លាម",
+   "group": "public",
+   "places": 521,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "post_office",
+   "name": "Post office",
+   "name_km": "ប្រៃសណីយ៍",
+   "group": "public",
+   "places": 28,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "police_and_fire",
+   "name": "Police and fire station",
+   "name_km": "ប៉ុស្តិ៍នគរបាល និងពន្លត់អគ្គិភ័យ",
+   "group": "public",
+   "places": 57,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "library",
+   "name": "Library",
+   "name_km": "បណ្ណាល័យ",
+   "group": "public",
+   "places": 21,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "embassy",
+   "name": "Embassy",
+   "name_km": "ស្ថានទូត",
+   "group": "public",
+   "places": 38,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "bus_stop",
+   "name": "Bus stop",
+   "name_km": "ចំណតរថយន្តក្រុង",
+   "group": "public",
+   "places": 824,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "bus_station",
+   "name": "Bus station",
+   "name_km": "ស្ថានីយរថយន្តក្រុង",
+   "group": "public",
+   "places": 54,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  },
+  {
+   "id": "parking",
+   "name": "Parking",
+   "name_km": "ចំណតយានយន្ត",
+   "group": "public",
+   "places": 263,
+   "has_score": false,
+   "note": "Not a business to open, so it is shown as a count only."
+  }
+ ]
+}

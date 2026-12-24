@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
+import { loadPlaces } from "./places.js";
+import { readJson as read } from "./read-json.js";
 
 const byRadius = <T extends z.ZodType>(value: T) =>
   z.object({ "500": value, "1000": value, "2000": value });
@@ -121,34 +123,29 @@ export type Sangkat = z.infer<typeof sangkat>;
 export type SangkatShape = { sangkat_id: string; polygons: [number, number][][][] };
 export type OpenData = Awaited<ReturnType<typeof loadOpenData>>;
 
-async function read<T extends z.ZodType>(file: string, schema: T): Promise<z.infer<T>> {
-  const result = schema.safeParse(JSON.parse(await readFile(file, "utf8")));
-  if (result.success) return result.data;
-  const first = result.error.issues[0];
-  throw new Error(`${file} has an unexpected shape at ${first?.path.join(".")}: ${first?.message}`);
-}
-
-/** Reads the frozen open data once at startup. Nothing here is calculated or changed. */
+/** Reads the open data once at startup. Nothing here is calculated or changed. */
 export async function loadOpenData(dataDir: string) {
   const clean = (name: string) => path.join(dataDir, "clean", name);
   const final = (name: string) => path.join(dataDir, "domroy-data", "final", name);
 
-  const [hexes, top5, sangkats, geo, areas, businessAreas, hexesGeojson] = await Promise.all([
-    read(clean("hexes.json"), z.object({ meta, hexes: z.array(hex).min(1) })),
-    read(
-      clean("top5.json"),
-      z.object({
-        meta: meta.extend({ khmer_approved_by: z.string().nullable() }),
-        clinic: z.array(site).length(5),
-        school: z.array(site).length(5),
-      }),
-    ),
-    read(clean("sangkats.json"), z.object({ sangkats: z.array(sangkat).min(1) })),
-    read(clean("sangkats.geojson"), shapes),
-    read(final("areas.json"), z.array(area).min(1)),
-    read(final("business_areas.json"), z.array(businessArea).min(1)),
-    readFile(clean("hexes.geojson"), "utf8"),
-  ]);
+  const [hexes, top5, sangkats, geo, areas, businessAreas, hexesGeojson, places] =
+    await Promise.all([
+      read(clean("hexes.json"), z.object({ meta, hexes: z.array(hex).min(1) })),
+      read(
+        clean("top5.json"),
+        z.object({
+          meta: meta.extend({ khmer_approved_by: z.string().nullable() }),
+          clinic: z.array(site).length(5),
+          school: z.array(site).length(5),
+        }),
+      ),
+      read(clean("sangkats.json"), z.object({ sangkats: z.array(sangkat).min(1) })),
+      read(clean("sangkats.geojson"), shapes),
+      read(final("areas.json"), z.array(area).min(1)),
+      read(final("business_areas.json"), z.array(businessArea).min(1)),
+      readFile(clean("hexes.geojson"), "utf8"),
+      loadPlaces(dataDir),
+    ]);
 
   return {
     meta: hexes.meta,
@@ -163,6 +160,7 @@ export async function loadOpenData(dataDir: string) {
       polygons: geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates,
     })),
     areaById: new Map(areas.map((a) => [a.cell, a])),
+    places,
     businessAreas,
     businessById: new Map(businessAreas.map((b) => [b.cell, b])),
   };

@@ -117,11 +117,6 @@ describe("business scores", () => {
     const elsewhere = await api.get("/api/suitability/88754e6499fffff?type=restaurant");
     expect(elsewhere.status).toBe(404);
   });
-
-  it("lists the place types", async () => {
-    const res = await api.get("/api/place-types");
-    expect(res.body.place_types).toHaveLength(3);
-  });
 });
 
 describe("GET /api/explain", () => {

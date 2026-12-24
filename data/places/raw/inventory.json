@@ -1,0 +1,72 @@
+{
+  "osm_poi_points.zip": {
+    "name": "OpenStreetMap shops and amenities (points)",
+    "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/KHM/points_of_interest/points/hotosm_khm_points_of_interest_points_geojson.zip",
+    "licence": "ODbL-1.0",
+    "version": "HOT export",
+    "source_last_modified": "Tue, 05 May 2026 22:37:08 GMT",
+    "bytes": 856621,
+    "sha256": "062f303b6f4f7c07aef4afd6159c5593e8beff3e62af3b17769ed931891fac79",
+    "downloaded_at": "2026-12-24T02:19:27+00:00"
+  },
+  "osm_poi_polygons.zip": {
+    "name": "OpenStreetMap shops and amenities (polygons)",
+    "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/KHM/points_of_interest/polygons/hotosm_khm_points_of_interest_polygons_geojson.zip",
+    "licence": "ODbL-1.0",
+    "version": "HOT export",
+    "source_last_modified": "Tue, 05 May 2026 22:37:16 GMT",
+    "bytes": 583876,
+    "sha256": "4fcc4e7050ffb317f8d5fe170cda42522365b8429476238239c8ae28d1a8dc45",
+    "downloaded_at": "2026-12-24T02:19:28+00:00"
+  },
+  "odc_bus_stops_en.csv": {
+    "name": "Open Development Cambodia bus stops (English names)",
+    "url": "https://data.opendevelopmentmekong.net/datastore/dump/1e34ee6c-e620-4156-8909-b894dfb19082",
+    "licence": "CC-BY",
+    "version": "city bus brochure, December 2018",
+    "source_last_modified": "",
+    "bytes": 154715,
+    "sha256": "640fa95af99ed1856876cd49756e411bf197b8688896e489905dd007df1737fa",
+    "downloaded_at": "2026-12-24T02:19:30+00:00"
+  },
+  "odc_bus_stops_km.csv": {
+    "name": "Open Development Cambodia bus stops (Khmer names)",
+    "url": "https://data.opendevelopmentmekong.net/datastore/dump/77a7df3e-35b9-4ab0-a172-71b074255a8a",
+    "licence": "CC-BY",
+    "version": "city bus brochure, December 2018",
+    "source_last_modified": "",
+    "bytes": 220783,
+    "sha256": "f8cc029df07cdc0d6763915777787385fbe8a13cc22ccd66e11b55975a663d92",
+    "downloaded_at": "2026-12-24T02:19:31+00:00"
+  },
+  "odc_post_offices.geojson": {
+    "name": "Open Development Cambodia post offices",
+    "url": "https://data.opendevelopmentmekong.net/dataset/78c831ad-30e5-4604-9349-60dffba5676c/resource/6ae0dec0-0247-42dd-bf7d-f8ae1bcc6a98/download/cambodia_post_office.geojson",
+    "licence": "CC-BY-3.0-IGO",
+    "version": "January 2018",
+    "source_last_modified": "Thu, 15 Feb 2018 12:11:44 GMT",
+    "bytes": 43081,
+    "sha256": "96bff334b80bb696327e9d3e48ddf030eddbe7acb8c2e11077246bbd576855d0",
+    "downloaded_at": "2026-12-24T02:19:32+00:00"
+  },
+  "overture_infrastructure.parquet": {
+    "name": "OpenStreetMap infrastructure through Overture Maps",
+    "url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=base/type=infrastructure",
+    "licence": "ODbL-1.0",
+    "version": "2026-12-16.0",
+    "source_last_modified": "",
+    "bytes": 1178216,
+    "sha256": "ba152aeb5d0b17e498051327ef31d5b62e7efeeec98621488840bf7fe79804dc",
+    "downloaded_at": "2026-12-24T02:19:36+00:00"
+  },
+  "overture_land_use.parquet": {
+    "name": "OpenStreetMap land use through Overture Maps",
+    "url": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=base/type=land_use",
+    "licence": "ODbL-1.0",
+    "version": "2026-12-16.0",
+    "source_last_modified": "",
+    "bytes": 812879,
+    "sha256": "e925f2b052e55084543d76de5513a609f372c1e6de33e04d92354e36a7802fe2",
+    "downloaded_at": "2026-12-24T02:19:40+00:00"
+  }
+}

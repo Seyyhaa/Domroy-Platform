@@ -18,3 +18,4 @@ The business scores are in `data/domroy-data/final/business_areas.json`: one rec
 - **Pharmacies have no room_score**, because too many are missing from the open data.
 - The scores do not know rent, visitors, office workers, traffic, ratings or sales. They are not a chance of success.
 - AI may explain a score in plain words. It never calculates one.
+- **22 more business types are scored with the same formula** since 24 December. Which types, and why others only show counts, is in `data/places/README.md`.
