@@ -12,7 +12,7 @@ export const listingTitle = (l: Pick<Listing, "property_type" | "transaction_typ
   l.transaction_type === "rent" ? tr("{0} for rent", propertyNames[l.property_type]) : tr("{0} for sale", propertyNames[l.property_type])
 export const listingPrice = (l: Pick<Listing, "price_usd" | "transaction_type">) =>
   l.transaction_type === "rent" ? tr("{0} a month", `$${count(l.price_usd)}`) : `$${count(l.price_usd)}`
-export const sangkatName = (s: Sangkat | undefined, language: Language) => (!s ? tr("Phnom Penh") : language === "km" ? s.name_km : s.name)
+export const sangkatName = (s: Pick<Sangkat, "name" | "name_km"> | undefined, language: Language) => (!s ? tr("Phnom Penh") : language === "km" ? s.name_km : s.name)
 /** A name from the API in the chosen language. Falls back to our own Khmer texts. */
 export const nameOf = (item: { name: string; name_km?: string }, language: Language) => (language === "km" && item.name_km) || tr(item.name)
 export const day = (iso: string) => iso.slice(0, 10)

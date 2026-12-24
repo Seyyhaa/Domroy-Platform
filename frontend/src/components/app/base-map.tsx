@@ -6,6 +6,8 @@ import { useMedia } from "@/lib/use-media"
 import { useStore } from "@/lib/store"
 
 const key = process.env.NEXT_PUBLIC_CARTO_KEY
+/** Without the key the map has no streets, so screens draw the Sangkat borders instead. */
+export const hasTiles = Boolean(key)
 export const PHNOM_PENH: L.LatLngTuple = [11.575, 104.87]
 
 /** The background map. CARTO needs a free key; without one the areas are drawn on a plain background. */
@@ -13,7 +15,7 @@ export function Tiles() {
   const { theme } = useStore()
   const systemDark = useMedia("(prefers-color-scheme: dark)")
   if (!key) return null
-  const style = theme === "dark" || (theme === "system" && systemDark) ? "dark_all" : "light_all"
+  const style = theme === "dark" || (theme === "system" && systemDark) ? "dark_all" : "rastertiles/voyager"
   return (
     <TileLayer
       key={style}

@@ -1,8 +1,14 @@
 import Link from "next/link"
+import office from "@/assets/office.png"
+import shopfront from "@/assets/shopfront.png"
+import shophouse from "@/assets/shophouse.png"
 import { listingPrice, listingTitle, sangkatName, day, count } from "@/lib/labels"
 import { tr } from "@/lib/i18n"
 import type { Listing, Sangkat } from "@/lib/api"
 import { useStore } from "@/lib/store"
+
+/** Example photos. Listings have no photos of their own yet. */
+export const listingPhoto = { commercial: shopfront, shop_house: shophouse, house: shophouse, apartment: office, land: shopfront } as const
 
 /** Says where a listing comes from. No listing is ever called verified. */
 export function ListingSource({ listing }: { listing: Listing }) {

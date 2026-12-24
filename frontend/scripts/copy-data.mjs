@@ -25,6 +25,8 @@ const cells = json(from("domroy-data", "reports", "cells.json"))
 const top5 = json(from("clean", "top5.json"))
 const hexes = json(from("clean", "hexes.json"))
 const places = readFileSync(from("clean", "facilities.csv"), "utf8")
+/* A line break inside a name is in quotes, so only a line that starts with an id is a new place. */
+const mapped = readFileSync(from("places", "final", "places.csv"), "utf8").match(/^p-[0-9a-f]{12},/gm)?.length
 const count = (vertical) => places.match(new RegExp(`,${vertical},\\d+\\.\\d+,\\d+\\.\\d+,`, "g"))?.length
 
 const real = {
@@ -37,6 +39,8 @@ const real = {
   beyond_clinic_pct: cells.health.beyond_1000m.pct,
   beyond_school: cells.education.beyond_1000m.count,
   beyond_school_pct: cells.education.beyond_1000m.pct,
+  sangkats: json(from("clean", "sangkats.json")).sangkats.length,
+  places: mapped,
   top5_clinic: top5.clinic.at(-1).newly_reached_running_total,
   top5_school: top5.school.at(-1).newly_reached_running_total,
 }

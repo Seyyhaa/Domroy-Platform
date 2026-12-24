@@ -9,7 +9,7 @@ export const km: Record<string, string> = {
   "Features": "មុខងារ", "How It Works": "របៀបប្រើ", "How it works": "របៀបប្រើ", "Solutions": "សម្រាប់អ្នកណា", "Reports": "របាយការណ៍", "About": "អំពីយើង",
   "Sign In": "ចូលគណនី", "Sign in": "ចូលគណនី", "Sign out": "ចាកចេញ", "Get Started": "ចាប់ផ្តើម", "Go to workspace": "ទៅកន្លែងធ្វើការ",
   "Open menu": "បើកម៉ឺនុយ", "Close menu": "បិទម៉ឺនុយ", "Skip to content": "រំលងទៅខ្លឹមសារ", "Language": "ភាសា",
-  "Switch to light mode": "ប្តូរទៅផ្ទៃភ្លឺ", "Switch to dark mode": "ប្តូរទៅផ្ទៃងងឹត", "Light mode": "ផ្ទៃភ្លឺ", "Dark mode": "ផ្ទៃងងឹត",
+ 
   "Workspace": "កន្លែងធ្វើការ", "Overview": "ទិដ្ឋភាពទូទៅ", "Explore Map": "ស្វែងរកលើផែនទី", "Explore map": "ស្វែងរកលើផែនទី",
   "Location Analysis": "វិភាគទីតាំង", "Location analysis": "វិភាគទីតាំង", "Competitors": "គូប្រជែង", "Compare Areas": "ប្រៀបធៀបតំបន់", "Compare areas": "ប្រៀបធៀបតំបន់",
   "AI Assistant": "ជំនួយការ AI", "AI assistant": "ជំនួយការ AI", "Ask AI": "សួរ AI", "Property": "អចលនទ្រព្យ", "Properties": "អចលនទ្រព្យ", "Marketplace": "ទីផ្សារអចលនទ្រព្យ",
