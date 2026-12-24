@@ -59,7 +59,7 @@ The allowed providers and models are in `backend/src/modules/thida/models.ts`. T
 3. Set `LLM_PROVIDER` to `deepseek` and `LLM_API_KEY` to the new key. On the EC2 server, both go in `~/domroy/.env`, see `11_aws_ec2.md`.
 4. Check: `/api/thida` says `"provider":"deepseek"`. In the log, `WRONG_KEY` means a wrong key and `NO_CREDIT` means that the credit is used up.
 
-Questions and earlier messages go to DeepSeek in China. The chat tells visitors this. The day's total is kept in `thida_spend`, counted with the prices of the busy hours.
+Questions and earlier messages go to DeepSeek in China. The chat does not name DeepSeek: it only says "Thida is your AI assistant." The day's total is kept in `thida_spend`, counted with the prices of the busy hours.
 
 ## Changing to Claude later (paid)
 1. Buy credits at https://platform.claude.com/spending/billing. The minimum is $5, and a claude.ai subscription does not pay for it. Leave auto-reload off. The receipt is on the same page.
