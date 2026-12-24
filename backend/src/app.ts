@@ -1,24 +1,34 @@
+import { toNodeHandler } from "better-auth/node";
 import compression from "compression";
 import express, { type Express } from "express";
 import helmet from "helmet";
+import type { Db } from "mongodb";
 import type { OpenData } from "./data/load.js";
-import { errorHandler, notFound } from "./middleware/errors.js";
+import { errorHandler, HttpError, notFound } from "./middleware/errors.js";
 import { requestLog } from "./middleware/log.js";
+import { sameOrigin } from "./middleware/origin.js";
+import type { Auth } from "./modules/auth/auth.js";
+import { accountRoutes } from "./modules/auth/routes.js";
 import { businessRoutes } from "./modules/business/routes.js";
 import { explainRoutes } from "./modules/explain/routes.js";
 import { infrastructureRoutes } from "./modules/infrastructure/routes.js";
+import { marketplaceRoutes } from "./modules/marketplace/routes.js";
 
-export type AppOptions = { data: OpenData; log?: boolean };
+/** Accounts and listings need a database. The map and scores do not. */
+export type Accounts = { auth: Auth; db: Db; siteUrl: string };
+export type AppOptions = { data: OpenData; accounts?: Accounts; log?: boolean };
 
 /**
  * Builds the Express app without starting a server,
  * so tests can call it directly with Supertest.
  */
-export function createApp({ data, log = false }: AppOptions): Express {
+export function createApp({ data, accounts, log = false }: AppOptions): Express {
   const app = express();
   app.use(helmet());
   app.use(compression());
   if (log) app.use(requestLog);
+  // Sign-in reads the raw request, so it has to come before express.json().
+  if (accounts) app.all("/api/auth/*splat", toNodeHandler(accounts.auth));
   app.use(express.json({ limit: "20kb" }));
 
   // Used by the hosting provider and the team to check the API is up.
@@ -27,6 +37,16 @@ export function createApp({ data, log = false }: AppOptions): Express {
   });
 
   app.use("/api", infrastructureRoutes(data), businessRoutes(data), explainRoutes(data));
+
+  if (accounts) {
+    const { auth, db, siteUrl } = accounts;
+    app.use("/api", sameOrigin(siteUrl));
+    app.use("/api", accountRoutes(auth), marketplaceRoutes(auth, db, data.sangkatShapes));
+  } else {
+    app.use(["/api/auth", "/api/me", "/api/listings"], () => {
+      throw new HttpError(503, "no_database", "Accounts and listings are not available right now.");
+    });
+  }
 
   app.use(notFound);
   app.use(errorHandler);
