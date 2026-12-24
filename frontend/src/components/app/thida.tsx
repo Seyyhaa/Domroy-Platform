@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/button"
 import { tr } from "@/lib/i18n"
 import { showOnMap } from "@/lib/map-link"
 import { ask, checkAi, clearThida, openThida, useThida, type Message } from "@/lib/thida-chat"
+import { update, useStore } from "@/lib/store"
 import { useMedia } from "@/lib/use-media"
+import { useMove } from "@/lib/use-move"
 import { cn } from "@/lib/utils"
 import { ThidaPicture } from "./thida-picture"
 
@@ -99,17 +101,22 @@ export function ThidaChat({ className }: { className?: string }) {
 /** Pages where Thida has her own place, or would only be in the way. */
 const elsewhere = /^\/(assistant|sign-in|sign-up)(\/|$)/
 
-/** Her picture in the corner of every page. It opens the chat. */
+/** Her picture in the corner of every page. It opens the chat. Both can be dragged to another place, which this browser remembers. */
 export function FloatingThida() {
   const pathname = usePathname()
   const { open } = useThida()
   const roomy = useMedia("(min-width: 640px)")
-  const button = useRef<HTMLButtonElement>(null)
-  const box = useRef<HTMLElement>(null)
+  const { thidaSpot, thidaChatSpot } = useStore()
+  /* Her picture stays below the top bar, which would cover it. */
+  const picture = useMove<HTMLButtonElement>({ spot: thidaSpot, onMove: (spot) => update({ thidaSpot: spot }), top: 72 })
+  /* The chat opens where her picture is, until it is moved itself. */
+  const chat = useMove<HTMLElement>({ spot: thidaChatSpot ?? thidaSpot, onMove: (spot) => update({ thidaChatSpot: spot }) })
+  const { box: button } = picture
+  const { box } = chat
   const hidden = elsewhere.test(pathname)
   const map = pathname === "/explore"
 
-  useEffect(() => { if (open) box.current?.focus({ preventScroll: true }) }, [open])
+  useEffect(() => { if (open) box.current?.focus({ preventScroll: true }) }, [open, box])
   /* On phones the open chat fills the screen, so the page behind it must not scroll. */
   useEffect(() => {
     if (!open || roomy || hidden) return
@@ -123,8 +130,11 @@ export function FloatingThida() {
   if (!open) return (
     <button
       ref={button} type="button" onClick={() => openThida(true)} aria-label={tr("Chat with Thida")} title={tr("Chat with Thida")}
+      {...picture.handle} onKeyDown={picture.onKeyDown} style={picture.style}
       className={cn(
-        "no-print fixed right-4 z-[25] rounded-full border-2 border-bg bg-bg shadow-[0_10px_28px_-10px_rgb(0_0_0/0.55)] transition-transform hover:scale-105",
+        "no-print fixed right-4 touch-none rounded-full border-2 border-bg bg-bg shadow-[0_10px_28px_-10px_rgb(0_0_0/0.55)] transition-[scale] select-none hover:scale-105 [-webkit-touch-callout:none]",
+        /* Once moved, she can also be on top of the sheet that the map has on phones. */
+        picture.style ? "z-30" : "z-[25]", picture.moving && "cursor-grabbing",
         /* On the map she sits above the zoom buttons, or above the sheet on phones. */
         map ? "bottom-[432px] lg:right-[406px] lg:bottom-[196px]" : "bottom-4",
       )}
@@ -134,10 +144,13 @@ export function FloatingThida() {
   )
   return (
     <aside
-      ref={box} tabIndex={-1} aria-label={tr("Chat with Thida")} onKeyDown={(e) => { if (e.key === "Escape") close() }}
+      ref={box} tabIndex={-1} aria-label={tr("Chat with Thida")} onKeyDown={(e) => { if (e.key === "Escape") close() }} style={roomy ? chat.style : undefined}
       className="no-print fixed inset-0 z-50 flex flex-col overflow-hidden bg-bg text-ink outline-none sm:inset-auto sm:right-4 sm:bottom-4 sm:h-[min(620px,calc(100dvh-6rem))] sm:w-[384px] sm:rounded-2xl sm:border sm:border-line sm:shadow-[0_24px_64px_-24px_rgb(0_0_0/0.5)]"
     >
-      <div className="flex shrink-0 items-center gap-3 border-b border-line py-2.5 pr-2 pl-4">
+      <div
+        {...(roomy ? chat.handle : {})}
+        className={cn("flex shrink-0 items-center gap-3 border-b border-line py-2.5 pr-2 pl-4 sm:touch-none sm:select-none", chat.moving ? "sm:cursor-grabbing" : "sm:cursor-grab")}
+      >
         <ThidaPicture className="size-10" />
         <div className="min-w-0 flex-1"><h2 className="text-base leading-tight font-bold">{tr("Thida")}</h2><p className="truncate text-xs text-muted">{tr("Domroy's AI guide, using open data only")}</p></div>
         <Button variant="icon" aria-label={tr("Close chat")} onClick={close}><LuX className="size-4.5" /></Button>
