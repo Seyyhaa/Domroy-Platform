@@ -19,6 +19,9 @@ const schema = z
     MONGODB_URI: optional,
     BETTER_AUTH_SECRET: optional,
     BETTER_AUTH_URL: z.url().default("http://localhost:5173"),
+    // "Continue with Google". It needs both.
+    GOOGLE_CLIENT_ID: optional,
+    GOOGLE_CLIENT_SECRET: optional,
     TELEGRAM_BOT_TOKEN: optional,
     // Thida's language model. Without a key she answers with fixed rules only.
     LLM_PROVIDER: optional,
