@@ -1,11 +1,8 @@
-import { LanguageToggle } from "@/components/ui/language-toggle"
+import { PreferencesMenu } from "@/components/ui/preferences-menu"
 import { tr } from "@/lib/i18n"
 import Link from "next/link"
 import { useEffect, useState, type MouseEvent } from "react"
-import { LuMoon, LuSun } from "react-icons/lu"
 import { useSession } from "@/lib/session"
-import { update, useStore } from "@/lib/store"
-import { useMedia } from "@/lib/use-media"
 import HomeButton from "./home-button"
 import { CloseIcon, LogoMark, MenuIcon } from "./icons"
 import { scrollToElement } from "./motion"
@@ -38,10 +35,7 @@ function initialsOf(name: string) {
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { theme } = useStore()
   const user = useSession()
-  const sysDark = useMedia("(prefers-color-scheme: dark)")
-  const isDark = theme === "dark" || (theme === "system" && sysDark)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -69,7 +63,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 on-navy bg-deep/90 backdrop-blur-md transition-shadow ${
+      className={`sticky top-0 z-50 bg-nav transition-shadow ${
         scrolled ? "shadow-[0_1px_0_var(--line)]" : ""
       }`}
     >
@@ -96,16 +90,7 @@ export function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-2.5 lg:flex">
-          <LanguageToggle />
-          <button
-            type="button"
-            onClick={() => update({ theme: isDark ? "light" : "dark" })}
-            aria-label={isDark ? tr("Switch to light mode") : tr("Switch to dark mode")}
-            title={isDark ? tr("Light mode") : tr("Dark mode")}
-            className="grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-blue/60 hover:text-ink"
-          >
-            {isDark ? <LuSun className="size-4.5" /> : <LuMoon className="size-4.5" />}
-          </button>
+          <PreferencesMenu buttonClassName="h-9" />
           {user ? (
             <>
               <span className="flex items-center gap-2 text-sm text-muted">
@@ -114,7 +99,7 @@ export function Navbar() {
                 </span>
                 <span className="hidden xl:inline">{user.name}</span>
               </span>
-              <HomeButton href="/explore" className="whitespace-nowrap !px-5 !py-2.5 text-sm">
+              <HomeButton href="/explore" className="whitespace-nowrap !px-4 !py-2 text-sm">
                 {tr("Open the map")}
               </HomeButton>
             </>
@@ -126,7 +111,7 @@ export function Navbar() {
               >
                 {tr("Sign In")}
               </Link>
-              <HomeButton href="/explore" className="whitespace-nowrap !px-5 !py-2.5 text-sm">
+              <HomeButton href="/explore" className="whitespace-nowrap !px-4 !py-2 text-sm">
                 {tr("Open the map")}
               </HomeButton>
             </>
@@ -134,15 +119,7 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
-          <LanguageToggle />
-          <button
-            type="button"
-            onClick={() => update({ theme: isDark ? "light" : "dark" })}
-            aria-label={isDark ? tr("Switch to light mode") : tr("Switch to dark mode")}
-            className="grid size-10 place-items-center rounded-lg text-muted hover:text-ink"
-          >
-            {isDark ? <LuSun className="size-4.5" /> : <LuMoon className="size-4.5" />}
-          </button>
+          <PreferencesMenu />
           <button
             type="button"
             className="grid size-11 place-items-center rounded-lg text-ink"

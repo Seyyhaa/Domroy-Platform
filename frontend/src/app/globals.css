@@ -17,6 +17,8 @@
   --link: light-dark(var(--blue), var(--sky));
   --water: light-dark(color-mix(in srgb, var(--sky) 42%, var(--bg)), color-mix(in srgb, var(--sky) 24%, var(--bg)));
   --street: light-dark(var(--bg), color-mix(in srgb, var(--line) 80%, var(--sky)));
+  /* Homepage navbar: white in light, the same navy as the hero in dark */
+  --nav: light-dark(var(--bg), var(--deep));
   --tint: color-mix(in srgb, var(--sky) 24%, transparent);
 }
 :root[data-theme="light"] { color-scheme: light; }
@@ -49,6 +51,7 @@
   --color-water: var(--water);
   --color-street: var(--street);
   --color-tint: var(--tint);
+  --color-nav: var(--nav);
   --font-heading: var(--font-jakarta), var(--font-kantumruy), ui-sans-serif, system-ui, sans-serif;
   --font-head: var(--font-jakarta), var(--font-kantumruy), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), var(--font-kantumruy), ui-sans-serif, system-ui, sans-serif;
@@ -257,9 +260,14 @@ dialog::backdrop {
     stroke: var(--sky);
   }
 }
-.leaflet-control-attribution {
+/* The map credits sit above the phone sheet, never under it. */
+.leaflet-bottom { bottom: var(--map-bottom, 0px); }
+.leaflet-container .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  color: var(--muted);
   font-size: 10px;
 }
+.leaflet-container .leaflet-control-attribution a { color: var(--ink); }
 
 /* Areas that stay navy use the dark steps in both themes. */
 .dr-on-navy { --step-1: #5a2b2c; --step-2: #96423a; --step-3: #dd6a55; --step-4: #ffc4b6; }
@@ -357,6 +365,9 @@ dialog::backdrop {
   .report-page { border: 0 !important; padding: 0 !important; max-width: none !important; }
   section, tr { break-inside: avoid; }
 }
+
+/* Headline words rise from behind a mask. The extra room keeps the tails of g, p and y from being cut off. */
+.split-word-mask { padding-bottom: 0.2em; margin-bottom: -0.2em; }
 
 /* ---------- Khmer ----------
    Khmer letters stack above and below the line and join up, so they need taller lines and no letter spacing. */

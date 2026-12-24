@@ -35,7 +35,7 @@ export function Settings() {
         </Panel>
         <Panel title={tr("Language and theme")}>
           <div className="grid gap-6">
-            <LanguageToggle text="full" />
+            <LanguageToggle />
             <Choice label={tr("Theme")} value={theme} onChange={(v) => update({ theme: v })} options={[{ value: "system", label: tr("Same as device") }, { value: "light", label: tr("Light") }, { value: "dark", label: tr("Dark") }]} />
           </div>
         </Panel>

@@ -3,9 +3,12 @@ import dynamic from "next/dynamic"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { LuMinus, LuPlus, LuSearch } from "react-icons/lu"
 import { SidebarIcon } from "@/components/home/icons"
+import { ChatLauncher } from "@/components/app/chat-widget"
 import { LoadError } from "@/components/app/listing"
+import { PreferencesMenu } from "@/components/ui/preferences-menu"
 import facts from "@/data/facts.json"
 import { PIN_LIMIT, getAround, getBusinessMap, getHexes, getPlaceTypes, getPlaces, getSangkats, getTop5, useData, type HexProps, type MapPlace, type PlaceTypes, type Radius, type Sangkat, type Site } from "@/lib/api"
+import { setWidget, useWidget } from "@/lib/chat-widget"
 import { tr } from "@/lib/i18n"
 import { nameOf, sangkatName } from "@/lib/labels"
 import { useGo } from "@/lib/routes"
@@ -131,6 +134,16 @@ export default function Workspace() {
     ? hexes.data?.features.map((f) => [f.properties.hex_id, gapScore(f.properties, layer)])
     : business.data?.map((b) => [b.hex_id, b.room_score])), [layer, hexes.data, business.data])
 
+  /* The chat answers about the selected area, and can open an area here. */
+  const { focus } = useWidget()
+  useEffect(() => { setWidget({ hexId }) }, [hexId])
+  useEffect(() => {
+    if (!focus) return
+    setLayer(focus.layer)
+    setHexId(focus.hexId)
+    setWidget({ focus: null })
+  }, [focus])
+
   useEffect(() => {
     const q = new URLSearchParams({ layer, ...(hexId && { hex: hexId }) })
     window.history.replaceState(null, "", `/explore?${q}`)
@@ -192,6 +205,7 @@ export default function Workspace() {
           <div className="pointer-events-auto flex gap-2">
             {!menuOpen && <button type="button" onClick={() => setMenu(true)} aria-label={tr("Show sidebar")} className={cn("grid size-12 shrink-0 place-items-center hover:bg-panel", chip)}><SidebarIcon size={20} /></button>}
             <Search sangkats={sangkatList.data ?? []} onPick={pickSangkat} />
+            <PreferencesMenu buttonClassName={cn("h-12", chip)} />
           </div>
           <div role="group" aria-label={tr("What to look for")} className={cn("no-scrollbar pointer-events-auto flex w-fit max-w-full gap-1 overflow-x-auto p-1", chip)}>
             {gapLayers.map((l) => (
@@ -201,7 +215,10 @@ export default function Workspace() {
           </div>
         </div>
 
-        <div className={cn("absolute left-3 z-10 sm:left-4", isDesktop ? "bottom-4" : "bottom-[calc(38dvh+12px)]")}><Legend layer={layer} pins={places.data?.places.length ? pinName : null} /></div>
+        <div className={cn("absolute left-3 z-10 sm:left-4", isDesktop ? "bottom-4" : "bottom-[calc(38dvh+12px)] max-w-[calc(100%-84px)]")}><Legend layer={layer} pins={places.data?.places.length ? pinName : null} /></div>
+        {isDesktop && (
+          <ChatLauncher className="absolute right-[412px] bottom-32 z-10 size-11 rounded-lg" />
+        )}
         {isDesktop && (
           <div className={cn("absolute right-[412px] bottom-8 z-10 flex flex-col overflow-hidden", chip)}>
             <button type="button" onClick={() => map?.zoomIn()} aria-label={tr("Zoom in")} className="grid size-11 place-items-center hover:bg-panel"><LuPlus className="size-4.5" /></button>
@@ -209,6 +226,7 @@ export default function Workspace() {
           </div>
         )}
 
+        {!isDesktop && <ChatLauncher className="absolute right-3 bottom-[calc(38dvh+12px)] z-10 size-12 rounded-full" />}
         {isDesktop ? <div className="absolute inset-y-0 right-0 z-10 w-[404px] overflow-y-auto p-4">{panels}</div> : (
           <div className={cn("absolute inset-x-0 bottom-0 z-30 flex flex-col rounded-t-2xl border-t border-line bg-panel transition-[height] duration-300", sheetOpen ? "h-[82dvh]" : "h-[38dvh]")}>
             <button type="button" onClick={() => setSheetOpen(!sheetOpen)} aria-expanded={sheetOpen} aria-label={sheetOpen ? tr("Collapse details") : tr("Expand details")} className="grid h-8 shrink-0 place-items-center"><span className="h-1.5 w-10 rounded-full bg-muted/50" /></button>

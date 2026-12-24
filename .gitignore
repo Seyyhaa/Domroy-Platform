@@ -31,3 +31,6 @@ desktop.ini
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Database and photos of the earlier SQLite API
+backend/storage/

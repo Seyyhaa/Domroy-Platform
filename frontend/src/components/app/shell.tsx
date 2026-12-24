@@ -3,35 +3,14 @@
 import { tr } from "@/lib/i18n"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { LuMoon, LuSun, LuUser } from "react-icons/lu"
+import { LuUser } from "react-icons/lu"
 import { SidebarIcon } from "@/components/home/icons"
 import { LinkButton } from "@/components/ui/button"
+import { PreferencesMenu } from "@/components/ui/preferences-menu"
 import { useSession } from "@/lib/session"
 import { update, useStore } from "@/lib/store"
 import { useMedia } from "@/lib/use-media"
-import { cn } from "@/lib/utils"
 import Sidebar from "@/workspace/Sidebar"
-
-export function ThemeToggle({ className = "" }: { className?: string }) {
-  const { theme } = useStore()
-  const systemDark = useMedia("(prefers-color-scheme: dark)")
-  const dark = theme === "dark" || (theme === "system" && systemDark)
-
-  return (
-    <button
-      type="button"
-      onClick={() => update({ theme: dark ? "light" : "dark" })}
-      aria-label={dark ? tr("Switch to light mode") : tr("Switch to dark mode")}
-      title={dark ? tr("Light mode") : tr("Dark mode")}
-      className={cn(
-        "grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-panel hover:text-ink",
-        className,
-      )}
-    >
-      {dark ? <LuSun className="size-4.5" /> : <LuMoon className="size-4.5" />}
-    </button>
-  )
-}
 
 /** Frame around every workspace page. It stays mounted, so the sidebar keeps its state. */
 export function Shell({ children }: { children: ReactNode }) {
@@ -52,7 +31,8 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(() => {
     setMobileOpen(false)
     main.current?.scrollTo({ top: 0, behavior: "instant" })
-    main.current?.focus({ preventScroll: true })
+    /* Keep focus on the language button after a language change, which draws this page again. */
+    if (!document.activeElement?.closest("[data-preferences]")) main.current?.focus({ preventScroll: true })
   }, [pathname])
 
   // Ctrl/Cmd + B toggles the unified workspace sidebar everywhere
@@ -93,7 +73,7 @@ export function Shell({ children }: { children: ReactNode }) {
           )}
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5">
-            <ThemeToggle />
+            <PreferencesMenu />
             {user === null && (
               <LinkButton variant="ghost" className="h-10 min-h-10 px-3 text-sm" href="/sign-in">
                 <LuUser className="size-4 sm:hidden" />

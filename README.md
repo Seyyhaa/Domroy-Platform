@@ -18,7 +18,9 @@ Scoring is in `docs/04_scoring_ai.md`, and the Playbook and pitch are in `docs/0
 
 ## Quick start
 
-Use two terminals. The map and scores need no database. Accounts and listings do, see [`backend/README.md`](backend/README.md).
+Run `npm run dev` in the main folder to start both the API and the website. The first run also installs the packages. `npm run verify` runs every check.
+
+Or use two terminals. The map and scores need no database. Accounts and listings do, see [`backend/README.md`](backend/README.md).
 
 ```bash
 cd backend
