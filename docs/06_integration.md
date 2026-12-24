@@ -104,7 +104,7 @@ The rules are in `frontend/src/data/chat-rules.ts`. The backend uses a copy. Aft
 
 ### When the API is away
 
-Pages use the sample data, the chat answers in the browser and says so, and new listings stay in the browser. Unsent listings and deletions are sent on the next visit.
+Pages use the sample data, the chat answers in the browser and says so, and new listings stay in the browser. Unsent listings and deletions are sent on the next visit. Changes to one item are sent one at a time, so fast clicks on a slow connection end in the right state.
 
 ---
 
@@ -148,7 +148,7 @@ The small illustrated maps on other pages never use Google.
 
 ## 5. Verification
 
-Run on 24 Dec 2026 in Chrome, on 10 screen sizes from 360x640 to 1920x1080.
+Two full rounds with no failures on 24 Dec 2026 in Chrome, on 10 screen sizes from 360x640 to 1920x1080.
 
 | Area | Check | Result |
 |---|---|---|
@@ -156,7 +156,8 @@ Run on 24 Dec 2026 in Chrome, on 10 screen sizes from 360x640 to 1920x1080.
 | Database | Setup runs twice without changing people's data | Pass |
 | Frontend with API | 26 steps with two visitors: cards, filters, publish with photo, pin on the map, message, save, unpublish, delete | Pass |
 | API stopped and restarted | Sample data shows, chat answers, unsent changes arrive later | Pass |
-| Chat | 2,160 questions (English and Khmer, 8 areas, 6 businesses): browser and API answers are identical | Pass |
+| Slow or broken connection | 16 checks: fast repeated clicks, delete while sending, error 500, no answer, blocked storage, old saved data, drafts, clear data, script injection, keyboard only | Pass |
+| Chat | 2,160 questions (English and Khmer, 8 areas, 6 businesses): browser and API answers are identical | Pass (run once) |
 | Explore overlap | Every control, 5 points each, in up to 5 states, both languages | Pass |
 | Embedded maps | 12 pages scrolled in 60-pixel steps, chat open and closed | Pass |
 | Map actions | Zoom, recenter, pick, draw, layers, with the chat open | Pass |

@@ -490,7 +490,7 @@ export function Account() {
             const { myListings, savedProperties } = getState()
             resetAll()
             myListings.forEach((l) => void removeListing(l.id))
-            savedProperties.forEach((id) => void pushSaved(id, false))
+            savedProperties.forEach((id) => void pushSaved(id))
             toast(tr("Your data was cleared."))
           }}
         />

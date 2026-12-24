@@ -100,7 +100,7 @@ export function PropertyDetail({ id }: { id: string }) {
             <p className="mt-2 flex items-center gap-2 text-[15px]">{l.verified ? <><LuBadgeCheck className="size-5 text-link" aria-hidden="true" />{tr("Verified listing")}</> : <span className="text-muted">{tr("Not verified yet")}</span>}</p>
             <p className="mt-4 border-t border-line pt-4">{tr("Location score for a {0}", categoryById(category).one)} <strong className="font-head text-xl">{a.score}</strong></p>
             <Button className="mt-4 w-full" onClick={() => { selectPlace(place); update({ analyzed: { place, category } }); go("/analysis") }}>{tr("Analyze this location")}</Button>
-            <div className="mt-2 grid grid-cols-2 gap-2"><Button variant="outline" aria-pressed={saved} onClick={() => { toggleSavedProperty(l.id); void pushSaved(l.id, !saved) }}><LuHeart className={cn("size-5", saved && "fill-current")} />{saved ? tr("Saved") : tr("Save")}</Button><Button variant="outline" onClick={() => setAdding(true)}><LuFolderPlus className="size-5" />{tr("Project")}</Button></div>
+            <div className="mt-2 grid grid-cols-2 gap-2"><Button variant="outline" aria-pressed={saved} onClick={() => { toggleSavedProperty(l.id); void pushSaved(l.id) }}><LuHeart className={cn("size-5", saved && "fill-current")} />{saved ? tr("Saved") : tr("Save")}</Button><Button variant="outline" onClick={() => setAdding(true)}><LuFolderPlus className="size-5" />{tr("Project")}</Button></div>
           </Panel>
           <Panel title={l.mine ? tr("Your listing") : tr("Contact the agent")}>
             {l.mine ? <LinkButton variant="outline" href={`/my-properties/${l.id}/edit`}>{tr("Edit listing")}</LinkButton> : (

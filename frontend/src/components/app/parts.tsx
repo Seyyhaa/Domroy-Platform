@@ -122,7 +122,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
           <p className="mt-3 flex justify-between gap-2 border-t border-line pt-3 text-[15px]"><span>{tr("{0}, {1} m²", tr(listing.type), listing.size)}</span><span className={listing.verified ? "font-medium text-link" : "text-muted"}>{listing.verified ? tr("Verified") : tr("Not verified yet")}</span></p>
         </div>
       </Link>
-      <button type="button" aria-pressed={saved} aria-label={`${saved ? tr("Unsave") : tr("Save")} ${tr(listing.title)}`} onClick={() => { toggleSavedProperty(listing.id); void pushSaved(listing.id, !saved) }}
+      <button type="button" aria-pressed={saved} aria-label={`${saved ? tr("Unsave") : tr("Save")} ${tr(listing.title)}`} onClick={() => { toggleSavedProperty(listing.id); void pushSaved(listing.id) }}
         className="absolute top-2 right-2 grid size-11 place-items-center rounded-full bg-bg text-link"><LuHeart className={cn("size-5", saved && "fill-current")} /></button>
     </li>
   )

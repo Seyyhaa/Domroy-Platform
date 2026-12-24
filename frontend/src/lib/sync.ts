@@ -27,26 +27,44 @@ const attempt = async (work: () => Promise<unknown>) => {
 }
 const isMissing = (error: unknown) => error instanceof ApiError && error.status === 404
 
-/** Sends a new or changed listing. If it fails, the listing is marked and sent again on the next visit. */
-export async function pushListing(listing: Listing) {
-  const { id, ...changes } = toApi(listing)
-  const ok = await attempt(() =>
-    api("PATCH", `/api/listings/${id}`, changes, 30_000).catch((error) => {
-      if (isMissing(error)) return api("POST", "/api/listings", { id, ...changes }, 30_000)
-      throw error
-    }))
-  if (config.apiUrl) update((s) => ({ myListings: s.myListings.map((l) => (l.id === id ? { ...l, unsynced: !ok || undefined } : l)) }))
-  return ok
+const lines = new Map<string, Promise<boolean>>()
+/** Changes to one item are sent one at a time, so a slow first request can't undo a later one. */
+function inLine(item: string, work: () => Promise<boolean>) {
+  const next = (lines.get(item) ?? Promise.resolve(true)).then(work)
+  lines.set(item, next)
+  return next
+}
+/** Listings deleted on this visit. The first load may still be on its way and must not bring them back. */
+const deleted = new Set<string>()
+
+/** Sends the newest version of a listing. If it fails, the listing is marked and sent again on the next visit. */
+export const pushListing = ({ id }: { id: string }) =>
+  inLine(id, async () => {
+    const listing = getState().myListings.find((l) => l.id === id)
+    if (!listing || !config.apiUrl) return true
+    const { id: _, ...changes } = toApi(listing)
+    const ok = await attempt(() =>
+      api("PATCH", `/api/listings/${id}`, changes, 30_000).catch((error) => {
+        if (isMissing(error)) return api("POST", "/api/listings", { id, ...changes }, 30_000)
+        throw error
+      }))
+    update((s) => ({ myListings: s.myListings.map((l) => (l.id === id ? { ...l, unsynced: !ok || undefined } : l)) }))
+    return ok
+  })
+
+export function removeListing(id: string) {
+  deleted.add(id)
+  return inLine(id, async () => {
+    const ok = await attempt(() => api("DELETE", `/api/listings/${id}`).catch((error) => { if (!isMissing(error)) throw error }))
+    update((s) => ({ pendingDeletes: ok ? s.pendingDeletes.filter((x) => x !== id) : [...new Set([...s.pendingDeletes, id])] }))
+    return ok
+  })
 }
 
-export async function removeListing(id: string) {
-  const ok = await attempt(() => api("DELETE", `/api/listings/${id}`).catch((error) => { if (!isMissing(error)) throw error }))
-  update((s) => ({ pendingDeletes: ok ? s.pendingDeletes.filter((x) => x !== id) : [...new Set([...s.pendingDeletes, id])] }))
-  return ok
-}
-
-export const pushSaved = (id: string, saved: boolean) =>
-  attempt(() => api(saved ? "PUT" : "DELETE", `/api/saved/${encodeURIComponent(id)}`))
+/** Tells the API whether this property is saved right now. */
+export const pushSaved = (id: string) =>
+  inLine(`saved ${id}`, () =>
+    attempt(() => api(getState().savedProperties.includes(id) ? "PUT" : "DELETE", `/api/saved/${encodeURIComponent(id)}`)))
 
 export const sendInquiry = (listingId: string, message: string) =>
   attempt(() => api("POST", "/api/inquiries", { listingId, message }))
@@ -69,7 +87,7 @@ export async function startSync() {
   await attempt(async () => {
     const items = await fetchListings()
     const { pendingDeletes, myListings } = getState()
-    const mine = items.filter((l) => l.mine && !pendingDeletes.includes(l.id))
+    const mine = items.filter((l) => l.mine && !pendingDeletes.includes(l.id) && !deleted.has(l.id))
     const known = new Set(myListings.map((l) => l.id))
     update((s) => ({
       remote: items.filter((l) => !l.mine).map(fromApi),
@@ -84,8 +102,8 @@ export async function startSync() {
     const { items: saved } = await api<{ items: string[] }>("GET", "/api/saved")
     const wanted = getState().savedProperties
     await Promise.all([
-      ...wanted.filter((id) => !saved.includes(id)).map((id) => pushSaved(id, true)),
-      ...saved.filter((id) => !wanted.includes(id)).map((id) => pushSaved(id, false)),
+      ...wanted.filter((id) => !saved.includes(id)).map(pushSaved),
+      ...saved.filter((id) => !wanted.includes(id)).map(pushSaved),
     ])
   })
 }
