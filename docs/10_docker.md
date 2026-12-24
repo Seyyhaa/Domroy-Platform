@@ -57,6 +57,7 @@ For example Render with Docker, Railway, Fly.io or Google Cloud Run. Make two se
 | Name | When | Use |
 |---|---|---|
 | `BETTER_AUTH_SECRET` | always | Signs the sign-in cookies. After a change, everyone has to sign in again |
+| `EMAIL_USER`, `EMAIL_PASSWORD` | optional | Password resets and email checks: `13_email.md` |
 | `BETTER_AUTH_URL` | on a server | Public address of the website |
 | `COMPOSE_PROFILES` | on a server | `https` turns on nginx, with HTTPS |
 | `MONGODB_URI` | optional | Use Atlas instead of the database in Docker. It doesn't move the data |

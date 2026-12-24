@@ -5,7 +5,7 @@ import helmet from "helmet";
 import type { Db } from "mongodb";
 import type { OpenData } from "./data/load.js";
 import { errorHandler, HttpError, notFound } from "./middleware/errors.js";
-import { visitorLimits, type VisitorLimits } from "./middleware/limits.js";
+import { contactLimits, visitorLimits, type VisitorLimits } from "./middleware/limits.js";
 import { requestLog } from "./middleware/log.js";
 import { sameOrigin } from "./middleware/origin.js";
 import type { Auth } from "./modules/auth/auth.js";
@@ -25,6 +25,8 @@ export type Accounts = {
   auth: Auth;
   db: Db;
   siteUrl: string;
+  /** On when there is an email service. New listings then need a confirmed email address. */
+  sendsEmail?: boolean;
   /** Only when there is a Telegram bot. */
   alerts?: Alerts;
 };
@@ -71,9 +73,22 @@ export function createApp({ data, accounts, thida, limits, log = false }: AppOpt
   );
 
   if (accounts) {
-    const { auth, db, siteUrl, alerts } = accounts;
+    const { auth, db, siteUrl, alerts, sendsEmail = false } = accounts;
     app.use("/api", sameOrigin(siteUrl));
-    app.use("/api", accountRoutes(auth), marketplaceRoutes(auth, db, data.sangkatShapes));
+    // Answers about people are never kept by a browser or a server in between.
+    app.use("/api", (_req, res, next) => {
+      res.set("Cache-Control", "no-store");
+      next();
+    });
+    const listingOptions = {
+      contactLimits: limits && contactLimits(limits),
+      needsConfirmedEmail: sendsEmail,
+    };
+    app.use(
+      "/api",
+      accountRoutes(auth, sendsEmail),
+      marketplaceRoutes(auth, db, data.sangkatShapes, listingOptions),
+    );
     if (alerts) app.use("/api", alertRoutes(auth, alerts));
     else {
       app.use(["/api/alerts", "/api/telegram"], () => {

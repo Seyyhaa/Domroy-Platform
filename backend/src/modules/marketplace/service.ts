@@ -8,7 +8,10 @@ import type { ListingChange, ListingSearch, NewListing } from "./schema.js";
 
 const HOURLY_LIMIT = 5;
 
-/** What everyone may see. The owner's account id stays on the server. */
+/**
+ * What everyone may see. The owner's account id stays on the server. The contact is asked for
+ * one listing at a time, so nobody can collect every owner's phone number from a search.
+ */
 export const publicListing = (doc: ListingDoc) => ({
   id: doc._id.toHexString(),
   transaction_type: doc.transaction_type,
@@ -19,7 +22,6 @@ export const publicListing = (doc: ListingDoc) => ({
   lon: doc.location.coordinates[0],
   h3_id: doc.h3_id,
   sangkat_id: doc.sangkat_id,
-  contact: doc.contact,
   title: doc.title ?? "",
   description: doc.description ?? "",
   features: doc.features ?? [],
@@ -29,6 +31,9 @@ export const publicListing = (doc: ListingDoc) => ({
   created_at: doc.created_at.toISOString(),
   updated_at: doc.updated_at.toISOString(),
 });
+
+/** For the owner and admins, who edit the contact. */
+const ownListing = (doc: ListingDoc) => ({ ...publicListing(doc), contact: doc.contact });
 
 /** The hexagon and Sangkat always come from the pin, never from the request. */
 export function placeFromPin(shapes: SangkatShape[], lat: number, lon: number) {
@@ -84,6 +89,15 @@ export function marketplace(db: Db, shapes: SangkatShape[]) {
     }
     return { doc, isOwner, isAdmin };
   }
+  /** Finds a listing this person may see. */
+  async function visible(id: string, user?: CurrentUser) {
+    const doc = await repo.find(id);
+    const mayEdit = user !== undefined && (doc?.owner_id === user.id || user.role === "admin");
+    if (!doc || (doc.status !== "active" && !mayEdit)) {
+      throw new HttpError(404, "not_found", "This listing does not exist or is not active.");
+    }
+    return { doc, mayEdit };
+  }
   const nextUpdate = (doc: ListingDoc) =>
     new Date(Math.max(Date.now(), doc.updated_at.getTime() + 1));
   const changed = () =>
@@ -91,16 +105,13 @@ export function marketplace(db: Db, shapes: SangkatShape[]) {
 
   return {
     search: async (query: ListingSearch) => (await repo.search(query)).map(publicListing),
-    ownedBy: async (user: CurrentUser) => (await repo.ownedBy(user.id)).map(publicListing),
+    ownedBy: async (user: CurrentUser) => (await repo.ownedBy(user.id)).map(ownListing),
 
     async get(id: string, user?: CurrentUser) {
-      const doc = await repo.find(id);
-      const maySee = doc?.status === "active" || (user && doc?.owner_id === user.id);
-      if (!doc || !(maySee || user?.role === "admin")) {
-        throw new HttpError(404, "not_found", "This listing does not exist or is not active.");
-      }
-      return publicListing(doc);
+      const { doc, mayEdit } = await visible(id, user);
+      return mayEdit ? ownListing(doc) : publicListing(doc);
     },
+    contact: async (id: string, user?: CurrentUser) => (await visible(id, user)).doc.contact,
 
     async create(user: CurrentUser, input: NewListing) {
       const hourAgo = new Date(Date.now() - 60 * 60 * 1000);
@@ -130,7 +141,7 @@ export function marketplace(db: Db, shapes: SangkatShape[]) {
       } catch (error) {
         throw isDuplicate(error) ? duplicate() : error;
       }
-      return publicListing(doc);
+      return ownListing(doc);
     },
 
     async change(user: CurrentUser, id: string, input: ListingChange) {
@@ -154,7 +165,7 @@ export function marketplace(db: Db, shapes: SangkatShape[]) {
       } catch (error) {
         throw isDuplicate(error) ? duplicate() : error;
       }
-      return publicListing(next);
+      return ownListing(next);
     },
 
     async remove(user: CurrentUser, id: string) {
@@ -188,7 +199,7 @@ export function marketplace(db: Db, shapes: SangkatShape[]) {
       }
       const gone = before.filter((p) => !ids.includes(p)).map((p) => new ObjectId(p));
       await repo.removePhotos(doc._id, gone);
-      return publicListing(next);
+      return ownListing(next);
     },
 
     /** A photo is as private as its listing. */

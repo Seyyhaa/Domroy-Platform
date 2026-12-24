@@ -62,9 +62,12 @@ The API answers `429 too_many` when one visitor (one internet address) sends too
 | Sign-in | 10 a minute | `backend/src/modules/auth/auth.ts` |
 | New accounts | 20 an hour | same file |
 | Questions to Thida | 6 a minute, 60 a day | `backend/src/modules/thida/routes.ts` |
+| Owners' contacts | 30 an hour, 100 a day | `backend/src/middleware/limits.ts` |
+| Reset links and confirm links | 10 an hour each, and 5 emails an hour to one address | `backend/src/modules/auth/auth.ts`, `mail/mailer.ts` |
+| Deleting an account | 5 tries a minute | `backend/src/modules/auth/auth.ts` |
 | New listings | 5 an hour for each account | `backend/src/modules/marketplace/service.ts` |
 
-`/api/health` and Telegram's webhook have no limit. The counts are in memory, so a restart sets them back to zero. The address comes from the header in `CLIENT_IP_HEADER`. Someone who calls the Render address directly may be able to fake that header, so this stops floods and simple scripts, not a planned attack.
+`/api/health` and Telegram's webhook have no limit. The counts are in memory, so a restart sets them back to zero. The address comes from the header in `CLIENT_IP_HEADER`. Someone who calls the Render address directly may be able to fake that header, so this stops floods and simple scripts, not a planned attack. On our own server, nginx has limits too: `12_security.md`.
 
 ## Seed data
 Script that loads 15–20 clearly labelled demo listings (`is_demo: true`) in real outer Sangkats, mixed rent and sale and property types. Never present them as real.

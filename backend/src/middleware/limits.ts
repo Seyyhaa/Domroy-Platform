@@ -39,7 +39,24 @@ export type VisitorLimits = {
   ipHeader: string;
   /** Requests one visitor may send in a minute. */
   perMinute?: { reads: number; photos: number; changes: number };
+  /** Owners' phone numbers and emails that one visitor may open. */
+  contacts?: { hour: number; day: number };
 };
+
+/** Far above what someone looking for a property opens, and far too few to copy them all. */
+export function contactLimits({
+  ipHeader,
+  contacts = { hour: 30, day: 100 },
+}: VisitorLimits): RequestHandler[] {
+  const limit = (hours: number, max: number) =>
+    limitRequests({
+      windowMs: hours * 60 * MINUTE,
+      max,
+      key: visitorKey(ipHeader),
+      message: "You opened a lot of contacts. Please try again later.",
+    });
+  return [limit(1, contacts.hour), limit(24, contacts.day)];
+}
 
 /**
  * Stops one visitor from flooding the API. People who share a network, such as an office,

@@ -527,4 +527,17 @@ export const km: Record<string, string> = {
   "You only need an account to add listings. The map and the marketplace are open to everyone.": "អ្នកត្រូវការគណនីសម្រាប់តែបន្ថែមការផ្សាយប៉ុណ្ណោះ។ ផែនទី និងទីផ្សារបើកសម្រាប់អ្នកទាំងអស់គ្នា។",
   "Domroy can't send emails yet.": "Domroy មិនទាន់អាចផ្ញើអ៊ីមែលបានទេ។",
   "Please make a new account with another email, or ask the Domroy team for help. The map works without an account.": "សូមបង្កើតគណនីថ្មីដោយប្រើអ៊ីមែលផ្សេង ឬសុំជំនួយពីក្រុម Domroy។ ផែនទីប្រើបានដោយមិនចាំបាច់មានគណនី។",
+
+  // Contacts and deleting an account
+  "Show contact": "បង្ហាញទំនាក់ទំនង", "You opened a lot of contacts. Please try again later.": "អ្នកបានបើកមើលទំនាក់ទំនងច្រើនពេក។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។",
+  "Delete account": "លុបគណនី", "Delete your account?": "លុបគណនីរបស់អ្នក?", "Enter your password.": "សូមបញ្ចូលពាក្យសម្ងាត់របស់អ្នក។", "Invalid password": "ពាក្យសម្ងាត់មិនត្រឹមត្រូវ", "Your account was deleted.": "បានលុបគណនីរបស់អ្នក។",
+  "Your account, listings, photos and alerts will be deleted for good, and so will your saved items in this browser. This can't be undone.": "គណនី ការផ្សាយ រូបថត និងការជូនដំណឹងរបស់អ្នកនឹងត្រូវលុបជារៀងរហូត រួមទាំងអ្វីដែលបានរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។ មិនអាចត្រឡប់វិញបានទេ។",
+
+  // New password and confirming an email address
+  "If this email has an account, a link is on its way. It works for 1 hour. Please check your spam folder too.": "ប្រសិនបើអ៊ីមែលនេះមានគណនី តំណកំពុងត្រូវបានផ្ញើទៅ។ តំណប្រើបាន 1 ម៉ោង។ សូមពិនិត្យមើលថតសារឥតបានការផង។",
+  "Choose a new password": "ជ្រើសរើសពាក្យសម្ងាត់ថ្មី", "New password": "ពាក្យសម្ងាត់ថ្មី", "Save new password": "រក្សាទុកពាក្យសម្ងាត់ថ្មី", "Ask for a new link": "ស្នើសុំតំណថ្មី", "You will be signed out everywhere else.": "អ្នកនឹងត្រូវចាកចេញពីគណនីនៅគ្រប់កន្លែងផ្សេងទៀត។",
+  "Your new password is saved. Please sign in.": "បានរក្សាទុកពាក្យសម្ងាត់ថ្មីរបស់អ្នក។ សូមចូលគណនី។", "This link has expired or was already used. Please ask for a new one.": "តំណនេះផុតកំណត់ ឬត្រូវបានប្រើរួចហើយ។ សូមស្នើសុំតំណថ្មី។", "This link isn't complete. Please open it from the email again.": "តំណនេះមិនពេញលេញទេ។ សូមបើកវាពីអ៊ីមែលម្តងទៀត។",
+  "Confirm your email": "បញ្ជាក់អ៊ីមែលរបស់អ្នក", "This shows that the address is really yours.": "នេះបង្ហាញថាអាសយដ្ឋាននេះពិតជារបស់អ្នក។", "Your email is confirmed. You can add listings now.": "អ៊ីមែលរបស់អ្នកត្រូវបានបញ្ជាក់ហើយ។ ឥឡូវអ្នកអាចបន្ថែមការផ្សាយបាន។",
+  "This link has expired or isn't complete. Sign in and ask for a new one in Settings.": "តំណនេះផុតកំណត់ ឬមិនពេញលេញ។ សូមចូលគណនី រួចស្នើសុំតំណថ្មីនៅក្នុងការកំណត់។", "That didn't work. Please open the link again in a minute.": "មិនបានសម្រេចទេ។ សូមបើកតំណម្តងទៀតក្នុងមួយនាទីទៀត។", "One moment...": "សូមរង់ចាំបន្តិច...",
+  "Please confirm your email before you add a listing. We sent a link to {0}.": "សូមបញ្ជាក់អ៊ីមែលរបស់អ្នក មុនពេលបន្ថែមការផ្សាយ។ យើងបានផ្ញើតំណទៅ {0}។", "Please confirm your email address first.": "សូមបញ្ជាក់អាសយដ្ឋានអ៊ីមែលរបស់អ្នកជាមុនសិន។", "Send the link again": "ផ្ញើតំណម្តងទៀត", "Sent. Please check your inbox and your spam folder.": "បានផ្ញើហើយ។ សូមពិនិត្យប្រអប់សំបុត្រ និងថតសារឥតបានការ។",
 }

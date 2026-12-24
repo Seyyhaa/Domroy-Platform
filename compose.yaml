@@ -30,6 +30,11 @@ services:
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?is missing in the file .env, see docs/10_docker.md}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:5173}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      EMAIL_USER: ${EMAIL_USER:-}
+      EMAIL_PASSWORD: ${EMAIL_PASSWORD:-}
+      EMAIL_HOST: ${EMAIL_HOST:-}
+      EMAIL_PORT: ${EMAIL_PORT:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
       LLM_PROVIDER: ${LLM_PROVIDER:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-}

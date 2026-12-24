@@ -60,7 +60,7 @@ const model = {
   },
 } as unknown as Messages;
 
-const listing: Listing = {
+const listing: Listing & { contact: string } = {
   id: "64b000000000000000000001",
   transaction_type: "rent",
   property_type: "shop_house",

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import { LuCheck, LuEye, LuImagePlus, LuPencil, LuTrash2, LuX } from "react-icons/lu"
 import { LoadError } from "@/components/app/load-error"
 import { Empty, ListingPicture, Page, Panel } from "@/components/app/parts"
+import { ConfirmEmailNote } from "@/components/app/confirm-email-note"
 import { RolePicker } from "@/components/app/role-picker"
 import { Button, LinkButton } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/ui/dialog"
@@ -14,7 +15,7 @@ import { addListing, ApiError, changeListing, deleteListing, getListing, getMyLi
 import { tr } from "@/lib/i18n"
 import { count, listingPrice, listingTitle, propertyName, sangkatName } from "@/lib/labels"
 import { useGo } from "@/lib/routes"
-import { canPost, useSession } from "@/lib/session"
+import { canPost, useSendsEmail, useSession } from "@/lib/session"
 import { update, useStore } from "@/lib/store"
 import { cn } from "@/lib/utils"
 
@@ -34,6 +35,7 @@ function useGate(next: string) {
 type Draft = { title: string; type: PropertyType; deal: Deal; price: string; size: string; description: string; features: string; pin: { lat: number; lon: number } | null; photos: string[]; agent: string; contact: string }
 const DRAFT_KEY = "domroy-listing-draft"
 const readDraft = () => { try { return JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "null") as Draft | null } catch { return null } }
+export const forgetDraft = () => keepDraft(null)
 const keepDraft = (draft: Draft | null) => { try { if (draft) localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); else localStorage.removeItem(DRAFT_KEY) } catch { /* the form still works */ } }
 
 type Change = { target: { value: string } }
@@ -80,7 +82,7 @@ export function MyProperties() {
 
 const blank = (agent: string): Draft => ({ title: "", type: "shop_house", deal: "rent", price: "", size: "", description: "", features: "", pin: null, photos: [], agent, contact: "" })
 const split = (contact: string) => (contact.includes(" | ") ? contact.split(" | ") : ["", contact])
-const draftOf = (l: Listing): Draft => ({ title: l.title, type: l.property_type, deal: l.transaction_type, price: String(l.price_usd), size: String(l.size_m2), description: l.description, features: l.features.join(", "), pin: { lat: l.lat, lon: l.lon }, photos: l.photos, agent: split(l.contact)[0], contact: split(l.contact)[1] })
+const draftOf = (l: Listing): Draft => ({ title: l.title, type: l.property_type, deal: l.transaction_type, price: String(l.price_usd), size: String(l.size_m2), description: l.description, features: l.features.join(", "), pin: { lat: l.lat, lon: l.lon }, photos: l.photos, agent: split(l.contact ?? "")[0], contact: split(l.contact ?? "")[1] })
 const featureList = (text: string) => text.split(",").map((x) => x.trim()).filter(Boolean)
 const steps = ["Details", "Location", "Photos", "Contact", "Review"]
 
@@ -106,13 +108,15 @@ const shrink = (file: File) => new Promise<string>((resolve, reject) => {
 export function ListingForm({ id }: { id?: string }) {
   const user = useSession()
   const gate = useGate(id ? `/my-properties/${id}/edit` : "/my-properties/new")
+  const sendsEmail = useSendsEmail()
+  const confirm = !id && user && sendsEmail && !user.email_confirmed ? <ConfirmEmailNote user={user} /> : null
   const { data, error, loading, reload } = useData(id && !gate ? id : null, () => getListing(id ?? ""))
   if (error?.status === 404) return <Page title={tr("Listing not found")}><Empty title={tr("This listing isn't here")} text={tr("It may have been deleted.")} action={<LinkButton href="/my-properties">{tr("My properties")}</LinkButton>} /></Page>
   return (
     <Page title={id ? tr("Edit property") : tr("Add property")} text={id ? undefined : tr("Your progress is kept in this browser until you publish.")}>
       {(id && gate) || (error ? <LoadError message={error.message} onRetry={reload} />
         : loading ? <div className="skeleton h-96" role="status" aria-label={tr("Loading")} />
-        : <Wizard key={data?.id ?? "new"} listing={data} agent={user?.name ?? ""} gate={gate} />)}
+        : <Wizard key={data?.id ?? "new"} listing={data} agent={user?.name ?? ""} gate={gate ?? confirm} />)}
     </Page>
   )
 }

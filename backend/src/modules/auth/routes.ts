@@ -4,11 +4,11 @@ import { HttpError, parse } from "../../middleware/errors.js";
 import type { Auth } from "./auth.js";
 import { currentUser, requireUser } from "./guards.js";
 
-export function accountRoutes(auth: Auth) {
+export function accountRoutes(auth: Auth, sendsEmail: boolean) {
   const router = Router();
 
   router.get("/me", async (req, res) => {
-    res.json({ user: (await currentUser(auth, req)) ?? null });
+    res.json({ user: (await currentUser(auth, req)) ?? null, sends_email: sendsEmail });
   });
 
   // People describe themselves here. It is not proof, and admin is never a choice.

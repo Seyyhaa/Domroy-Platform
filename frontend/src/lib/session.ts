@@ -4,6 +4,7 @@ import { getMe, signOut as endSession, type User } from "./api"
 /** undefined: not known yet. null: a visitor without an account. */
 type Session = User | null | undefined
 let session: Session
+let sendsEmail: boolean | undefined
 let asked = false
 const listeners = new Set<() => void>()
 const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn) } }
@@ -16,7 +17,7 @@ export function setSession(user: User | null) {
 /** Asks the server who is signed in. If it can't answer, the person stays a visitor. */
 export async function refreshSession() {
   asked = true
-  try { setSession(await getMe()) } catch { asked = false; setSession(null) }
+  try { const me = await getMe(); sendsEmail = me.sends_email; setSession(me.user) } catch { asked = false; sendsEmail ??= true; setSession(null) }
 }
 
 export function useSession(): Session {
@@ -24,6 +25,9 @@ export function useSession(): Session {
   useEffect(() => { if (!asked) void refreshSession() }, [])
   return current
 }
+
+/** Whether the server can send email. undefined: not known yet. If it doesn't answer, we try anyway. Use it together with useSession. */
+export const useSendsEmail = () => useSyncExternalStore(subscribe, () => sendsEmail, () => undefined)
 
 export async function signOut() {
   await endSession()
