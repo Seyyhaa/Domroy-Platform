@@ -312,6 +312,7 @@ dialog::backdrop {
 .dr-osm-dark { filter: invert(1) hue-rotate(180deg) brightness(0.9); }
 .dr-water { fill: var(--water); fill-opacity: 1; stroke: none; }
 .dr-road { fill: none; stroke: var(--street); stroke-opacity: 1; }
+.dr-outside { fill: var(--panel); fill-opacity: 1; stroke: var(--muted); stroke-width: 1.5; }
 .dr-border {
   fill: none;
   stroke: var(--muted);

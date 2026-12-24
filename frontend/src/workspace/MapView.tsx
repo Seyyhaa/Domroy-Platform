@@ -1,7 +1,7 @@
 import L from "leaflet"
 import { useEffect, useMemo } from "react"
 import { Circle, GeoJSON, MapContainer, Marker, Polygon, Polyline, useMap, useMapEvents } from "react-leaflet"
-import { ResizeWatcher, Tiles } from "@/components/app/base-map"
+import { CityOnly, ResizeWatcher, Tiles } from "@/components/app/base-map"
 import { SangkatLines } from "@/components/app/sangkat-lines"
 import type { HexMap, HexProps, OpenFeature, Radius, Site } from "@/lib/api"
 import { tr } from "@/lib/i18n"
@@ -151,6 +151,7 @@ export default function MapView(props: Props) {
       attributionControl
     >
       <Tiles />
+      <CityOnly />
       <Credit />
       {gap && <GapColors gap={gap} />}
       {gap && <SangkatLines />}

@@ -3,7 +3,7 @@ import "maplibre-gl/dist/maplibre-gl.css"
 import type L from "leaflet"
 import type { StyleSpecification } from "maplibre-gl"
 import { useCallback, useEffect, useRef, useState } from "react"
-import { Polygon, Polyline, TileLayer, useMap, type TileLayerProps } from "react-leaflet"
+import { Pane, Polygon, Polyline, TileLayer, useMap, useMapEvents, type TileLayerProps } from "react-leaflet"
 import { getStatic, useData } from "@/lib/api"
 import { useMedia } from "@/lib/use-media"
 import { useStore } from "@/lib/store"
@@ -12,15 +12,44 @@ const key = process.env.NEXT_PUBLIC_CARTO_KEY
 export const PHNOM_PENH: L.LatLngTuple = [11.575, 104.87]
 
 type Line = [number, number][]
+type Shapes = { city: Line[]; water: Line[][]; big_roads: Line[]; roads: Line[] }
+const getShapes = () => getStatic<Shapes>("basemap.json")
 /** The real rivers and main roads, for when there are no tiles. */
 function DrawnMap() {
-  const { data } = useData("basemap", () => getStatic<{ water: Line[][]; big_roads: Line[]; roads: Line[] }>("basemap.json"))
+  const { data } = useData("basemap", getShapes)
   return data && (
     <>
       <Polyline positions={data.roads} interactive={false} className="dr-road" weight={2} />
       <Polygon positions={data.water} interactive={false} className="dr-water" />
       <Polyline positions={data.big_roads} interactive={false} className="dr-road" weight={5} />
     </>
+  )
+}
+
+const isInside = (border: Line, lat: number, lon: number) =>
+  border.reduce((inside, [aLat, aLon], i) => {
+    const [bLat, bLon] = border.at(i - 1)!
+    return aLat > lat !== bLat > lat && lon < ((bLon - aLon) * (lat - aLat)) / (bLat - aLat) + aLon ? !inside : inside
+  }, false)
+
+const around: Line = [[10, 103], [10, 107], [13, 107], [13, 103]]
+/** Keeps a map on Phnom Penh: covers everything outside it, below the pins, and moves back when the city is left. */
+export function CityOnly() {
+  const { data } = useData("basemap", getShapes)
+  const map = useMapEvents({
+    moveend: () => {
+      const { lat, lng } = map.getCenter()
+      if (!data || data.city.some((border) => isInside(border, lat, lng))) return
+      const far = ([y, x]: [number, number]) => Math.hypot(y - lat, x - lng)
+      const nearest = data.city.flat().reduce((a, b) => (far(b) < far(a) ? b : a))
+      /* On the border itself nothing moves, or the map would keep correcting itself. */
+      if (far(nearest) > 0.002) map.panTo(nearest)
+    },
+  })
+  return data && (
+    <Pane name="outside" style={{ zIndex: 450, pointerEvents: "none" }}>
+      <Polygon positions={[around, ...data.city]} interactive={false} className="dr-outside" />
+    </Pane>
   )
 }
 

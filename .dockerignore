@@ -1,0 +1,25 @@
+# Only these folders go into the Docker images. Everything else stays out.
+*
+!backend
+!frontend
+!data
+
+# Secrets. Settings are given when the container starts, never built in.
+**/.env*
+
+# Made again inside the image
+**/node_modules
+**/.next
+**/dist
+**/coverage
+**/*.tsbuildinfo
+frontend/next-env.d.ts
+frontend/public/data
+
+# Not needed to run
+**/raw
+**/tests
+**/__pycache__
+**/*.md
+**/*.log
+backend/storage

@@ -1,0 +1,82 @@
+# All of Domroy on one computer or server: website, API and database.
+# Steps and settings: docs/10_docker.md
+name: domroy
+
+x-service: &service
+  init: true
+  restart: unless-stopped
+  # Old log lines are thrown away, so they can't fill the disk.
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+services:
+  web:
+    <<: *service
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        API_ORIGIN: http://api:3000
+        NEXT_PUBLIC_CARTO_KEY: ${NEXT_PUBLIC_CARTO_KEY:-}
+    # Only this computer can open it. On a server, visitors come in through "https" below.
+    ports: ["127.0.0.1:5173:5173"]
+    networks: [site]
+    depends_on: { api: { condition: service_healthy } }
+
+  api:
+    <<: *service
+    build: { context: ., dockerfile: docker/api.Dockerfile }
+    environment:
+      MONGODB_URI: ${MONGODB_URI:-mongodb://db:27017/domroy?replicaSet=rs0}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?is missing in the file .env, see docs/10_docker.md}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:5173}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_DAILY_USD: ${LLM_DAILY_USD:-}
+    networks: [site, database]
+    depends_on: { db: { condition: service_healthy } }
+
+  db:
+    <<: *service
+    image: mongo:8.0
+    # Sign-in needs a replica set, also when there is only one database server.
+    command: [--replSet, rs0, --bind_ip_all]
+    volumes: ["db:/data/db"]
+    # Not used here. Without this line, every start leaves an empty volume behind.
+    tmpfs: [/data/configdb]
+    networks: [database]
+    healthcheck:
+      # The first check also sets up the replica set.
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - |
+          try { rs.status() } catch { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'db:27017' }] }) }
+          quit(db.hello().isWritablePrimary ? 0 : 1)
+      interval: 10s
+      timeout: 10s
+      start_period: 60s
+      start_interval: 2s
+
+  # Only on a server with its own domain. Gets and renews the certificate by itself.
+  https:
+    <<: *service
+    profiles: [https]
+    image: caddy:2
+    command: caddy reverse-proxy --from ${BETTER_AUTH_URL:-https://localhost} --to web:5173
+    ports: ["80:80", "443:443"]
+    volumes: ["certificates:/data"]
+    networks: [site]
+    depends_on: [web]
+
+networks:
+  site:
+  # No way in or out, except through the API.
+  database: { internal: true }
+
+volumes:
+  db:
+  certificates:

@@ -1,0 +1,10 @@
+{
+  "name": "domroy",
+  "private": true,
+  "description": "Runs the Domroy API and website together. The code is in backend/ and frontend/.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}
