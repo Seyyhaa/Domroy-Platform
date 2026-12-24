@@ -9,6 +9,10 @@ const price = z.number().positive().max(1_000_000_000);
 const size = z.number().positive().max(10_000_000);
 const contact = z.string().trim().min(5, "is too short").max(120);
 
+const title = z.string().trim().max(100);
+const description = z.string().trim().max(1000);
+const features = z.array(z.string().trim().min(1).max(40)).max(12);
+
 const fields = {
   transaction_type: z.enum(transactionTypes),
   property_type: z.enum(propertyTypes),
@@ -20,12 +24,27 @@ const fields = {
 };
 
 // Strict: a request that sends owner_id, is_demo, h3_id or sangkat_id is refused.
-export const newListing = z.strictObject(fields);
+export const newListing = z.strictObject({
+  ...fields,
+  title: title.default(""),
+  description: description.default(""),
+  features: features.default([]),
+  /** An inactive listing is a draft that only its owner sees. */
+  status: z.enum(statuses).default("active"),
+});
 export const listingChange = z
-  .strictObject({ ...fields, status: z.enum(statuses) })
+  .strictObject({ ...fields, title, description, features, status: z.enum(statuses) })
   .partial()
   .refine((c) => Object.keys(c).length > 0, "nothing to change")
   .refine((c) => (c.lat === undefined) === (c.lon === undefined), "send lat and lon together");
+
+export const MAX_PHOTOS = 4;
+/** Room for four photos of 300 KB, written as base64 text. */
+export const PHOTO_BODY_LIMIT = "1700kb";
+/** Each item is a new JPEG as base64, or the id of a photo that stays. */
+export const photoSet = z.strictObject({
+  photos: z.array(z.string().min(24).max(410_000)).max(MAX_PHOTOS),
+});
 
 const sangkatId = z.string().regex(/^sk-\d{6}$/, "not a Sangkat id");
 export const listingSearch = z
