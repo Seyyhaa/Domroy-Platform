@@ -1,34 +1,36 @@
-import { useSyncExternalStore } from "react"
-import { getState, update } from "./store"
+import { useEffect, useSyncExternalStore } from "react"
+import { getMe, signOut as endSession, type User } from "./api"
 
-// UI-only mock session (no real authentication). Signed in by default for the demo, matching Figma Make.
-export const DEMO_USER = { name: "Sokha Dara", email: "sokha@example.com" }
-
-const KEY = "domroy-signed-in"
+/** undefined: not known yet. null: a visitor without an account. */
+type Session = User | null | undefined
+let session: Session
+let asked = false
 const listeners = new Set<() => void>()
+const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn) } }
 
-function read() {
-  try { return localStorage.getItem(KEY) !== "false" } catch { return true }
+export function setSession(user: User | null) {
+  session = user
+  listeners.forEach((fn) => fn())
 }
 
-// Sync initial user state into store when signed in by default
-if (typeof window !== "undefined" && read() && !getState().user) {
-  update({ user: DEMO_USER })
+/** Asks the server who is signed in. If it can't answer, the person stays a visitor. */
+export async function refreshSession() {
+  asked = true
+  try { setSession(await getMe()) } catch { asked = false; setSession(null) }
 }
 
-export function setSignedIn(v: boolean) {
-  try { localStorage.setItem(KEY, String(v)) } catch { /* ignore storage restrictions */ }
-  update({ user: v ? (getState().user ?? DEMO_USER) : null })
-  listeners.forEach((l) => l())
+export function useSession(): Session {
+  const current = useSyncExternalStore(subscribe, () => session, () => undefined)
+  useEffect(() => { if (!asked) void refreshSession() }, [])
+  return current
 }
 
-export function useSignedIn() {
-  return useSyncExternalStore(
-    (cb) => {
-      listeners.add(cb)
-      return () => listeners.delete(cb)
-    },
-    () => Boolean(getState().user) || read(),
-    () => true,
-  )
+export async function signOut() {
+  await endSession()
+  setSession(null)
 }
+
+export const canPost = (user: Session) => user?.role === "landlord" || user?.role === "broker" || user?.role === "admin"
+
+/** Only pages of this website, so a link can't send people somewhere else after signing in. */
+export const safeNext = (next: string | null) => (next && /^\/(?![/\\])/.test(next) ? next : "/explore")

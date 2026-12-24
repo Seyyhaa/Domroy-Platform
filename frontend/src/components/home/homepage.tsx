@@ -4,7 +4,6 @@ import { tr } from "@/lib/i18n"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef } from "react"
 import { fromOldHash } from "@/lib/routes"
-import { useSignedIn } from "@/lib/session"
 import { useHomeMotion, useSmoothScroll } from "./motion"
 import { Navbar } from "./navbar"
 import {
@@ -15,13 +14,11 @@ import {
   Hero,
   HowItWorks,
   Problem,
-  PropertyPreview,
-  SampleReport,
+  TopSite,
 } from "./sections"
 
 export function Homepage() {
   const root = useRef<HTMLDivElement>(null)
-  const signedIn = useSignedIn()
   const router = useRouter()
 
   /* Links saved from the old version looked like /#report-sample. Send them to the new address. */
@@ -41,15 +38,14 @@ export function Homepage() {
       >
         {tr("Skip to content")}
       </a>
-      <Navbar signedIn={signedIn} />
+      <Navbar />
       <main id="main">
-        <Hero signedIn={signedIn} />
+        <Hero />
         <Problem />
         <Features />
         <HowItWorks />
-        <SampleReport />
+        <TopSite />
         <Audience />
-        <PropertyPreview />
         <FinalCta />
       </main>
       <Footer />

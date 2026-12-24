@@ -3,17 +3,18 @@
 import { LanguageToggle } from "@/components/ui/language-toggle"
 import { tr } from "@/lib/i18n"
 import Link from "next/link"
-import { useState, type ReactNode } from "react"
+import { useState, useSyncExternalStore, type ReactNode } from "react"
 import { LuArrowLeft, LuLoaderCircle } from "react-icons/lu"
 import { textLink } from "@/components/app/parts"
 import MapPreview from "@/components/home/map-preview"
 import { Logo } from "@/components/home/navbar"
 import { Button, LinkButton } from "@/components/ui/button"
-import { Input } from "@/components/ui/form"
+import { roleOptions, type OwnRole } from "@/components/app/role-picker"
+import { Choice, Input } from "@/components/ui/form"
 import { useToast } from "@/components/ui/toast"
 import { useGo } from "@/lib/routes"
-import { setSignedIn } from "@/lib/session"
-import { update } from "@/lib/store"
+import { ApiError, setRole, signIn, signUp } from "@/lib/api"
+import { refreshSession, safeNext } from "@/lib/session"
 
 type Change = { target: { value: string } }
 const validEmail = (v: string) => /^\S+@\S+\.\S+$/.test(v)
@@ -48,7 +49,7 @@ function Frame({ title, text, children }: { title: string; text: string; childre
             {tr("Location intelligence for Cambodia")}
           </p>
           <h2 className="mb-6 text-2xl font-extrabold tracking-tight text-ink">
-            {tr("One clear score for any location in Phnom Penh.")}
+            {tr("See who is left out, and where a new clinic or school would help most.")}
           </h2>
           <MapPreview />
         </div>
@@ -57,10 +58,14 @@ function Frame({ title, text, children }: { title: string; text: string; childre
   )
 }
 
-const DemoNote = () => (
-  <p className="mt-6 rounded-lg border border-line bg-panel px-4 py-3 text-xs leading-relaxed text-muted">
-    {tr("This is a design demo without real accounts. Passwords are never sent or saved, so please don't use a real one.")}
-  </p>
+/** Where to go after signing in, such as /my-properties/new. */
+const nextPage = () => safeNext(new URLSearchParams(window.location.search).get("next"))
+/** Keeps that page when someone switches between signing in and signing up. */
+const useQuery = () => useSyncExternalStore(() => () => {}, () => window.location.search, () => "")
+const problem = (e: unknown) => tr(e instanceof ApiError ? (e.status === 429 ? "Too many tries. Please wait a few minutes." : e.message) : "Something went wrong. Please try again.")
+
+const FormError = ({ children }: { children: string }) => (
+  <p role="alert" className="rounded-lg border border-acc px-4 py-3 text-sm font-medium empty:hidden">{children}</p>
 )
 
 export function SignIn() {
@@ -68,8 +73,10 @@ export function SignIn() {
   const [form, setForm] = useState({ email: "", password: "" })
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({})
   const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState("")
+  const query = useQuery()
   const toast = useToast()
-  const submit = (e: { preventDefault: () => void }) => {
+  const submit = async (e: { preventDefault: () => void }) => {
     e.preventDefault()
     const next = {
       email: validEmail(form.email) ? undefined : tr("Enter an email like name@example.com"),
@@ -78,22 +85,23 @@ export function SignIn() {
     setErrors(next)
     if (next.email || next.password) return
     setBusy(true)
-    window.setTimeout(() => {
-      const name = form.email.split("@")[0].replace(/[._\d]+/g, " ").trim() || tr("Guest")
-      update((s) => ({
-        user: s.user?.email === form.email ? s.user : { name: name[0].toUpperCase() + name.slice(1), email: form.email },
-      }))
-      setSignedIn(true)
+    setFailed("")
+    try {
+      await signIn(form.email.trim(), form.password)
+      await refreshSession()
       toast(tr("You're signed in."))
-      go("/explore")
-    }, 600)
+      go(nextPage())
+    } catch (e) {
+      setFailed(problem(e))
+      setBusy(false)
+    }
   }
   return (
-    <Frame title={tr("Sign in")} text={tr("Get back to your saved areas and reports.")}>
+    <Frame title={tr("Sign in")} text={tr("Add and manage your listings. The map works without an account.")}>
       <form noValidate onSubmit={submit} className="grid gap-4">
         <Input label={tr("Email")} type="email" autoComplete="email" value={form.email} error={errors.email} onChange={(e: Change) => setForm({ ...form, email: e.target.value })} />
-        <Input label={tr("Password")} type="password" autoComplete="off" value={form.password} error={errors.password} onChange={(e: Change) => setForm({ ...form, password: e.target.value })} />
-        <Link href="/forgot-password" className={`${textLink} justify-self-end text-sm`}>{tr("Forgot password?")}</Link>
+        <Input label={tr("Password")} type="password" autoComplete="current-password" value={form.password} error={errors.password} onChange={(e: Change) => setForm({ ...form, password: e.target.value })} />
+        <FormError>{failed}</FormError>
         <Button type="submit" disabled={busy}>
           {busy ? (
             <>
@@ -106,9 +114,8 @@ export function SignIn() {
         </Button>
       </form>
       <p className="mt-6 text-sm text-muted">
-        {tr("New to Domroy?")}{" "}<Link href="/sign-up" className={textLink}>{tr("Create an account")}</Link>
+        {tr("New to Domroy?")}{" "}<Link href={`/sign-up${query}`} className={textLink}>{tr("Create an account")}</Link>
       </p>
-      <DemoNote />
     </Frame>
   )
 }
@@ -116,32 +123,47 @@ export function SignIn() {
 export function SignUp() {
   const go = useGo()
   const [form, setForm] = useState({ name: "", email: "", password: "" })
+  const [role, setRoleChoice] = useState<OwnRole>("user")
   const [errors, setErrors] = useState<{ name?: string; email?: string; password?: string }>({})
   const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState("")
+  const query = useQuery()
   const toast = useToast()
-  const submit = (e: { preventDefault: () => void }) => {
+  const submit = async (e: { preventDefault: () => void }) => {
     e.preventDefault()
     const next = {
       name: form.name.trim() ? undefined : tr("Enter your name"),
       email: validEmail(form.email) ? undefined : tr("Enter an email like name@example.com"),
-      password: form.password.length >= 8 ? undefined : tr("Use at least 8 characters"),
+      password: form.password.length >= 15 ? undefined : tr("Use at least 15 characters"),
     }
     setErrors(next)
     if (next.name || next.email || next.password) return
     setBusy(true)
-    window.setTimeout(() => {
-      update({ user: { name: form.name.trim(), email: form.email } })
-      setSignedIn(true)
-      toast(tr("Welcome, {0}. Pick an area to start.", form.name.trim()))
-      go("/explore")
-    }, 600)
+    setFailed("")
+    try {
+      await signUp(form.name.trim(), form.email.trim(), form.password)
+    } catch (e) {
+      setFailed(problem(e))
+      setBusy(false)
+      return
+    }
+    /* The account exists now. If only the type can't be saved, people can still choose it in Settings. */
+    try { if (role !== "user") await setRole(role) } catch { toast(tr("Your account is ready. Please choose your account type in Settings.")) }
+    await refreshSession()
+    toast(tr("Welcome, {0}.", form.name.trim()))
+    go(nextPage())
   }
   return (
-    <Frame title={tr("Create your account")} text={tr("Then pick an area and see how it scores.")}>
+    <Frame title={tr("Create your account")} text={tr("You only need one to add listings. The map is open to everyone.")}>
       <form noValidate onSubmit={submit} className="grid gap-4">
         <Input label={tr("Name")} autoComplete="name" value={form.name} error={errors.name} onChange={(e: Change) => setForm({ ...form, name: e.target.value })} />
         <Input label={tr("Email")} type="email" autoComplete="email" value={form.email} error={errors.email} onChange={(e: Change) => setForm({ ...form, email: e.target.value })} />
-        <Input label={tr("Password")} type="password" autoComplete="off" hint={tr("At least 8 characters")} value={form.password} error={errors.password} onChange={(e: Change) => setForm({ ...form, password: e.target.value })} />
+        <Input label={tr("Password")} type="password" autoComplete="new-password" hint={tr("At least 15 characters. A short sentence is easy to remember.")} value={form.password} error={errors.password} onChange={(e: Change) => setForm({ ...form, password: e.target.value })} />
+        <div>
+          <Choice label={tr("I am")} value={role} onChange={setRoleChoice} options={roleOptions()} />
+          <p className="mt-2 text-xs text-muted">{tr("Landlords and brokers can add listings. You can change this later.")}</p>
+        </div>
+        <FormError>{failed}</FormError>
         <Button type="submit" disabled={busy} className="mt-2">
           {busy ? (
             <>
@@ -154,37 +176,7 @@ export function SignUp() {
         </Button>
       </form>
       <p className="mt-6 text-sm text-muted">
-        {tr("Already have an account?")}{" "}<Link href="/sign-in" className={textLink}>{tr("Sign in")}</Link>
-      </p>
-      <DemoNote />
-    </Frame>
-  )
-}
-
-export function ForgotPassword() {
-  const [email, setEmail] = useState("")
-  const [error, setError] = useState("")
-  const [done, setDone] = useState(false)
-  return (
-    <Frame title={tr("Reset your password")} text={tr("Enter the email you signed up with.")}>
-      {done ? (
-        <p aria-live="polite" className="rounded-lg border border-line bg-panel px-4 py-3 text-sm">{tr("On the live site, a reset link would go to {0}. This demo has no email service, so nothing was sent.", email)}</p>
-      ) : (
-        <form
-          noValidate
-          className="grid gap-4"
-          onSubmit={(e: { preventDefault: () => void }) => {
-            e.preventDefault()
-            if (validEmail(email)) setDone(true)
-            else setError(tr("Enter an email like name@example.com"))
-          }}
-        >
-          <Input label={tr("Email")} type="email" autoComplete="email" value={email} error={error} onChange={(e: Change) => { setEmail(e.target.value); setError("") }} />
-          <Button type="submit">{tr("Send reset link")}</Button>
-        </form>
-      )}
-      <p className="mt-6 text-sm">
-        <Link href="/sign-in" className={textLink}>{tr("Back to sign in")}</Link>
+        {tr("Already have an account?")}{" "}<Link href={`/sign-in${query}`} className={textLink}>{tr("Sign in")}</Link>
       </p>
     </Frame>
   )

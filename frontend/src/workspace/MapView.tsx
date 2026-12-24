@@ -1,70 +1,27 @@
-import { tr } from "@/lib/i18n"
-import "leaflet/dist/leaflet.css"
 import L from "leaflet"
 import { useEffect, useMemo } from "react"
-import { Circle, MapContainer, Marker, Polygon, Polyline, TileLayer, useMap, useMapEvents } from "react-leaflet"
-import { PHNOM_PENH, type LatLng, type LayerKey, type Poi, type Radius } from "./data"
+import { Circle, GeoJSON, MapContainer, Marker, Polygon, useMap } from "react-leaflet"
+import { PHNOM_PENH, ResizeWatcher, Tiles } from "@/components/app/base-map"
+import { SangkatLines } from "@/components/app/sangkat-lines"
+import type { HexMap, HexProps, Listing, Radius, Site } from "@/lib/api"
+import { listingPrice, listingTitle } from "@/lib/labels"
+import { stepOf, type LayerId } from "./layers"
 
 type Props = {
-  dark: boolean
-  center: LatLng | null
+  hexes: HexMap
+  layer: LayerId
+  values: Map<string, number | null>
+  selected: HexProps | null
   radius: Radius
-  polygon: LatLng[] | null
-  draft: LatLng[]
-  drawing: boolean
-  pois: Poi[]
-  inRange: Set<string>
-  layers: Record<LayerKey, boolean>
-  activeId: string | null
-  onMapClick: (p: LatLng) => void
-  onPoiHover: (id: string | null) => void
+  sites: Site[]
+  listings: Listing[]
+  label: (hex: HexProps) => string
+  onSelect: (hex: HexProps | null) => void
+  onOpenListing: (id: string) => void
   onReady: (map: L.Map) => void
 }
 
-const zoomFor: Record<Radius, number> = { 500: 16, 1000: 15, 2000: 14 }
-
-function iconFor(p: Poi, active: boolean, dim: boolean) {
-  const cls = `${active ? " is-active" : ""}${dim ? " is-dim" : ""}`
-  const html =
-    p.kind === "properties"
-      ? `<span class="dr-price${cls}">${p.price?.replace("/mo", "")}</span>`
-      : `<span class="dr-dot ${p.kind === "competitors" ? "dr-comp" : "dr-fac"}${cls}"></span>`
-  return L.divIcon({ html, className: "dr-icon", iconSize: [0, 0] })
-}
-
-const pinIcon = L.divIcon({
-  className: "dr-icon",
-  iconSize: [0, 0],
-  html: '<span class="dr-pin"><span></span></span>',
-})
-
-function Events({ onMapClick }: { onMapClick: (p: LatLng) => void }) {
-  useMapEvents({ click: (e) => onMapClick([e.latlng.lat, e.latlng.lng]) })
-  return null
-}
-
-function FlyTo({ center, radius, polygon }: { center: LatLng | null; radius: Radius; polygon: LatLng[] | null }) {
-  const map = useMap()
-  useEffect(() => {
-    if (polygon && polygon.length > 2) {
-      map.flyToBounds(L.latLngBounds(polygon), { padding: [80, 80], duration: 0.8 })
-    } else if (center) {
-      map.flyTo(center, zoomFor[radius], { duration: 0.8 })
-    }
-  }, [center, radius, polygon, map])
-  return null
-}
-
-// Keep Leaflet sized correctly when the sidebar opens or closes.
-function ResizeWatcher() {
-  const map = useMap()
-  useEffect(() => {
-    const ro = new ResizeObserver(() => map.invalidateSize({ animate: false }))
-    ro.observe(map.getContainer())
-    return () => ro.disconnect()
-  }, [map])
-  return null
-}
+const credit = 'Data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>, <a href="https://www.worldpop.org">WorldPop</a>'
 
 function Ready({ onReady }: { onReady: (m: L.Map) => void }) {
   const map = useMap()
@@ -72,62 +29,65 @@ function Ready({ onReady }: { onReady: (m: L.Map) => void }) {
   return null
 }
 
-export default function MapView(props: Props) {
-  const { dark, center, radius, polygon, draft, drawing, pois, inRange, layers, activeId } = props
+export default function MapView({ hexes, layer, values, selected, radius, sites, listings, label, onSelect, onOpenListing, onReady }: Props) {
+  const byId = useMemo(() => new Map(hexes.features.map((f) => [f.properties.hex_id, f])), [hexes])
+  const shape = selected && byId.get(selected.hex_id)
 
-  const tiles = dark
-    ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-    : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-
-  const visible = useMemo(() => pois.filter((p) => layers[p.kind]), [pois, layers])
+  /* Leaflet reads these only when it draws the layer, so the key redraws it when they change. */
+  const cells = useMemo(() => (
+    <GeoJSON
+      key={`${layer}-${values.size}`}
+      data={hexes}
+      attribution={credit}
+      style={(f) => {
+        const step = stepOf(layer, values.get((f?.properties as HexProps).hex_id))
+        return { className: `dr-hex dr-step-${step ?? "none"}` }
+      }}
+      onEachFeature={(f, l) => {
+        const hex = f.properties as HexProps
+        l.bindTooltip(() => label(hex), { sticky: true, direction: "top", className: "dr-tip" })
+        l.on("click", (e: L.LeafletMouseEvent) => { L.DomEvent.stopPropagation(e); onSelect(hex) })
+      }}
+    />
+  ), [hexes, layer, values, label, onSelect])
 
   return (
-    <MapContainer
-      center={PHNOM_PENH}
-      zoom={14}
-      minZoom={11}
-      zoomControl={false}
-      className={`absolute inset-0 z-0 ${drawing ? "cursor-crosshair" : ""}`}
-      attributionControl
-    >
-      <TileLayer
-        key={tiles}
-        url={tiles}
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        subdomains="abcd"
-        maxZoom={20}
-      />
-      <Events onMapClick={props.onMapClick} />
-      <FlyTo center={center} radius={radius} polygon={polygon} />
+    <MapContainer center={PHNOM_PENH} zoom={11} minZoom={10} zoomControl={false} className="absolute inset-0 z-0">
+      <Tiles />
+      {cells}
+      <SangkatLines />
       <ResizeWatcher />
-      <Ready onReady={props.onReady} />
-
-      {center && !polygon && <Circle center={center} radius={radius} className="dr-radius" />}
-      {polygon && <Polygon positions={polygon} className="dr-polygon" />}
-      {drawing && draft.length > 0 && (
+      <Ready onReady={onReady} />
+      {shape && selected && (
         <>
-          <Polyline positions={draft} className="dr-draft" />
-          {draft.map((p, i) => (
-            <Marker key={i} position={p} icon={L.divIcon({ className: "dr-icon", iconSize: [0, 0], html: '<span class="dr-vertex"></span>' })} />
-          ))}
+          <Circle center={[selected.lat, selected.lon]} radius={radius} interactive={false} className="dr-radius" />
+          <Polygon positions={shape.geometry.coordinates[0].map(([lon, lat]) => [lat, lon])} interactive={false} className="dr-selected" />
         </>
       )}
-
-      {visible.map((p) => (
+      {sites.map((s) => {
+        const hex = byId.get(s.hex_id)?.properties
+        return hex && (
+          <Marker
+            key={s.hex_id}
+            position={[s.lat, s.lon]}
+            title={`${s.rank}. ${s.sangkat}`}
+            alt={`${s.rank}. ${s.sangkat}`}
+            zIndexOffset={1000}
+            icon={L.divIcon({ className: "dr-icon", iconSize: [0, 0], html: `<span class="dr-rank">${s.rank}</span>` })}
+            eventHandlers={{ click: () => onSelect(hex), keypress: (e) => { if (e.originalEvent.key === "Enter") onSelect(hex) } }}
+          />
+        )
+      })}
+      {listings.map((l) => (
         <Marker
-          key={p.id}
-          position={p.pos}
-          icon={iconFor(p, p.id === activeId, center !== null && !inRange.has(p.id))}
-          zIndexOffset={p.id === activeId ? 1000 : p.kind === "properties" ? 200 : 0}
-          title={tr(p.name)}
-          eventHandlers={{
-            mouseover: () => props.onPoiHover(p.id),
-            mouseout: () => props.onPoiHover(null),
-          }}
+          key={l.id}
+          position={[l.lat, l.lon]}
+          title={listingTitle(l)}
+          alt={listingTitle(l)}
+          icon={L.divIcon({ className: "dr-icon", iconSize: [0, 0], html: `<span class="dr-price">${listingPrice(l)}</span>` })}
+          eventHandlers={{ click: () => onOpenListing(l.id) }}
         />
       ))}
-
-      {center && <Marker position={center} icon={pinIcon} zIndexOffset={2000} interactive={false} />}
     </MapContainer>
   )
 }

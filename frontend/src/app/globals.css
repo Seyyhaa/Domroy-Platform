@@ -148,7 +148,8 @@ dialog::backdrop {
 }
 
 /* ---------- Map (Leaflet) ---------- */
-.leaflet-container {
+/* Written twice to win over Leaflet's own file, which loads later. */
+.leaflet-container.leaflet-container {
   font-family: var(--font-sans);
   background: var(--panel);
 }
@@ -259,6 +260,72 @@ dialog::backdrop {
 .leaflet-control-attribution {
   font-size: 10px;
 }
+
+/* Areas that stay navy use the dark steps in both themes. */
+.dr-on-navy { --step-1: #5a2b2c; --step-2: #96423a; --step-3: #dd6a55; --step-4: #ffc4b6; }
+
+/* Score layer: one hue, stronger means a higher score. Dark mode has its own steps. */
+:root {
+  --step-1: light-dark(#fbd9cf, #5a2b2c);
+  --step-2: light-dark(#f5a48f, #96423a);
+  --step-3: light-dark(#dc5f49, #dd6a55);
+  --step-4: light-dark(#8f2417, #ffc4b6);
+  --step-none: light-dark(#c3cad4, #39475c);
+}
+.dr-step-0 { --fill: transparent; }
+.dr-step-1 { --fill: var(--step-1); }
+.dr-step-2 { --fill: var(--step-2); }
+.dr-step-3 { --fill: var(--step-3); }
+.dr-step-4 { --fill: var(--step-4); }
+.dr-step-none { --fill: var(--step-none); }
+.dr-hex {
+  fill: var(--fill);
+  fill-opacity: 0.72;
+  stroke: var(--bg);
+  stroke-width: 1;
+  stroke-opacity: 0.8;
+}
+.dr-hex.dr-step-none { fill-opacity: 0.35; }
+.dr-hex:hover { stroke: var(--ink); stroke-width: 2; stroke-opacity: 1; }
+.dr-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--fill);
+  border: 1px solid var(--muted);
+}
+.dr-border {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 0.8;
+  stroke-opacity: 0.55;
+}
+.dr-selected {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.dr-rank {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--deep);
+  color: #fff;
+  border: 2px solid #fff;
+  font: 700 14px/1 var(--font-sans);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+}
+.leaflet-tooltip.dr-tip {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font: 600 12px/1.3 var(--font-sans);
+}
+.leaflet-tooltip.dr-tip::before { display: none; }
 
 @page { size: A4; margin: 16mm; }
 @media print {

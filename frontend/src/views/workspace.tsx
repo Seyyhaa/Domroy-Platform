@@ -1,6 +1,5 @@
 "use client"
 
-import { LanguageToggle } from "@/components/ui/language-toggle"
 import { tr } from "@/lib/i18n"
 import Link from "next/link"
 import { useState } from "react"
@@ -10,12 +9,11 @@ import { Empty, Page, Panel, textLink } from "@/components/app/parts"
 import { ArrowRightIcon, BuildingIcon, FileIcon, FolderIcon, PinIcon } from "@/components/home/icons"
 import { Button, LinkButton } from "@/components/ui/button"
 import { ConfirmDialog, Dialog } from "@/components/ui/dialog"
-import { Check, Choice, Input } from "@/components/ui/form"
+import { Input } from "@/components/ui/form"
 import { useToast } from "@/components/ui/toast"
 import { analyze, areaById, categoryById, localName, placeOf, priceOf, radiusLabel, reportTitle } from "@/data/engine"
 import { useGo } from "@/lib/routes"
-import { setSignedIn } from "@/lib/session"
-import { allListings, dateLabel, newId, placeName, resetAll, selectPlace, today, toggleSavedArea, update, useStore, type ItemRef, type Project, type State } from "@/lib/store"
+import { allListings, dateLabel, newId, placeName, selectPlace, today, toggleSavedArea, update, useStore, type ItemRef, type Project, type State } from "@/lib/store"
 
 type Change = { target: { value: string } }
 
@@ -385,111 +383,6 @@ export function ProjectDetail({ id }: { id: string }) {
             </p>
           )}
         </Dialog>
-      )}
-    </Page>
-  )
-}
-
-export function Account() {
-  const go = useGo()
-  const { user, theme, notifications } = useStore()
-  const [form, setForm] = useState({ name: user?.name ?? "", email: user?.email ?? "" })
-  const [errors, setErrors] = useState<{ name?: string; email?: string }>({})
-  const [clearing, setClearing] = useState(false)
-  const toast = useToast()
-  return (
-    <Page sample={false} title={tr("Settings")} text={tr("Changes are kept in this browser.")}>
-      <div className="grid max-w-2xl gap-4">
-        <Panel title={tr("Profile")}>
-          {user ? (
-            <form
-              noValidate
-              className="grid gap-4"
-              onSubmit={(e: { preventDefault: () => void }) => {
-                e.preventDefault()
-                const next = {
-                  name: form.name.trim() ? undefined : tr("Enter your name"),
-                  email: /^\S+@\S+\.\S+$/.test(form.email) ? undefined : tr("Enter an email like name@example.com"),
-                }
-                setErrors(next)
-                if (!next.name && !next.email) {
-                  update({ user: { name: form.name.trim(), email: form.email } })
-                  toast(tr("Profile saved."))
-                }
-              }}
-            >
-              <Input label={tr("Name")} value={form.name} error={errors.name} onChange={(e: Change) => setForm({ ...form, name: e.target.value })} />
-              <Input label={tr("Email")} type="email" value={form.email} error={errors.email} onChange={(e: Change) => setForm({ ...form, email: e.target.value })} />
-              <Button type="submit" className="w-fit">{tr("Save profile")}</Button>
-            </form>
-          ) : (
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="text-muted">{tr("You're using Domroy as a guest.")}</p>
-              <LinkButton href="/sign-in">{tr("Sign In")}</LinkButton>
-            </div>
-          )}
-        </Panel>
-        <Panel title={tr("Language and theme")}>
-          <div className="grid gap-6">
-            <div>
-              <p className="mb-1 text-[15px] font-medium">{tr("Language")}</p>
-              <LanguageToggle text="full" />
-            </div>
-            <Choice
-              label={tr("Theme")}
-              value={theme}
-              onChange={(v) => update({ theme: v })}
-              options={[
-                { value: "system", label: tr("Same as device") },
-                { value: "light", label: tr("Light") },
-                { value: "dark", label: tr("Dark") },
-              ]}
-            />
-          </div>
-        </Panel>
-        <Panel title={tr("Notifications")}>
-          <div className="divide-y divide-line">
-            {([
-              ["reports", tr("Report updates"), tr("When data in a saved report changes")],
-              ["listings", tr("New properties"), tr("When a property is listed in a saved area")],
-              ["tips", tr("Tips"), tr("Short guides to using Domroy")],
-            ] as const).map(([k, label, hint]) => (
-              <Check key={k} label={label} hint={hint} checked={notifications[k]} onChange={(v) => update({ notifications: { ...notifications, [k]: v } })} />
-            ))}
-          </div>
-          <p className="mt-3 text-xs text-muted">{tr("Your choices are saved, but this demo doesn't send notifications.")}</p>
-        </Panel>
-        <Panel title={tr("Account")}>
-          <div className="flex flex-wrap gap-2">
-            {user && (
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setSignedIn(false)
-                  toast(tr("You're signed out."))
-                  go("/")
-                }}
-              >
-                {tr("Sign out")}
-              </Button>
-            )}
-            <Button variant="ghost" onClick={() => setClearing(true)}>
-              {tr("Clear my data")}
-            </Button>
-          </div>
-        </Panel>
-      </div>
-      {clearing && (
-        <ConfirmDialog
-          title={tr("Clear your data?")}
-          text={tr("Your reports, projects, saved items, listings and chat in this browser will go back to the sample set. This can't be undone.")}
-          action={tr("Clear data")}
-          onClose={() => setClearing(false)}
-          onConfirm={() => {
-            resetAll()
-            toast(tr("Your data was cleared."))
-          }}
-        />
       )}
     </Page>
   )
