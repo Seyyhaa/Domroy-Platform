@@ -23,6 +23,11 @@ if (env.MONGODB_URI && env.BETTER_AUTH_SECRET) {
       ? createMailer(smtp({ host, port, user, password, from: env.EMAIL_FROM ?? user }))
       : undefined;
   if (!mailer) console.warn("EMAIL_USER is not set: password reset and email checks are off.");
+  const { GOOGLE_CLIENT_ID: clientId, GOOGLE_CLIENT_SECRET: clientSecret } = env;
+  const google = clientId && clientSecret ? { clientId, clientSecret } : undefined;
+  if (!google) {
+    console.warn("GOOGLE_CLIENT_ID or GOOGLE_CLIENT_SECRET is not set: Google sign-in is off.");
+  }
   const auth = createAuth({
     client,
     db,
@@ -30,6 +35,7 @@ if (env.MONGODB_URI && env.BETTER_AUTH_SECRET) {
     baseURL: env.BETTER_AUTH_URL,
     ipHeader: env.CLIENT_IP_HEADER,
     mailer,
+    google,
   });
   const siteUrl = env.BETTER_AUTH_URL;
   accounts = { auth, db, siteUrl, sendsEmail: mailer !== undefined };

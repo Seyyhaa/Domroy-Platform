@@ -7,8 +7,19 @@ import { currentUser, requireUser } from "./guards.js";
 export function accountRoutes(auth: Auth, sendsEmail: boolean) {
   const router = Router();
 
+  // The website shows a button only for the ways to sign in that are set up.
+  router.get("/sign-in-options", (_req, res) => {
+    res.json({ google: Boolean(auth.options.socialProviders?.google) });
+  });
+
   router.get("/me", async (req, res) => {
-    res.json({ user: (await currentUser(auth, req)) ?? null, sends_email: sendsEmail });
+    const user = await currentUser(auth, req);
+    const { internalAdapter } = await auth.$context;
+    // Someone who only uses Google has no password.
+    const has_password = user
+      ? Boolean(await internalAdapter.findCredentialAccount(user.id))
+      : false;
+    res.json({ user: user ?? null, sends_email: sendsEmail, has_password });
   });
 
   // People describe themselves here. It is not proof, and admin is never a choice.

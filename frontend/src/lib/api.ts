@@ -176,7 +176,7 @@ export const removeAlert = (id: string) => send("DELETE", `/api/alerts/${encodeU
 export const getTelegramLink = async () => (await send<{ url: string }>("POST", "/api/telegram/link")).url
 
 /** `sends_email`: the server has an email service, so new listings need a confirmed address. */
-export const getMe = () => request<{ user: User | null; sends_email: boolean }>("/api/me")
+export const getMe = () => request<{ user: User | null; sends_email: boolean; has_password: boolean }>("/api/me")
 export const sendConfirmEmail = (email: string) => send("POST", "/api/auth/send-verification-email", { email })
 export const confirmEmail = (token: string) => request<object>(`/api/auth/verify-email?token=${encodeURIComponent(token)}`)
 /** The answer is the same when nobody has this email address. */
@@ -185,9 +185,14 @@ export const saveNewPassword = (token: string, newPassword: string) => send("POS
 export const setRole = async (role: Exclude<Role, "admin">) => (await send<{ user: User }>("PATCH", "/api/me/role", { role })).user
 export const signIn = (email: string, password: string) => send("POST", "/api/auth/sign-in/email", { email, password })
 export const signUp = (name: string, email: string, password: string) => send("POST", "/api/auth/sign-up/email", { name, email, password })
+/** Which other ways to sign in are set up on the server. */
+export const getSignInOptions = () => request<{ google: boolean }>("/api/sign-in-options")
+/** Gives the address of Google's page. Google sends people back to one of these pages of this website. */
+export const startGoogle = async (pages: { callbackURL: string; newUserCallbackURL?: string; errorCallbackURL: string }) =>
+  (await send<{ url: string }>("POST", "/api/auth/sign-in/social", { provider: "google", ...pages })).url
 export const changeName = (name: string) => send("POST", "/api/auth/update-user", { name })
 /** Also deletes the listings, photos and alerts of this account. */
-export const deleteAccount = (password: string) => send("POST", "/api/auth/delete-user", { password })
+export const deleteAccount = (password?: string) => send("POST", "/api/auth/delete-user", { password })
 export const signOut = () => send("POST", "/api/auth/sign-out")
 
 type State<T> = { key: string; data?: T; error?: ApiError }

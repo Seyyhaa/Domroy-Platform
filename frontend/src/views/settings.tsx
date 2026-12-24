@@ -11,7 +11,7 @@ import { LanguageToggle } from "@/components/ui/language-toggle"
 import { useToast } from "@/components/ui/toast"
 import { ApiError, changeName, deleteAccount, type User } from "@/lib/api"
 import { tr } from "@/lib/i18n"
-import { refreshSession, setSession, signOut, useSendsEmail, useSession } from "@/lib/session"
+import { refreshSession, setSession, signOut, useHasPassword, useSendsEmail, useSession } from "@/lib/session"
 import { resetAll, update, useStore } from "@/lib/store"
 import { clearThida } from "@/lib/thida-chat"
 import { forgetDraft } from "./listings"
@@ -40,16 +40,17 @@ function Profile({ user }: { user: User }) {
   )
 }
 
-/** Asks for the password, so nobody else can do this on a computer where someone is still signed in. */
+/** Asks for the password, or a new Google sign-in, so nobody else can do this on a computer where someone is still signed in. */
 function DeleteAccount({ onClose }: { onClose: () => void }) {
   const toast = useToast()
+  const hasPassword = useHasPassword()
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string>()
   const [busy, setBusy] = useState(false)
   const remove = async () => {
-    if (!password) return setError(tr("Enter your password."))
+    if (hasPassword && !password) return setError(tr("Enter your password."))
     setBusy(true)
-    try { await deleteAccount(password) } catch (e) {
+    try { await deleteAccount(hasPassword ? password : undefined) } catch (e) {
       setError(tr(e instanceof ApiError ? e.message : "Something went wrong. Please try again."))
       setBusy(false)
       return
@@ -63,7 +64,7 @@ function DeleteAccount({ onClose }: { onClose: () => void }) {
     <Dialog title={tr("Delete your account?")} onClose={onClose}>
       <form noValidate className="grid gap-4" onSubmit={(e) => { e.preventDefault(); void remove() }}>
         <p className="leading-relaxed text-muted">{tr("Your account, listings, photos and alerts will be deleted for good, and so will your saved items in this browser. This can't be undone.")}</p>
-        <Input label={tr("Password")} type="password" autoComplete="current-password" value={password} error={error} onChange={(e: { target: { value: string } }) => { setPassword(e.target.value); setError(undefined) }} />
+        {hasPassword ? <Input label={tr("Password")} type="password" autoComplete="current-password" value={password} error={error} onChange={(e: { target: { value: string } }) => { setPassword(e.target.value); setError(undefined) }} /> : error && <p role="alert" className="text-sm font-medium">{error}</p>}
         <div className="flex flex-wrap justify-end gap-2">
           <Button type="button" variant="ghost" onClick={onClose}>{tr("Cancel")}</Button>
           <Button type="submit" variant="danger" disabled={busy}>{tr("Delete account")}</Button>

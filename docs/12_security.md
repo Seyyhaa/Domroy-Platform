@@ -43,7 +43,7 @@ Someone patient, with many internet addresses, can still collect contacts slowly
 | Reports, projects, saved places | only that browser | Never sent to us |
 
 - **Email check:** a new listing needs a confirmed email address. **Forgot password** sends a link that works once, for 1 hour, and signs out every browser. Both are on when the email settings are filled in: `13_email.md`.
-- **Delete account** is in Settings and asks for the password. It deletes the account, listings, photos, alerts and the Telegram link at once. Old backups still hold them until the backup is deleted.
+- **Delete account** is in Settings and asks for the password. People who only use Google must have signed in during the last 10 minutes. It deletes the account, listings, photos, alerts and the Telegram link at once. Old backups still hold them until the backup is deleted.
 - People can only change their own listings. Nobody can make themselves an admin.
 - The API's log has no emails, internet addresses, passwords or search words. nginx's log does have internet addresses, to find out who attacks. Old lines are deleted after 30 MB.
 - The database has no open port on our own server. Secrets are only in `.env`, never in Git.

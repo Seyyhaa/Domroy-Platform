@@ -3,7 +3,9 @@
 import { PreferencesMenu } from "@/components/ui/preferences-menu"
 import { tr } from "@/lib/i18n"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react"
+import { FcGoogle } from "react-icons/fc"
 import { LuArrowLeft, LuLoaderCircle } from "react-icons/lu"
 import { textLink } from "@/components/app/parts"
 import MapPreview from "@/components/home/map-preview"
@@ -13,7 +15,7 @@ import { roleOptions, type OwnRole } from "@/components/app/role-picker"
 import { Choice, Input } from "@/components/ui/form"
 import { useToast } from "@/components/ui/toast"
 import { useGo } from "@/lib/routes"
-import { ApiError, askNewPassword, confirmEmail, saveNewPassword, setRole, signIn, signUp } from "@/lib/api"
+import { ApiError, askNewPassword, confirmEmail, getSignInOptions, saveNewPassword, setRole, signIn, signUp, startGoogle, useData } from "@/lib/api"
 import { refreshSession, safeNext, setSession, useSendsEmail, useSession } from "@/lib/session"
 
 type Change = { target: { value: string } }
@@ -61,7 +63,11 @@ function Frame({ title, text, children }: { title: string; text: string; childre
 /** Where to go after signing in, such as /my-properties/new. */
 const nextPage = () => safeNext(new URLSearchParams(window.location.search).get("next"))
 /** Keeps that page when someone switches between signing in and signing up. */
-const useQuery = () => useSyncExternalStore(() => () => {}, () => window.location.search, () => "")
+const useQuery = () => {
+  const params = new URLSearchParams(useSyncExternalStore(() => () => {}, () => window.location.search, () => ""))
+  const next = params.get("next")
+  return { query: next ? `?next=${encodeURIComponent(next)}` : "", error: params.get("error"), fromGoogle: params.has("google") }
+}
 const problem = (e: unknown) => tr(e instanceof ApiError ? (e.status === 429 ? "Too many tries. Please wait a few minutes." : e.message) : "Something went wrong. Please try again.")
 
 const FormError = ({ children }: { children: string }) => (
@@ -72,13 +78,64 @@ const Note = ({ children }: { children: string }) => (
   <p className="mt-6 rounded-lg border border-line bg-panel px-4 py-3 text-xs leading-relaxed text-muted">{children}</p>
 )
 
+/** The reason Google sign-in stopped, which the server adds to the address of the sign-in page. */
+function googleProblem(error: string | null) {
+  if (!error) return ""
+  if (error === "access_denied") return tr("Google sign-in was cancelled.")
+  if (error === "account_not_linked") return tr("This email already has a Domroy account. Please sign in with your password.")
+  return tr("Google sign-in didn't work. Please try again.")
+}
+
+/** The account type chosen on the sign-up page, kept in this tab while the person is at Google. */
+const ROLE_KEY = "domroy-google-role"
+
+/** Shows nothing when Google sign-in is not set up on the server. */
+function GoogleButton({ role = "user", disabled, onError }: { role?: OwnRole; disabled: boolean; onError: (text: string) => void }) {
+  const { data } = useData("sign-in-options", getSignInOptions)
+  const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    /* The Back button can bring this page back exactly as it was left. */
+    const ready = () => setBusy(false)
+    window.addEventListener("pageshow", ready)
+    return () => window.removeEventListener("pageshow", ready)
+  }, [])
+  if (!data?.google) return null
+  const start = async () => {
+    setBusy(true)
+    onError("")
+    const next = nextPage()
+    const query = `next=${encodeURIComponent(next)}`
+    try {
+      if (role !== "user") sessionStorage.setItem(ROLE_KEY, role)
+      window.location.assign(await startGoogle({
+        callbackURL: next,
+        newUserCallbackURL: role === "user" ? undefined : `/sign-up?google=1&${query}`,
+        errorCallbackURL: `/sign-in?${query}`,
+      }))
+    } catch (e) {
+      onError(problem(e))
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="mt-4 grid gap-4">
+      <p className="flex items-center gap-3 text-xs text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">{tr("or")}</p>
+      <Button variant="outline" disabled={busy || disabled} onClick={start}>
+        {busy ? <LuLoaderCircle className="size-4.5 animate-spin" /> : <FcGoogle className="size-4.5" aria-hidden />}
+        {tr("Continue with Google")}
+      </Button>
+    </div>
+  )
+}
+
 export function SignIn() {
   const go = useGo()
   const [form, setForm] = useState({ email: "", password: "" })
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({})
   const [busy, setBusy] = useState(false)
-  const [failed, setFailed] = useState("")
-  const query = useQuery()
+  /* null: nothing tried on this visit yet, so a problem from Google still shows. */
+  const [failed, setFailed] = useState<string | null>(null)
+  const { query, error } = useQuery()
   const toast = useToast()
   const submit = async (e: { preventDefault: () => void }) => {
     e.preventDefault()
@@ -106,7 +163,7 @@ export function SignIn() {
         <Input label={tr("Email")} type="email" autoComplete="email" value={form.email} error={errors.email} onChange={(e: Change) => setForm({ ...form, email: e.target.value })} />
         <Input label={tr("Password")} type="password" autoComplete="current-password" value={form.password} error={errors.password} onChange={(e: Change) => setForm({ ...form, password: e.target.value })} />
         <Link href="/forgot-password" className={`${textLink} justify-self-end text-sm`}>{tr("Forgot password?")}</Link>
-        <FormError>{failed}</FormError>
+        <FormError>{failed ?? googleProblem(error)}</FormError>
         <Button type="submit" disabled={busy}>
           {busy ? (
             <>
@@ -118,6 +175,7 @@ export function SignIn() {
           )}
         </Button>
       </form>
+      <GoogleButton disabled={busy} onError={setFailed} />
       <p className="mt-6 text-sm text-muted">
         {tr("New to Domroy?")}{" "}<Link href={`/sign-up${query}`} className={textLink}>{tr("Create an account")}</Link>
       </p>
@@ -133,8 +191,21 @@ export function SignUp() {
   const [errors, setErrors] = useState<{ name?: string; email?: string; password?: string }>({})
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState("")
-  const query = useQuery()
+  const { query, fromGoogle } = useQuery()
+  const router = useRouter()
   const toast = useToast()
+  /* Someone new comes back from Google here, to save the account type they chose before. */
+  useEffect(() => {
+    if (!fromGoogle) return
+    const finish = async () => {
+      const chosen = roleOptions().find((o) => o.value === sessionStorage.getItem(ROLE_KEY))?.value
+      sessionStorage.removeItem(ROLE_KEY)
+      try { if (chosen) await setRole(chosen) } catch { toast(tr("Your account is ready. Please choose your account type in Settings.")) }
+      await refreshSession()
+      router.replace(nextPage())
+    }
+    void finish()
+  }, [fromGoogle, router, toast])
   const submit = async (e: { preventDefault: () => void }) => {
     e.preventDefault()
     const next = {
@@ -170,8 +241,8 @@ export function SignUp() {
           <p className="mt-2 text-xs text-muted">{tr("Landlords and brokers can add listings. You can change this later.")}</p>
         </div>
         <FormError>{failed}</FormError>
-        <Button type="submit" disabled={busy} className="mt-2">
-          {busy ? (
+        <Button type="submit" disabled={busy || fromGoogle} className="mt-2">
+          {busy || fromGoogle ? (
             <>
               <LuLoaderCircle className="size-4.5 animate-spin" />
               {tr("Creating account...")}
@@ -181,6 +252,7 @@ export function SignUp() {
           )}
         </Button>
       </form>
+      <GoogleButton role={role} disabled={busy || fromGoogle} onError={setFailed} />
       <p className="mt-6 text-sm text-muted">
         {tr("Already have an account?")}{" "}<Link href={`/sign-in${query}`} className={textLink}>{tr("Sign in")}</Link>
       </p>

@@ -21,6 +21,11 @@ services:
         sync: false
       - key: BETTER_AUTH_URL
         sync: false
+      # From Google. Leave them empty to hide "Continue with Google". Steps: docs/11_google_login.md
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
       # From BotFather. Leave it empty to keep Telegram alerts off.
       - key: TELEGRAM_BOT_TOKEN
         sync: false
