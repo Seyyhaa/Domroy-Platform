@@ -37,6 +37,7 @@ beforeAll(async () => {
 afterAll(() => database.stop());
 beforeEach(async () => {
   await database.db.collection("listings").deleteMany({});
+  await database.db.collection("listing_photos").deleteMany({});
 });
 
 const agent = () => request.agent(app).set("Origin", siteUrl);
@@ -254,6 +255,79 @@ describe("changing a listing", () => {
   it("refuses an unknown id", async () => {
     const owner = await person("landlord");
     expect((await owner.patch("/api/listings/nope").send({ price_usd: 1 })).status).toBe(404);
+  });
+});
+
+describe("listing details and photos", () => {
+  const jpeg = (size = 40) =>
+    Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(size, 1)]).toString("base64");
+  const post = async (owner: Awaited<ReturnType<typeof person>>, extra = {}) => {
+    const res = await owner.post("/api/listings").send({ ...shop, ...extra });
+    expect(res.status).toBe(201);
+    return res.body.listing;
+  };
+
+  it("keeps the title, description and features", async () => {
+    const ana = await person("landlord");
+    const words = { title: "Corner shop", description: "Near a market.", features: ["Parking"] };
+    const { id } = await post(ana, words);
+    expect((await agent().get(`/api/listings/${id}`)).body.listing).toMatchObject(words);
+    const plain = await post(ana, { price_usd: 900 });
+    expect(plain).toMatchObject({ title: "", description: "", features: [], photos: [] });
+  });
+
+  it("adds, keeps and removes photos", async () => {
+    const ana = await person("landlord");
+    const { id } = await post(ana);
+    const url = `/api/listings/${id}/photos`;
+    const two = await ana.put(url).send({ photos: [jpeg(), jpeg(280_000)] });
+    expect(two.status).toBe(200);
+    const [first, second] = two.body.listing.photos;
+    const shown = await agent().get(second);
+    expect([shown.status, shown.type, shown.body.length]).toEqual([200, "image/jpeg", 280_003]);
+
+    const kept = await ana.put(url).send({ photos: [second.split("/").pop()] });
+    expect(kept.body.listing.photos).toEqual([second]);
+    expect((await agent().get(first)).status).toBe(404);
+
+    await ana.patch(`/api/listings/${id}`).send({ status: "inactive" });
+    expect((await agent().get(second)).status).toBe(404);
+    expect((await ana.get(second)).status).toBe(200);
+  });
+
+  it("starts as a draft and can be deleted, by its owner only", async () => {
+    const ana = await person("landlord");
+    const { id } = await post(ana, { status: "inactive" });
+    const url = `/api/listings/${id}`;
+    expect((await agent().get(url)).status).toBe(404);
+    await ana.patch(url).send({ status: "active" });
+    await ana.put(`${url}/photos`).send({ photos: [jpeg()] });
+    const bob = await person("landlord");
+    expect((await bob.delete(url)).status).toBe(403);
+    expect((await agent().delete(url)).status).toBe(401);
+    expect((await ana.delete(url)).status).toBe(200);
+    expect((await ana.get(url)).status).toBe(404);
+    expect(await database.db.collection("listing_photos").countDocuments({})).toBe(0);
+  });
+
+  it("refuses other files, too many photos and other people", async () => {
+    const ana = await person("landlord");
+    const { id } = await post(ana);
+    const url = `/api/listings/${id}/photos`;
+    const html = Buffer.from("<script>alert(1)</script>").toString("base64");
+    expect((await ana.put(url).send({ photos: [html] })).status).toBe(400);
+    expect((await ana.put(url).send({ photos: [jpeg(307_300)] })).status).toBe(400);
+    expect((await ana.put(url).send({ photos: Array(5).fill(jpeg()) })).status).toBe(400);
+    const bob = await person("landlord");
+    expect((await bob.put(url).send({ photos: [jpeg()] })).status).toBe(403);
+    expect(
+      (
+        await agent()
+          .put(url)
+          .send({ photos: [jpeg()] })
+      ).status,
+    ).toBe(401);
+    expect(await database.db.collection("listing_photos").countDocuments({})).toBe(0);
   });
 });
 

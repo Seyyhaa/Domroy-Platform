@@ -1,0 +1,10 @@
+[
+  { "id": "bkk1", "name": "BKK1", "khmer": "បឹងកេងកង ១", "sangkat_id": "sk-120102", "lat": 11.550398, "lon": 104.924917 },
+  { "id": "toul-kork", "name": "Toul Kork", "khmer": "ទួលគោក", "sangkat_id": "sk-120408", "lat": 11.578668, "lon": 104.891478 },
+  { "id": "chroy-changvar", "name": "Chroy Changvar", "khmer": "ជ្រោយចង្វារ", "sangkat_id": "sk-121001", "lat": 11.587126, "lon": 104.932774 },
+  { "id": "daun-penh", "name": "Daun Penh", "khmer": "ដូនពេញ", "sangkat_id": "sk-120206", "lat": 11.567722, "lon": 104.926374 },
+  { "id": "toul-tom-poung", "name": "Toul Tom Poung", "khmer": "ទួលទំពូង", "sangkat_id": "sk-120110", "lat": 11.539116, "lon": 104.916968 },
+  { "id": "olympic", "name": "Olympic", "khmer": "អូឡាំពិក", "sangkat_id": "sk-120105", "lat": 11.552681, "lon": 104.913346 },
+  { "id": "sen-sok", "name": "Sen Sok", "khmer": "សែនសុខ", "sangkat_id": "sk-120801", "lat": 11.587568, "lon": 104.867354 },
+  { "id": "chbar-ampov", "name": "Chbar Ampov", "khmer": "ច្បារអំពៅ", "sangkat_id": "sk-121202", "lat": 11.537398, "lon": 104.936625 }
+]

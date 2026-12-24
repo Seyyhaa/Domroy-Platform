@@ -13,6 +13,7 @@ import { businessRoutes } from "./modules/business/routes.js";
 import { explainRoutes } from "./modules/explain/routes.js";
 import { infrastructureRoutes } from "./modules/infrastructure/routes.js";
 import { marketplaceRoutes } from "./modules/marketplace/routes.js";
+import { PHOTO_BODY_LIMIT } from "./modules/marketplace/schema.js";
 
 /** Accounts and listings need a database. The map and scores do not. */
 export type Accounts = { auth: Auth; db: Db; siteUrl: string };
@@ -29,6 +30,7 @@ export function createApp({ data, accounts, log = false }: AppOptions): Express 
   if (log) app.use(requestLog);
   // Sign-in reads the raw request, so it has to come before express.json().
   if (accounts) app.all("/api/auth/*splat", toNodeHandler(accounts.auth));
+  app.put("/api/listings/:id/photos", express.json({ limit: PHOTO_BODY_LIMIT }));
   app.use(express.json({ limit: "20kb" }));
 
   // Used by the hosting provider and the team to check the API is up.
@@ -43,7 +45,7 @@ export function createApp({ data, accounts, log = false }: AppOptions): Express 
     app.use("/api", sameOrigin(siteUrl));
     app.use("/api", accountRoutes(auth), marketplaceRoutes(auth, db, data.sangkatShapes));
   } else {
-    app.use(["/api/auth", "/api/me", "/api/listings"], () => {
+    app.use(["/api/auth", "/api/me", "/api/listings", "/api/photos"], () => {
       throw new HttpError(503, "no_database", "Accounts and listings are not available right now.");
     });
   }
