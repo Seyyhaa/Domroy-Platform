@@ -211,7 +211,8 @@ One file, `src/lib/api.ts`, makes every request and holds the response types. No
 | Homepage | **MUST** | Remove foot traffic, ratings and "verified"; use the real figures |
 | Competitors, Compare | SHOULD | Real coffee shops and restaurants. **Hide if not connected** |
 | Analysis, Overview | SHOULD | Rebuild on `/api/analyze`. **Hide if not connected** |
-| Assistant, Reports, Projects | LATER | **Hide.** They depend on invented numbers |
+| Assistant | DONE | Thida answers from the open data with fixed rules |
+| Reports, Projects | LATER | **Hide.** They depend on invented numbers |
 | Settings | MUST | Keep language and theme, hide the rest |
 
 **Hide means:** remove the link and send the address to `/explore`. Keep the code.
