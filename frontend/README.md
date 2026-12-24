@@ -42,6 +42,8 @@ Overview, analysis, competitors, compare, reports and projects keep their origin
 - The eight areas in `src/data/areas.json` are each measured from the middle of one Sangkat. The build checks them
 - The only invented content is the example listings. They come from the API with `is_demo` and always show "Demo data"
 
+Reports download as PDF or Excel, in the current language, from `src/lib/report-file.ts`. The browser makes both files, so nothing is sent to the server. The PDF needs its own font files in `public/fonts` (Kantumruy Pro, regular and bold, open font licence), because it can't use the web fonts of the page.
+
 ## Thida, the assistant
 
 Thida answers in the chat on every page and at `/assistant`. When the API has a key for a language model, the model writes the answer from our data (`docs/09_thida_ai.md`). Otherwise fixed rules read the question and fill fixed sentences with numbers from the API and the frozen data.

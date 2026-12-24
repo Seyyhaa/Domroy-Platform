@@ -4,7 +4,7 @@ import { tr } from "@/lib/i18n"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
-import { LuArrowLeft, LuCopy, LuDownload, LuEye, LuFolderPlus, LuPrinter, LuShare2, LuTrash2 } from "react-icons/lu"
+import { LuArrowLeft, LuCopy, LuEye, LuFileDown, LuFolderPlus, LuPrinter, LuShare2, LuSheet, LuTrash2 } from "react-icons/lu"
 import { AddToProject, Empty, Page, PeopleChart, ProsCons, ScoreParts, textLink } from "@/components/app/parts"
 import { LoadError } from "@/components/app/load-error"
 import { WorkMap } from "@/components/app/work-map"
@@ -16,7 +16,7 @@ import { listingLine, loadAnalysis, money, radiusLabel, reportTitle, sourceNote,
 import { ApiError } from "@/lib/api"
 import { count as number, meters } from "@/lib/labels"
 import { canPrint, copyText, saveFile } from "@/lib/download"
-import { reportHtml, reportText } from "@/lib/report-file"
+import { reportExcel, reportPdf, reportText } from "@/lib/report-file"
 import { useGo } from "@/lib/routes"
 import { dateLabel, newId, placeName, today, update, useStore, type Report } from "@/lib/store"
 import { cn } from "@/lib/utils"
@@ -30,20 +30,29 @@ function useReportActions() {
   const toast = useToast()
   const [open, setOpen] = useState<{ what: "share" | "delete" | "project"; report: Report } | null>(null)
   const close = () => setOpen(null)
-  const download = async (r: Report) => {
-    const name = `Domroy ${r.title}`.replace(/[^\p{L}\p{M}\d ]+/gu, "").slice(0, 80)
-    let html: string
-    try { html = reportHtml(r, await loadAnalysis(r)) } catch (e) { return toast(tr(e instanceof ApiError ? e.message : "Something went wrong. Please try again.")) }
-    const result = await saveFile(name + ".html", html)
-    toast(result === "saved" ? tr("Report downloaded. Open it in a browser to print it or save it as PDF.") : result === "declined" ? tr("The report wasn't downloaded.") : tr("Downloads aren't available in this view. Use Share to copy the summary."))
+  /** The first download also loads the library and the font, so a second click must not start another one. */
+  const [busy, setBusy] = useState(false)
+  const download = async (r: Report, kind: "pdf" | "xlsx") => {
+    if (busy) return
+    setBusy(true)
+    toast(tr("Preparing the file..."))
+    try {
+      const file = await (kind === "pdf" ? reportPdf : reportExcel)(r, await loadAnalysis(r))
+      saveFile(`${`Domroy ${r.title}`.replace(/[^\p{L}\p{M}\d ]+/gu, "").slice(0, 80)}.${kind}`, file)
+      toast(tr("Report downloaded."))
+    } catch (e) {
+      toast(tr(e instanceof ApiError ? e.message : "Something went wrong. Please try again."))
+    } finally { setBusy(false) }
   }
+  const pdf = (r: Report) => download(r, "pdf")
+  const excel = (r: Report) => download(r, "xlsx")
   const duplicate = (r: Report) => { update((s) => ({ reports: [{ ...r, id: newId(), title: r.title + COPY, status: "Draft", created: today() }, ...s.reports] })); toast(tr("Copy added as a draft.")) }
   const r = open?.report
   const dialogs = !r ? null : open.what === "project" ? <AddToProject item={{ kind: "report", id: r.id }} onClose={close} />
     : open.what === "delete" ? <ConfirmDialog title={tr("Delete this report?")} text={tr("“{0}” will be removed from your reports and projects. This can't be undone.", reportTitle(r))} action={tr("Delete report")} onClose={close}
         onConfirm={() => { update((s) => ({ reports: s.reports.filter((x) => x.id !== r.id), projects: s.projects.map((p) => ({ ...p, items: p.items.filter((i) => !(i.kind === "report" && i.id === r.id)) })) })); toast(tr("Report deleted.")); if (pathname.startsWith("/reports/")) go("/reports") }} />
     : <ShareDialog report={r} onClose={close} />
-  return { download, duplicate, dialogs, share: (report: Report) => setOpen({ what: "share", report }), remove: (report: Report) => setOpen({ what: "delete", report }), project: (report: Report) => setOpen({ what: "project", report }) }
+  return { pdf, excel, busy, duplicate, dialogs, share: (report: Report) => setOpen({ what: "share", report }), remove: (report: Report) => setOpen({ what: "delete", report }), project: (report: Report) => setOpen({ what: "project", report }) }
 }
 function ShareDialog({ report, onClose }: { report: Report; onClose: () => void }) {
   const [note, setNote] = useState("")
@@ -75,7 +84,7 @@ export function Reports() {
   const count = (s: Report["status"]) => reports.filter((r) => r.status === s).length
   const shown = reports.filter((r) => (status === "All" || r.status === status) && [r.title, r.place.name, reportTitle(r)].join(" ").toLowerCase().includes(q.trim().toLowerCase()))
   const score = useScores(shown)
-  const buttons = [[tr("View"), LuEye, (r: Report) => go(`/reports/${r.id}`)], [tr("Download"), LuDownload, act.download], [tr("Share"), LuShare2, act.share], [tr("Duplicate"), LuCopy, act.duplicate], [tr("Save to project"), LuFolderPlus, act.project], [tr("Delete"), LuTrash2, act.remove]] as const
+  const buttons = [[tr("View"), LuEye, (r: Report) => go(`/reports/${r.id}`)], [tr("Download PDF"), LuFileDown, act.pdf], [tr("Download Excel"), LuSheet, act.excel], [tr("Share"), LuShare2, act.share], [tr("Duplicate"), LuCopy, act.duplicate], [tr("Save to project"), LuFolderPlus, act.project], [tr("Delete"), LuTrash2, act.remove]] as const
   return (
     <Page title={tr("Reports")} text={tr("Your saved location reports.")} action={<LinkButton href="/analysis">{tr("New report")}</LinkButton>}>
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">{[[tr("Total"), reports.length], [tr("Saved"), count("Saved")], [tr("Shared"), count("Shared")], [tr("Draft"), count("Draft")]].map(([k, v]) => <div key={k} className="bg-bg p-4 sm:p-6"><dt className="text-sm text-muted">{tr(String(k))}</dt><dd className="mt-1 font-heading text-3xl font-extrabold">{v}</dd></div>)}</dl>
@@ -113,7 +122,8 @@ export function ReportViewer({ id }: { id: string }) {
       <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-2">
         <LinkButton variant="ghost" className="-ml-4" href="/reports"><LuArrowLeft className="size-4" />{tr("Reports")}</LinkButton>
         <div className="flex flex-wrap gap-1">
-          <Button onClick={() => act.download(report)}><LuDownload className="size-5" />{tr("Download")}</Button>
+          <Button disabled={act.busy} onClick={() => act.pdf(report)}><LuFileDown className="size-5" />{tr("Download PDF")}</Button>
+          <Button variant="outline" disabled={act.busy} onClick={() => act.excel(report)}><LuSheet className="size-5" />{tr("Download Excel")}</Button>
           <Button variant="ghost" onClick={() => act.share(report)}><LuShare2 className="size-5" />{tr("Share")}</Button>
           <Button variant="ghost" onClick={() => act.project(report)}><LuFolderPlus className="size-5" />{tr("Save to project")}</Button>
           {canPrint() && <Button variant="ghost" onClick={() => window.print()}><LuPrinter className="size-5" />{tr("Print")}</Button>}
