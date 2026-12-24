@@ -7,6 +7,11 @@ import { currentUser, requireUser } from "./guards.js";
 export function accountRoutes(auth: Auth) {
   const router = Router();
 
+  // The website shows a button only for the ways to sign in that are set up.
+  router.get("/sign-in-options", (_req, res) => {
+    res.json({ google: Boolean(auth.options.socialProviders?.google) });
+  });
+
   router.get("/me", async (req, res) => {
     res.json({ user: (await currentUser(auth, req)) ?? null });
   });
