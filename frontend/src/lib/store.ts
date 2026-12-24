@@ -1,4 +1,5 @@
 import { getLanguage, type Language } from "@/lib/i18n"
+import type { Spot } from "@/lib/use-move"
 import { useSyncExternalStore } from "react"
 import { localName, type CategoryId, type Place } from "@/data/engine"
 
@@ -13,6 +14,9 @@ export type State = {
   language: Language
   notifications: { reports: boolean; listings: boolean; tips: boolean }
   sidebar: boolean
+  /** Where Thida's picture and her chat were dragged to. Null is the usual corner. */
+  thidaSpot: Spot | null
+  thidaChatSpot: Spot | null
   place: Place | null
   category: CategoryId
   budget: string
@@ -26,7 +30,7 @@ export type State = {
 }
 
 const initial: State = {
-  theme: "system", language: "en", notifications: { reports: true, listings: true, tips: false }, sidebar: true,
+  theme: "system", language: "en", notifications: { reports: true, listings: true, tips: false }, sidebar: true, thidaSpot: null, thidaChatSpot: null,
   place: null, category: "coffee_shop", budget: "", analyzed: null, compare: ["bkk1", "toul-kork", "chroy-changvar"],
   reports: [], projects: [], savedAreas: [], savedProperties: [], recent: [],
 }
