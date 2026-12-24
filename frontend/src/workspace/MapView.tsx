@@ -3,8 +3,9 @@ import { useEffect, useMemo } from "react"
 import { Circle, GeoJSON, MapContainer, Marker, Polygon, useMap } from "react-leaflet"
 import { PHNOM_PENH, ResizeWatcher, Tiles } from "@/components/app/base-map"
 import { SangkatLines } from "@/components/app/sangkat-lines"
-import type { HexMap, HexProps, Listing, Radius, Site } from "@/lib/api"
-import { listingPrice, listingTitle } from "@/lib/labels"
+import type { HexMap, HexProps, Listing, MapPlace, Radius, Site } from "@/lib/api"
+import { tr } from "@/lib/i18n"
+import { listingPrice, listingTitle, meters } from "@/lib/labels"
 import { stepOf, type LayerId } from "./layers"
 
 type Props = {
@@ -15,6 +16,7 @@ type Props = {
   radius: Radius
   sites: Site[]
   listings: Listing[]
+  places: MapPlace[]
   label: (hex: HexProps) => string
   onSelect: (hex: HexProps | null) => void
   onOpenListing: (id: string) => void
@@ -29,7 +31,28 @@ function Ready({ onReady }: { onReady: (m: L.Map) => void }) {
   return null
 }
 
-export default function MapView({ hexes, layer, values, selected, radius, sites, listings, label, onSelect, onOpenListing, onReady }: Props) {
+/** Names come from open data that anyone can edit, so they go in as text and never as HTML. */
+function placeCard(p: MapPlace) {
+  const card = document.createElement("div")
+  const line = (text: string, className: string) => { const el = document.createElement("p"); el.textContent = text; el.className = className; card.append(el) }
+  line(p.name ?? tr("No published name"), "dr-place-name")
+  if (p.name_en && p.name_en !== p.name) line(p.name_en, "")
+  line(meters(p.distance_m), "")
+  line(`${tr("Source")}: ${p.sources.join(", ")} (${p.licences.join(", ")})`, "dr-place-source")
+  return card
+}
+
+/** Drawn straight with Leaflet, because one area can have 2,000 places. */
+function PlacePins({ places }: { places: MapPlace[] }) {
+  const map = useMap()
+  useEffect(() => {
+    const group = L.layerGroup(places.map((p) => L.circleMarker([p.lat, p.lon], { radius: 5, className: "dr-place", bubblingMouseEvents: false }).bindPopup(() => placeCard(p), { className: "dr-popup", maxWidth: 240 }))).addTo(map)
+    return () => { group.remove() }
+  }, [map, places])
+  return null
+}
+
+export default function MapView({ hexes, layer, values, selected, radius, sites, listings, places, label, onSelect, onOpenListing, onReady }: Props) {
   const byId = useMemo(() => new Map(hexes.features.map((f) => [f.properties.hex_id, f])), [hexes])
   const shape = selected && byId.get(selected.hex_id)
 
@@ -64,6 +87,7 @@ export default function MapView({ hexes, layer, values, selected, radius, sites,
           <Polygon positions={shape.geometry.coordinates[0].map(([lon, lat]) => [lat, lon])} interactive={false} className="dr-selected" />
         </>
       )}
+      <PlacePins places={places} />
       {sites.map((s) => {
         const hex = byId.get(s.hex_id)?.properties
         return hex && (
