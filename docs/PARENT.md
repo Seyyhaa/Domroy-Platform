@@ -182,7 +182,7 @@ Full detail in `04_scoring_ai.md`.
 
 The LLM must not invent facility capacity, travel times, traffic, footfall, revenue or success odds, property prices, availability or verification. **Marketplace facts come only from listing records.**
 
-Provider is swappable through env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_BASE_URL`, checked against an **allowlist of non-Chinese providers**. Keys stay in env vars; never commit `.env`.
+Settings are the env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY_USD` (`docs/09_thida_ai.md`), checked against an **allowlist of non-Chinese providers**. Keys stay in env vars; never commit `.env`.
 
 ## 6b. Labelling and trust rules
 - Sample listings: "Demo data", always. Never imply real, verified or currently available.

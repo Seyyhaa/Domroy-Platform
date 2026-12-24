@@ -71,6 +71,18 @@ async function withCopy<T>(ask: (timeout: number) => Promise<T>, copy: string): 
   try { return await ask(5000) } catch { return request<T>(copy) }
 }
 
+/** Thida's answers from the language model. Cards name an area or a listing, and the website writes the text on them. */
+export type ThidaCard =
+  | { kind: "clinic" | "school" | "room" | "area"; layer: string; hex_id: string; sangkat_id: string; rank?: number; values: number[] }
+  | ({ kind: "listing" } & Pick<Listing, "id" | "title" | "price_usd" | "transaction_type" | "property_type" | "is_demo" | "sangkat_id">)
+export type ThidaAnswer = { in_scope: false } | {
+  in_scope: true; language: "en" | "km"; paragraphs: string[]; cards: ThidaCard[]; sources: ("open_data" | "odc" | "listings" | "demo_listings")[]
+}
+export type ThidaQuestion = { question: string; language: "en" | "km"; hex_id: string | null; history: { from: "you" | "thida"; text: string }[] }
+/** Short, so the fixed rules can answer while a sleeping server wakes up. */
+export const getThidaStatus = () => request<{ ai: boolean }>("/api/thida", {}, 6000)
+export const askThidaAi = (question: ThidaQuestion) => request<ThidaAnswer>("/api/thida", { method: "POST", body: JSON.stringify(question) }, 50_000)
+
 /** Frozen answers never change during a visit, so every screen shares one request. */
 const answers = new Map<string, Promise<unknown>>()
 function once<T>(key: string, load: () => Promise<T>) {
