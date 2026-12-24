@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react"
+import { FaTelegram } from "react-icons/fa6"
+import { LuBellRing, LuCheck } from "react-icons/lu"
 import { Button, LinkButton } from "@/components/ui/button"
 import { Choice } from "@/components/ui/form"
 import { useToast } from "@/components/ui/toast"
@@ -7,6 +9,7 @@ import { tr } from "@/lib/i18n"
 import { radiusName, sangkatName } from "@/lib/labels"
 import { useSession } from "@/lib/session"
 import { useStore } from "@/lib/store"
+import { cn } from "@/lib/utils"
 
 /** Turns a Telegram alert on or off for the open area. Shows nothing when the server has no Telegram bot. */
 export function AlertControl({ hex, sangkat, type, radius }: { hex: HexProps; sangkat?: Sangkat; type: string; radius: Radius }) {
@@ -47,24 +50,36 @@ export function AlertControl({ hex, sangkat, type, radius }: { hex: HexProps; sa
     if (!state?.connected) await connect()
   })
 
+  const on = !!alert && !!state?.connected
   return (
-    <div className="mt-4">
-      <p className="text-xs text-muted">{tr("Get a Telegram message when an update of the open data adds one here.")}</p>
-      {signedOut ? <LinkButton variant="outline" className="mt-3" href={`/sign-in?next=${encodeURIComponent(`/explore?layer=${type}&hex=${hex.hex_id}`)}`}>{tr("Sign in for Telegram alerts")}</LinkButton> : (
+    <section className={cn("mt-4 rounded-xl border p-4 transition-colors", on ? "border-telegram/50 bg-telegram/10" : "border-line bg-panel/60")} aria-label={tr("Competitor alerts")}>
+      <div className="flex items-start gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-telegram text-white" aria-hidden="true">
+          {on ? <LuBellRing className="size-5" /> : <FaTelegram className="size-6" />}
+        </span>
+        <div className="min-w-0">
+          <h4 className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
+            {tr("Competitor alerts")}
+            {on && <span className="inline-flex items-center gap-1 rounded-full bg-telegram px-2 py-0.5 text-xs text-white"><LuCheck className="size-3" aria-hidden="true" />{tr("On")}</span>}
+          </h4>
+          <p className="mt-0.5 text-xs text-muted">{tr("Get a Telegram message when an update of the open data adds one here.")}</p>
+        </div>
+      </div>
+      {signedOut ? <LinkButton variant="telegram" className="mt-4 w-full whitespace-normal" href={`/sign-in?next=${encodeURIComponent(`/explore?layer=${type}&hex=${hex.hex_id}`)}`}><FaTelegram className="size-5 shrink-0" aria-hidden="true" />{tr("Sign in for Telegram alerts")}</LinkButton> : (
         <>
-          <Choice className="mt-3" label={tr("Alert area")} hideLabel value={scope} onChange={setScope} options={[{ value: "near", label: tr("Within {0}", radiusName(radius)) }, { value: "sangkat", label: sangkatName(sangkat, language) }]} />
-          <div className="mt-3 flex flex-wrap items-center gap-2" aria-live="polite">
-            {!alert ? <Button variant="outline" disabled={busy} onClick={turnOn}>{tr("Alert me on Telegram")}</Button> : (
+          <Choice className="mt-4" label={tr("Alert area")} hideLabel value={scope} onChange={setScope} options={[{ value: "near", label: tr("Within {0}", radiusName(radius)) }, { value: "sangkat", label: sangkatName(sangkat, language) }]} />
+          <div className="mt-3 grid gap-2" aria-live="polite">
+            {!alert ? <Button variant="telegram" disabled={busy} onClick={turnOn}><LuBellRing className="size-5" aria-hidden="true" />{tr("Alert me on Telegram")}</Button> : (
               <>
-                {state?.connected ? <p className="w-full text-sm font-medium">{tr("Alert is on. Messages go to your Telegram.")}</p>
-                  : url ? <><p className="w-full text-sm font-medium">{tr("Last step: open Telegram and press Start.")}</p><LinkButton variant="outline" href={url} target="_blank" rel="noreferrer">{tr("Connect Telegram")}</LinkButton></>
-                  : <Button variant="outline" disabled={busy} onClick={() => run(connect)}>{tr("Connect Telegram")}</Button>}
-                <Button variant="ghost" disabled={busy} onClick={() => run(() => removeAlert(alert.id))}>{tr("Turn off alert")}</Button>
+                {state?.connected ? <p className="text-sm font-medium">{tr("Alert is on. Messages go to your Telegram.")}</p>
+                  : url ? <><p className="text-sm font-medium">{tr("Last step: open Telegram and press Start.")}</p><LinkButton variant="telegram" href={url} target="_blank" rel="noreferrer"><FaTelegram className="size-5" aria-hidden="true" />{tr("Connect Telegram")}</LinkButton></>
+                  : <Button variant="telegram" disabled={busy} onClick={() => run(connect)}><FaTelegram className="size-5" aria-hidden="true" />{tr("Connect Telegram")}</Button>}
+                <Button variant="ghost" className="justify-self-start px-2 text-sm" disabled={busy} onClick={() => run(() => removeAlert(alert.id))}>{tr("Turn off alert")}</Button>
               </>
             )}
           </div>
         </>
       )}
-    </div>
+    </section>
   )
 }
