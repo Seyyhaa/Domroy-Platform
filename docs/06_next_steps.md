@@ -25,7 +25,7 @@ Labels used below: **MUST** = before 25 Dec 20:00. **SHOULD** = only if every MU
 
 ### Invented content that has to go
 
-**Done on 24 December.** The screens and files below are gone or rebuilt on the open data. Only the example listings are still invented, and they always show "Demo data". The table shows what was wrong before.
+**Done on 24 December.** The original screens are back in their original design, on the open data. This table shows what was wrong before.
 
 | Now | File | Change |
 |---|---|---|
@@ -209,12 +209,13 @@ One file, `src/lib/api.ts`, makes every request and holds the response types. No
 | Sign in, Sign up | **MUST** | Section 5 |
 | Methodology and limits | **MUST** | New page from PARENT section 1b |
 | Homepage | **MUST** | Remove foot traffic, ratings and "verified"; use the real figures |
-| Compare | SHOULD | **Done.** Sangkats side by side, from the open data |
-| Competitors, Analysis, Overview | SHOULD | **Removed.** The map panels show the same facts from the open data |
-| Assistant, Reports, Projects | LATER | **Removed.** They depended on invented numbers. Build new ones on the API |
+| Competitors, Compare | SHOULD | **Done**, original design with open data |
+| Analysis, Overview | SHOULD | **Done**, original design with open data |
+| Reports, Projects | LATER | **Done**, original design with open data |
+| Assistant | LATER | New one in its own pull request |
 | Settings | MUST | Keep language and theme, hide the rest |
 
-Old links to a removed screen open `/explore`.
+**Hide means:** remove the link and send the address to `/explore`. Keep the code.
 
 Also:
 - Hide the free-draw area tool. The frozen data answers by hexagon, not by drawn shape.

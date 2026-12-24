@@ -1,9 +1,10 @@
 /**
  * Runs before every start and build.
  * 1. Copies the frozen open data into public/data, so the map still works when the API is down.
- * 2. Stops the build when a number written on a page (src/data/facts.json) is not in the frozen data.
+ * 2. Writes the rivers and roads of the small maps, from the frozen open data.
+ * 3. Stops the build when a number written on a page (src/data/facts.json) is not in the frozen data.
  */
-import { cpSync, existsSync, mkdirSync, readFileSync } from "node:fs"
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
 const root = path.resolve(import.meta.dirname, "../..")
@@ -18,6 +19,15 @@ const target = path.resolve(import.meta.dirname, "../public/data")
 mkdirSync(target, { recursive: true })
 for (const file of ["hexes.geojson", "top5.json", "sangkats.json", "sangkats.geojson"]) {
   cpSync(from("clean", file), path.join(target, file))
+}
+
+const { water, big_roads, roads } = json(from("domroy-data", "demo", "site", "map.json"))
+writeFileSync(path.join(target, "basemap.json"), JSON.stringify({ water, big_roads, roads }))
+
+const { sangkats } = json(from("clean", "sangkats.json"))
+for (const a of json(path.resolve(import.meta.dirname, "../src/data/areas.json"))) {
+  const s = sangkats.find((x) => x.sangkat_id === a.sangkat_id)
+  if (s?.label_lat !== a.lat || s?.label_lon !== a.lon) throw new Error(`src/data/areas.json does not match the frozen data: ${a.name}`)
 }
 
 const facts = json(path.resolve(import.meta.dirname, "../src/data/facts.json"))

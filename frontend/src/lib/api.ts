@@ -16,7 +16,7 @@ export type HexProps = {
   land_price_band: "low" | "mid" | "high" | "no data"
 }
 export type HexMap = { type: "FeatureCollection"; features: { type: "Feature"; properties: HexProps; geometry: { type: "Polygon"; coordinates: number[][][] } }[] }
-export type Sangkat = { sangkat_id: string; name: string; name_km: string; khan: string; area_km2: number; population: number; clinic_count: number; school_count: number; label_lat: number; label_lon: number }
+export type Sangkat = { sangkat_id: string; name: string; name_km: string; khan: string; label_lat: number; label_lon: number }
 
 export type Site = {
   rank: number; hex_id: string; lat: number; lon: number; sangkat: string; khan: string

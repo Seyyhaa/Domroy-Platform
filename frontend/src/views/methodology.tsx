@@ -16,7 +16,7 @@ const Points = ({ children }: { children: ReactNode[] }) => <ul className="grid 
 
 export function Methodology() {
   return (
-    <Page title={tr("Data and method")} text={tr("Where every number comes from, how the scores work, and what they can't tell you.")}>
+    <Page sample={false} title={tr("Data and method")} text={tr("Where every number comes from, how the scores work, and what they can't tell you.")}>
       <div className="grid gap-4">
         <Panel title={tr("Open data sources")}>
           <div className="overflow-x-auto">

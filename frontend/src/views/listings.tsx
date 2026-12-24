@@ -41,7 +41,7 @@ export function MyProperties() {
     setBusy("")
   }
   return (
-    <Page title={tr("My Properties")} action={!gate && <LinkButton href="/my-properties/new">{tr("Add property")}</LinkButton>}>
+    <Page sample={false} title={tr("My Properties")} action={!gate && <LinkButton href="/my-properties/new">{tr("Add property")}</LinkButton>}>
       {gate ?? (loading ? <div className="skeleton h-40" role="status" aria-label={tr("Loading")} />
         : error ? <LoadError message={error.message} onRetry={reload} />
         : !data?.length ? <Empty title={tr("No listings yet")} text={tr("Add a property and it will appear here and in the marketplace.")} />
@@ -67,7 +67,7 @@ export function ListingForm({ id }: { id?: string }) {
   const gate = useGate(id ? `/my-properties/${id}/edit` : "/my-properties/new")
   const { data, error, loading, reload } = useData(id && !gate ? id : null, () => getListing(id ?? ""))
   return (
-    <Page title={id ? tr("Edit property") : tr("Add property")}>
+    <Page sample={false} title={id ? tr("Edit property") : tr("Add property")}>
       {gate ?? (error ? <LoadError message={error.message} onRetry={reload} />
         : loading ? <div className="skeleton h-96" role="status" aria-label={tr("Loading")} />
         : <Form key={data?.id ?? "new"} listing={data} />)}

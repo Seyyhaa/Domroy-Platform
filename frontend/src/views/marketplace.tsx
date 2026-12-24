@@ -25,7 +25,7 @@ export function Marketplace() {
   const max = Number(f.max) > 0 ? f.max : ""
   const { data, error, loading, reload } = useData(JSON.stringify([deal, f.sangkat, f.type, max]), () => getListings({ transaction_type: deal, sangkat_id: f.sangkat, property_type: f.type || undefined, max_price: max }))
   return (
-    <Page title={tr("Marketplace")} text={tr("Places for rent or sale in Phnom Penh. Listings never change an area's score.")} action={<LinkButton href="/my-properties/new">{tr("Add property")}</LinkButton>}>
+    <Page sample={false} title={tr("Marketplace")} text={tr("Places for rent or sale in Phnom Penh. Listings never change an area's score.")} action={<LinkButton href="/my-properties/new">{tr("Add property")}</LinkButton>}>
       <Panel>
         <Choice label={tr("Rent or sale")} hideLabel value={deal} onChange={(v) => { setDeal(v); setF({ ...f, max: "" }) }} options={[{ value: "rent", label: tr("Rent") }, { value: "sale", label: tr("Sale") }]} />
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -49,9 +49,9 @@ export function PropertyDetail({ id }: { id: string }) {
   const sangkats = useData("sangkats", getSangkats)
   const { data: l, error, reload } = useData(id, () => getListing(id))
   if (error) {
-    return <Page title={tr("Marketplace")}>{error.status === 404 ? <Empty title={tr("This listing isn't here")} text={tr("It may have been removed by its owner.")} action={<LinkButton href="/marketplace">{tr("Browse properties")}</LinkButton>} /> : <LoadError message={error.message} onRetry={reload} />}</Page>
+    return <Page sample={false} title={tr("Marketplace")}>{error.status === 404 ? <Empty title={tr("This listing isn't here")} text={tr("It may have been removed by its owner.")} action={<LinkButton href="/marketplace">{tr("Browse properties")}</LinkButton>} /> : <LoadError message={error.message} onRetry={reload} />}</Page>
   }
-  if (!l) return <Page title={tr("Marketplace")}><div className="skeleton h-96" role="status" aria-label={tr("Loading")} /></Page>
+  if (!l) return <Page sample={false} title={tr("Marketplace")}><div className="skeleton h-96" role="status" aria-label={tr("Loading")} /></Page>
   const sangkat = sangkats.data?.find((s) => s.sangkat_id === l.sangkat_id)
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-8">

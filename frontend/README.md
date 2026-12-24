@@ -33,7 +33,12 @@ A new shop type needs no change here: the list comes from `/api/place-types`.
 
 ## Only real data
 
-No screen holds invented numbers. The only invented content is the example listings, which come from the API with `is_demo` and always show "Demo data". The old overview, analysis, competitors, assistant, reports and projects screens ran on invented data and were removed, so `next.config.ts` sends their addresses to the map. To bring one back, build it on `src/lib/api.ts`, then remove its name from `removed`.
+Overview, analysis, competitors, compare, reports and projects keep their original design and read everything through `src/data/engine.ts`, which only collects answers from the API. Scores are never calculated there. A figure without an open source shows "No data".
+
+- No open data has ratings, people passing by or an access score. Their blocks show the data source, people living nearby and "No data"
+- The small maps draw the real rivers and roads from `public/data/basemap.json`
+- The eight areas in `src/data/areas.json` are each measured from the middle of one Sangkat. The build checks them
+- The only invented content is the example listings. They come from the API with `is_demo` and always show "Demo data"
 
 ## English and Khmer
 
