@@ -51,6 +51,21 @@ Express, TypeScript (strict), MongoDB (free cluster) with a `2dsphere` index, Vi
 - `is_demo` true for seeded sample data
 - Never set or return a "verified" flag
 
+## Limits for one visitor
+The API answers `429 too_many` when one visitor (one internet address) sends too much. People on the same network count as one visitor, so the numbers are far above normal use.
+
+| What | Limit | Where |
+|---|---|---|
+| Reading (map, scores, listings) | 600 a minute | `backend/src/middleware/limits.ts` |
+| Listing photos | 1,200 a minute | same file |
+| Every change: sign-in, listings, alerts, questions | 60 a minute | same file |
+| Sign-in | 10 a minute | `backend/src/modules/auth/auth.ts` |
+| New accounts | 20 an hour | same file |
+| Questions to Thida | 6 a minute, 60 a day | `backend/src/modules/thida/routes.ts` |
+| New listings | 5 an hour for each account | `backend/src/modules/marketplace/service.ts` |
+
+`/api/health` and Telegram's webhook have no limit. The counts are in memory, so a restart sets them back to zero. The address comes from the header in `CLIENT_IP_HEADER`. Someone who calls the Render address directly may be able to fake that header, so this stops floods and simple scripts, not a planned attack.
+
 ## Seed data
 Script that loads 15–20 clearly labelled demo listings (`is_demo: true`) in real outer Sangkats, mixed rent and sale and property types. Never present them as real.
 

@@ -5,6 +5,7 @@ import helmet from "helmet";
 import type { Db } from "mongodb";
 import type { OpenData } from "./data/load.js";
 import { errorHandler, HttpError, notFound } from "./middleware/errors.js";
+import { visitorLimits, type VisitorLimits } from "./middleware/limits.js";
 import { requestLog } from "./middleware/log.js";
 import { sameOrigin } from "./middleware/origin.js";
 import type { Auth } from "./modules/auth/auth.js";
@@ -32,6 +33,8 @@ export type AppOptions = {
   accounts?: Accounts;
   /** Only when there is a key for the language model. */
   thida?: ThidaOptions;
+  /** Always on for the real server. Tests leave it out, because they all share one address. */
+  limits?: VisitorLimits;
   log?: boolean;
 };
 
@@ -39,11 +42,13 @@ export type AppOptions = {
  * Builds the Express app without starting a server,
  * so tests can call it directly with Supertest.
  */
-export function createApp({ data, accounts, thida, log = false }: AppOptions): Express {
+export function createApp({ data, accounts, thida, limits, log = false }: AppOptions): Express {
   const app = express();
   app.use(helmet());
   app.use(compression());
   if (log) app.use(requestLog);
+  // Before everything that costs work, such as sign-in, the database and reading large bodies.
+  if (limits) app.use(visitorLimits(limits));
   // Sign-in reads the raw request, so it has to come before express.json().
   if (accounts) app.all("/api/auth/*splat", toNodeHandler(accounts.auth));
   // Telegram's messages can be larger than the limit for everyone else.

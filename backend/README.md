@@ -41,7 +41,7 @@ src/app.ts        puts the parts together
 src/index.ts      starts the server
 src/data/         reads the open data once, at the start
 src/modules/      infrastructure (gap scores), business, explain, auth, marketplace, alerts
-src/middleware/   errors, logging, and refusing changes sent from other websites
+src/middleware/   errors, logging, limits for one visitor, and refusing changes sent from other websites
 migrations/       database changes, one file each. Never edit one that already ran live
 tests/
 ```

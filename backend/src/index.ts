@@ -37,6 +37,7 @@ if (env.MONGODB_URI && env.BETTER_AUTH_SECRET) {
 }
 
 const thida = createThida(env, data, accounts?.db);
-createApp({ data, accounts, thida, log: true }).listen(env.PORT, () => {
+const limits = { ipHeader: env.CLIENT_IP_HEADER };
+createApp({ data, accounts, thida, limits, log: true }).listen(env.PORT, () => {
   console.log(`Domroy API listening on http://localhost:${env.PORT}`);
 });

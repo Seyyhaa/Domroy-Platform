@@ -29,7 +29,7 @@ const schema = z
       .pipe(z.number().positive().max(100)),
     // Render sets this itself. Without it, the bot asks Telegram for messages instead.
     RENDER_EXTERNAL_URL: optional,
-    CLIENT_IP_HEADER: z.string().default("x-forwarded-for"),
+    CLIENT_IP_HEADER: optional.transform((value) => value ?? "x-forwarded-for"),
   })
   .superRefine((env, ctx) => {
     if (env.MONGODB_URI && (env.BETTER_AUTH_SECRET?.length ?? 0) < 32) {
