@@ -82,7 +82,7 @@ Radius listing search, more business types, PDF report.
 - Every sample or seeded listing is labelled **"Demo data"**. Nothing is labelled "verified".
 - Empty result says "No matching active listings in Domroy", never "no properties exist".
 
-**After the hackathon (not in this build):** moderation and review queue, photos, owner vs authorized-agent verification, reporting path for bad listings, radius search, statuses rented / sold / expired / rejected, payment and subscriptions, featured listings, real-time inventory sync, automated valuation, travel-time modelling, revenue prediction.
+**After the hackathon (not in this build):** moderation and review queue, owner vs authorized-agent verification, reporting path for bad listings, radius search, statuses rented / sold / expired / rejected, payment and subscriptions, featured listings, real-time inventory sync, automated valuation, travel-time modelling, revenue prediction.
 
 ## 4. Architecture overview
 - **Shared geospatial data layer:** H3 grid, population, Sangkats, facilities, places with normalized categories (static JSON/GeoJSON in `data/clean`).
@@ -114,10 +114,12 @@ Radius listing search, more business types, PDF report.
   "property_type": "house|apartment|land|shop_house|commercial",
   "price_usd": 0, "size_m2": 0, "lat": 0.0, "lon": 0.0,
   "h3_id": "string", "sangkat_id": "string", "contact": "string",
+  "title": "string", "description": "string",
+  "features": ["string"], "photos": ["photo id"],
   "is_demo": true, "status": "active|inactive",
   "created_at": "ISO date", "updated_at": "ISO date" }
 ```
-Replaces the old `type` and `usage` fields and the `approved` status.
+Replaces the old `type` and `usage` fields and the `approved` status. *Added 24 Dec:* `title`, `description`, `features` and `photos`, all optional. `inactive` is a draft that only its owner sees.
 
 **API (v1)**
 | Method | Path | Returns |
@@ -130,6 +132,9 @@ Replaces the old `type` and `usage` fields and the `approved` status.
 | GET | `/api/listings?h3_id=` or `?sangkat_id=` | active listings in that cell or Sangkat (plus filters below) |
 | POST | `/api/listings` | create listing (landlord or broker account) |
 | PATCH | `/api/listings/:id` | change a listing or set status active/inactive (owner or admin) |
+| DELETE | `/api/listings/:id` | delete a listing and its photos (owner or admin) |
+| PUT | `/api/listings/:id/photos` | replace the photos: up to 4 JPEG files, 300 KB each (owner or admin) |
+| GET | `/api/photos/:id` | one photo. A draft's photos are as private as the draft |
 | GET | `/api/me`, `/api/me/listings` | the signed-in account and its listings |
 | PATCH | `/api/me/role` | choose user, landlord or broker |
 | any | `/api/auth/*` | sign up, sign in, sign out (Better Auth) |

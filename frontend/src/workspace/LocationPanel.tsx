@@ -172,7 +172,7 @@ export default function LocationPanel({
   ) : (
     <>
       {error && <div className="px-6 pb-5"><LoadError message={error.message} onRetry={error.retry} /></div>}
-      <div className="flex items-center gap-4 px-6 pb-5">
+      {(!error || data.score !== null) && <div className="flex items-center gap-4 px-6 pb-5">
         <div className="relative grid place-items-center">
           <Ring value={data.score ?? 0} />
           <span className="absolute font-heading text-2xl font-extrabold text-ink">{data.score ?? "–"}</span>
@@ -182,8 +182,10 @@ export default function LocationPanel({
           <p className="text-sm text-muted">{data.scoreTitle}</p>
           <Link href="/methodology" className="mt-1 inline-block rounded-full border border-line px-2 py-0.5 text-[11px] text-muted hover:text-ink">{tr("Open data")}</Link>
         </div>
-      </div>
+      </div>}
 
+      {/* Without an answer, "0 in area" would be a false statement. */}
+      {!error && <>
       <section className="border-t border-line px-6 py-5">
         <h3 className="text-sm font-bold text-ink">{data.reasonsTitle}</h3>
         <ul className="mt-3 space-y-2.5">
@@ -252,6 +254,7 @@ export default function LocationPanel({
           </ul>
         )}
       </Group>
+      </>}
     </>
   )
 

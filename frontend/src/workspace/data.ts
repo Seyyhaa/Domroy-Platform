@@ -19,10 +19,12 @@ export const PHNOM_PENH: LatLng = [11.5664, 104.9182]
 /** Everyday places people ask about. The API has more types, but too many pins hide the map. */
 export const facilityTypes = ["health_facility", "school", "kindergarten", "university", "market", "bank"]
 
+/** Meters per degree on the real shape of the Earth, the same as the API uses, so both count the same places. */
 export function distanceM(a: LatLng, b: LatLng) {
-  const toRad = (d: number) => (d * Math.PI) / 180
-  const h = Math.sin(toRad(b[0] - a[0]) / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(toRad(b[1] - a[1]) / 2) ** 2
-  return 2 * 6371000 * Math.asin(Math.sqrt(h))
+  const angle = (((a[0] + b[0]) / 2) * Math.PI) / 180
+  const lat = 111_132.95 - 559.85 * Math.cos(2 * angle) + 1.18 * Math.cos(4 * angle)
+  const lon = 111_412.88 * Math.cos(angle) - 93.5 * Math.cos(3 * angle) + 0.12 * Math.cos(5 * angle)
+  return Math.hypot((b[0] - a[0]) * lat, (b[1] - a[1]) * lon)
 }
 
 export const formatDistance = (m: number) => (m < 1000 ? tr("{0} m", Math.round(m / 10) * 10) : tr("{0} km", (m / 1000).toFixed(1)))
