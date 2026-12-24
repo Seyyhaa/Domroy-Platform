@@ -211,6 +211,7 @@ Settings are the env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY
 | `06_next_steps.md` | Kruy Seyha | plan to the deadlines and beyond, 24 Dec |
 | `07_deploy.md` | Eang Lang | steps to put it online, todo |
 | `08_telegram_alerts.md` | Eang Lang | Telegram competitor alerts: setup, rules, limits |
+| `10_docker.md` | Kruy Seyha | Docker for our own server, or as plan B. Not needed for `07_deploy.md` |
 
 ## 9. Schedule and integration checkpoints
 | Date | Priority | Checkpoint test |
