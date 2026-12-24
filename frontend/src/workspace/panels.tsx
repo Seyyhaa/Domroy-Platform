@@ -56,13 +56,16 @@ export function Top5Panel({ top5, vertical, onOpen }: { top5: Top5; vertical: Ve
   )
 }
 
+/** Why a type has no score. The API knows the reason. */
+const noScore = (type?: PlaceType) => tr(type?.note ?? "This type has no score, so the map has no colors.")
+
 export function BusinessIntro({ type }: { type: PlaceType }) {
   const { language } = useStore()
   return (
     <section className={`${card} p-5`}>
       <h2 className="text-lg font-bold">{nameOf(type, language)}</h2>
-      <p className="mt-2 text-[15px] text-muted">{type.has_score ? tr("The score compares residents per shop with every other area in the city. It is relative, not a chance of success.") : tr("The open data is too incomplete to score this type, so the map has no colors.")}</p>
-      <p className="mt-3 text-[15px] font-medium">{tr("Tap an area to see its competitors.")}</p>
+      <p className="mt-2 text-[15px] text-muted">{type.has_score ? tr("The score compares residents per shop with every other area in the city. It is relative, not a chance of success.") : noScore(type)}</p>
+      <p className="mt-3 text-[15px] font-medium">{type.has_score ? tr("Tap an area to see its competitors.") : tr("Tap an area to see the closest places.")}</p>
     </section>
   )
 }
@@ -130,21 +133,22 @@ function GapDetails({ hex, vertical, radius, site, draftKhmer }: { hex: HexProps
   )
 }
 
-function BusinessDetails({ hex, layer, hasScore, radius }: { hex: HexProps; layer: LayerId; hasScore: boolean; radius: Radius }) {
+function BusinessDetails({ hex, layer, type, radius }: { hex: HexProps; layer: LayerId; type?: PlaceType; radius: Radius }) {
+  const hasScore = type?.has_score ?? true
   const { data, error, loading, reload } = useData<BusinessDetail>(`${hex.hex_id}-${layer}-${radius}`, () => getBusiness(hex.hex_id, layer, radius))
   if (loading) return <p role="status" className="mt-4 text-sm text-muted">{tr("Loading")}...</p>
   if (error || !data) return <div className="mt-4"><LoadError message={error?.message ?? "No data"} onRetry={reload} /></div>
   return (
     <>
-      {hasScore ? <Score value={data.room_score} label={tr("Room to compete")} /> : <p className="mt-4 text-sm text-muted">{tr("The open data is too incomplete to score this type, so the map has no colors.")}</p>}
+      {hasScore ? <Score value={data.room_score} label={tr("Room to compete")} /> : <p className="mt-4 text-sm text-muted">{noScore(type)}</p>}
       {hasScore && data.room_score === null && <p className="mt-2 text-sm text-muted">{tr("Fewer than 1,000 people live this close, so there is no score.")}</p>}
       <dl className="mt-4">
-        <Row label={tr("Direct competitors within {0}", radiusName(radius))} value={count(data.competitors)} />
+        <Row label={hasScore ? tr("Direct competitors within {0}", radiusName(radius)) : tr("Places within {0}", radiusName(radius))} value={count(data.competitors)} />
         <Row label={tr("People living within {0}", radiusName(radius))} value={count(data.people_within)} />
         {hasScore && <Row label={tr("Residents per shop, counting yours")} value={data.residents_per_shop === null ? tr("No data") : count(data.residents_per_shop)} />}
       </dl>
-      <Nearest title={tr("Closest competitors")} places={data.nearest} />
-      <p className="mt-3 text-xs text-muted">{tr("Relative to other areas, not a chance of success. The real number of competitors can be higher.")}</p>
+      <Nearest title={hasScore ? tr("Closest competitors") : tr("Closest places")} places={data.nearest} />
+      <p className="mt-3 text-xs text-muted">{hasScore ? tr("Relative to other areas, not a chance of success. The real number of competitors can be higher.") : tr("Some places are missing from the open data, so the real number can be higher.")}</p>
     </>
   )
 }
@@ -160,7 +164,7 @@ export function AreaPanel({ hex, sangkat, layer, type, radius, onRadius, site, d
         <button type="button" onClick={onClose} className="shrink-0 rounded-lg px-3 py-2 text-sm font-semibold text-link hover:bg-panel">{tr("Back")}</button>
       </div>
       <Choice className="mt-3" label={tr("Radius")} hideLabel value={radius} onChange={onRadius} options={([500, 1000, 2000] as const).map((r) => ({ value: r, label: radiusName(r) }))} />
-      {isGap(layer) ? <GapDetails hex={hex} vertical={layer} radius={radius} site={site} draftKhmer={draftKhmer} /> : <BusinessDetails hex={hex} layer={layer} hasScore={type?.has_score ?? true} radius={radius} />}
+      {isGap(layer) ? <GapDetails hex={hex} vertical={layer} radius={radius} site={site} draftKhmer={draftKhmer} /> : <BusinessDetails hex={hex} layer={layer} type={type} radius={radius} />}
       <p className="mt-3 text-xs text-muted">{tr("Measured in a straight line from the centre of the hexagon. The map colors and the Top 5 use 1 km.")} <Link href="/methodology" className={link}>{tr("Sources and limits")}</Link></p>
     </section>
   )
