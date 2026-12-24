@@ -32,7 +32,10 @@ Express, TypeScript (strict), MongoDB (free cluster) with a `2dsphere` index, Vi
 | GET | `/api/place-types` | groups and types users can pick, from `data/places/final/place_types.json` (done) |
 | GET | `/api/places?type=&lat=&lon=&radius=&limit=` | places of one type around a point, with source and licence (done) |
 | GET | `/api/nearby?lat=&lon=&radius=` | how many places of every type are around a point (done) |
-| GET | `/api/sources` | every place source with its licence (done) |
+| GET | `/api/open-data` | the Open Development Cambodia layers, from `data/odc/final/layers.json` (done) |
+| GET | `/api/open-data/layers/:id` | one layer as GeoJSON (done) |
+| GET | `/api/open-data/areas/:hexId?radius=` | the layers counted around a hexagon, from `data/odc/final/areas.json` (done) |
+| GET | `/api/sources` | every place and layer source with its licence (done) |
 | GET | `/api/suitability?type=&limit=5` | reads `data/domroy-data/final/business_areas.json` for the frozen types and `data/places/final/place_areas.json` for the others; returns the score and the **direct competitor count** |
 
 `hexes.json` is `{ meta, hexes }`. Serve `meta.data_updated`, `meta.sources` and `meta.notes` too, so the UI can show the "Data updated" stamp, the attribution and the land-value note. Read the files once at startup.

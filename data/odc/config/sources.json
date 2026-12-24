@@ -1,0 +1,59 @@
+{
+  "public_schools": {
+    "name": "Basic information of school (2012 and 2014)",
+    "dataset": "https://data.opendevelopmentmekong.net/dataset/be36b82c-b7bd-4a75-a20f-4799b5521b46",
+    "publisher": "Ministry of Education, Youth and Sport, through OCHA and Open Development Cambodia",
+    "licence": "CC-BY",
+    "files": {
+      "schools_2014.zip": "/dataset/be36b82c-b7bd-4a75-a20f-4799b5521b46/resource/63a54427-d177-4c8a-b980-a4ba723809f2/download/basicinformationofschool2014geojson.zip",
+      "schools_2012_primary.csv": "/dataset/be36b82c-b7bd-4a75-a20f-4799b5521b46/resource/b4e44b54-084b-4343-a040-511b3bc6a68b/download/primaryschoolpreschool.csv",
+      "schools_2012_secondary.csv": "/dataset/be36b82c-b7bd-4a75-a20f-4799b5521b46/resource/8f57e681-6c8b-4216-8fcf-892c823f6b24/download/lyceecollege.csv"
+    }
+  },
+  "flood_2013": {
+    "name": "Schools in flood-prone area 2013",
+    "dataset": "https://data.opendevelopmentmekong.net/dataset/cad5bddb-3f69-4ba3-b47c-082fefee3aa4",
+    "publisher": "Open Development Cambodia",
+    "licence": "CC-BY-SA-4.0",
+    "files": {
+      "schools_flood_2013.geojson": "/dataset/cad5bddb-3f69-4ba3-b47c-082fefee3aa4/resource/a1f43968-52fa-4e8c-8cff-bb2b75b864d6/download/school_flood_prone.geojson"
+    }
+  },
+  "insured_health": {
+    "name": "Health facilities signed agreement for health care scheme (NSSF), July 2019",
+    "dataset": "https://data.opendevelopmentmekong.net/dataset/88d09447-c11d-4fc8-82e6-25a18f0057ee",
+    "publisher": "National Social Security Fund, through Open Development Cambodia",
+    "licence": "CC-BY-SA",
+    "files": {
+      "nssf_health_en.csv": "/datastore/dump/9ffbc88a-4046-477f-a21d-8dae54c02191",
+      "nssf_health_km.csv": "/datastore/dump/a22a8340-97bb-4320-b313-1d77dca0e2ab"
+    }
+  },
+  "bus_lines": {
+    "name": "Public transportation: city bus lines, 2018",
+    "dataset": "https://data.opendevelopmentmekong.net/dataset/1c4b0c3a-193e-42a5-b799-cf840f7fdd6e",
+    "publisher": "Phnom Penh Capital Hall, through Open Development Cambodia",
+    "licence": "CC-BY",
+    "files": {
+      "bus_lines.geojson": "/geoserver/ODCambodia/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&typeName=ODCambodia:bus_lines_en"
+    }
+  },
+  "piped_water": {
+    "name": "Clean water supply coverage in Phnom Penh and the surrounding area, 2017",
+    "dataset": "https://data.opendevelopmentmekong.net/dataset/2a82573b-861a-4b56-9725-bea4af25b3bc",
+    "publisher": "Phnom Penh Water Supply Authority, through Open Development Cambodia",
+    "licence": "CC-BY-SA-4.0",
+    "files": {
+      "water_coverage.geojson": "/dataset/2a82573b-861a-4b56-9725-bea4af25b3bc/resource/5aec2035-a16f-4ec1-8850-3c186a78e2e5/download/clean_water_supply_coverage.geojson"
+    }
+  },
+  "ev_charging": {
+    "name": "Electric Vehicle (EV) station in Cambodia 2024-2025",
+    "dataset": "https://data.opendevelopmentmekong.net/dataset/122cae08-5cf7-4eee-9174-8219bab17941",
+    "publisher": "Open Development Cambodia",
+    "licence": "CC-BY-SA",
+    "files": {
+      "ev_stations.geojson": "/geoserver/ODCambodia/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&typeName=ODCambodia:ev_station_2025"
+    }
+  }
+}

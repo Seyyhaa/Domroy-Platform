@@ -78,6 +78,6 @@ Only `sangkats.json` has the last two rows.
 | WorldPop 2025, 100 m, R2025A | people and ages | CC BY 4.0 |
 | OpenStreetMap (HOT export, May 2026) | health and education places | ODbL 1.0, © OpenStreetMap contributors |
 | Overture Maps, release 2026-12-16.0 | places, city boundary, water | places CDLA-Permissive-2.0 (some Apache-2.0), boundary and water ODbL 1.0 |
-| Open Development Cambodia | official health and school lists, communes, 2011 land tax value | CC BY and CC BY-SA 4.0 |
+| Open Development Cambodia | official health and school lists, communes, 2011 land tax value, and the layers in `data/odc/` | CC BY and CC BY-SA 4.0 |
 
 Links, versions and checksums are in `data/domroy-data/final/sources.json`. Show "© OpenStreetMap contributors", "Overture Maps Foundation", "WorldPop" and "Open Development Cambodia" in the app.

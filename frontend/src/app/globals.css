@@ -290,6 +290,25 @@ dialog::backdrop {
 }
 .dr-hex.dr-step-none { fill-opacity: 0.35; }
 .dr-hex:hover { stroke: var(--ink); stroke-width: 2; stroke-opacity: 1; }
+.dr-popup .leaflet-popup-content-wrapper,
+.dr-popup .leaflet-popup-tip {
+  background: var(--bg);
+  color: var(--ink);
+}
+.dr-popup .leaflet-popup-content { margin: 12px 28px 12px 14px; font: 500 13px/1.45 var(--font-sans); }
+.dr-popup .leaflet-popup-content p { margin: 0; overflow-wrap: anywhere; }
+.dr-popup .dr-place-name { font-weight: 700; font-size: 14px; }
+.dr-popup .dr-place-source { margin-top: 4px; color: var(--muted); font-size: 11px; }
+/* Open Development Cambodia layers. Each one has its own hue, away from the coral scores and the blue place pins. */
+.dr-open-public_schools { --open: light-dark(#a16207, #fcd34d); }
+.dr-open-insured_health { --open: light-dark(#15803d, #86efac); }
+.dr-open-bus_lines { --open: light-dark(#7e22ce, #d8b4fe); }
+.dr-open-piped_water { --open: light-dark(#0e7490, #67e8f9); }
+.dr-open-ev_charging { --open: light-dark(#334155, #e2e8f0); }
+.dr-open { fill: var(--open); fill-opacity: 1; stroke: var(--bg); stroke-width: 1.5; }
+.dr-open:hover { stroke: var(--ink); }
+.dr-open-bus_lines.dr-open { fill: none; stroke: var(--open); stroke-width: 3; }
+.dr-open-piped_water.dr-open { fill-opacity: 0.18; stroke: var(--open); stroke-width: 2; pointer-events: none; }
 .dr-water { fill: var(--water); fill-opacity: 1; stroke: none; }
 .dr-road { fill: none; stroke: var(--street); stroke-opacity: 1; }
 .dr-border {

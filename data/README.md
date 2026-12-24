@@ -5,6 +5,7 @@
 | `domroy-data/` | The data and AI work, frozen on 23 December 2026: pipeline, results, reports, demo. **The gap scores, Top 5, coffee shop and restaurant scores come from here.** |
 | `clean/` | The same results in the shape the app uses (contract in `docs/PARENT.md`) |
 | `places/` | 66 types of shops and places from open data, with source and licence on each. Added on 24 December, beside the frozen release |
+| `odc/` | Map layers from Open Development Cambodia: public schools, NSSF health places, bus lines, piped water, EV charging. Added on 24 December. They never change a score |
 | `scripts/` | Builds `clean/` from `domroy-data/final/` |
 | `raw/` | Not used. The raw downloads belong in `domroy-data/raw/` |
 

@@ -13,6 +13,7 @@ import { businessRoutes } from "./modules/business/routes.js";
 import { explainRoutes } from "./modules/explain/routes.js";
 import { infrastructureRoutes } from "./modules/infrastructure/routes.js";
 import { marketplaceRoutes } from "./modules/marketplace/routes.js";
+import { openDataRoutes } from "./modules/open-data/routes.js";
 import { PHOTO_BODY_LIMIT } from "./modules/marketplace/schema.js";
 
 /** Accounts and listings need a database. The map and scores do not. */
@@ -38,7 +39,13 @@ export function createApp({ data, accounts, log = false }: AppOptions): Express 
     res.json({ status: "ok" });
   });
 
-  app.use("/api", infrastructureRoutes(data), businessRoutes(data), explainRoutes(data));
+  app.use(
+    "/api",
+    infrastructureRoutes(data),
+    businessRoutes(data),
+    explainRoutes(data),
+    openDataRoutes(data),
+  );
 
   if (accounts) {
     const { auth, db, siteUrl } = accounts;
