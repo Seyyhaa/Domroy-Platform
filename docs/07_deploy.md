@@ -13,7 +13,8 @@ Do the steps in this order. Merge to `main` first, because both hosts deploy fro
 2. Fill in `MONGODB_URI`, and `BETTER_AUTH_URL` with the website address from step 3, for example `https://domroy.vercel.app`. If the final address is different, change it here afterwards, or sign-in is refused.
 3. Open `https://<your-api>.onrender.com/api/health`. It should say `ok`.
 
-4. Optional: Telegram alerts need a bot token in `TELEGRAM_BOT_TOKEN`. Steps in `08_telegram_alerts.md`.
+4. Optional: Thida's AI needs a key in `LLM_API_KEY`. Steps in `09_thida_ai.md`.
+5. Optional: Telegram alerts need a bot token in `TELEGRAM_BOT_TOKEN`. Steps in `08_telegram_alerts.md`.
 
 ## 3. Website: Vercel (free)
 1. **Add New > Project**, choose this repository, and set **Root Directory** to `frontend`. Keep "Include files outside the root directory in the Build Step" on.
@@ -36,6 +37,7 @@ Then put your development database back in `.env`.
 - [ ] The map, colors and Top 5 show, and streets show behind them
 - [ ] Tapping number 1 shows 14,104 people
 - [ ] "Data and method" opens
+- [ ] Ask Thida "Where should a new clinic go?". With a key, the line under the answer says "Written by AI"
 - [ ] Create a landlord account, add a listing, see it in the marketplace, mark it as inactive
 - [ ] Try a wrong password six times on two different networks. Only the first network should be blocked. If both are, set `CLIENT_IP_HEADER` on Render to the header that holds the visitor's address
 

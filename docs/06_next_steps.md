@@ -212,7 +212,7 @@ One file, `src/lib/api.ts`, makes every request and holds the response types. No
 | Competitors, Compare | SHOULD | **Done**, original design with open data |
 | Analysis, Overview | SHOULD | **Done**, original design with open data |
 | Reports, Projects | LATER | **Done**, original design with open data |
-| Assistant | DONE | Thida answers from the open data with fixed rules |
+| Assistant | DONE | Thida answers from the open data with a language model, or with fixed rules when it is off (`09_thida_ai.md`) |
 | Settings | MUST | Keep language and theme, hide the rest |
 
 **Hide means:** remove the link and send the address to `/explore`. Keep the code.

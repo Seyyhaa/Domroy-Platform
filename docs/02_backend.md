@@ -55,7 +55,9 @@ Express, TypeScript (strict), MongoDB (free cluster) with a `2dsphere` index, Vi
 Script that loads 15–20 clearly labelled demo listings (`is_demo: true`) in real outer Sangkats, mixed rent and sale and property types. Never present them as real.
 
 ## LLM configuration
-Env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_BASE_URL`. Check `LLM_PROVIDER` against an allowlist of non-Chinese providers at startup; if missing, not allowed, slow or invalid, return the deterministic template. Cache by evidence object. Keys only in env vars; `.env` stays git-ignored.
+**Built for Thida: see `09_thida_ai.md`.** There is no `LLM_BASE_URL`, because it could get around the allowlist.
+
+Env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY_USD`. Check `LLM_PROVIDER` against an allowlist of non-Chinese providers at startup; if missing, not allowed, slow or invalid, return the deterministic template. Cache by evidence object. Keys only in env vars; `.env` stays git-ignored.
 
 ## After the hackathon (do not build now)
 Accounts and login, moderation queue, photos, owner vs agent verification, reporting bad listings, radius search, rented/sold/expired/rejected statuses, payments, featured listings.

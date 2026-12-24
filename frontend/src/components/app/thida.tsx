@@ -7,7 +7,7 @@ import { LuSend, LuX } from "react-icons/lu"
 import { Button } from "@/components/ui/button"
 import { tr } from "@/lib/i18n"
 import { showOnMap } from "@/lib/map-link"
-import { ask, clearThida, openThida, useThida, type Message } from "@/lib/thida-chat"
+import { ask, checkAi, clearThida, openThida, useThida, type Message } from "@/lib/thida-chat"
 import { useMedia } from "@/lib/use-media"
 import { cn } from "@/lib/utils"
 import { ThidaPicture } from "./thida-picture"
@@ -52,10 +52,11 @@ function Answer({ message: m }: { message: Extract<Message, { from: "thida" }> }
 }
 
 export function ThidaChat({ className }: { className?: string }) {
-  const { messages, thinking } = useThida()
+  const { messages, thinking, ai } = useThida()
   const [text, setText] = useState("")
   const [slow, setSlow] = useState(false)
   const list = useRef<HTMLDivElement>(null)
+  useEffect(() => { void checkAi() }, [])
   useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight }) }, [messages, thinking])
   /* The free API host sleeps when nobody visits, and the first answer then takes about a minute. */
   useEffect(() => {
@@ -71,10 +72,11 @@ export function ThidaChat({ className }: { className?: string }) {
           <ThidaPicture className="size-7" />
           <p className="rounded-2xl rounded-bl-sm border border-line bg-panel px-4 py-3 text-[15px]">{tr("Hi! I'm Thida. Tell me what you'd like to open, or ask me about any area in Phnom Penh. I only use Domroy's open data, so if I don't know, I'll say so.")}</p>
         </div>
+        {ai && <p className="pl-9 text-xs text-muted">{tr("AI answers are written by Claude from Anthropic, using Domroy's data. Please don't share private details.")}</p>}
         {messages.map((m, i) => (m.from === "you"
           ? <p key={i} className="on-navy max-w-[86%] justify-self-end rounded-2xl rounded-br-sm bg-blue px-4 py-3 text-[15px] break-words text-white">{m.text}</p>
           : <Answer key={i} message={m} />))}
-        {thinking && <p className="flex items-end gap-2 text-sm text-muted"><ThidaPicture className="size-7" /><span className="py-1">{slow ? tr("The server is waking up. One moment, please!") : tr("Thida is checking the data...")}</span></p>}
+        {thinking && <p className="flex items-end gap-2 text-sm text-muted"><ThidaPicture className="size-7" /><span className="py-1">{slow ? tr(ai ? "I'm still looking it up. One moment, please!" : "The server is waking up. One moment, please!") : tr("Thida is checking the data...")}</span></p>}
       </div>
       <div className="border-t border-line p-3">
         <div className="no-scrollbar mb-2 flex gap-2 overflow-x-auto pb-1">

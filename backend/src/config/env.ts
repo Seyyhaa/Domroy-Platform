@@ -20,6 +20,13 @@ const schema = z
     BETTER_AUTH_SECRET: optional,
     BETTER_AUTH_URL: z.url().default("http://localhost:5173"),
     TELEGRAM_BOT_TOKEN: optional,
+    // Thida's language model. Without a key she answers with fixed rules only.
+    LLM_PROVIDER: optional,
+    LLM_MODEL: optional,
+    LLM_API_KEY: optional,
+    LLM_DAILY_USD: optional
+      .transform((value) => Number(value ?? 2))
+      .pipe(z.number().positive().max(100)),
     // Render sets this itself. Without it, the bot asks Telegram for messages instead.
     RENDER_EXTERNAL_URL: optional,
     CLIENT_IP_HEADER: z.string().default("x-forwarded-for"),

@@ -16,6 +16,7 @@ import { explainRoutes } from "./modules/explain/routes.js";
 import { infrastructureRoutes } from "./modules/infrastructure/routes.js";
 import { marketplaceRoutes } from "./modules/marketplace/routes.js";
 import { openDataRoutes } from "./modules/open-data/routes.js";
+import { thidaRoutes, type ThidaOptions } from "./modules/thida/routes.js";
 import { PHOTO_BODY_LIMIT } from "./modules/marketplace/schema.js";
 
 /** Accounts and listings need a database. The map and scores do not. */
@@ -26,13 +27,19 @@ export type Accounts = {
   /** Only when there is a Telegram bot. */
   alerts?: Alerts;
 };
-export type AppOptions = { data: OpenData; accounts?: Accounts; log?: boolean };
+export type AppOptions = {
+  data: OpenData;
+  accounts?: Accounts;
+  /** Only when there is a key for the language model. */
+  thida?: ThidaOptions;
+  log?: boolean;
+};
 
 /**
  * Builds the Express app without starting a server,
  * so tests can call it directly with Supertest.
  */
-export function createApp({ data, accounts, log = false }: AppOptions): Express {
+export function createApp({ data, accounts, thida, log = false }: AppOptions): Express {
   const app = express();
   app.use(helmet());
   app.use(compression());
@@ -55,6 +62,7 @@ export function createApp({ data, accounts, log = false }: AppOptions): Express 
     businessRoutes(data),
     explainRoutes(data),
     openDataRoutes(data),
+    thidaRoutes(thida),
   );
 
   if (accounts) {

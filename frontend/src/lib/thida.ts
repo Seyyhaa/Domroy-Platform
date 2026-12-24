@@ -1,7 +1,7 @@
 /**
- * Thida, the Domroy guide. She reads a question with fixed rules (src/data/thida-words.ts) and fills fixed
- * sentences with numbers from the open data. No language model is involved, so she can't invent a number:
- * when the data has no answer, she says so. Her Khmer is in src/lib/km.ts.
+ * Thida's fixed rules, for when her language model (src/lib/thida-ai.ts) is off, fails or is not meant for the
+ * question. She reads a question with src/data/thida-words.ts and fills fixed sentences with numbers from the
+ * open data, so she can't invent one: when the data has no answer, she says so. Her Khmer is in src/lib/km.ts.
  */
 import facts from "@/data/facts.json"
 import { has, hasAny, khans, nicknames, plain, typeWords, verticalWords, words } from "@/data/thida-words"
@@ -28,7 +28,7 @@ function once<T>(load: () => Promise<T>) {
   return () => (kept ??= load().catch((error: unknown) => { kept = undefined; throw error }))
 }
 const loadHexes = once(async () => new Map((await getHexes()).features.map((f) => [f.properties.hex_id, f.properties])))
-const loadSangkats = once(async () => (await getStatic<{ sangkats: Sangkat[] }>("sangkats.json")).sangkats)
+export const loadSangkats = once(async () => (await getStatic<{ sangkats: Sangkat[] }>("sangkats.json")).sangkats)
 const loadTop5 = once(getTop5)
 const loadTypes = once(async () => (await getPlaceTypes()).place_types)
 

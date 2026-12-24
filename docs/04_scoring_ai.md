@@ -57,7 +57,7 @@ For coffee shops and restaurants, from `data/domroy-data/final/business_areas.js
 - The Top 5 explanations are ready in English and Khmer in `top5.json`, and every number in them is checked against the results. The Khmer is a draft until a Khmer reader approves it.
 - For any other hex, send the model only that hex's numbers, ask for two or three sentences, and reject a reply with a number that is not in them. If the model is off or fails, use a fixed template, for example: "A new clinic here would bring about 9,379 more people within 1 km of a clinic or hospital."
 - The model must not invent capacity, travel time, traffic, revenue, prices or availability. Facts about listings come only from listing records.
-- Settings: `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_BASE_URL`. Only non-Chinese providers are allowed. Keys never go in Git.
+- Settings: `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY_USD`. Details in `09_thida_ai.md`. Only non-Chinese providers are allowed. Keys never go in Git.
 
 ## Simulate (SHOULD)
 `newly_reached_clinic` and `newly_reached_school` already answer "what if one opened here?" for a single hex.

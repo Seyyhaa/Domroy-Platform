@@ -1,13 +1,18 @@
 import { useSyncExternalStore } from "react"
 import { getLanguage } from "./i18n"
 import { askThida, type Memory, type Reply } from "./thida"
+import { askAi, hasAi } from "./thida-ai"
 
 export type Message = { from: "you"; text: string } | ({ from: "thida" } & Reply)
-type Chat = { open: boolean; thinking: boolean; messages: Message[] }
+/** `ai` is true once the server says that the language model is on. */
+type Chat = { open: boolean; thinking: boolean; ai: boolean; messages: Message[] }
 
-/** The conversation stays in this browser tab and is never sent anywhere. */
+/**
+ * The conversation is kept in this browser tab only. When the language model is on, a question and the last few
+ * messages go to our API and on to Anthropic. Our API doesn't save them.
+ */
 const KEY = "domroy-thida"
-const empty: Chat = { open: false, thinking: false, messages: [] }
+const empty: Chat = { open: false, thinking: false, ai: false, messages: [] }
 let chat = empty
 let memory: Memory = {}
 if (typeof window !== "undefined") try { chat = { ...empty, ...JSON.parse(sessionStorage.getItem(KEY) ?? "{}") } } catch { /* start empty */ }
@@ -23,15 +28,19 @@ const add = (message: Message) => [...chat.messages, message].slice(-40)
 
 export const useThida = () => useSyncExternalStore(subscribe, () => chat, () => empty)
 export const openThida = (open: boolean) => set({ open })
+export const checkAi = async () => { const ai = await hasAi(); if (ai !== chat.ai) set({ ai }) }
 export const clearThida = () => { memory = {}; set({ messages: [] }) }
 
 export async function ask(question: string) {
   const text = question.trim().slice(0, 300)
   if (!text || chat.thinking) return
   const turn = chat.messages.filter((m) => m.from === "thida").length
+  const before = chat.messages
   set({ messages: add({ from: "you", text }), thinking: true })
   const hex = window.location.pathname === "/explore" ? new URLSearchParams(window.location.search).get("hex") : null
   try {
+    const written = await askAi(text, getLanguage(), hex, before)
+    if (written) { set({ ai: true, messages: add({ from: "thida", ...written }) }); return }
     /* A short pause, so an answer doesn't jump in while the question is still moving. */
     const [answer] = await Promise.all([askThida(text, getLanguage(), hex, memory, turn), new Promise((done) => setTimeout(done, 400))])
     memory = answer.memory

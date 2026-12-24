@@ -8,7 +8,7 @@ import { readJson as read } from "./read-json.js";
 const byRadius = <T extends z.ZodType>(value: T) =>
   z.object({ "500": value, "1000": value, "2000": value });
 
-const meta = z.looseObject({ frozen_at: z.string() });
+const meta = z.looseObject({ frozen_at: z.string(), data_updated: z.string().optional() });
 
 const hex = z.object({
   hex_id: z.string(),
@@ -33,6 +33,17 @@ const sangkat = z.object({
   label_lat: z.number(),
   label_lon: z.number(),
 });
+
+// Totals by Sangkat. /api/sangkats leaves them out, and Thida reads them.
+const sangkatTotals = z.object({
+  sangkat_id: z.string(),
+  population: z.number(),
+  clinic_count: z.number(),
+  school_count: z.number(),
+});
+
+const beyond = z.object({ beyond_1000m: z.object({ count: z.number(), pct: z.number() }) });
+const city = z.object({ people_in_squares: z.number(), health: beyond, education: beyond });
 
 const site = z.looseObject({
   rank: z.number(),
@@ -129,25 +140,38 @@ export async function loadOpenData(dataDir: string) {
   const clean = (name: string) => path.join(dataDir, "clean", name);
   const final = (name: string) => path.join(dataDir, "domroy-data", "final", name);
 
-  const [hexes, top5, sangkats, geo, areas, businessAreas, hexesGeojson, places, openLayers] =
-    await Promise.all([
-      read(clean("hexes.json"), z.object({ meta, hexes: z.array(hex).min(1) })),
-      read(
-        clean("top5.json"),
-        z.object({
-          meta: meta.extend({ khmer_approved_by: z.string().nullable() }),
-          clinic: z.array(site).length(5),
-          school: z.array(site).length(5),
-        }),
-      ),
-      read(clean("sangkats.json"), z.object({ sangkats: z.array(sangkat).min(1) })),
-      read(clean("sangkats.geojson"), shapes),
-      read(final("areas.json"), z.array(area).min(1)),
-      read(final("business_areas.json"), z.array(businessArea).min(1)),
-      readFile(clean("hexes.geojson"), "utf8"),
-      loadPlaces(dataDir),
-      loadOpenLayers(dataDir),
-    ]);
+  const [
+    hexes,
+    top5,
+    sangkats,
+    geo,
+    areas,
+    businessAreas,
+    hexesGeojson,
+    places,
+    openLayers,
+    totals,
+    cells,
+  ] = await Promise.all([
+    read(clean("hexes.json"), z.object({ meta, hexes: z.array(hex).min(1) })),
+    read(
+      clean("top5.json"),
+      z.object({
+        meta: meta.extend({ khmer_approved_by: z.string().nullable() }),
+        clinic: z.array(site).length(5),
+        school: z.array(site).length(5),
+      }),
+    ),
+    read(clean("sangkats.json"), z.object({ sangkats: z.array(sangkat).min(1) })),
+    read(clean("sangkats.geojson"), shapes),
+    read(final("areas.json"), z.array(area).min(1)),
+    read(final("business_areas.json"), z.array(businessArea).min(1)),
+    readFile(clean("hexes.geojson"), "utf8"),
+    loadPlaces(dataDir),
+    loadOpenLayers(dataDir),
+    read(clean("sangkats.json"), z.object({ sangkats: z.array(sangkatTotals).min(1) })),
+    read(path.join(dataDir, "domroy-data", "reports", "cells.json"), city),
+  ]);
 
   return {
     meta: hexes.meta,
@@ -157,6 +181,8 @@ export async function loadOpenData(dataDir: string) {
     top5,
     sangkats: sangkats.sangkats,
     sangkatById: new Map(sangkats.sangkats.map((s) => [s.sangkat_id, s])),
+    sangkatTotals: new Map(totals.sangkats.map((s) => [s.sangkat_id, s])),
+    city: cells,
     sangkatShapes: geo.features.map(({ properties, geometry }): SangkatShape => ({
       sangkat_id: properties.sangkat_id,
       polygons: geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates,

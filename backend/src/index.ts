@@ -7,6 +7,7 @@ import { alertService } from "./modules/alerts/service.js";
 import { createTelegram } from "./modules/alerts/telegram.js";
 import { runAlerts } from "./modules/alerts/worker.js";
 import { createAuth } from "./modules/auth/auth.js";
+import { createThida } from "./modules/thida/setup.js";
 
 const env = readEnv();
 const data = await loadOpenData(env.DATA_DIR);
@@ -35,6 +36,7 @@ if (env.MONGODB_URI && env.BETTER_AUTH_SECRET) {
   console.warn("MONGODB_URI is not set: accounts and listings are off, the open data works.");
 }
 
-createApp({ data, accounts, log: true }).listen(env.PORT, () => {
+const thida = createThida(env, data, accounts?.db);
+createApp({ data, accounts, thida, log: true }).listen(env.PORT, () => {
   console.log(`Domroy API listening on http://localhost:${env.PORT}`);
 });

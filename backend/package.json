@@ -20,9 +20,11 @@
     "migrate": "migrate-mongo up",
     "migrate:status": "migrate-mongo status",
     "seed:demo": "tsx src/scripts/seed-demo.ts",
+    "ask-thida": "tsx src/scripts/ask-thida.ts",
     "make-admin": "tsx src/scripts/make-admin.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@better-auth/mongo-adapter": "^1.7.32",
     "better-auth": "^1.7.32",
     "compression": "^1.8.2",
