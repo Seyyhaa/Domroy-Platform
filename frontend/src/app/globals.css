@@ -20,6 +20,9 @@
   /* Homepage navbar: white in light, the same navy as the hero in dark */
   --nav: light-dark(var(--bg), var(--deep));
   --tint: color-mix(in srgb, var(--sky) 24%, transparent);
+  /* The logo is navy with a white letter; the two swap on dark backgrounds */
+  --logo: light-dark(var(--blue), #e8eef7);
+  --logo-letter: light-dark(#ffffff, var(--blue));
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
