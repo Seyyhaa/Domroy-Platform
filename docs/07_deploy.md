@@ -40,7 +40,7 @@ Then put your development database back in `.env`.
 - [ ] "Data and method" opens
 - [ ] Ask Thida "Where should a new clinic go?". With a key, the line under the answer says "Written by AI"
 - [ ] Create a landlord account, add a listing, see it in the marketplace, mark it as inactive
-- [ ] Try a wrong password six times on two different networks. Only the first network should be blocked. If both are, set `CLIENT_IP_HEADER` on Render to the header that holds the visitor's address
+- [ ] Try a wrong password 11 times within a minute, then once on a different network. Only the first network should be blocked. If both are, set `CLIENT_IP_HEADER` on Render to the header that holds the visitor's address. All limits in `02_backend.md` count visitors this way
 
 ## Before the pitch
 Render's free service sleeps after 15 minutes without visits and takes about a minute to wake. Open the site 5 minutes early and keep the tab open. If the API is asleep, the map and Top 5 still show from the copy on the website after 5 seconds. Business scores, listings and sign-in wait for the API.

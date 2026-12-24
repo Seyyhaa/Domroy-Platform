@@ -41,7 +41,8 @@ On a laptop, put the same two settings in `backend/.env`.
 
 ## How it works
 - A new person gets the account type "Looking for a place", or the type they chose on the sign-up page. They can change it in Settings. Google can never make someone an admin.
-- **A Google account is not joined to a password account with the same email.** Domroy can't send emails yet, so it never checks who owns the email of a password account. Joining them would let someone sign up with another person's email and get into that person's account later.
+- **A Google account joins a password account with the same email only when that email was confirmed** (`13_email.md`). Otherwise, someone could sign up with another person's email and get into that person's account later.
+- Someone who only uses Google has no password. To delete the account, they must have signed in during the last 10 minutes.
 - Stored: name, email, the address of the profile picture, and Google's tokens, encrypted. Domroy never sees the Google password.
 - The code is in `backend/src/modules/auth/auth.ts` and `frontend/src/views/auth.tsx`. The tests in `backend/tests/google.test.ts` use a pretend Google.
 

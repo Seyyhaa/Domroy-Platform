@@ -5,6 +5,7 @@ import type { OpenData } from "../../data/load.js";
 import { marketplace } from "../marketplace/service.js";
 import { dailyBudget } from "./budget.js";
 import { claude } from "./claude.js";
+import { deepseek } from "./deepseek.js";
 import { gemini } from "./gemini.js";
 import { allowed, DEFAULT_PROVIDER, defaultModel, type Prices } from "./models.js";
 import type { Provider } from "./provider.js";
@@ -45,11 +46,13 @@ function connect(
   db?: Db,
 ): Provider {
   if (name === "gemini") return gemini({ key, model });
+  const budget = dailyBudget(dailyUsd, db);
+  if (name === "deepseek") return deepseek({ key, model, price, budget });
   // The address is fixed, so a setting can't send the data to another provider.
   const { messages } = new Anthropic({
     apiKey: key,
     baseURL: "https://api.anthropic.com",
     maxRetries: 1,
   });
-  return claude({ messages, model, price, budget: dailyBudget(dailyUsd, db) });
+  return claude({ messages, model, price, budget });
 }

@@ -1,4 +1,4 @@
-/** What Thida needs from a company's language model. claude.ts and gemini.ts each fill this in. */
+/** What Thida needs from a company's language model. claude.ts, deepseek.ts and gemini.ts fill this in. */
 
 export type Call = { id: string; name: string; input: unknown };
 export type Result = { call: Call; result: unknown; failed: boolean };

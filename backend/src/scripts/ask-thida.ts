@@ -7,7 +7,7 @@ import { createThida } from "../modules/thida/setup.js";
 /**
  * Asks Thida real questions with the real model, to check a key: npm run ask-thida
  * Or one question of your own: npm run ask-thida -- "Is there room for a bakery in Sen Sok?"
- * Free with Gemini. With Claude, all the questions cost about 30 cents.
+ * Free with Gemini. All the questions cost about 30 cents with Claude, and a few with DeepSeek.
  */
 const own = process.argv.slice(2).join(" ").trim();
 const questions = own

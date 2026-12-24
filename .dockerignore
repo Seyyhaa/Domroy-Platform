@@ -3,6 +3,7 @@
 !backend
 !frontend
 !data
+!docker
 
 # Secrets. Settings are given when the container starts, never built in.
 **/.env*

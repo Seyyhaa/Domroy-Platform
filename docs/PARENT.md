@@ -52,7 +52,7 @@ Flow: **Explore → Analyze → Recommend (Top-5) → see listings in that area 
 | Demo day | 26 Dec, 3-minute pitch |
 | Feature freeze | evening of 24 Dec |
 | Team | 4 people |
-| AI tools | one refundable $20 subscription, **no Chinese AI** |
+| AI tools | one refundable $20 subscription, **no Chinese AI**. Exception: the organizers allowed DeepSeek for Thida (Seyha asked, 24 Dec) |
 | Scoring | Open data 30, Innovation 20, Business 20, Problem 15, Impact 10, Pitch 5 |
 | Deliverables | public MVP, pitching slides, digital Playbook, signed AI invoice |
 
@@ -119,7 +119,7 @@ Radius listing search, more business types, PDF report.
   "is_demo": true, "status": "active|inactive",
   "created_at": "ISO date", "updated_at": "ISO date" }
 ```
-Replaces the old `type` and `usage` fields and the `approved` status. *Added 24 Dec:* `title`, `description`, `features` and `photos`, all optional. `inactive` is a draft that only its owner sees.
+Replaces the old `type` and `usage` fields and the `approved` status. *Added 24 Dec:* `title`, `description`, `features` and `photos`, all optional. `inactive` is a draft that only its owner sees. *Changed 24 Dec:* `contact` is only on your own listings. For any other listing, ask for it with `GET /api/listings/:id/contact`.
 
 **API (v1)**
 | Method | Path | Returns |
@@ -130,7 +130,9 @@ Replaces the old `type` and `usage` fields and the `approved` status. *Added 24 
 | GET | `/api/recommend?vertical=&limit=5` | the Top 5 sites from `top5.json`, in their order, with numbers, status and explanation |
 | GET | `/api/explain?engine=&id=` | evidence object and explanation text (LLM or fallback) |
 | GET | `/api/listings?h3_id=` or `?sangkat_id=` | active listings in that cell or Sangkat (plus filters below) |
-| POST | `/api/listings` | create listing (landlord or broker account) |
+| GET | `/api/listings/:id/contact` | the owner's phone or email. 30 an hour for one visitor |
+| POST | `/api/auth/delete-user` | delete your own account and everything in it. Needs `password` |
+| POST | `/api/listings` | create listing (landlord or broker account). `403 confirm_email` when the server sends email and the address is not confirmed |
 | PATCH | `/api/listings/:id` | change a listing or set status active/inactive (owner or admin) |
 | DELETE | `/api/listings/:id` | delete a listing and its photos (owner or admin) |
 | PUT | `/api/listings/:id/photos` | replace the photos: up to 4 JPEG files, 300 KB each (owner or admin) |
@@ -182,7 +184,7 @@ Full detail in `04_scoring_ai.md`.
 
 The LLM must not invent facility capacity, travel times, traffic, footfall, revenue or success odds, property prices, availability or verification. **Marketplace facts come only from listing records.**
 
-Settings are the env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY_USD` (`docs/09_thida_ai.md`), checked against an **allowlist of non-Chinese providers**. Keys stay in env vars; never commit `.env`.
+Settings are the env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY_USD` (`docs/09_thida_ai.md`), checked against an **allowlist of providers** (non-Chinese, and DeepSeek as the allowed exception). Keys stay in env vars; never commit `.env`.
 
 ## 6b. Labelling and trust rules
 - Sample listings: "Demo data", always. Never imply real, verified or currently available.
@@ -212,6 +214,9 @@ Settings are the env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY
 | `07_deploy.md` | Eang Lang | steps to put it online, todo |
 | `08_telegram_alerts.md` | Eang Lang | Telegram competitor alerts: setup, rules, limits |
 | `10_docker.md` | Kruy Seyha | Docker for our own server, or as plan B. Not needed for `07_deploy.md` |
+| `11_aws_ec2.md` | Kruy Seyha | One command that puts everything on an AWS EC2 server, with nginx and HTTPS |
+| `12_security.md` | Kruy Seyha | Floods, copying and personal data: what is built and what is not |
+| `13_email.md` | Kruy Seyha | Email for password resets and confirming addresses: setup with Gmail or another service |
 
 ## 9. Schedule and integration checkpoints
 | Date | Priority | Checkpoint test |

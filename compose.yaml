@@ -17,7 +17,7 @@ services:
       args:
         API_ORIGIN: http://api:3000
         NEXT_PUBLIC_CARTO_KEY: ${NEXT_PUBLIC_CARTO_KEY:-}
-    # Only this computer can open it. On a server, visitors come in through "https" below.
+    # Only this computer can open it. On a server, visitors come in through "nginx" below.
     ports: ["127.0.0.1:5173:5173"]
     networks: [site]
     depends_on: { api: { condition: service_healthy } }
@@ -32,6 +32,11 @@ services:
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      EMAIL_USER: ${EMAIL_USER:-}
+      EMAIL_PASSWORD: ${EMAIL_PASSWORD:-}
+      EMAIL_HOST: ${EMAIL_HOST:-}
+      EMAIL_PORT: ${EMAIL_PORT:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
       LLM_PROVIDER: ${LLM_PROVIDER:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-}
@@ -41,9 +46,11 @@ services:
 
   db:
     <<: *service
-    image: mongo:8.0
+    # Not older than 8.0.37: those refuse to start, or crash, on the Linux kernel of Ubuntu 26.04.
+    image: mongo:8.0.40
     # Sign-in needs a replica set, also when there is only one database server.
-    command: [--replSet, rs0, --bind_ip_all]
+    # Without the last setting, MongoDB takes up to half of the server's memory.
+    command: [--replSet, rs0, --bind_ip_all, --wiredTigerCacheSizeGB, "0.5"]
     volumes: ["db:/data/db"]
     # Not used here. Without this line, every start leaves an empty volume behind.
     tmpfs: [/data/configdb]
@@ -63,16 +70,17 @@ services:
       start_period: 60s
       start_interval: 2s
 
-  # Only on a server with its own domain. Gets and renews the certificate by itself.
-  https:
+  # Only on a server. The way in for visitors, with HTTPS. Steps for AWS: docs/11_aws_ec2.md
+  nginx:
     <<: *service
     profiles: [https]
-    image: caddy:2
-    command: caddy reverse-proxy --from ${BETTER_AUTH_URL:-https://localhost} --to web:5173
+    build: { context: ., dockerfile: docker/nginx/Dockerfile }
+    environment:
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-}
     ports: ["80:80", "443:443"]
-    volumes: ["certificates:/data"]
+    volumes: ["certificates:/var/lib/acme"]
     networks: [site]
-    depends_on: [web]
+    depends_on: [web, api]
 
 networks:
   site:

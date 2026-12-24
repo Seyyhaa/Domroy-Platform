@@ -10,7 +10,7 @@ import { mapHref } from "./map-link"
 import { loadSangkats, type Item, type Reply } from "./thida"
 import type { Message } from "./thida-chat"
 
-export type AiProvider = "gemini" | "anthropic"
+export type AiProvider = "gemini" | "anthropic" | "deepseek"
 let status: AiProvider | false | undefined
 /** The company whose model writes the answers, or false. Asks once per visit, and a server that didn't answer again. */
 export async function aiProvider(): Promise<AiProvider | false> {

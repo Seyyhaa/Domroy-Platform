@@ -131,7 +131,7 @@ Use **Better Auth** rather than writing our own password code. It has an [Expres
 - [ ] In the frontend, replace `src/lib/session.ts`, remove the demo user, and remove the "design demo" note.
 - [ ] Hide "Forgot password" until we can send email.
 
-**LATER:** email verification, password reset, Google sign-in, two-factor for admins, delete my account, broker organisations. The first two need an email service and a domain.
+**LATER:** Google sign-in, two-factor for admins, broker organisations. Email verification and password reset are built: `13_email.md`.
 
 ## 6. Database
 
@@ -308,7 +308,7 @@ Wake the site 5 minutes before, keep the tab open, have the video ready offline.
 
 | When | Goal | Work |
 |---|---|---|
-| Weeks 1–2 | **Safe for real people** | Email verification and reset, privacy page and terms, delete my account, staging, backups, Playwright, error tracking, always-on hosting |
+| Weeks 1–2 | **Safe for real people** | Privacy page and terms, staging, backups, Playwright, error tracking, always-on hosting |
 | Weeks 3–4 | **Real listings** | Report button, admin review queue, photos, private enquiries; first 10 real landlords or brokers |
 | Month 2 | **Stronger product** | Saved areas and reports from real numbers, AI explanations with the number check, more business types where the data is good enough |
 | Month 3 | **Fresh data and income** | Repeatable data release, travel time by road, paid reports, labelled featured listings |

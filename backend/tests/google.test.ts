@@ -126,6 +126,39 @@ describe("Continue with Google", () => {
     expect(await me(visitor)).toBeNull();
   });
 
+  it("joins a password account after its email was confirmed", async () => {
+    const owner = agent();
+    const body = { name: "Test", email: profile.email, password };
+    await owner.post("/api/auth/sign-up/email").send(body);
+    await database.db
+      .collection("user")
+      .updateOne({ email: profile.email }, { $set: { emailVerified: true } });
+    const visitor = agent();
+    expect((await comeBack(visitor)).headers.location).toBe(pages.callbackURL);
+    expect((await me(visitor)).id).toBe((await me(owner)).id);
+    // This account has a password, so deleting it needs the password, also after Google.
+    expect((await visitor.post("/api/auth/delete-user").send({})).status).toBe(400);
+  });
+
+  it("deletes an account without a password only right after signing in", async () => {
+    const dara = agent();
+    await comeBack(dara);
+    const { body } = await dara.get("/api/me");
+    expect(body).toMatchObject({ has_password: false, user: { email_confirmed: true } });
+    const sessions = database.db.collection("session");
+    const signedInAt = async (minutesAgo: number) => {
+      const createdAt = new Date(Date.now() - minutesAgo * 60_000);
+      await sessions.updateMany({}, { $set: { createdAt } });
+    };
+    await signedInAt(11);
+    expect((await dara.post("/api/auth/delete-user").send({})).status).toBe(400);
+    expect(await me(dara)).not.toBeNull();
+    await signedInAt(5);
+    expect((await dara.post("/api/auth/delete-user").send({})).status).toBe(200);
+    expect(await me(dara)).toBeNull();
+    expect(await database.db.collection("user").countDocuments({ email: profile.email })).toBe(0);
+  });
+
   it("goes back to the sign-in page when someone cancels", async () => {
     const { location } = (await comeBack(agent(), "error=access_denied")).headers;
     expect(location).toBe(`${pages.errorCallbackURL}&error=access_denied`);

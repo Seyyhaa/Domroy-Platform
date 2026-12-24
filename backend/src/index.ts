@@ -7,6 +7,7 @@ import { alertService } from "./modules/alerts/service.js";
 import { createTelegram } from "./modules/alerts/telegram.js";
 import { runAlerts } from "./modules/alerts/worker.js";
 import { createAuth } from "./modules/auth/auth.js";
+import { createMailer, smtp } from "./modules/mail/mailer.js";
 import { createThida } from "./modules/thida/setup.js";
 
 const env = readEnv();
@@ -16,6 +17,12 @@ let accounts: Accounts | undefined;
 if (env.MONGODB_URI && env.BETTER_AUTH_SECRET) {
   const { client, db } = createDatabase(env.MONGODB_URI);
   void keepConnecting(client);
+  const { EMAIL_USER: user, EMAIL_PASSWORD: password, EMAIL_HOST: host, EMAIL_PORT: port } = env;
+  const mailer =
+    user && password
+      ? createMailer(smtp({ host, port, user, password, from: env.EMAIL_FROM ?? user }))
+      : undefined;
+  if (!mailer) console.warn("EMAIL_USER is not set: password reset and email checks are off.");
   const { GOOGLE_CLIENT_ID: clientId, GOOGLE_CLIENT_SECRET: clientSecret } = env;
   const google = clientId && clientSecret ? { clientId, clientSecret } : undefined;
   if (!google) {
@@ -27,10 +34,11 @@ if (env.MONGODB_URI && env.BETTER_AUTH_SECRET) {
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
     ipHeader: env.CLIENT_IP_HEADER,
+    mailer,
     google,
   });
   const siteUrl = env.BETTER_AUTH_URL;
-  accounts = { auth, db, siteUrl };
+  accounts = { auth, db, siteUrl, sendsEmail: mailer !== undefined };
   if (env.TELEGRAM_BOT_TOKEN) {
     const telegram = createTelegram(env.TELEGRAM_BOT_TOKEN);
     accounts.alerts = alertService({ db, data, telegram, siteUrl });
@@ -43,6 +51,7 @@ if (env.MONGODB_URI && env.BETTER_AUTH_SECRET) {
 }
 
 const thida = createThida(env, data, accounts?.db);
-createApp({ data, accounts, thida, log: true }).listen(env.PORT, () => {
+const limits = { ipHeader: env.CLIENT_IP_HEADER };
+createApp({ data, accounts, thida, limits, log: true }).listen(env.PORT, () => {
   console.log(`Domroy API listening on http://localhost:${env.PORT}`);
 });

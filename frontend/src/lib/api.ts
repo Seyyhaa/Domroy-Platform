@@ -7,7 +7,7 @@ export type PlaceType = { id: string; name: string; name_km?: string; group?: st
 export type PlaceTypes = { groups?: { id: string; name: string; name_km?: string }[]; place_types: PlaceType[] }
 export type Radius = 500 | 1000 | 2000
 export type Role = "user" | "landlord" | "broker" | "admin"
-export type User = { id: string; name: string; email: string; role: Role }
+export type User = { id: string; name: string; email: string; email_confirmed: boolean; role: Role }
 
 export type HexProps = {
   hex_id: string; sangkat_id: string; population: number; lat: number; lon: number
@@ -39,7 +39,9 @@ export type PropertyType = (typeof propertyTypes)[number]
 export type Deal = "rent" | "sale"
 export type ListingInput = { transaction_type: Deal; property_type: PropertyType; price_usd: number; size_m2: number; lat: number; lon: number; contact: string; title: string; description: string; features: string[] }
 export type ListingStatus = "active" | "inactive"
-export type Listing = ListingInput & {
+export type Listing = Omit<ListingInput, "contact"> & {
+  /** Only on your own listings. Everyone else asks for one with getContact. */
+  contact?: string
   /** Addresses of the photos people added, at most four. */
   photos: string[]
   id: string; h3_id: string; sangkat_id: string; is_demo: boolean; status: ListingStatus; created_at: string; updated_at: string
@@ -80,7 +82,7 @@ export type ThidaAnswer = { in_scope: false } | {
 }
 export type ThidaQuestion = { question: string; language: "en" | "km"; hex_id: string | null; history: { from: "you" | "thida"; text: string }[] }
 /** Short, so the fixed rules can answer while a sleeping server wakes up. */
-export const getThidaStatus = () => request<{ ai: boolean; provider: "gemini" | "anthropic" | null }>("/api/thida", {}, 6000)
+export const getThidaStatus = () => request<{ ai: boolean; provider: "gemini" | "anthropic" | "deepseek" | null }>("/api/thida", {}, 6000)
 export const askThidaAi = (question: ThidaQuestion) => request<ThidaAnswer>("/api/thida", { method: "POST", body: JSON.stringify(question) }, 50_000)
 
 /** Frozen answers never change during a visit, so every screen shares one request. */
@@ -156,6 +158,8 @@ export const getListings = async (filter: ListingFilter = {}) => {
   return (await request<{ listings: Listing[] }>(`/api/listings?${query}`)).listings
 }
 export const getListing = async (id: string) => (await request<{ listing: Listing }>(`/api/listings/${encodeURIComponent(id)}`)).listing
+/** Separate from the listing, so nobody can collect every owner's phone number at once. */
+export const getContact = async (id: string) => (await request<{ contact: string }>(`/api/listings/${encodeURIComponent(id)}/contact`)).contact
 export const getMyListings = async () => (await request<{ listings: Listing[] }>("/api/me/listings")).listings
 export const addListing = async (listing: ListingInput & Pick<Listing, "status">) => (await send<{ listing: Listing }>("POST", "/api/listings", listing)).listing
 export const deleteListing = (id: string) => send("DELETE", `/api/listings/${encodeURIComponent(id)}`)
@@ -171,7 +175,13 @@ export const addAlert = (type: string, area: AlertArea) => send("POST", "/api/al
 export const removeAlert = (id: string) => send("DELETE", `/api/alerts/${encodeURIComponent(id)}`)
 export const getTelegramLink = async () => (await send<{ url: string }>("POST", "/api/telegram/link")).url
 
-export const getMe = async () => (await request<{ user: User | null }>("/api/me")).user
+/** `sends_email`: the server has an email service, so new listings need a confirmed address. */
+export const getMe = () => request<{ user: User | null; sends_email: boolean; has_password: boolean }>("/api/me")
+export const sendConfirmEmail = (email: string) => send("POST", "/api/auth/send-verification-email", { email })
+export const confirmEmail = (token: string) => request<object>(`/api/auth/verify-email?token=${encodeURIComponent(token)}`)
+/** The answer is the same when nobody has this email address. */
+export const askNewPassword = (email: string) => send("POST", "/api/auth/request-password-reset", { email })
+export const saveNewPassword = (token: string, newPassword: string) => send("POST", "/api/auth/reset-password", { token, newPassword })
 export const setRole = async (role: Exclude<Role, "admin">) => (await send<{ user: User }>("PATCH", "/api/me/role", { role })).user
 export const signIn = (email: string, password: string) => send("POST", "/api/auth/sign-in/email", { email, password })
 export const signUp = (name: string, email: string, password: string) => send("POST", "/api/auth/sign-up/email", { name, email, password })
@@ -181,6 +191,8 @@ export const getSignInOptions = () => request<{ google: boolean }>("/api/sign-in
 export const startGoogle = async (pages: { callbackURL: string; newUserCallbackURL?: string; errorCallbackURL: string }) =>
   (await send<{ url: string }>("POST", "/api/auth/sign-in/social", { provider: "google", ...pages })).url
 export const changeName = (name: string) => send("POST", "/api/auth/update-user", { name })
+/** Also deletes the listings, photos and alerts of this account. */
+export const deleteAccount = (password?: string) => send("POST", "/api/auth/delete-user", { password })
 export const signOut = () => send("POST", "/api/auth/sign-out")
 
 type State<T> = { key: string; data?: T; error?: ApiError }

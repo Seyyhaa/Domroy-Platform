@@ -51,13 +51,31 @@ Express, TypeScript (strict), MongoDB (free cluster) with a `2dsphere` index, Vi
 - `is_demo` true for seeded sample data
 - Never set or return a "verified" flag
 
+## Limits for one visitor
+The API answers `429 too_many` when one visitor (one internet address) sends too much. People on the same network count as one visitor, so the numbers are far above normal use.
+
+| What | Limit | Where |
+|---|---|---|
+| Reading (map, scores, listings) | 600 a minute | `backend/src/middleware/limits.ts` |
+| Listing photos | 1,200 a minute | same file |
+| Every change: sign-in, listings, alerts, questions | 60 a minute | same file |
+| Sign-in | 10 a minute | `backend/src/modules/auth/auth.ts` |
+| New accounts | 20 an hour | same file |
+| Questions to Thida | 6 a minute, 60 a day | `backend/src/modules/thida/routes.ts` |
+| Owners' contacts | 30 an hour, 100 a day | `backend/src/middleware/limits.ts` |
+| Reset links and confirm links | 10 an hour each, and 5 emails an hour to one address | `backend/src/modules/auth/auth.ts`, `mail/mailer.ts` |
+| Deleting an account | 5 tries a minute | `backend/src/modules/auth/auth.ts` |
+| New listings | 5 an hour for each account | `backend/src/modules/marketplace/service.ts` |
+
+`/api/health` and Telegram's webhook have no limit. The counts are in memory, so a restart sets them back to zero. The address comes from the header in `CLIENT_IP_HEADER`. Someone who calls the Render address directly may be able to fake that header, so this stops floods and simple scripts, not a planned attack. On our own server, nginx has limits too: `12_security.md`.
+
 ## Seed data
 Script that loads 15–20 clearly labelled demo listings (`is_demo: true`) in real outer Sangkats, mixed rent and sale and property types. Never present them as real.
 
 ## LLM configuration
 **Built for Thida: see `09_thida_ai.md`.** There is no `LLM_BASE_URL`, because it could get around the allowlist.
 
-Env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY_USD`. Check `LLM_PROVIDER` against an allowlist of non-Chinese providers at startup; if missing, not allowed, slow or invalid, return the deterministic template. Cache by evidence object. Keys only in env vars; `.env` stays git-ignored.
+Env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY_USD`. Check `LLM_PROVIDER` against the allowlist at startup (non-Chinese providers, and DeepSeek as the exception that the organizers allowed); if missing, not allowed, slow or invalid, return the deterministic template. Cache by evidence object. Keys only in env vars; `.env` stays git-ignored.
 
 ## After the hackathon (do not build now)
 Accounts and login, moderation queue, photos, owner vs agent verification, reporting bad listings, radius search, rented/sold/expired/rejected statuses, payments, featured listings.

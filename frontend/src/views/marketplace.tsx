@@ -7,7 +7,7 @@ import { LoadError } from "@/components/app/load-error"
 import { AddToProject, Empty, ListingCard, ListingPicture, Page, Panel } from "@/components/app/parts"
 import { Button, LinkButton } from "@/components/ui/button"
 import { Check, Choice, Input, Select, Textarea } from "@/components/ui/form"
-import { getListing, getListings, getMyListings, getSangkats, propertyTypes, useData, type Deal, type Listing } from "@/lib/api"
+import { ApiError, getContact, getListing, getListings, getMyListings, getSangkats, propertyTypes, useData, type Deal, type Listing } from "@/lib/api"
 import { tr } from "@/lib/i18n"
 import { count, day, listingPrice, listingTitle, nameOf, propertyName, sangkatName } from "@/lib/labels"
 import { useGo } from "@/lib/routes"
@@ -65,6 +65,36 @@ function FloorPlan({ listing }: { listing: Listing }) {
   )
 }
 
+/** The contact shows only after a click, so programs that copy whole pages don't get it. */
+function ContactAgent({ listing }: { listing: Listing }) {
+  const [shown, setShown] = useState<string>()
+  const [problem, setProblem] = useState<string>()
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState("")
+  const show = async () => {
+    setBusy(true); setProblem(undefined)
+    try { setShown(await getContact(listing.id)) }
+    catch (e) { setProblem(e instanceof ApiError ? e.message : "Something went wrong. Please try again.") }
+    setBusy(false)
+  }
+  if (shown === undefined) return (
+    <div className="grid gap-3">
+      <Button variant="outline" disabled={busy} onClick={() => void show()}>{tr("Show contact")}</Button>
+      {problem && <p role="alert" className="text-sm">{tr(problem)}</p>}
+    </div>
+  )
+  /* Owners write "name | phone or email", the way the form saves it. */
+  const [agent, contact] = shown.includes(" | ") ? shown.split(" | ") : ["", shown]
+  const email = contact.includes("@")
+  return (
+    <div className="grid gap-3">
+      <p role="status" className="break-words">{agent && <span className="block font-medium">{agent}</span>}{contact}</p>
+      {email && <Textarea label={tr("Message")} placeholder={tr("Is this still available? I'd like to visit this week.")} value={message} onChange={(e: Change) => setMessage(e.target.value)} />}
+      <Button variant="outline" onClick={() => { window.location.href = email ? `mailto:${contact}?subject=${encodeURIComponent(listingTitle(listing))}&body=${encodeURIComponent(message)}` : `tel:${contact.replace(/[^+\d]/g, "")}` }}>{email ? tr("Write an email") : tr("Call")}</Button>
+    </div>
+  )
+}
+
 export function PropertyDetail({ id }: { id: string }) {
   const go = useGo()
   const state = useStore()
@@ -73,7 +103,6 @@ export function PropertyDetail({ id }: { id: string }) {
   const city = useCity(category)
   const [view, setView] = useState(0)
   const [adding, setAdding] = useState(false)
-  const [message, setMessage] = useState("")
   const { data: l, error, reload } = useData(id, () => getListing(id))
   const mine = useData(user ? `mine-${user.id}` : null, getMyListings).data?.some((x) => x.id === id)
   const others = useData("listings", () => getListings())
@@ -86,9 +115,6 @@ export function PropertyDetail({ id }: { id: string }) {
   const saved = savedProperties.includes(l.id)
   const similar = (others.data ?? []).filter((x) => x.id !== l.id && x.transaction_type === l.transaction_type && (x.property_type === l.property_type || x.sangkat_id === l.sangkat_id)).slice(0, 3)
   const views = [...(l.photos.length ? l.photos.map((_, i) => tr("Photo {0}", i + 1)) : [tr("Example picture")]), ...(l.is_demo ? [tr("Floor plan")] : [])]
-  /* Owners write "name | phone or email", the way the form saves it. */
-  const [agent, contact] = l.contact.includes(" | ") ? l.contact.split(" | ") : ["", l.contact]
-  const email = contact.includes("@")
   const facts = [tr("Type: {0}", propertyName(l.property_type)), tr("Size: {0} m²", count(l.size_m2)), ...l.features]
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-8">
@@ -119,13 +145,7 @@ export function PropertyDetail({ id }: { id: string }) {
           <Panel title={mine ? tr("Your listing") : tr("Contact the agent")}>
             {mine ? <LinkButton variant="outline" href={`/my-properties/${l.id}/edit`}>{tr("Edit listing")}</LinkButton> : l.is_demo ? (
               <p className="text-sm text-muted">{tr("Example only, no contact")}</p>
-            ) : (
-              <div className="grid gap-3">
-                <p className="break-words">{agent && <span className="block font-medium">{agent}</span>}{contact}</p>
-                {email && <Textarea label={tr("Message")} placeholder={tr("Is this still available? I'd like to visit this week.")} value={message} onChange={(e: Change) => setMessage(e.target.value)} />}
-                <Button variant="outline" onClick={() => { window.location.href = email ? `mailto:${contact}?subject=${encodeURIComponent(listingTitle(l))}&body=${encodeURIComponent(message)}` : `tel:${contact.replace(/[^+\d]/g, "")}` }}>{email ? tr("Write an email") : tr("Call")}</Button>
-              </div>
-            )}
+            ) : <ContactAgent key={l.id} listing={l} />}
           </Panel>
         </div>
       </div>

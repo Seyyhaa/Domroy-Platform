@@ -326,7 +326,7 @@ export const km: Record<string, string> = {
   "Looking for a place": "អ្នករកទីតាំង", "Landlord": "ម្ចាស់អចលនទ្រព្យ", "Broker": "ឈ្មួញកណ្តាល", "Account type": "ប្រភេទគណនី", "Account type saved.": "បានរក្សាទុកប្រភេទគណនី។", "I am": "ខ្ញុំជា",
   "Landlords and brokers can add listings.": "ម្ចាស់អចលនទ្រព្យ និងឈ្មួញកណ្តាលអាចបន្ថែមការផ្សាយ។", "Landlords and brokers can add listings. You can change this later.": "ម្ចាស់អចលនទ្រព្យ និងឈ្មួញកណ្តាលអាចបន្ថែមការផ្សាយ។ អ្នកអាចប្តូរពេលក្រោយបាន។",
   "Signing out didn't work. Please try again.": "ចាកចេញមិនបានសម្រេច។ សូមព្យាយាមម្តងទៀត។", "This is an admin account.": "នេះជាគណនីអ្នកគ្រប់គ្រង។", "You don't need an account to use the map.": "អ្នកមិនត្រូវការគណនីដើម្បីប្រើផែនទីទេ។",
-  "Something went wrong. Please try again.": "មានបញ្ហាអ្វីមួយ។ សូមព្យាយាមម្តងទៀត។", "Too many tries. Please wait a few minutes.": "ព្យាយាមច្រើនដងពេក។ សូមរង់ចាំពីរបីនាទី។", "Invalid email or password": "អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ",
+  "Something went wrong. Please try again.": "មានបញ្ហាអ្វីមួយ។ សូមព្យាយាមម្តងទៀត។", "Too many requests. Please wait a minute and try again.": "មានសំណើច្រើនពេក។ សូមរង់ចាំមួយនាទី រួចព្យាយាមម្តងទៀត។", "Too many tries. Please wait a few minutes.": "ព្យាយាមច្រើនដងពេក។ សូមរង់ចាំពីរបីនាទី។", "Invalid email or password": "អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ",
   "See who is left out, and where a new clinic or school would help most.": "មើលថាអ្នកណាខ្វះសេវា និងកន្លែងណាដែលគ្លីនិក ឬសាលាថ្មីអាចជួយបានច្រើនបំផុត។",
   "Add and manage your listings. The map works without an account.": "បន្ថែម និងគ្រប់គ្រងការផ្សាយរបស់អ្នក។ ផែនទីប្រើបានដោយមិនត្រូវការគណនី។", "You only need one to add listings. The map is open to everyone.": "អ្នកត្រូវការគណនីសម្រាប់តែបន្ថែមការផ្សាយ។ ផែនទីបើកចំហសម្រាប់ទាំងអស់គ្នា។",
   "Use at least 15 characters": "សូមប្រើយ៉ាងតិច 15 តួអក្សរ", "At least 15 characters. A short sentence is easy to remember.": "យ៉ាងតិច 15 តួអក្សរ។ ប្រយោគខ្លីមួយងាយចាំ។",
@@ -370,6 +370,7 @@ export const km: Record<string, string> = {
   "Thida is checking the data...": "ធីតាកំពុងពិនិត្យទិន្នន័យ...",
   "I'm still looking it up. One moment, please!": "អូនកំពុងរកមើលបន្តិចទៀត។ សូមបងរង់ចាំបន្តិចណា៎!",
   "AI answers are written by Claude from Anthropic, using Domroy's data. Please don't share private details.": "ចម្លើយ AI សរសេរដោយ Claude របស់ Anthropic ដោយប្រើទិន្នន័យ Domroy។ សូមបងកុំសរសេរព័ត៌មានផ្ទាល់ខ្លួនណា៎។",
+  "Thida is your AI assistant.": "ធីតាជាជំនួយការ AI របស់បង។",
   "AI answers are written by Gemini from Google, using Domroy's data. Google may read and use what you write, so please don't share private details.": "ចម្លើយ AI សរសេរដោយ Gemini របស់ Google ដោយប្រើទិន្នន័យ Domroy។ Google អាចអាន និងប្រើអ្វីដែលបងសរសេរ ដូច្នេះសូមបងកុំសរសេរព័ត៌មានផ្ទាល់ខ្លួនណា៎។",
   "Written by AI": "សរសេរដោយ AI",
   "Marketplace listings": "ការផ្សាយក្នុងទីផ្សារអចលនទ្រព្យ",
@@ -526,6 +527,19 @@ export const km: Record<string, string> = {
   "You only need an account to add listings. The map and the marketplace are open to everyone.": "អ្នកត្រូវការគណនីសម្រាប់តែបន្ថែមការផ្សាយប៉ុណ្ណោះ។ ផែនទី និងទីផ្សារបើកសម្រាប់អ្នកទាំងអស់គ្នា។",
   "Domroy can't send emails yet.": "Domroy មិនទាន់អាចផ្ញើអ៊ីមែលបានទេ។",
   "Please make a new account with another email, or ask the Domroy team for help. The map works without an account.": "សូមបង្កើតគណនីថ្មីដោយប្រើអ៊ីមែលផ្សេង ឬសុំជំនួយពីក្រុម Domroy។ ផែនទីប្រើបានដោយមិនចាំបាច់មានគណនី។",
+
+  // Contacts and deleting an account
+  "Show contact": "បង្ហាញទំនាក់ទំនង", "You opened a lot of contacts. Please try again later.": "អ្នកបានបើកមើលទំនាក់ទំនងច្រើនពេក។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។",
+  "Delete account": "លុបគណនី", "Please sign out, sign in with Google again, and then delete your account.": "សូមចាកចេញ ចូលតាម Google ម្តងទៀត រួចលុបគណនីរបស់អ្នក។", "Delete your account?": "លុបគណនីរបស់អ្នក?", "Enter your password.": "សូមបញ្ចូលពាក្យសម្ងាត់របស់អ្នក។", "Invalid password": "ពាក្យសម្ងាត់មិនត្រឹមត្រូវ", "Your account was deleted.": "បានលុបគណនីរបស់អ្នក។",
+  "Your account, listings, photos and alerts will be deleted for good, and so will your saved items in this browser. This can't be undone.": "គណនី ការផ្សាយ រូបថត និងការជូនដំណឹងរបស់អ្នកនឹងត្រូវលុបជារៀងរហូត រួមទាំងអ្វីដែលបានរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។ មិនអាចត្រឡប់វិញបានទេ។",
+
+  // New password and confirming an email address
+  "If this email has an account, a link is on its way. It works for 1 hour. Please check your spam folder too.": "ប្រសិនបើអ៊ីមែលនេះមានគណនី តំណកំពុងត្រូវបានផ្ញើទៅ។ តំណប្រើបាន 1 ម៉ោង។ សូមពិនិត្យមើលថតសារឥតបានការផង។",
+  "Choose a new password": "ជ្រើសរើសពាក្យសម្ងាត់ថ្មី", "New password": "ពាក្យសម្ងាត់ថ្មី", "Save new password": "រក្សាទុកពាក្យសម្ងាត់ថ្មី", "Ask for a new link": "ស្នើសុំតំណថ្មី", "You will be signed out everywhere else.": "អ្នកនឹងត្រូវចាកចេញពីគណនីនៅគ្រប់កន្លែងផ្សេងទៀត។",
+  "Your new password is saved. Please sign in.": "បានរក្សាទុកពាក្យសម្ងាត់ថ្មីរបស់អ្នក។ សូមចូលគណនី។", "This link has expired or was already used. Please ask for a new one.": "តំណនេះផុតកំណត់ ឬត្រូវបានប្រើរួចហើយ។ សូមស្នើសុំតំណថ្មី។", "This link isn't complete. Please open it from the email again.": "តំណនេះមិនពេញលេញទេ។ សូមបើកវាពីអ៊ីមែលម្តងទៀត។",
+  "Confirm your email": "បញ្ជាក់អ៊ីមែលរបស់អ្នក", "This shows that the address is really yours.": "នេះបង្ហាញថាអាសយដ្ឋាននេះពិតជារបស់អ្នក។", "Your email is confirmed. You can add listings now.": "អ៊ីមែលរបស់អ្នកត្រូវបានបញ្ជាក់ហើយ។ ឥឡូវអ្នកអាចបន្ថែមការផ្សាយបាន។",
+  "This link has expired or isn't complete. Sign in and ask for a new one in Settings.": "តំណនេះផុតកំណត់ ឬមិនពេញលេញ។ សូមចូលគណនី រួចស្នើសុំតំណថ្មីនៅក្នុងការកំណត់។", "That didn't work. Please open the link again in a minute.": "មិនបានសម្រេចទេ។ សូមបើកតំណម្តងទៀតក្នុងមួយនាទីទៀត។", "One moment...": "សូមរង់ចាំបន្តិច...",
+  "Please confirm your email before you add a listing. We sent a link to {0}.": "សូមបញ្ជាក់អ៊ីមែលរបស់អ្នក មុនពេលបន្ថែមការផ្សាយ។ យើងបានផ្ញើតំណទៅ {0}។", "Please confirm your email address first.": "សូមបញ្ជាក់អាសយដ្ឋានអ៊ីមែលរបស់អ្នកជាមុនសិន។", "Send the link again": "ផ្ញើតំណម្តងទៀត", "Sent. Please check your inbox and your spam folder.": "បានផ្ញើហើយ។ សូមពិនិត្យប្រអប់សំបុត្រ និងថតសារឥតបានការ។",
 
   /* DRAFT, to be checked by a Khmer reader. Sign-in with Google. */
   "or": "ឬ",

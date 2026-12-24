@@ -2,7 +2,9 @@
 
 Thida answers with a language model. The model writes the sentences. The facts come from Domroy's data only. Without a key, she uses her fixed rules, as before.
 
-By default the model is **Gemini 3.5 Flash-Lite from Google, on the free tier**. Google is a US company, so it fits "no Chinese AI". Claude from Anthropic is built in too, as a paid choice.
+By default the model is **Gemini 3.5 Flash-Lite from Google, on the free tier**. Google is a US company, so it fits "no Chinese AI". Claude from Anthropic and DeepSeek are built in too, as paid choices.
+
+**DeepSeek is a Chinese company.** It is the one exception to the rule: Seyha asked the organizers, and they allowed it (24 December 2026). Keep their answer in writing, in case a judge asks.
 
 ## Turn it on for free (once)
 1. Open https://aistudio.google.com/apikey and sign in with a Google account of someone who is 18 or older. Cambodia is on Google's list of supported countries.
@@ -45,11 +47,19 @@ The fixed rules answer when the key is missing, the model fails or takes over 45
 | Name | Use |
 |---|---|
 | `LLM_API_KEY` | The key. Empty means fixed rules only |
-| `LLM_PROVIDER` | `gemini` (default) or `anthropic`. Anything else is refused |
-| `LLM_MODEL` | For Gemini: `gemini-3.5-flash-lite` (default) or `gemini-3.8-flash` (better, but only about 20 free requests a day). For Claude: `claude-opus-5-6` (default), `claude-sonnet-5-6` or `claude-haiku-5-5` |
-| `LLM_DAILY_USD` | Only for Claude: dollars a day for all visitors, 2 by default |
+| `LLM_PROVIDER` | `gemini` (default), `deepseek` or `anthropic`. Anything else is refused |
+| `LLM_MODEL` | For Gemini: `gemini-3.5-flash-lite` (default) or `gemini-3.8-flash` (better, but only about 20 free requests a day). For Claude: `claude-opus-5-6` (default), `claude-sonnet-5-6` or `claude-haiku-5-5`. For DeepSeek: `deepseek-flash` (default) or `deepseek-v4-pro` (about four times the price) |
+| `LLM_DAILY_USD` | Only for Claude and DeepSeek: dollars a day for all visitors, 2 by default |
 
 The allowed providers and models are in `backend/src/modules/thida/models.ts`. The addresses are fixed in the code, so there is no `LLM_BASE_URL`: with it, a setting could send everything to a provider that is not allowed.
+
+## Changing to DeepSeek (paid)
+1. Add credit at https://platform.deepseek.com/top_up. Without credit every question fails, and the fixed rules answer.
+2. Create a key at https://platform.deepseek.com/api_keys.
+3. Set `LLM_PROVIDER` to `deepseek` and `LLM_API_KEY` to the new key. On the EC2 server, both go in `~/domroy/.env`, see `11_aws_ec2.md`.
+4. Check: `/api/thida` says `"provider":"deepseek"`. In the log, `WRONG_KEY` means a wrong key and `NO_CREDIT` means that the credit is used up.
+
+Questions and earlier messages go to DeepSeek in China. The chat does not name DeepSeek: it only says "Thida is your AI assistant." The day's total is kept in `thida_spend`, counted with the prices of the busy hours.
 
 ## Changing to Claude later (paid)
 1. Buy credits at https://platform.claude.com/spending/billing. The minimum is $5, and a claude.ai subscription does not pay for it. Leave auto-reload off. The receipt is on the same page.

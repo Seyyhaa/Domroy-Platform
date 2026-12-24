@@ -74,6 +74,8 @@ export function ThidaChat({ className }: { className?: string }) {
         </div>
         {ai && <p className="pl-9 text-xs text-muted">{tr(ai === "gemini"
           ? "AI answers are written by Gemini from Google, using Domroy's data. Google may read and use what you write, so please don't share private details."
+          : ai === "deepseek"
+          ? "Thida is your AI assistant."
           : "AI answers are written by Claude from Anthropic, using Domroy's data. Please don't share private details.")}</p>}
         {messages.map((m, i) => (m.from === "you"
           ? <p key={i} className="on-navy max-w-[86%] justify-self-end rounded-2xl rounded-br-sm bg-blue px-4 py-3 text-[15px] break-words text-white">{m.text}</p>

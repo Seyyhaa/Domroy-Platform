@@ -34,7 +34,7 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-To put it online, follow [`docs/07_deploy.md`](docs/07_deploy.md). To run everything with Docker, also the database, follow [`docs/10_docker.md`](docs/10_docker.md).
+To put it online, follow [`docs/07_deploy.md`](docs/07_deploy.md). To run everything with Docker, also the database, follow [`docs/10_docker.md`](docs/10_docker.md). For our own server on AWS, follow [`docs/11_aws_ec2.md`](docs/11_aws_ec2.md).
 
 ## Branch rules
 
