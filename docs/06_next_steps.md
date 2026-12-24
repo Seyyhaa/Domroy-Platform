@@ -185,7 +185,7 @@ MongoDB has no fixed schema, so we add the discipline ourselves with `migrate-mo
 | `GET /api/me/listings` | MUST | database | includes inactive |
 | `PATCH /api/me/role` | MUST | database | section 5 |
 | `GET /api/suitability?type=&limit=5` | SHOULD | `business_areas.json` | always returns the competitor count |
-| `GET /api/place-types` | SHOULD | `business_types.json` | pharmacy has no score |
+| `GET /api/place-types` | SHOULD | `data/places/final/place_types.json` | types with thin data have no score |
 | `GET /api/explain` | SHOULD | frozen files | template first, AI later |
 
 **`/api/analyze` is a lookup, not a calculation.** Find the hex that contains the point and return its record from `areas.json`, which already has 500 m, 1 km and 2 km. Adding up hexes inside a circle, as `02_backend.md` says, would give different numbers from the slides. The UI must say the figures are measured from the centre of the hexagon.

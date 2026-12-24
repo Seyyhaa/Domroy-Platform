@@ -134,7 +134,10 @@ Replaces the old `type` and `usage` fields and the `approved` status.
 | PATCH | `/api/me/role` | choose user, landlord or broker |
 | any | `/api/auth/*` | sign up, sign in, sign out (Better Auth) |
 | POST | `/api/reports` | report missing/closed facility (SHOULD) |
-| GET | `/api/place-types` | business types users can pick: coffee shop, restaurant, pharmacy (no score) (SHOULD) |
+| GET | `/api/place-types` | `{groups, place_types}`: 63 types users can pick, with `has_score` and a `note` that says why a type has no score |
+| GET | `/api/places?type=&lat=&lon=&radius=` | places of one type around a point, with source and licence |
+| GET | `/api/nearby?lat=&lon=&radius=` | count of every place type around a point |
+| GET | `/api/sources` | place sources and licences |
 | GET | `/api/suitability?type=coffee_shop&limit=5` | hexes with the highest business score, with competitor count (SHOULD) |
 
 Listing filters: `transaction_type`, `property_type`, `min_price`, `max_price`, `min_size`, `max_size`.

@@ -29,8 +29,11 @@ Express, TypeScript (strict), MongoDB (free cluster) with a `2dsphere` index, Vi
 | PATCH | `/api/listings/:id` | set `status` to `active` or `inactive` (MUST, no login for the hackathon) |
 | POST | `/api/reports` | SHOULD |
 | GET | `/api/health` | for deploy checks (done) |
-| GET | `/api/place-types` | SHOULD: coffee shop, restaurant, pharmacy (no score) |
-| GET | `/api/suitability?type=&limit=5` | SHOULD: reads `data/domroy-data/final/business_areas.json`; returns the score and the **direct competitor count** |
+| GET | `/api/place-types` | groups and types users can pick, from `data/places/final/place_types.json` (done) |
+| GET | `/api/places?type=&lat=&lon=&radius=&limit=` | places of one type around a point, with source and licence (done) |
+| GET | `/api/nearby?lat=&lon=&radius=` | how many places of every type are around a point (done) |
+| GET | `/api/sources` | every place source with its licence (done) |
+| GET | `/api/suitability?type=&limit=5` | reads `data/domroy-data/final/business_areas.json` for the frozen types and `data/places/final/place_areas.json` for the others; returns the score and the **direct competitor count** |
 
 `hexes.json` is `{ meta, hexes }`. Serve `meta.data_updated`, `meta.sources` and `meta.notes` too, so the UI can show the "Data updated" stamp, the attribution and the land-value note. Read the files once at startup.
 

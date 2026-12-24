@@ -52,3 +52,5 @@ Counted places only. 13 of 96 Sangkats have no health place and 7 have no educat
 - School site 1 (Preaek Ta Sek) is unconfirmed: it is not known whether the schools near it teach full-time grades.
 - The land band comes from 2011 tax values and is missing for 506 of 804 hexes.
 - No open source here has ratings, visits, traffic or opening status.
+
+The 66 shop and place types added on 24 December have their own sources, cleaning steps and limits in `data/places/README.md`.

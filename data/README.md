@@ -2,8 +2,9 @@
 
 | Folder | What |
 |---|---|
-| `domroy-data/` | The data and AI work, frozen on 23 December 2026: pipeline, results, reports, demo. **All numbers come from here.** |
+| `domroy-data/` | The data and AI work, frozen on 23 December 2026: pipeline, results, reports, demo. **The gap scores, Top 5, coffee shop and restaurant scores come from here.** |
 | `clean/` | The same results in the shape the app uses (contract in `docs/PARENT.md`) |
+| `places/` | 66 types of shops and places from open data, with source and licence on each. Added on 24 December, beside the frozen release |
 | `scripts/` | Builds `clean/` from `domroy-data/final/` |
 | `raw/` | Not used. The raw downloads belong in `domroy-data/raw/` |
 
@@ -20,4 +21,4 @@ Open Development Cambodia commune layer of 2015.
 ## Rules
 
 - Nothing is scored or fixed by hand in `clean/`. Change the frozen release only for a proven error, then run `build.py`.
-- The app, the slides and the pitch use these numbers only.
+- The app, the slides and the pitch use these numbers, and `places/` for the other shop and place types.

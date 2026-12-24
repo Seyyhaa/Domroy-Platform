@@ -1,0 +1,13 @@
+{
+  "_note": "Rules that apply to every type. Change a rule here, then run make in data/places.",
+  "min_overture_confidence": 0.5,
+  "low_overture_confidence": 0.3,
+  "placeholder_stack": 10,
+  "same_place_m": 50,
+  "same_name_m": 150,
+  "unnamed_twin_m": 25,
+  "name_similarity": 85,
+  "generic_categories": ["", "shopping", "professional_service", "food_and_drink", "health_care", "education", "educational_service", "financial_service", "warehouse_club_store", "travel_and_transportation", "social_or_community_service", "government_office", "community_and_government", "historic_site", "religious_organization", "real_estate_service", "property_management", "arts_and_entertainment", "home_service"],
+  "not_a_place": "\\bonline\\b|អនឡាញ|អនឡាន|\\bfor (rent|sale|lease)\\b|សម្រាប់ជួល|សំរាប់ជួល|\\bpage\\b|\\bfan ?club\\b|\\bnews\\b|ព័ត៌មាន|\\bjobs?\\b|recruitment|ជ្រើសរើសបុគ្គលិក|\\bclosed\\b|\\btest\\b|\\bgaming\\b|\\bmemes?\\b|unpublished|\\bprovince\\b|\\bministry\\b|\\bdepartment of\\b|ក្រសួង|នាយកដ្ឋាន|\\bpolitic",
+  "other_trade": "\\brestaurant|អាហារដ្ឋាន|ភោជនីយដ្ឋាន|\\bhospital\\b|\\bclinic\\b|មន្ទីរពេទ្យ|គ្លីនិក|\\bschool\\b|សាលារៀន|\\bcoffee\\b|\\bcaf[eé]\\b|កាហ្វេ|\\bfactory\\b|រោងចក្រ|\\bcondo|\\bborey\\b|បុរី|real estate|\\blogistics?\\b|\\bkitchen\\b|pharmacy|ឱសថស្ថាន|\\bapartments?\\b|លំនៅដ្ឋាន|\\bshipping\\b"
+}
