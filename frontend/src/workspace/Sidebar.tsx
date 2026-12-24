@@ -38,7 +38,7 @@ export const workspaceNavGroups: { title: string; items: NavItem[] }[] = [
       { id: "competitors", label: "Competitors", href: "/competitors", icon: TargetIcon },
       { id: "compare", label: "Compare Areas", href: "/compare", icon: ScaleIcon },
       { id: "reports", label: "Reports", href: "/reports", icon: FileIcon },
-      { id: "assistant", label: "AI Assistant", href: "/assistant", icon: ChatIcon },
+      { id: "assistant", label: "Ask Meakea", href: "/assistant", icon: ChatIcon },
     ],
   },
   {

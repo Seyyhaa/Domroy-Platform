@@ -17,8 +17,8 @@ export function ChatLauncher({ className, onOpen }: { className?: string; onOpen
       type="button"
       data-chat-launcher
       onClick={() => { onOpen?.(); setWidget({ open: true }) }}
-      aria-label={tr("Chat with Domroy")}
-      title={tr("Chat with Domroy")}
+      aria-label={tr("Ask Meakea")}
+      title={tr("Ask Meakea")}
       className={cn("on-navy grid place-items-center border border-sky/40 bg-blue text-sky shadow-[0_8px_24px_-12px_rgb(0_0_0/0.6)] transition-colors hover:border-sky hover:text-white", className)}
     >
       <LuMessageCircle className="size-5" aria-hidden="true" />
@@ -40,12 +40,12 @@ export function ChatWindow({ className, compact }: { className?: string; compact
       tabIndex={-1}
       data-chat-window
       data-lenis-prevent
-      aria-label={tr("AI assistant")}
+      aria-label={tr("Meakea")}
       onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); close() } }}
       className={cn("no-print flex flex-col overflow-hidden border-line bg-bg text-ink outline-none", className)}
     >
       <div className={cn("flex shrink-0 items-center justify-between border-b border-line pl-4 pr-2", compact ? "h-12" : "h-14")}>
-        <h2 className="flex items-center gap-2 text-base font-bold"><LuSparkles className="size-4 text-link" aria-hidden="true" />{tr("AI Assistant")}</h2>
+        <h2 className="flex items-center gap-2 text-base font-bold"><LuSparkles className="size-4 text-link" aria-hidden="true" />{tr("Meakea")}</h2>
         <Button variant="icon" aria-label={tr("Close chat")} onClick={close}><LuX className="size-4.5" /></Button>
       </div>
       <AssistantChat className="flex-1" compact={compact} />
