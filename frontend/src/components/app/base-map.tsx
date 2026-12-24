@@ -2,8 +2,8 @@ import "leaflet/dist/leaflet.css"
 import "maplibre-gl/dist/maplibre-gl.css"
 import type L from "leaflet"
 import type { StyleSpecification } from "maplibre-gl"
-import { useEffect, useState } from "react"
-import { Pane, Polygon, Polyline, TileLayer, useMap, useMapEvents } from "react-leaflet"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { Pane, Polygon, Polyline, TileLayer, useMap, useMapEvents, type TileLayerProps } from "react-leaflet"
 import { getStatic, useData } from "@/lib/api"
 import { useMedia } from "@/lib/use-media"
 import { useStore } from "@/lib/store"
@@ -53,62 +53,137 @@ export function CityOnly() {
   )
 }
 
-/**
- * Streets, buildings and rivers from OpenFreeMap, which needs no key.
- * Shop and bus icons are left out, because they look like our own places. Names are in Latin letters only:
- * MapLibre can't join Khmer letters, so Khmer names would be spelled wrong.
- */
-async function loadStreets(style: string, signal: AbortSignal): Promise<StyleSpecification> {
-  const res = await fetch(`https://tiles.openfreemap.org/styles/${style}`, { signal })
-  if (!res.ok) throw new Error(`OpenFreeMap: ${res.status}`)
-  const spec = await res.json() as StyleSpecification
-  const layers = spec.layers.filter((l) => l.type !== "fill-extrusion" && !("source-layer" in l && l["source-layer"] === "poi"))
-  for (const l of layers) {
-    if (l.type === "symbol" && JSON.stringify(l.layout?.["text-field"] ?? "").includes("name:nonlatin")) {
-      l.layout = { ...l.layout, "text-field": ["coalesce", ["get", "name_en"], ["get", "name:latin"]] }
-    }
-  }
-  return { ...spec, layers }
+const openCredit = '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org">OpenMapTiles</a>, data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+
+const osmTile = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+const osmCredit = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+
+/** What a background tells the map: its first streets are here, or it does not work. Both must be stable functions. */
+type Background = { dark: boolean; onReady: () => void; onFail: () => void }
+
+/** Pictures of streets. Three that do not load in a row mean the source is down. */
+function PictureTiles({ onReady, onFail, ...tile }: Omit<Background, "dark"> & TileLayerProps) {
+  const failed = useRef(0)
+  return (
+    <TileLayer
+      {...tile}
+      eventHandlers={{
+        tileload: () => { failed.current = 0; onReady() },
+        tileerror: () => { if (++failed.current === 3) onFail() },
+      }}
+    />
+  )
 }
 
-/** The street map. Until it is ready, or when it can't load, the drawn map shows. */
-function StreetMap({ style }: { style: string }) {
+/**
+ * OpenStreetMap's own tiles. Their rules let them block a site without notice, and a blocked site gets
+ * an "Access blocked" picture with status 200. Only that picture is sent with "no-cache", so one tile is checked first.
+ */
+function OsmTiles({ dark, onReady, onFail }: Background) {
   const map = useMap()
-  const [ready, setReady] = useState("")
+  const [allowed, setAllowed] = useState(false)
+  useEffect(() => {
+    const stop = new AbortController()
+    const zoom = Math.min(Math.round(map.getZoom()), 19)
+    const { x, y } = map.project(map.getCenter(), zoom).divideBy(256).floor()
+    const url = osmTile.replace("{z}", `${zoom}`).replace("{x}", `${x}`).replace("{y}", `${y}`)
+    fetch(url, { signal: AbortSignal.any([stop.signal, AbortSignal.timeout(6000)]) })
+      .then((res) => {
+        if (!res.ok || res.headers.get("cache-control")?.includes("no-cache")) throw new Error("OpenStreetMap blocked this site")
+        setAllowed(true)
+      })
+      .catch((err) => {
+        if (stop.signal.aborted) return
+        console.warn("OpenStreetMap tiles do not work, so the map uses another background.", err)
+        onFail()
+      })
+    return () => stop.abort()
+  }, [map, onFail])
+  /* OpenStreetMap has no dark tiles, so dark mode turns the colors around. */
+  return allowed && <PictureTiles key={`${dark}`} url={osmTile} attribution={osmCredit} maxZoom={19} className={dark ? "dr-osm-dark" : ""} onReady={onReady} onFail={onFail} />
+}
+
+function CartoTiles({ dark, onReady, onFail }: Background) {
+  const style = dark ? "dark_all" : "rastertiles/voyager"
+  return (
+    <PictureTiles
+      key={style}
+      url={`https://{s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(key ?? "")}`}
+      attribution={`${osmCredit}, &copy; <a href="https://carto.com/attributions">CARTO</a>`}
+      subdomains="abcd"
+      maxZoom={20}
+      onReady={onReady}
+      onFail={onFail}
+    />
+  )
+}
+
+/** The map library cannot join Khmer letters correctly, so names on the background use Latin letters. */
+function latinNames(style: StyleSpecification) {
+  for (const layer of style.layers) {
+    if (layer.type === "symbol" && layer.layout && JSON.stringify(layer.layout["text-field"] ?? "").includes("name")) {
+      layer.layout["text-field"] = ["coalesce", ["get", "name:en"], ["get", "name_en"], ["get", "name:latin"], ""]
+    }
+  }
+  return style
+}
+
+/** Streets from OpenFreeMap: OpenStreetMap data, no key, no account. */
+function OpenTiles({ dark, onReady, onFail }: Background) {
+  const map = useMap()
   useEffect(() => {
     const stop = new AbortController()
     let layer: L.MaplibreGL | undefined
-    void (async () => {
-      try {
-        const [{ maplibreGL }, spec] = await Promise.all([import("@maplibre/maplibre-gl-leaflet"), loadStreets(style, stop.signal)])
-        if (stop.signal.aborted) return
-        layer = maplibreGL({ style: spec }).addTo(map)
-        layer.getMaplibreMap().once("load", () => { if (!stop.signal.aborted) setReady(style) })
-      } catch { /* the drawn map stays */ }
-    })()
+    const start = async () => {
+      if (!document.createElement("canvas").getContext("webgl2")) throw new Error("This browser has no WebGL")
+      const [{ maplibreGL }, style] = await Promise.all([
+        import("@maplibre/maplibre-gl-leaflet"),
+        fetch(`https://tiles.openfreemap.org/styles/${dark ? "dark" : "positron"}`, { signal: AbortSignal.any([stop.signal, AbortSignal.timeout(8000)]) }).then((res) => {
+          if (!res.ok) throw new Error(`OpenFreeMap answered ${res.status}`)
+          return res.json() as Promise<StyleSpecification>
+        }),
+      ])
+      if (stop.signal.aborted) return
+      layer = maplibreGL({ style: latinNames(style), attributionControl: { customAttribution: openCredit } })
+      layer.addTo(map)
+      const gl = layer.getMaplibreMap()
+      const arrived = (e: { tile?: unknown }) => {
+        if (!e.tile) return
+        gl.off("sourcedata", arrived)
+        onReady()
+      }
+      gl.on("sourcedata", arrived)
+    }
+    start().catch((err) => { 
+      if (stop.signal.aborted) return
+      console.warn("OpenFreeMap does not work, so the map shows only rivers and main roads.", err)
+      onFail()
+    })
     return () => {
       stop.abort()
       layer?.remove()
     }
-  }, [map, style])
-  return ready === style ? null : <DrawnMap />
+  }, [map, dark, onReady, onFail])
+  return null
 }
 
-/** The background map: CARTO when there is a key for it, and OpenFreeMap otherwise. */
+/** The first one that works is used. CARTO only counts when its key is set. */
+const backgrounds = [OsmTiles, ...(key ? [CartoTiles] : []), OpenTiles]
+
+/** The background map. The drawn rivers and roads show until the streets arrive, and stay if no background works. */
 export function Tiles() {
   const { theme } = useStore()
   const systemDark = useMedia("(prefers-color-scheme: dark)")
-  const dark = theme === "dark" || (theme === "system" && systemDark)
-  if (!key) return <StreetMap style={dark ? "fiord" : "liberty"} />
-  const style = dark ? "dark_all" : "rastertiles/voyager"
+  const [current, setCurrent] = useState(0)
+  const [ready, setReady] = useState(false)
+  const onReady = useCallback(() => setReady(true), [])
+  const onFail = useCallback(() => { setReady(false); setCurrent((i) => i + 1) }, [])
+  const Streets = backgrounds[current]
   return (
-    <TileLayer
-      key={style}
-      url={`https://{s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(key)}`}
-      attribution='&copy; <a href="https://carto.com/attributions">CARTO</a>'
-      subdomains="abcd"
-      maxZoom={20}
-    />
+    <>
+      {!ready && <DrawnMap />}
+      {Streets && <Streets dark={theme === "dark" || (theme === "system" && systemDark)} onReady={onReady} onFail={onFail} />}
+    </>
   )
 }
 
