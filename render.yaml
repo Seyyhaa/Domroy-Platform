@@ -24,11 +24,8 @@ services:
       # From BotFather. Leave it empty to keep Telegram alerts off.
       - key: TELEGRAM_BOT_TOKEN
         sync: false
-      # From platform.claude.com. Leave it empty and Thida answers with her fixed rules.
+      # Free key from https://aistudio.google.com/apikey. Leave it empty and Thida uses her fixed rules.
       - key: LLM_API_KEY
         sync: false
-      # Dollars a day for Thida's AI, for all visitors together.
-      - key: LLM_DAILY_USD
-        value: "2"
       - key: BETTER_AUTH_SECRET
         generateValue: true

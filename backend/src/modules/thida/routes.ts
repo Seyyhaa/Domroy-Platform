@@ -36,7 +36,11 @@ const tooMany = () => {
 export function thidaRoutes(options?: ThidaOptions) {
   const router = Router();
   router.get("/thida", (_req, res) => {
-    res.json({ ai: options !== undefined, model: options?.thida.model ?? null });
+    res.json({
+      ai: options !== undefined,
+      provider: options?.thida.provider ?? null,
+      model: options?.thida.model ?? null,
+    });
   });
   if (!options) {
     router.post("/thida", () => {

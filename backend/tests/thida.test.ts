@@ -7,7 +7,10 @@ import { dailyBudget } from "../src/modules/thida/budget.js";
 import { buildContext } from "../src/modules/thida/context.js";
 import { collect, unproven } from "../src/modules/thida/evidence.js";
 import { allowed } from "../src/modules/thida/models.js";
-import { thidaService, type Model } from "../src/modules/thida/service.js";
+import { claude, type Messages } from "../src/modules/thida/claude.js";
+import { gemini } from "../src/modules/thida/gemini.js";
+import { thidaService } from "../src/modules/thida/service.js";
+import type { Provider } from "../src/modules/thida/provider.js";
 import { createThida } from "../src/modules/thida/setup.js";
 import type { FindListings, Listing } from "../src/modules/thida/tools.js";
 import { openData } from "./helpers/data.js";
@@ -54,7 +57,7 @@ const model = {
     if (next instanceof Error) throw next;
     return { stop_reason: next.stop, content: next.content, usage };
   },
-} as unknown as Model;
+} as unknown as Messages;
 
 const listing: Listing = {
   id: "64b000000000000000000001",
@@ -78,17 +81,26 @@ const listing: Listing = {
 };
 
 const limits = { minute: 1000, day: 1000, everyone: 1000 };
-type Extra = { usd?: number; findListings?: FindListings; limits?: typeof limits };
+type Extra = {
+  provider?: Provider;
+  usd?: number;
+  findListings?: FindListings;
+  limits?: typeof limits;
+};
 const appWith = (extra: Extra = {}) =>
   createApp({
     data: openData,
     thida: {
       thida: thidaService({
         data: openData,
-        model,
-        modelId: "claude-opus-5-6",
-        price,
-        budget: dailyBudget(extra.usd ?? 5),
+        provider:
+          extra.provider ??
+          claude({
+            messages: model,
+            model: "claude-opus-5-6",
+            price,
+            budget: dailyBudget(extra.usd ?? 5),
+          }),
         findListings: extra.findListings,
       }),
       siteUrl,
@@ -117,7 +129,11 @@ afterEach(() => vi.restoreAllMocks());
 describe("without a key", () => {
   it("says that the AI is off, so the website uses the fixed rules", async () => {
     const app = createApp({ data: openData });
-    expect((await request(app).get("/api/thida")).body).toEqual({ ai: false, model: null });
+    expect((await request(app).get("/api/thida")).body).toEqual({
+      ai: false,
+      provider: null,
+      model: null,
+    });
     const res = await ask("Hi", {}, app);
     expect(res.status).toBe(503);
     expect(res.body.error.code).toBe("no_ai");
@@ -126,7 +142,11 @@ describe("without a key", () => {
   it("refuses providers and models that are not on the list", () => {
     const key = { LLM_API_KEY: "test-key" };
     expect(createThida(readEnv({}), openData)).toBeUndefined();
-    expect(createThida(readEnv(key), openData)?.thida.model).toBe("claude-opus-5-6");
+    const model = (extra: object) =>
+      createThida(readEnv({ ...key, ...extra }), openData)?.thida.model;
+    expect(model({})).toBe("gemini-3.5-flash-lite");
+    expect(model({ LLM_PROVIDER: "anthropic" })).toBe("claude-opus-5-6");
+    expect(model({ LLM_PROVIDER: "anthropic", LLM_MODEL: "gemini-3.8-flash" })).toBeUndefined();
     for (const LLM_PROVIDER of ["deepseek", "qwen", "constructor"]) {
       expect(createThida(readEnv({ ...key, LLM_PROVIDER }), openData)).toBeUndefined();
     }
@@ -407,5 +427,94 @@ describe("numbers of an area", () => {
     expect((await ask("Tell me")).status).toBe(200);
     replies = [say([`${people} people live there.`]), say([`${people} people live there.`])];
     expect((await ask("Tell me")).status).toBe(502);
+  });
+});
+
+describe("Gemini, the free provider", () => {
+  type Body = {
+    contents: { role: string; parts: Block[] }[];
+    toolConfig: { functionCallingConfig: { mode: string; allowedFunctionNames?: string[] } };
+    tools: { functionDeclarations: { name: string }[] }[];
+  };
+  let bodies: Body[] = [];
+  let headers: Record<string, string>[] = [];
+  const signed = (name: string, args: object, id?: string) => ({
+    thoughtSignature: "signed",
+    functionCall: { name, args, ...(id && { id }) },
+  });
+  const calls = (...parts: object[]) =>
+    Response.json({ candidates: [{ content: { role: "model", parts }, finishReason: "STOP" }] });
+  const answer = (paragraphs: string[], map_refs: string[] = []) =>
+    calls(signed("give_answer", { in_scope: true, language: "en", paragraphs, map_refs }));
+  const broken = (status: number, reason: string) =>
+    Response.json({ error: { status: reason, message: "secret detail" } }, { status });
+  const withGemini = (...answers: Response[]) => {
+    bodies = [];
+    headers = [];
+    const fake = async (_url: unknown, init?: RequestInit) => {
+      bodies.push(JSON.parse(String(init?.body)) as Body);
+      headers.push(init?.headers as Record<string, string>);
+      const next = answers.shift();
+      if (!next) throw new Error("The test has no answer left.");
+      return next;
+    };
+    const provider = gemini({
+      key: "test-key",
+      model: "gemini-3.5-flash-lite",
+      ask: fake as typeof fetch,
+      pauseMs: 0,
+    });
+    return appWith({ provider });
+  };
+
+  it("looks things up and answers from the real data", async () => {
+    const lookup = signed("rank_areas", { goal: "coffee_shop", khan: "Saensokh" }, "call-7");
+    const app = withGemini(calls(lookup), answer(["Go to number 1."], ["m1", "clinic-1"]));
+    const res = await ask("Coffee in Sen Sok?", {}, app);
+    expect(res.status).toBe(200);
+    expect(res.body.cards.map((c: { kind: string }) => c.kind)).toEqual(["room", "clinic"]);
+    // Google refuses a call that comes back without its signature.
+    expect(bodies[1]?.contents.at(-2)).toEqual({ role: "model", parts: [lookup] });
+    const result = bodies[1]?.contents.at(-1)?.parts[0]?.functionResponse as Block;
+    expect(result).toMatchObject({ id: "call-7", name: "rank_areas" });
+    expect(JSON.stringify(result.response)).toContain("room_score");
+    expect(headers[0]?.["x-goog-api-key"]).toBe("test-key");
+    expect(JSON.stringify(bodies)).not.toContain("test-key");
+  });
+
+  it("writes an answer with an invented number again", async () => {
+    const app = withGemini(answer(["23,456 people."]), answer(["14,104 people."]));
+    const res = await ask("Best place for a clinic?", {}, app);
+    expect(res.body.paragraphs).toEqual(["14,104 people."]);
+    expect(JSON.stringify(bodies[1]?.contents.at(-1))).toContain("23,456");
+  });
+
+  it("has to answer after four lookups", async () => {
+    const lookup = () => calls(signed("area_details", { place: "clinic-1" }));
+    const app = withGemini(lookup(), lookup(), lookup(), lookup(), answer(["Hello!"]));
+    expect((await ask("Everything!", {}, app)).status).toBe(200);
+    const config = bodies.map((b) => b.toolConfig.functionCallingConfig);
+    expect(config[3]).toEqual({ mode: "ANY" });
+    expect(config[4]).toEqual({ mode: "ANY", allowedFunctionNames: ["give_answer"] });
+  });
+
+  it("tries a busy moment again", async () => {
+    const app = withGemini(broken(503, "UNAVAILABLE"), answer(["Hello!"]));
+    expect((await ask("Hi", {}, app)).status).toBe(200);
+  });
+
+  it.each([
+    ["the free tier is used up", () => broken(429, "RESOURCE_EXHAUSTED")],
+    ["the key is wrong", () => broken(400, "INVALID_ARGUMENT")],
+    ["the question is blocked", () => Response.json({ promptFeedback: { blockReason: "OTHER" } })],
+    [
+      "the answer is cut off",
+      () => Response.json({ candidates: [{ content: {}, finishReason: "MAX_TOKENS" }] }),
+    ],
+  ])("falls back when %s", async (_, reply) => {
+    const res = await ask("Hi", {}, withGemini(reply()));
+    expect(res.status).toBe(502);
+    expect(JSON.stringify(res.body)).not.toContain("secret detail");
+    expect(bodies).toHaveLength(1);
   });
 });
