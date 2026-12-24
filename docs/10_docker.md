@@ -1,7 +1,7 @@
 # 10_docker.md: Run Domroy with Docker (child of PARENT.md)
 
 **The plan in `07_deploy.md` (Render, Vercel and Atlas) does not need Docker.** Use this guide when:
-- we get our own server,
+- we get our own server. For AWS EC2, one command does it all: `11_aws_ec2.md`,
 - Render or Vercel doesn't work and we need a plan B, or
 - someone wants everything on one computer, also accounts and listings.
 
@@ -10,6 +10,8 @@
 | Website | `docker/web.Dockerfile` |
 | API | `docker/api.Dockerfile` |
 | Database | MongoDB 8.0, a ready-made image |
+| nginx, only on a server | `docker/nginx/` |
+| Cloudflare Tunnel, only on a shared server | `compose.tunnel.yaml` |
 | All of it together | `compose.yaml` |
 
 ## On one computer
@@ -36,7 +38,7 @@ Open http://localhost:5173. Only this computer can open it.
    BETTER_AUTH_URL=https://domroy.example.com
    COMPOSE_PROFILES=https
    ```
-4. Do steps 2 and 3 above. The `https` service gets the certificate by itself and renews it.
+4. Do steps 2 and 3 above. nginx gets the certificate by itself and renews it. Without a domain, write the IP address after `https://` instead.
 
 Running takes about 450 MB of memory. Building needs more, so choose a server with 2 GB of memory or more (an estimate). The images and build files take about 6 GB of disk. `docker builder prune` frees about 2 GB of it.
 
@@ -56,7 +58,7 @@ For example Render with Docker, Railway, Fly.io or Google Cloud Run. Make two se
 |---|---|---|
 | `BETTER_AUTH_SECRET` | always | Signs the sign-in cookies. After a change, everyone has to sign in again |
 | `BETTER_AUTH_URL` | on a server | Public address of the website |
-| `COMPOSE_PROFILES` | on a server | `https` turns on the HTTPS service |
+| `COMPOSE_PROFILES` | on a server | `https` turns on nginx, with HTTPS |
 | `MONGODB_URI` | optional | Use Atlas instead of the database in Docker. It doesn't move the data |
 | `LLM_API_KEY` and the other `LLM_` settings | optional | Thida's AI, see `09_thida_ai.md` |
 | `TELEGRAM_BOT_TOKEN` | optional | Alerts, see `08_telegram_alerts.md` |
@@ -81,8 +83,8 @@ A backup holds people's accounts. Never put it in Git or in a chat.
 ## Safety
 - Visitors can only reach the website. The API and the database have no open port. The database has no password, because only the API can reach it: never add `ports` to `db`.
 - Secrets are given when the containers start. They are not in the images.
-- Never use sign-in on the internet without HTTPS. Use the `https` service, or a host that adds HTTPS.
+- Never use sign-in on the internet without HTTPS. Use nginx as above, or a host that adds HTTPS.
 - When the database is down, the map and the scores keep working.
 
 ## Tested on 24 December 2026
-With Docker 29 and Compose 5 on Ubuntu 22.04: building, starting, every page, sign-up, listings with photos, restart, a stopped database, backup and restore, and HTTPS with a test certificate. **Not tested yet:** a real domain, and the hosts in the table above.
+With Docker 29 and Compose 5 on Ubuntu 22.04: building, starting, every page, sign-up, listings with photos, restart, a stopped database, backup and restore, and HTTPS with a test certificate (then still with Caddy, now nginx: `11_aws_ec2.md`). **Not tested yet:** a real domain, and the hosts in the table above.

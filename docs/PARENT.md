@@ -212,6 +212,7 @@ Settings are the env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `LLM_DAILY
 | `07_deploy.md` | Eang Lang | steps to put it online, todo |
 | `08_telegram_alerts.md` | Eang Lang | Telegram competitor alerts: setup, rules, limits |
 | `10_docker.md` | Kruy Seyha | Docker for our own server, or as plan B. Not needed for `07_deploy.md` |
+| `11_aws_ec2.md` | Kruy Seyha | One command that puts everything on an AWS EC2 server, with nginx and HTTPS |
 
 ## 9. Schedule and integration checkpoints
 | Date | Priority | Checkpoint test |

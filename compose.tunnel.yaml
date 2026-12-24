@@ -1,0 +1,25 @@
+# For a server where another project already uses ports 80 and 443. Visitors come in through
+# Cloudflare Tunnel, and no port is open. scripts/ec2-server.sh turns this on when .env has a
+# TUNNEL_TOKEN. Steps: docs/11_aws_ec2.md
+services:
+  nginx:
+    environment: { NGINX_ENTRY: tunnel }
+    ports: !reset []
+    mem_limit: 128m
+
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.2
+    init: true
+    restart: unless-stopped
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?is missing in the file .env, see docs/11_aws_ec2.md}
+    networks: [site]
+    depends_on: [nginx]
+    mem_limit: 128m
+
+  # Upper limits, so Domroy can't take the memory of the other project.
+  web: { mem_limit: 512m }
+  api: { mem_limit: 512m }
+  db: { mem_limit: 1g }
