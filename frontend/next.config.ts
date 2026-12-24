@@ -4,7 +4,7 @@ import type { NextConfig } from "next"
 const api = process.env.API_ORIGIN ?? "http://localhost:3000"
 
 /** These screens still run on invented sample data. Remove a line once its screen uses the API. */
-const notReady = ["overview", "analysis", "competitors", "compare", "assistant", "reports", "projects"]
+const notReady = ["overview", "analysis", "competitors", "compare", "reports", "projects"]
 
 const nextConfig: NextConfig = {
   rewrites: async () => [{ source: "/api/:path*", destination: `${api}/api/:path*` }],

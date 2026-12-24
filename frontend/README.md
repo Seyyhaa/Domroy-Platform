@@ -33,7 +33,17 @@ A new shop type needs no change here: the list comes from `/api/place-types`.
 
 ## Hidden screens
 
-Overview, analysis, competitors, compare, assistant, reports and projects still run on **invented** data (`src/data/engine.ts`), so `next.config.ts` sends their addresses to the map. To bring one back, connect it to the API first, then remove it from `notReady`.
+Overview, analysis, competitors, compare, reports and projects still run on **invented** data (`src/data/engine.ts`), so `next.config.ts` sends their addresses to the map. To bring one back, connect it to the API first, then remove it from `notReady`.
+
+## Thida, the assistant
+
+Thida answers in the chat on every page and at `/assistant`. She has no language model: fixed rules read the question and fixed sentences are filled with numbers from the API and the frozen data, so she can't invent a number.
+
+- `src/data/thida-words.ts`: the words and area names she understands. Add new ones here
+- `src/lib/thida.ts`: her answers. `src/lib/thida-chat.ts`: the conversation, kept in the browser tab only
+- `src/assets/thida.svg`: her picture, an original drawing
+
+A map screen calls `onShowOnMap` from `src/lib/map-link.ts` to move to the area she shows. Without it, the page loads again at that area.
 
 ## English and Khmer
 
