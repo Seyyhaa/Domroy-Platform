@@ -3,12 +3,17 @@ import { useEffect, useMemo } from "react"
 import { Circle, GeoJSON, MapContainer, Marker, Polygon, Polyline, useMap, useMapEvents } from "react-leaflet"
 import { ResizeWatcher, Tiles } from "@/components/app/base-map"
 import { SangkatLines } from "@/components/app/sangkat-lines"
-import type { HexMap, HexProps, Radius, Site } from "@/lib/api"
+import type { HexMap, HexProps, OpenFeature, Radius, Site } from "@/lib/api"
+import { tr } from "@/lib/i18n"
+import { count } from "@/lib/labels"
 import { PHNOM_PENH, type LatLng, type LayerKey, type Poi } from "./data"
 import { stepOf, type LayerId } from "./layers"
 
 /** The colored score map with its five best places. It is drawn only when its switch is on. */
 export type GapMap = { layer: LayerId; hexes: HexMap; scores: Map<string, number | null>; sites: Site[] }
+
+/** A layer from Open Development Cambodia that is switched on. */
+export type OpenShown = { id: string; shapes: GeoJSON.FeatureCollection<GeoJSON.Geometry, OpenFeature> }
 
 type Props = {
   gap: GapMap | null
@@ -20,6 +25,7 @@ type Props = {
   pois: Poi[]
   inRange: Set<string>
   layers: Record<LayerKey, boolean>
+  open: OpenShown[]
   activeId: string | null
   onMapClick: (p: LatLng) => void
   onPoiHover: (id: string | null) => void
@@ -83,6 +89,47 @@ function GapColors({ gap }: { gap: GapMap }) {
   )
 }
 
+/** Names come from open data that anyone can edit, so they go in as text and never as HTML. */
+function emptyCard() {
+  const card = document.createElement("div")
+  const line = (text: string, className = "") => { const el = document.createElement("p"); el.textContent = text; el.className = className; card.append(el) }
+  return { card, line }
+}
+
+function openCard(f: OpenFeature) {
+  const { card, line } = emptyCard()
+  line(f.type === "piped water area" ? tr("Piped water area") : f.name, "dr-place-name")
+  if (f.name_km) line(f.name_km)
+  if (f.from && f.to) line(`${f.from} – ${f.to}`)
+  if (f.every) line(tr("Every {0}", f.every))
+  if (f.pupils && f.classes) line(tr("{0} pupils in {1} classes", count(f.pupils), f.classes))
+  if (f.flood_2013) line(tr("Inside the 2013 flood area"))
+  if (f.plugs) line([f.plugs, f.hours].filter(Boolean).join(", "))
+  if (f.approximate) line(tr("The position is not exact."))
+  line(`${tr("Source")}: Open Development Cambodia, ${f.source}, ${f.year} (${f.licence})`, "dr-place-source")
+  return card
+}
+
+const openCredit = '<a href="https://data.opendevelopmentmekong.net">Open Development Cambodia</a>'
+function OpenLayers({ open, drawing }: { open: OpenShown[]; drawing: boolean }) {
+  const map = useMap()
+  useEffect(() => {
+    /* Areas first, then lines, so the points stay on top and can be tapped. */
+    const rank = { Polygon: 0, MultiPolygon: 0, MultiLineString: 1, LineString: 1 } as Record<string, number>
+    const sorted = [...open].sort((a, b) => (rank[a.shapes.features[0]?.geometry.type] ?? 2) - (rank[b.shapes.features[0]?.geometry.type] ?? 2))
+    const group = L.layerGroup(sorted.map(({ id, shapes }) => {
+      const area = shapes.features[0]?.geometry.type.endsWith("Polygon")
+      return L.geoJSON(shapes, {
+        attribution: openCredit, interactive: !area && !drawing, style: { className: `dr-open dr-open-${id}` },
+        pointToLayer: (_, at) => L.circleMarker(at, { radius: 6, className: `dr-open dr-open-${id}`, interactive: !drawing, bubblingMouseEvents: false }),
+        onEachFeature: (f, l) => { if (!area && !drawing) l.bindPopup(() => openCard(f.properties as OpenFeature), { className: "dr-popup", maxWidth: 260 }) },
+      })
+    })).addTo(map)
+    return () => { group.remove() }
+  }, [map, open, drawing])
+  return null
+}
+
 function Ready({ onReady }: { onReady: (m: L.Map) => void }) {
   const map = useMap()
   useEffect(() => onReady(map), [map, onReady])
@@ -107,6 +154,7 @@ export default function MapView(props: Props) {
       <Credit />
       {gap && <GapColors gap={gap} />}
       {gap && <SangkatLines />}
+      <OpenLayers open={props.open} drawing={drawing} />
       <Events onMapClick={props.onMapClick} />
       <FlyTo center={center} radius={radius} polygon={polygon} />
       <ResizeWatcher />

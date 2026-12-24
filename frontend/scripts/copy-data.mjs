@@ -20,6 +20,7 @@ mkdirSync(target, { recursive: true })
 for (const file of ["hexes.geojson", "top5.json", "sangkats.json", "sangkats.geojson"]) {
   cpSync(from("clean", file), path.join(target, file))
 }
+cpSync(from("odc", "final"), path.join(target, "odc"), { recursive: true })
 
 const { water, big_roads, roads } = json(from("domroy-data", "demo", "site", "map.json"))
 writeFileSync(path.join(target, "basemap.json"), JSON.stringify({ water, big_roads, roads }))

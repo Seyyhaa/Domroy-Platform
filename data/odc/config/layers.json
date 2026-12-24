@@ -1,0 +1,48 @@
+[
+  {
+    "id": "public_schools",
+    "name": "Public schools",
+    "name_km": "សាលារដ្ឋ",
+    "kind": "point",
+    "year": "2012 to 2014",
+    "about": "Every public school of the Ministry of Education list, with pupils, classes and teachers.",
+    "limit": "Private schools are not in this list, and schools built after 2014 are missing.",
+    "also": ["flood_2013"]
+  },
+  {
+    "id": "insured_health",
+    "name": "NSSF health places",
+    "name_km": "មូលដ្ឋានសុខាភិបាលទទួល ប.ស.ស.",
+    "kind": "point",
+    "year": "2019",
+    "about": "Hospitals, health centres and clinics with a National Social Security Fund agreement for health care.",
+    "limit": "The list is from July 2019. Ask the place before you rely on it."
+  },
+  {
+    "id": "bus_lines",
+    "name": "City bus lines",
+    "name_km": "ខ្សែរថយន្តក្រុង",
+    "kind": "line",
+    "year": "2018",
+    "about": "The 17 city bus lines with start, end and how often they run.",
+    "limit": "Routes are from 2018 and may have changed."
+  },
+  {
+    "id": "piped_water",
+    "name": "Piped water area",
+    "name_km": "តំបន់មានទឹកស្អាត",
+    "kind": "area",
+    "year": "2017",
+    "about": "The area the Phnom Penh Water Supply Authority served in 2017.",
+    "limit": "The network has grown since 2017. Outside this area, check the connection first."
+  },
+  {
+    "id": "ev_charging",
+    "name": "EV charging stations",
+    "name_km": "ស្ថានីយសាករថយន្តអគ្គិសនី",
+    "kind": "point",
+    "year": "2025",
+    "about": "Places to charge an electric car, with plug type and opening hours.",
+    "limit": "New stations open often, so some are missing."
+  }
+]

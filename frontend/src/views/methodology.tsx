@@ -10,7 +10,7 @@ const sources = [
   { name: "WorldPop", use: "People and ages, 2025 estimate", licence: "CC BY 4.0", url: "https://www.worldpop.org" },
   { name: "© OpenStreetMap contributors", use: "Health and education places", licence: "ODbL 1.0", url: "https://www.openstreetmap.org/copyright" },
   { name: "Overture Maps Foundation", use: "Places, businesses, city boundary", licence: "CDLA-Permissive-2.0, ODbL 1.0", url: "https://overturemaps.org" },
-  { name: "Open Development Cambodia", use: "Official health and school lists, Sangkats, 2011 land tax value", licence: "CC BY, CC BY-SA 4.0", url: "https://data.opendevelopmentmekong.net" },
+  { name: "Open Development Cambodia", use: "Official health and school lists, Sangkats, 2011 land tax value, and map layers for public schools, NSSF health places, bus lines, piped water and EV charging", licence: "CC BY, CC BY-SA 4.0", url: "https://data.opendevelopmentmekong.net" },
 ]
 const Points = ({ children }: { children: ReactNode[] }) => <ul className="grid list-disc gap-2 pl-5">{children.map((c, i) => <li key={i}>{c}</li>)}</ul>
 
@@ -49,6 +49,7 @@ export function Methodology() {
           <Points>
             {[
               tr("Places can be missing. With only OpenStreetMap and the official lists, 29.2% of people would be beyond 1 km from a health place instead of 14.8%."),
+              tr("The map layers from Open Development Cambodia are from 2012 to 2025, and each one shows its year. They never change a score."),
               tr("Population is a model estimate for 2025."),
               tr("1 km is a straight line, not walking distance or travel time. Rivers and bridges matter."),
               tr("With 500 m or 2 km, most of the Top 5 sites change."),

@@ -147,7 +147,10 @@ Replaces the old `type` and `usage` fields and the `approved` status. *Added 24 
 | GET | `/api/place-types` | `{groups, place_types}`: 63 types users can pick, with `has_score` and a `note` that says why a type has no score |
 | GET | `/api/places?type=&lat=&lon=&radius=` | places of one type around a point, with source and licence |
 | GET | `/api/nearby?lat=&lon=&radius=` | count of every place type around a point |
-| GET | `/api/sources` | place sources and licences |
+| GET | `/api/open-data` | the Open Development Cambodia layers with year, limit, source and licence |
+| GET | `/api/open-data/layers/:id` | one layer as GeoJSON |
+| GET | `/api/open-data/areas/:hexId?radius=` | public schools and pupils, NSSF health places, bus lines, piped water and EV charging around a hexagon |
+| GET | `/api/sources` | place and layer sources with licences |
 | GET | `/api/suitability?type=coffee_shop&limit=5` | hexes with the highest business score, with competitor count (SHOULD) |
 
 Listing filters: `transaction_type`, `property_type`, `min_price`, `max_price`, `min_size`, `max_size`.

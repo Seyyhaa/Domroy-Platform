@@ -16,12 +16,13 @@ import {
 import { LoadError } from "@/components/app/load-error"
 import { useToast } from "@/components/ui/toast"
 import facts from "@/data/facts.json"
-import { getAnalysis, getBusiness, getExplanation, getListings, getPlaces, getTop5, useData, type HexProps, type MapPlace, type Radius, type Vertical } from "@/lib/api"
+import { getAnalysis, getBusiness, getExplanation, getListings, getOpenLayers, getOpenShapes, getPlaces, getTop5, useData, type HexProps, type MapPlace, type Radius, type Vertical } from "@/lib/api"
 import { count, listingPrice, listingTitle, meters, nameOf, radiusName } from "@/lib/labels"
 import { onShowOnMap } from "@/lib/map-link"
 import { useGo } from "@/lib/routes"
 import { useMedia } from "@/lib/use-media"
 import { selectPlace, update, useStore } from "@/lib/store"
+import type { OpenShown } from "./MapView"
 import { AlertControl } from "./alert-control"
 import LocationPanel, { type PanelData } from "./LocationPanel"
 import Sidebar from "./Sidebar"
@@ -46,6 +47,8 @@ const gapMeta: { id: Vertical; label: string }[] = [
   { id: "clinic", label: "Healthcare gap" },
   { id: "school", label: "Education gap" },
 ]
+/** One shared empty list, so the map does not draw again without a change. */
+const noOpen: OpenShown[] = []
 /** More pins than this would hide the streets. The numbers in the panel always count every place. */
 const MAX_PINS = 400
 /** Stueng Mean chey, the example area on the homepage, opens on a first visit. */
@@ -61,9 +64,9 @@ const fromAddress = () => {
 
 const chip = "rounded-lg border border-line bg-bg shadow-[0_8px_24px_-12px_rgb(0_0_0/0.35)]"
 
-function Switch({ swatch, label, on, onChange }: { swatch: string; label: string; on: boolean; onChange: (on: boolean) => void }) {
+function Switch({ swatch, label, hint, on, onChange }: { swatch: string; label: string; hint?: string; on: boolean; onChange: (on: boolean) => void }) {
   return (
-    <li>
+    <li title={hint}>
       <label className="flex cursor-pointer items-center gap-3 rounded-md px-1 py-1.5 text-sm text-ink">
         <span className={`size-3 ${swatch}`} aria-hidden="true" />
         <span className="flex-1">{label}</span>
@@ -103,6 +106,12 @@ export default function Workspace() {
   /* The gap switches color the map and change the score. Without them the score is for the chosen business. */
   const [gap, setGap] = useState<Vertical | null>(() => { const { layer } = fromAddress(); return layer && isGap(layer) ? layer : null })
   const layer: LayerId = gap ?? category
+  /* Layers from Open Development Cambodia, off until someone switches them on. They never change a score. */
+  const openLayers = useData("open-layers", getOpenLayers)
+  const [shownOpen, setShownOpen] = useState<string[]>([])
+  const openShapes = useData(shownOpen.length ? shownOpen.join() : null, () => Promise.all(shownOpen.map(async (id) => ({ id, shapes: await getOpenShapes(id) }))))
+  const openError = openShapes.error?.message
+  useEffect(() => { if (openError) toast(tr(openError)) }, [openError, toast])
   const city = useCity(layer)
   /** undefined: nothing chosen yet, so the last place opens. null: closed by the visitor. */
   const [chosen, setChosen] = useState<Selection | null | undefined>(undefined)
@@ -366,6 +375,7 @@ export default function Workspace() {
           pois={pins}
           inRange={inRange}
           layers={layers}
+          open={openShapes.data ?? noOpen}
           activeId={hovered}
           onMapClick={onMapClick}
           onPoiHover={setHovered}
@@ -546,9 +556,19 @@ export default function Workspace() {
                   </button>
                 )}
               </div>
-              <ul className="mt-3 space-y-1">
+              <ul className="mt-3 max-h-[40dvh] space-y-1 lg:max-h-[45dvh] overflow-y-auto">
                 {layerMeta.map((l) => <Switch key={l.key} swatch={l.swatch} label={tr(l.label)} on={layers[l.key]} onChange={(on) => setLayers((s) => ({ ...s, [l.key]: on }))} />)}
                 {gapMeta.map((g) => <Switch key={g.id} swatch="rounded-sm dr-step-3 bg-(--fill)" label={tr(g.label)} on={gap === g.id} onChange={(on) => switchGap(g.id, on)} />)}
+                {openLayers.data?.layers.map((l) => (
+                  <Switch
+                    key={l.id}
+                    swatch={`${l.kind === "point" ? "rounded-full" : "rounded-sm"} dr-open-${l.id} bg-(--open)`}
+                    label={`${nameOf(l, language)} (${l.year.slice(-4)})`}
+                    hint={`${tr(l.about)} ${tr(l.limit)}`}
+                    on={shownOpen.includes(l.id)}
+                    onChange={(on) => setShownOpen((now) => (on ? [...now, l.id] : now.filter((id) => id !== l.id)))}
+                  />
+                ))}
               </ul>
               <p className="mt-3 border-t border-line pt-3 text-[11px] text-muted max-lg:hidden">{gap ? tr("Stronger color: a new site would reach more people") : tr("Open data, {0} · Click the map to select a spot", facts.data_date)}</p>
             </div>

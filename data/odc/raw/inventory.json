@@ -1,0 +1,74 @@
+{
+  "schools_2014.zip": {
+    "url": "https://data.opendevelopmentmekong.net/dataset/be36b82c-b7bd-4a75-a20f-4799b5521b46/resource/63a54427-d177-4c8a-b980-a4ba723809f2/download/basicinformationofschool2014geojson.zip",
+    "licence": "CC-BY",
+    "source_last_modified": "Wed, 13 Dec 2017 15:35:31 GMT",
+    "bytes": 2717099,
+    "sha256": "1c9433b85d3286e5957a52df0af3eaf54c8d254c6eeac15dc265c207b9e9d249",
+    "downloaded_at": "2026-12-24T03:03:29+00:00"
+  },
+  "schools_2012_primary.csv": {
+    "url": "https://data.opendevelopmentmekong.net/dataset/be36b82c-b7bd-4a75-a20f-4799b5521b46/resource/b4e44b54-084b-4343-a040-511b3bc6a68b/download/primaryschoolpreschool.csv",
+    "licence": "CC-BY",
+    "source_last_modified": "Fri, 02 Dec 2016 02:38:58 GMT",
+    "bytes": 1111595,
+    "sha256": "e69defe9ee8ed3a0888df6ec4a09365b9480870eef30839c6f82961615cced61",
+    "downloaded_at": "2026-12-24T03:03:32+00:00"
+  },
+  "schools_2012_secondary.csv": {
+    "url": "https://data.opendevelopmentmekong.net/dataset/be36b82c-b7bd-4a75-a20f-4799b5521b46/resource/8f57e681-6c8b-4216-8fcf-892c823f6b24/download/lyceecollege.csv",
+    "licence": "CC-BY",
+    "source_last_modified": "Fri, 02 Dec 2016 02:42:27 GMT",
+    "bytes": 196847,
+    "sha256": "70c37e59790f8f9a0559fe0709d1026084c4a01c1dbd74c86ccbc9a58e1e21f3",
+    "downloaded_at": "2026-12-24T03:03:33+00:00"
+  },
+  "schools_flood_2013.geojson": {
+    "url": "https://data.opendevelopmentmekong.net/dataset/cad5bddb-3f69-4ba3-b47c-082fefee3aa4/resource/a1f43968-52fa-4e8c-8cff-bb2b75b864d6/download/school_flood_prone.geojson",
+    "licence": "CC-BY-SA-4.0",
+    "source_last_modified": "Mon, 12 Feb 2018 01:19:41 GMT",
+    "bytes": 3337688,
+    "sha256": "168b848e9bf2a6b2a8f9c51ee21cec3af7204768041731b00727bcd6b8613996",
+    "downloaded_at": "2026-12-24T03:03:35+00:00"
+  },
+  "nssf_health_en.csv": {
+    "url": "https://data.opendevelopmentmekong.net/datastore/dump/9ffbc88a-4046-477f-a21d-8dae54c02191",
+    "licence": "CC-BY-SA",
+    "source_last_modified": "",
+    "bytes": 400544,
+    "sha256": "4959f72caeb66a1b764ec6acfc1a3ca1b7c4ac65032de6ec2deede34d16e7a83",
+    "downloaded_at": "2026-12-24T03:03:37+00:00"
+  },
+  "nssf_health_km.csv": {
+    "url": "https://data.opendevelopmentmekong.net/datastore/dump/a22a8340-97bb-4320-b313-1d77dca0e2ab",
+    "licence": "CC-BY-SA",
+    "source_last_modified": "",
+    "bytes": 786096,
+    "sha256": "7b68e71b28cc2d3ec0c72a0ff12b643de9de862ed1f3c6c391da28f60fddb741",
+    "downloaded_at": "2026-12-24T03:03:39+00:00"
+  },
+  "bus_lines.geojson": {
+    "url": "https://data.opendevelopmentmekong.net/geoserver/ODCambodia/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&typeName=ODCambodia:bus_lines_en",
+    "licence": "CC-BY",
+    "source_last_modified": "",
+    "bytes": 241183,
+    "sha256": "d1e42e5f15344fe711d030ea8be8c1ef09fe88b0b371a4e4588deba95fb3ec6d",
+    "downloaded_at": "2026-12-24T03:03:40+00:00"
+  },
+  "water_coverage.geojson": {
+    "url": "https://data.opendevelopmentmekong.net/dataset/2a82573b-861a-4b56-9725-bea4af25b3bc/resource/5aec2035-a16f-4ec1-8850-3c186a78e2e5/download/clean_water_supply_coverage.geojson",
+    "licence": "CC-BY-SA-4.0",
+    "source_last_modified": "Mon, 03 Sep 2018 09:46:09 GMT",
+    "bytes": 38759,
+    "sha256": "d622cdaa66a70140a5ce42656e61c1d4a928252a5f3808a1b7d3be6ef477ee60",
+    "downloaded_at": "2026-12-24T03:03:41+00:00"
+  },
+  "ev_stations.geojson": {
+    "url": "https://data.opendevelopmentmekong.net/geoserver/ODCambodia/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&typeName=ODCambodia:ev_station_2025",
+    "licence": "CC-BY-SA",
+    "source_last_modified": "",
+    "bytes": 42024,
+    "sha256": "d9976d019f3c5c013de14bd7b11d0c97d4ab9c1df1bb24754bb7952c7c7aa2d3",
+    "downloaded_at": "2026-12-24T03:03:42+00:00"
+  }
+}
