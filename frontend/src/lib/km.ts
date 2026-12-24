@@ -354,6 +354,12 @@ export const km: Record<string, string> = {
   "Listings marked \"Demo data\" are invented examples. Domroy doesn't check the others.": "ការផ្សាយដែលមានស្លាក \"ទិន្នន័យសាកល្បង\" គឺជាឧទាហរណ៍បង្កើតឡើង។ Domroy មិនពិនិត្យការផ្សាយផ្សេងទៀតទេ។",
   "Scores come from a fixed calculation. AI helped to word the Top 5 explanations, and a script checks every number in them. The Khmer version is a draft until a Khmer reader approves it.": "ពិន្ទុបានមកពីការគណនាថេរ។ AI ជួយសរសេរការពន្យល់អំពីកន្លែងទាំង ៥ ហើយកម្មវិធីពិនិត្យលេខទាំងអស់ក្នុងនោះ។ អត្ថបទខ្មែរនៅជាសេចក្តីព្រាង រហូតដល់អ្នកអានខ្មែរយល់ព្រម។",
 
+  // Telegram alerts
+  "Alert area": "តំបន់ជូនដំណឹង", "Within {0}": "ក្នុងចម្ងាយ {0}",
+  "Get a Telegram message when an update of the open data adds one here.": "សារ Telegram នៅពេលទិន្នន័យបើកចំហដែលបានធ្វើបច្ចុប្បន្នភាព បន្ថែមមួយនៅទីនេះ។",
+  "Sign in for Telegram alerts": "ចូលគណនីដើម្បីទទួលការជូនដំណឹងតាម Telegram", "Alert me on Telegram": "ជូនដំណឹងខ្ញុំតាម Telegram", "Turn off alert": "បិទការជូនដំណឹង",
+  "Connect Telegram": "ភ្ជាប់ Telegram", "Last step: open Telegram and press Start.": "ជំហានចុងក្រោយ៖ បើក Telegram រួចចុច Start។", "Alert is on. Messages go to your Telegram.": "ការជូនដំណឹងបានបើក។ សារនឹងផ្ញើទៅ Telegram របស់អ្នក។",
+
   /* DRAFT, to be checked by a Khmer reader. Thida, the assistant: a friendly young woman who says "អូន" for herself and "បង" to the visitor. */
   "Thida": "ធីតា",
   "Ask Thida": "សួរធីតា",
@@ -362,6 +368,10 @@ export const km: Record<string, string> = {
   "Close chat": "បិទការជជែក",
   "Domroy's AI guide, using open data only": "អ្នកណែនាំ AI របស់ Domroy ប្រើតែទិន្នន័យបើកចំហ",
   "Thida is checking the data...": "ធីតាកំពុងពិនិត្យទិន្នន័យ...",
+  "I'm still looking it up. One moment, please!": "អូនកំពុងរកមើលបន្តិចទៀត។ សូមបងរង់ចាំបន្តិចណា៎!",
+  "AI answers are written by Claude from Anthropic, using Domroy's data. Please don't share private details.": "ចម្លើយ AI សរសេរដោយ Claude របស់ Anthropic ដោយប្រើទិន្នន័យ Domroy។ សូមបងកុំសរសេរព័ត៌មានផ្ទាល់ខ្លួនណា៎។",
+  "Written by AI": "សរសេរដោយ AI",
+  "Marketplace listings": "ការផ្សាយក្នុងទីផ្សារអចលនទ្រព្យ",
   "The server is waking up. One moment, please!": "ម៉ាស៊ីនមេកំពុងចាប់ផ្តើម។ សូមបងរង់ចាំបន្តិចណា៎!",
   "Hi! I'm Thida. Tell me what you'd like to open, or ask me about any area in Phnom Penh. I only use Domroy's open data, so if I don't know, I'll say so.": "សួស្តីបង! អូនឈ្មោះធីតា។ បងចង់បើកអ្វីដែរ ឬចង់ដឹងអំពីតំបន់ណាក្នុងភ្នំពេញ? អូនប្រើតែទិន្នន័យបើកចំហរបស់ Domroy ដូច្នេះបើអូនមិនដឹង អូននឹងប្រាប់បងត្រង់ៗ។",
   "Where should a new school go?": "គួរបើកសាលារៀនថ្មីនៅកន្លែងណា?",

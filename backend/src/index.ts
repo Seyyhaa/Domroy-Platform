@@ -3,7 +3,11 @@ import { createApp, type Accounts } from "./app.js";
 import { readEnv } from "./config/env.js";
 import { loadOpenData } from "./data/load.js";
 import { createDatabase, keepConnecting } from "./db/client.js";
+import { alertService } from "./modules/alerts/service.js";
+import { createTelegram } from "./modules/alerts/telegram.js";
+import { runAlerts } from "./modules/alerts/worker.js";
 import { createAuth } from "./modules/auth/auth.js";
+import { createThida } from "./modules/thida/setup.js";
 
 const env = readEnv();
 const data = await loadOpenData(env.DATA_DIR);
@@ -19,11 +23,20 @@ if (env.MONGODB_URI && env.BETTER_AUTH_SECRET) {
     baseURL: env.BETTER_AUTH_URL,
     ipHeader: env.CLIENT_IP_HEADER,
   });
-  accounts = { auth, db, siteUrl: env.BETTER_AUTH_URL };
+  const siteUrl = env.BETTER_AUTH_URL;
+  accounts = { auth, db, siteUrl };
+  if (env.TELEGRAM_BOT_TOKEN) {
+    const telegram = createTelegram(env.TELEGRAM_BOT_TOKEN);
+    accounts.alerts = alertService({ db, data, telegram, siteUrl });
+    runAlerts(accounts.alerts, telegram, env.RENDER_EXTERNAL_URL);
+  } else {
+    console.warn("TELEGRAM_BOT_TOKEN is not set: Telegram alerts are off.");
+  }
 } else {
   console.warn("MONGODB_URI is not set: accounts and listings are off, the open data works.");
 }
 
-createApp({ data, accounts, log: true }).listen(env.PORT, () => {
+const thida = createThida(env, data, accounts?.db);
+createApp({ data, accounts, thida, log: true }).listen(env.PORT, () => {
   console.log(`Domroy API listening on http://localhost:${env.PORT}`);
 });

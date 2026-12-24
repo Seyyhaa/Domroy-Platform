@@ -71,6 +71,18 @@ async function withCopy<T>(ask: (timeout: number) => Promise<T>, copy: string): 
   try { return await ask(5000) } catch { return request<T>(copy) }
 }
 
+/** Thida's answers from the language model. Cards name an area or a listing, and the website writes the text on them. */
+export type ThidaCard =
+  | { kind: "clinic" | "school" | "room" | "area"; layer: string; hex_id: string; sangkat_id: string; rank?: number; values: number[] }
+  | ({ kind: "listing" } & Pick<Listing, "id" | "title" | "price_usd" | "transaction_type" | "property_type" | "is_demo" | "sangkat_id">)
+export type ThidaAnswer = { in_scope: false } | {
+  in_scope: true; language: "en" | "km"; paragraphs: string[]; cards: ThidaCard[]; sources: ("open_data" | "odc" | "listings" | "demo_listings")[]
+}
+export type ThidaQuestion = { question: string; language: "en" | "km"; hex_id: string | null; history: { from: "you" | "thida"; text: string }[] }
+/** Short, so the fixed rules can answer while a sleeping server wakes up. */
+export const getThidaStatus = () => request<{ ai: boolean }>("/api/thida", {}, 6000)
+export const askThidaAi = (question: ThidaQuestion) => request<ThidaAnswer>("/api/thida", { method: "POST", body: JSON.stringify(question) }, 50_000)
+
 /** Frozen answers never change during a visit, so every screen shares one request. */
 const answers = new Map<string, Promise<unknown>>()
 function once<T>(key: string, load: () => Promise<T>) {
@@ -150,6 +162,14 @@ export const deleteListing = (id: string) => send("DELETE", `/api/listings/${enc
 /** Takes the photos in order: an address from the API stays, and a new JPEG data URL is uploaded. */
 export const setListingPhotos = (id: string, photos: string[]) => send("PUT", `/api/listings/${encodeURIComponent(id)}/photos`, { photos: photos.map((p) => p.slice((p.startsWith("data:") ? p.indexOf(",") : p.lastIndexOf("/")) + 1)) })
 export const changeListing = (id: string, change: Partial<ListingInput & Pick<Listing, "status">>) => send("PATCH", `/api/listings/${encodeURIComponent(id)}`, change)
+
+/** Telegram alerts about new competitors. Without a bot on the server, every call answers 503. */
+export type AlertArea = { hex_id: string; radius: Radius } | { sangkat_id: string }
+export type Alert = { id: string; type: string; area: { kind: "hex"; id: string; radius: string } | { kind: "sangkat"; id: string } }
+export const getAlerts = () => request<{ connected: boolean; alerts: Alert[] }>("/api/alerts")
+export const addAlert = (type: string, area: AlertArea) => send("POST", "/api/alerts", { type, ...area, ...("radius" in area && { radius: String(area.radius) }) })
+export const removeAlert = (id: string) => send("DELETE", `/api/alerts/${encodeURIComponent(id)}`)
+export const getTelegramLink = async () => (await send<{ url: string }>("POST", "/api/telegram/link")).url
 
 export const getMe = async () => (await request<{ user: User | null }>("/api/me")).user
 export const setRole = async (role: Exclude<Role, "admin">) => (await send<{ user: User }>("PATCH", "/api/me/role", { role })).user

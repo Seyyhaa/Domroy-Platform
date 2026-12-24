@@ -44,10 +44,11 @@ Overview, analysis, competitors, compare, reports and projects keep their origin
 
 ## Thida, the assistant
 
-Thida answers in the chat on every page and at `/assistant`. She has no language model: fixed rules read the question and fixed sentences are filled with numbers from the API and the frozen data, so she can't invent a number.
+Thida answers in the chat on every page and at `/assistant`. When the API has a key for a language model, the model writes the answer from our data (`docs/09_thida_ai.md`). Otherwise fixed rules read the question and fill fixed sentences with numbers from the API and the frozen data.
 
 - `src/data/thida-words.ts`: the words and area names she understands. Add new ones here
-- `src/lib/thida.ts`: her answers. `src/lib/thida-chat.ts`: the conversation, kept in the browser tab only
+- `src/lib/thida-ai.ts`: answers from the language model, with their cards and sources
+- `src/lib/thida.ts`: answers from the fixed rules. `src/lib/thida-chat.ts`: the conversation, kept in the browser tab only
 - `src/assets/thida.svg`: her picture, an original drawing
 
 A map screen calls `onShowOnMap` from `src/lib/map-link.ts` to move to the area she shows. Without it, the page loads again at that area.
