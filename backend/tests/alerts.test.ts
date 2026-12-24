@@ -5,8 +5,15 @@ import type { OpenData } from "../src/data/load.js";
 import type { Place } from "../src/data/places.js";
 import { compare, placesIn, remember, type AlertArea } from "../src/modules/alerts/area.js";
 import { alertService, MAX_ALERTS } from "../src/modules/alerts/service.js";
-import { createTelegram, TelegramError } from "../src/modules/alerts/telegram.js";
+import { emojiOf } from "../src/modules/alerts/emoji.js";
+import {
+  createTelegram,
+  menu,
+  TelegramError,
+  type Message,
+} from "../src/modules/alerts/telegram.js";
 import { createAuth } from "../src/modules/auth/auth.js";
+import { businessTypes } from "../src/modules/business/service.js";
 import { openData } from "./helpers/data.js";
 import { testDatabase } from "./helpers/database.js";
 
@@ -38,14 +45,14 @@ function nextRelease(added: Partial<Place>[], change = (p: Place[]) => p): OpenD
 
 let database: Awaited<ReturnType<typeof testDatabase>>;
 let auth: ReturnType<typeof createAuth>;
-let sent: { chatId: number; text: string }[] = [];
+let sent: (Message & { chatId: number })[] = [];
 let broken: TelegramError | undefined;
 const telegram = {
   webhookSecret: "the-secret",
   username: async () => "domroy_test_bot",
-  send: async (chatId: number, text: string) => {
+  send: async (chatId: number, message: Message) => {
     if (broken) throw broken;
-    sent.push({ chatId, text });
+    sent.push({ chatId, ...message });
   },
 };
 const service = (data = openData) => alertService({ db: database.db, data, telegram, siteUrl });
@@ -151,8 +158,9 @@ describe("connecting Telegram", () => {
     const { url } = (await ana.post("/api/telegram/link").send({})).body;
     expect(url).toMatch(/^https:\/\/t\.me\/domroy_test_bot\?start=[\w-]{32}$/);
     await write(11, `/start ${codeFrom(url)}`);
-    expect(last()).toContain("Connected to Domroy");
-    expect(last()).toContain(`(${now.length} in the open data now)`);
+    expect(sent[0]?.text).toContain("Connected to Domroy");
+    expect(sent[0]?.menu).toBe("show");
+    expect(last()).toContain(`${now.length} in the open data now`);
     expect((await ana.get("/api/alerts")).body.connected).toBe(true);
 
     await write(12, `/start ${codeFrom(url)}`);
@@ -196,16 +204,28 @@ describe("connecting Telegram", () => {
     const ana = await connected(21);
     await ana.post("/api/alerts").send(hexBody);
     expect(last()).toContain(`The open data has ${now.length} there today`);
+    expect(sent.at(-1)?.link?.url).toBe(`${siteUrl}/explore?layer=coffee_shop&hex=${centre.cell}`);
     await write(21, "/alerts");
-    expect(last()).toContain("1. Coffee shop within 1 km");
+    expect(last()).toContain("1. ☕ Coffee shop within 1 km");
+    expect(last()).toContain("/remove_1");
     await write(21, "/test");
-    expect(last()).toMatch(/^TEST\..*real, but it is not new/);
+    expect(last()).toMatch(/TEST\..*real, but it is not new/);
     expect(last()).toContain(now[0]?.name);
+    for (const [button, answer] of [
+      [menu.alerts, "Your alerts"],
+      [menu.example, "TEST."],
+      [menu.help, "Domroy tells you"],
+    ] as const) {
+      await write(21, button);
+      expect(last()).toContain(answer);
+    }
     await write(21, "/remove 5");
+    expect(last()).toContain("not in your list");
     expect((await ana.get("/api/alerts")).body.alerts).toHaveLength(1);
-    await write(21, "/remove 1");
+    await write(21, "/remove_1");
     expect((await ana.get("/api/alerts")).body.alerts).toHaveLength(0);
     await write(21, "/stop");
+    expect(sent.at(-1)?.menu).toBe("hide");
     expect((await ana.get("/api/alerts")).body.connected).toBe(false);
   });
 
@@ -236,7 +256,7 @@ describe("a new release of the open data", () => {
     await Promise.all([service(data).check(), service(data).check()]);
     expect(sent).toHaveLength(1);
     expect(sent[0]?.chatId).toBe(32);
-    expect(last()).toContain("New in the open data: 1 × Coffee shop within 1 km");
+    expect(last()).toContain("New in the open data: 1\n☕ Coffee shop within 1 km");
     expect(last()).toContain("Inside, 0 m away");
     expect(last()).not.toContain("Outside");
     expect(last()).toContain("It may have opened earlier");
@@ -255,7 +275,7 @@ describe("a new release of the open data", () => {
     const data = nextRelease([{ name: "In Sangkat", lat: 11.552244, lon: 104.922891 }]);
     expect(await service(data).check()).toBe(1);
     expect(last()).toContain("in Sangkat");
-    expect(last()).toContain("• In Sangkat");
+    expect(last()).toContain("📍 In Sangkat");
   });
 
   it("shortens a long list", async () => {
@@ -327,10 +347,35 @@ describe("the Telegram client", () => {
       answering({ ok: false, error_code: 401, description: "Unauthorized" }),
     );
     for (const client of [down, refused]) {
-      const error = await client.send(1, "hi").catch((e: unknown) => e);
+      const error = await client.send(1, { text: "hi" }).catch((e: unknown) => e);
       expect(error).toBeInstanceOf(TelegramError);
       expect(String(error)).not.toContain("secret-token");
     }
+  });
+
+  it("puts the map on a button, but not a laptop's address, which Telegram refuses", async () => {
+    const asked: { text: string; reply_markup?: object }[] = [];
+    const client = createTelegram(token, async (_url, init) => {
+      asked.push(JSON.parse(String(init?.body)) as { text: string });
+      return Response.json({ ok: true, result: {} });
+    });
+    const to = (url: string) => ({ text: "Hi", link: { label: "Map", url } });
+    await client.send(1, to("https://domroy.example/explore"));
+    await client.send(1, to("http://localhost:5173/explore"));
+    await client.send(1, { text: "Hi", menu: "show" });
+    expect(asked[0]).toMatchObject({
+      text: "Hi",
+      reply_markup: { inline_keyboard: [[{ text: "Map", url: "https://domroy.example/explore" }]] },
+    });
+    expect(asked[1]?.text).toContain("http://localhost:5173/explore");
+    expect(asked[1]?.reply_markup).toBeUndefined();
+    expect(JSON.stringify(asked[2]?.reply_markup)).toContain(menu.alerts);
+  });
+
+  it("has its own picture for every shop type", () => {
+    const types = businessTypes(openData).map((t) => t.id);
+    expect(types.filter((t) => emojiOf(t) === "📍")).toEqual([]);
+    expect(new Set(types.map(emojiOf)).size).toBe(types.length);
   });
 
   it("registers the webhook with a secret that is not the token", async () => {

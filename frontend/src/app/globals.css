@@ -12,6 +12,8 @@
   --line: light-dark(#dde4ee, #1d3558);
   --acc: #ff6b57;
   --sky: #7fb6ff;
+  /* Telegram's blue, a little darker so that white text on it is easy to read. */
+  --telegram: #1a7bb0;
 
   /* Derived from the tokens above */
   --link: light-dark(var(--blue), var(--sky));
@@ -50,6 +52,7 @@
   --color-line: var(--line);
   --color-acc: var(--acc);
   --color-sky: var(--sky);
+  --color-telegram: var(--telegram);
   --color-link: var(--link);
   --color-water: var(--water);
   --color-street: var(--street);

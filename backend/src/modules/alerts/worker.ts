@@ -28,6 +28,7 @@ async function repeat(task: string, run: () => Promise<unknown>, pauseMs: number
  */
 export function runAlerts(alerts: Alerts, telegram: Telegram, publicUrl: string | undefined) {
   void repeat("check alerts", () => alerts.check(), HOUR_MS);
+  void repeat("set commands", () => telegram.setCommands(), 24 * HOUR_MS);
 
   if (publicUrl) {
     const url = new URL("/api/telegram/webhook", publicUrl).href;

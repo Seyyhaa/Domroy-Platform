@@ -12,6 +12,8 @@ const buttonVariants = cva(
         primary: "bg-acc px-6 text-deep shadow-[0_8px_24px_-12px_var(--acc)] hover:brightness-105 active:brightness-95",
         outline: "border border-line bg-bg px-4 text-ink hover:border-link hover:bg-panel/50",
         danger: "border border-acc/50 bg-acc/10 px-6 text-ink hover:bg-acc hover:text-deep",
+        /** Only for what opens or uses Telegram. */
+        telegram: "bg-telegram px-5 text-white shadow-[0_8px_24px_-12px_var(--telegram)] hover:brightness-90 active:brightness-85",
         ghost: "px-4 text-muted hover:bg-panel hover:text-ink",
         icon: "size-10 text-muted hover:bg-panel hover:text-ink",
       },

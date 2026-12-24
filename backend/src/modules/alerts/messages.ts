@@ -1,5 +1,7 @@
 import type { OpenData } from "../../data/load.js";
 import type { AlertArea, FoundPlace } from "./area.js";
+import { emojiOf } from "./emoji.js";
+import { menu, type Message } from "./telegram.js";
 
 const LISTED = 5;
 type Subject = { type: string; area: AlertArea };
@@ -16,65 +18,71 @@ function areaName(data: OpenData, area: AlertArea) {
 }
 
 export const subject = (data: OpenData, { type, area }: Subject) =>
-  `${typeName(data, type)} ${areaName(data, area)}`;
+  `${emojiOf(type)} ${typeName(data, type)} ${areaName(data, area)}`;
 
 const line = (area: AlertArea) => (p: FoundPlace) => {
   const name = p.name?.slice(0, 80) ?? "No published name";
-  return area.kind === "hex" ? `• ${name}, ${distance(p.distance_m)} away` : `• ${name}`;
+  return area.kind === "hex" ? `📍 ${name}, ${distance(p.distance_m)} away` : `📍 ${name}`;
 };
 
 const mapLink = (siteUrl: string, { type, area }: Subject) => {
   const url = new URL("/explore", siteUrl);
   url.searchParams.set("layer", type);
   if (area.kind === "hex") url.searchParams.set("hex", area.id);
-  return `Map: ${url.href}`;
+  return { label: "🗺️ Open the map", url: url.href };
 };
 
 const sourceLine = (places: FoundPlace[]) =>
-  `Source: ${[...new Set(places.flatMap((p) => p.sources))].join(", ")}`;
+  `📚 Source: ${[...new Set(places.flatMap((p) => p.sources))].join(", ")}`;
 
-export function newPlaces(data: OpenData, siteUrl: string, alert: Subject, fresh: FoundPlace[]) {
+type Text = (data: OpenData, siteUrl: string, alert: Subject, places: FoundPlace[]) => Message;
+
+export const newPlaces: Text = (data, siteUrl, alert, fresh) => {
   const listed = fresh.slice(0, LISTED);
-  return [
-    `New in the open data: ${fresh.length} × ${subject(data, alert)}`,
+  const text = [
+    `🔔 New in the open data: ${fresh.length}`,
+    subject(data, alert),
     "",
     ...listed.map(line(alert.area)),
-    ...(fresh.length > LISTED ? [`and ${fresh.length - LISTED} more`] : []),
+    ...(fresh.length > LISTED ? [`➕ and ${fresh.length - LISTED} more`] : []),
     "",
-    "It may have opened earlier and only now been added to the data. Check on the ground.",
+    "👀 It may have opened earlier and only now been added to the data. Check on the ground.",
     sourceLine(listed),
-    mapLink(siteUrl, alert),
   ].join("\n");
-}
+  return { text, link: mapLink(siteUrl, alert) };
+};
 
-export function alertOn(data: OpenData, siteUrl: string, alert: Subject, now: FoundPlace[]) {
-  return [
-    `Alert on: ${subject(data, alert)}`,
-    `The open data has ${now.length} there today. The real number can be higher.`,
-    "I will write when an update of the open data adds one.",
-    mapLink(siteUrl, alert),
+export const alertOn: Text = (data, siteUrl, alert, now) => {
+  const text = [
+    "✅ Your alert is on",
+    subject(data, alert),
+    "",
+    `📊 The open data has ${now.length} there today. The real number can be higher.`,
+    "🔔 I will write when an update of the open data adds one.",
   ].join("\n");
-}
+  return { text, link: mapLink(siteUrl, alert) };
+};
 
 /** Shows what an alert looks like with a real place, and says clearly that it is not new. */
-export function example(data: OpenData, siteUrl: string, alert: Subject, now: FoundPlace[]) {
+export const example: Text = (data, siteUrl, alert, now) => {
   const nearest = now.slice(0, 1);
-  return [
-    "TEST. This is what an alert looks like. The place below is real, but it is not new.",
+  const text = [
+    "🧪 TEST. This is what an alert looks like. The place below is real, but it is not new.",
     "",
     subject(data, alert),
     ...(nearest.length
       ? [...nearest.map(line(alert.area)), sourceLine(nearest)]
-      : ["The open data has none here yet."]),
-    mapLink(siteUrl, alert),
+      : ["🌱 The open data has none here yet."]),
   ].join("\n");
-}
+  return { text, link: mapLink(siteUrl, alert) };
+};
 
 export const help = [
-  "Domroy tells you when open data shows a new competitor near an area you chose.",
+  "🏙️ Domroy tells you when open data shows a new competitor near an area you chose.",
   "",
-  "/alerts shows your alerts",
-  "/remove 1 deletes the first alert in that list",
-  "/test shows what an alert looks like",
-  "/stop disconnects this chat",
+  "Tap a button below, or send:",
+  `${menu.alerts}: /alerts`,
+  `${menu.example}: /test`,
+  "🗑️ Delete the first alert in your list: /remove_1",
+  "👋 Disconnect this chat: /stop",
 ].join("\n");
