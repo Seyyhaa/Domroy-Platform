@@ -15,7 +15,7 @@ export function Settings() {
   const { theme } = useStore()
   const toast = useToast()
   return (
-    <Page sample={false} title={tr("Settings")}>
+    <Page title={tr("Settings")}>
       <div className="grid max-w-2xl gap-4">
         <Panel title={tr("Account")}>
           {user ? (

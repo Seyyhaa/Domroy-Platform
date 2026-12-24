@@ -31,9 +31,9 @@ Settings go in `.env.local`. Copy `.env.example`.
 
 A new shop type needs no change here: the list comes from `/api/place-types`.
 
-## Hidden screens
+## Only real data
 
-Overview, analysis, competitors, compare, assistant, reports and projects still run on **invented** data (`src/data/engine.ts`), so `next.config.ts` sends their addresses to the map. To bring one back, connect it to the API first, then remove it from `notReady`.
+No screen holds invented numbers. The only invented content is the example listings, which come from the API with `is_demo` and always show "Demo data". The old overview, analysis, competitors, assistant, reports and projects screens ran on invented data and were removed, so `next.config.ts` sends their addresses to the map. To bring one back, build it on `src/lib/api.ts`, then remove its name from `removed`.
 
 ## English and Khmer
 

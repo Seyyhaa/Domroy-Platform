@@ -4,6 +4,7 @@ import Link from "next/link"
 import type { ComponentType, SVGProps } from "react"
 import {
   BuildingIcon,
+  ChartIcon,
   LayersIcon,
   LogoMark,
   LogoutIcon,
@@ -27,6 +28,7 @@ export const workspaceNavGroups: { title: string; items: NavItem[] }[] = [
     title: "Map",
     items: [
       { id: "explore", label: "Explore Map", href: "/explore", icon: MapIcon },
+      { id: "compare", label: "Compare areas", href: "/compare", icon: ChartIcon },
       { id: "methodology", label: "Data and method", href: "/methodology", icon: LayersIcon },
     ],
   },

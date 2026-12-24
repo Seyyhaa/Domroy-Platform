@@ -253,6 +253,10 @@ export const km: Record<string, string> = {
   "Measured in a straight line from the centre of the hexagon. The map colors and the Top 5 use 1 km.": "វាស់ជាបន្ទាត់ត្រង់ពីកណ្តាលឆកោណ។ ពណ៌លើផែនទី និងកន្លែងទាំង ៥ ប្រើចម្ងាយ 1 គ.ម.។", "Sources and limits": "ប្រភព និងដែនកំណត់",
   "Places for rent or sale here": "ទីតាំងជួល ឬលក់នៅទីនេះ", "Separate from the scores. A high score doesn't mean a place is available, and listings never change a score.": "ដាច់ដោយឡែកពីពិន្ទុ។ ពិន្ទុខ្ពស់មិនមានន័យថាមានទីតាំងទំនេរទេ ហើយការផ្សាយមិនប្តូរពិន្ទុឡើយ។",
   "Search area": "តំបន់ស្វែងរក", "This hexagon": "ឆកោណនេះ", "No matching active listings in Domroy.": "គ្មានការផ្សាយដែលត្រូវគ្នានៅក្នុង Domroy ទេ។",
+  "Put up to 5 Sangkats side by side. Every number comes from open data.": "ដាក់សង្កាត់រហូតដល់ 5 ទន្ទឹមគ្នា។ លេខទាំងអស់បានមកពីទិន្នន័យបើកចំហ។", "Add a Sangkat": "បន្ថែមសង្កាត់",
+  "Whole Sangkat": "សង្កាត់ទាំងមូល", "People living there": "អ្នករស់នៅទីនោះ", "Size (km²)": "ទំហំ (គ.ម.²)", "Health places": "កន្លែងសុខាភិបាល", "Education places": "កន្លែងអប់រំ",
+  "Around the middle of the Sangkat": "ជុំវិញចំណុចកណ្តាលនៃសង្កាត់", "Room to compete (0 to 100)": "ឱកាសប្រកួតប្រជែង (0 ដល់ 100)",
+  "The last four rows are measured from the hexagon closest to the middle, in a straight line. A large Sangkat can differ a lot from one side to the other. The score is relative to other areas, not a chance of success.": "បួនជួរចុងក្រោយវាស់ជាបន្ទាត់ត្រង់ពីឆកោណដែលនៅជិតចំណុចកណ្តាលបំផុត។ សង្កាត់ធំអាចខុសគ្នាច្រើនពីម្ខាងទៅម្ខាង។ ពិន្ទុគឺប្រៀបធៀបនឹងតំបន់ផ្សេង មិនមែនជាឱកាសជោគជ័យទេ។",
   "The server can't be reached right now.": "មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេនៅពេលនេះ។",
 
   // Listings and marketplace
