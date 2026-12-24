@@ -34,6 +34,15 @@ describe("GET /api/hexes", () => {
   });
 });
 
+describe("GET /api/sangkats", () => {
+  it("returns the 96 Sangkats with both names", async () => {
+    const res = await api.get("/api/sangkats");
+    expect(res.body.sangkats).toHaveLength(96);
+    expect(res.body.sangkats[0]).toMatchObject({ name: "Tonle Basak", khan: "Chamkar Mon" });
+    expect(res.body.sangkats[0].name_km).toBeTruthy();
+  });
+});
+
 describe("GET /api/recommend", () => {
   it.each(["clinic", "school"] as const)("returns the frozen %s Top 5 in order", async (v) => {
     const res = await api.get(`/api/recommend?vertical=${v}`);

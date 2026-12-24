@@ -23,6 +23,10 @@ export function infrastructureRoutes(data: OpenData) {
     res.type("application/geo+json").send(data.hexesGeojson);
   });
 
+  router.get("/sangkats", (_req, res) => {
+    res.json({ sangkats: data.sangkats });
+  });
+
   // The order comes from the file. Sorting by gap score would count neighbours twice.
   router.get("/recommend", (req, res) => {
     const query = parse(z.strictObject({ vertical, limit: limit(5, 5) }), req.query);
