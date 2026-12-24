@@ -527,6 +527,11 @@ export const km: Record<string, string> = {
   "Domroy can't send emails yet.": "Domroy មិនទាន់អាចផ្ញើអ៊ីមែលបានទេ។",
   "Please make a new account with another email, or ask the Domroy team for help. The map works without an account.": "សូមបង្កើតគណនីថ្មីដោយប្រើអ៊ីមែលផ្សេង ឬសុំជំនួយពីក្រុម Domroy។ ផែនទីប្រើបានដោយមិនចាំបាច់មានគណនី។",
 
+  /* DRAFT, to be checked by a Khmer reader. */
+  "HTML and script code are not allowed here": "មិនអនុញ្ញាតឱ្យប្រើកូដ HTML ឬ script នៅទីនេះទេ",
+  "Use a name of 1 to 80 characters": "ប្រើឈ្មោះពី ១ ដល់ ៨០ តួអក្សរ",
+  "That was a lot of changes. Please wait a minute.": "មានការផ្លាស់ប្តូរច្រើនពេក។ សូមរង់ចាំមួយនាទី។",
+
   /* DRAFT, to be checked by a Khmer reader. Sign-in with Google. */
   "or": "ឬ",
   "Continue with Google": "បន្តជាមួយ Google",

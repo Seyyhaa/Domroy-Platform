@@ -14,6 +14,7 @@ import { addListing, ApiError, changeListing, deleteListing, getListing, getMyLi
 import { tr } from "@/lib/i18n"
 import { count, listingPrice, listingTitle, propertyName, sangkatName } from "@/lib/labels"
 import { useGo } from "@/lib/routes"
+import { hasCode, isContact, NO_CODE } from "@/lib/safe"
 import { canPost, useSession } from "@/lib/session"
 import { update, useStore } from "@/lib/store"
 import { cn } from "@/lib/utils"
@@ -140,8 +141,9 @@ function Wizard({ listing, agent, gate }: { listing?: Listing; agent: string; ga
     const e: Record<string, string> = {}
     if (i === 0) { if (!d.title.trim()) e.title = tr("Enter a title"); if (!(Number(d.price) > 0)) e.price = tr("Enter a price above 0"); if (!(Number(d.size) > 0)) e.size = tr("Enter the size in m²") }
     if (i === 0 && (featureList(d.features).length > 12 || featureList(d.features).some((x) => x.length > 40))) e.features = tr("Use up to 12 short features")
+    if (i === 0) for (const field of ["title", "features", "description"] as const) if (hasCode(d[field])) e[field] = tr(NO_CODE)
     if (i === 1 && !d.pin) e.area = tr("Choose an area or click the map")
-    if (i === 3) { if (!d.agent.trim()) e.agent = tr("Enter a contact name"); if (!/^\S+@\S+\.\S+$|^[+\d][\d\s-]{6,}$/.test(d.contact.trim())) e.contact = tr("Enter an email or phone number") }
+    if (i === 3) { if (!d.agent.trim()) e.agent = tr("Enter a contact name"); if (hasCode(d.agent)) e.agent = tr(NO_CODE); if (!isContact(d.contact.trim())) e.contact = tr("Enter an email or phone number") }
     return e
   }
   const next = () => { const e = check(step); setErrors(e); if (!Object.keys(e).length) setStep(step + 1) }
@@ -154,7 +156,7 @@ function Wizard({ listing, agent, gate }: { listing?: Listing; agent: string; ga
     const bad = [0, 1, 3].find((i) => Object.keys(check(i)).length)
     if (bad !== undefined) { setErrors(check(bad)); setStep(bad); return }
     if (!d.pin) return
-    const input = { title: d.title.trim(), transaction_type: d.deal, property_type: d.type, price_usd: Number(d.price), size_m2: Number(d.size), description: d.description.trim(), features: featureList(d.features), contact: `${d.agent.trim()} | ${d.contact.trim()}`, status, ...d.pin }
+    const input = { title: d.title.trim(), transaction_type: d.deal, property_type: d.type, price_usd: Number(d.price), size_m2: Number(d.size), description: d.description.trim(), features: featureList(d.features), contact: `${d.agent.replaceAll("|", " ").trim()} | ${d.contact.trim()}`, status, ...d.pin }
     const photosChanged = d.photos.join() !== (listing?.photos ?? []).join()
     setBusy(true)
     try {
@@ -181,7 +183,7 @@ function Wizard({ listing, agent, gate }: { listing?: Listing; agent: string; ga
           <Input label={d.deal === "rent" ? tr("Rent per month ($)") : tr("Sale price ($)")} type="number" min="0" inputMode="numeric" value={d.price} error={errors.price} onChange={(e: Change) => set({ price: e.target.value })} />
           <Input label={tr("Size (m²)")} type="number" min="0" inputMode="numeric" value={d.size} error={errors.size} onChange={(e: Change) => set({ size: e.target.value })} />
           <Input className="sm:col-span-2" label={tr("Features")} hint={tr("Separate with commas, such as Lift, Car parking")} value={d.features} error={errors.features} onChange={(e: Change) => set({ features: e.target.value })} />
-          <Textarea className="sm:col-span-2" label={tr("Description (optional)")} maxLength={1000} value={d.description} onChange={(e: Change) => set({ description: e.target.value })} />
+          <Textarea className="sm:col-span-2" label={tr("Description (optional)")} maxLength={1000} value={d.description} error={errors.description} onChange={(e: Change) => set({ description: e.target.value })} />
         </div>}
         {step === 1 && <div className="grid gap-4">
           <Select label={tr("Area")} className="sm:max-w-xs" value={areaId} error={errors.area} onChange={(e: Change) => { const a = sangkats.find((x) => x.sangkat_id === e.target.value); setAreaId(e.target.value); if (a) set({ pin: { lat: a.label_lat, lon: a.label_lon } }) }}><option value="">{d.pin ? tr("Pin on the map") : tr("Choose an area")}</option>{sangkats.map((a) => <option key={a.sangkat_id} value={a.sangkat_id}>{sangkatName(a, language)}, {tr(a.khan)}</option>)}</Select>

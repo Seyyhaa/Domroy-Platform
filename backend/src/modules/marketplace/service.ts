@@ -41,11 +41,13 @@ export function placeFromPin(shapes: SangkatShape[], lat: number, lon: number) {
 }
 
 const MAX_PHOTO_BYTES = 300 * 1024;
+/** A real photo never holds these. A file that does is a web page or a script dressed up as a photo. */
+const codeInPhoto = /<script|<html|<!doctype|<iframe|<\?php/i;
 /** The website sends small JPEG files. Anything else is refused. */
 function jpegFrom(text: string) {
   const bytes = Buffer.from(text, "base64");
   const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
-  if (!isJpeg || bytes.length > MAX_PHOTO_BYTES) {
+  if (!isJpeg || bytes.length > MAX_PHOTO_BYTES || codeInPhoto.test(bytes.toString("latin1"))) {
     throw new HttpError(400, "bad_photo", "Photos must be JPEG files under 300 KB.");
   }
   return bytes;

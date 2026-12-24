@@ -1,8 +1,8 @@
-import { Router, type Request } from "express";
-import { ipKeyGenerator, rateLimit } from "express-rate-limit";
+import { Router } from "express";
 import { z } from "zod";
 import { hexId } from "../../data/params.js";
 import { HttpError, parse } from "../../middleware/errors.js";
+import { limitRequests, visitorFrom } from "../../middleware/limit.js";
 import { sameOrigin } from "../../middleware/origin.js";
 import type { Thida } from "./service.js";
 
@@ -28,9 +28,6 @@ const question = z.strictObject({
 });
 
 const MINUTE = 60_000;
-const tooMany = () => {
-  throw new HttpError(429, "too_many", "That was a lot of questions. Please wait a little.");
-};
 
 /** Thida's answers from the language model. Without a key, the website uses its fixed rules. */
 export function thidaRoutes(options?: ThidaOptions) {
@@ -50,21 +47,10 @@ export function thidaRoutes(options?: ThidaOptions) {
   }
 
   const { thida, siteUrl, ipHeader, limits = { minute: 6, day: 60, everyone: 30 } } = options;
-  const visitor = (req: Request) => {
-    const address = req.get(ipHeader)?.split(",")[0]?.trim().slice(0, 64) || req.ip;
-    return address ? ipKeyGenerator(address) : "unknown";
-  };
-  const limit = (windowMs: number, max: number, keyGenerator: (req: Request) => string) =>
-    rateLimit({
-      windowMs,
-      limit: max,
-      keyGenerator,
-      handler: tooMany,
-      standardHeaders: false,
-      legacyHeaders: false,
-      // The visitor's address comes from the header in the settings, not from Express.
-      validate: { xForwardedForHeader: false, trustProxy: false, forwardedHeader: false },
-    });
+  const visitor = visitorFrom(ipHeader);
+  const message = "That was a lot of questions. Please wait a little.";
+  const limit = (windowMs: number, max: number, key: typeof visitor) =>
+    limitRequests({ windowMs, max, key, message });
 
   router.post(
     "/thida",

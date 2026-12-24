@@ -27,7 +27,10 @@ let people = 0;
 const build = (rateLimit: boolean) => {
   const { client, db } = database;
   const auth = createAuth({ client, db, secret, baseURL: siteUrl, rateLimit });
-  return createApp({ data: openData, accounts: { auth, db, siteUrl } });
+  return createApp({
+    data: openData,
+    accounts: { auth, db, siteUrl, changesPerMinute: rateLimit ? 60 : 10_000 },
+  });
 };
 
 beforeAll(async () => {

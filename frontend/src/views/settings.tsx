@@ -9,6 +9,7 @@ import { Check, Choice, Input } from "@/components/ui/form"
 import { LanguageToggle } from "@/components/ui/language-toggle"
 import { useToast } from "@/components/ui/toast"
 import { ApiError, changeName, type User } from "@/lib/api"
+import { hasCode, NO_CODE } from "@/lib/safe"
 import { tr } from "@/lib/i18n"
 import { refreshSession, signOut, useSession } from "@/lib/session"
 import { resetAll, update, useStore } from "@/lib/store"
@@ -20,6 +21,7 @@ function Profile({ user }: { user: User }) {
   const [busy, setBusy] = useState(false)
   const save = async () => {
     if (!name.trim()) return setError(tr("Enter your name"))
+    if (hasCode(name)) return setError(tr(NO_CODE))
     setBusy(true)
     try { await changeName(name.trim()); await refreshSession(); toast(tr("Profile saved.")) }
     catch (e) { toast(tr(e instanceof ApiError ? e.message : "Something went wrong. Please try again.")) }
@@ -27,7 +29,7 @@ function Profile({ user }: { user: User }) {
   }
   return (
     <form noValidate className="grid gap-4" onSubmit={(e) => { e.preventDefault(); void save() }}>
-      <Input label={tr("Name")} value={name} error={error} onChange={(e: { target: { value: string } }) => { setName(e.target.value); setError(undefined) }} />
+      <Input label={tr("Name")} maxLength={80} value={name} error={error} onChange={(e: { target: { value: string } }) => { setName(e.target.value); setError(undefined) }} />
       <Input label={tr("Email")} type="email" readOnly value={user.email} hint={tr("The email can't be changed yet.")} />
       {user.role === "admin" ? <p>{tr("This is an admin account.")}</p> : <RolePicker user={user} />}
       <Button type="submit" disabled={busy} className="w-fit">{tr("Save profile")}</Button>

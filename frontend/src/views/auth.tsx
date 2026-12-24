@@ -16,6 +16,7 @@ import { Choice, Input } from "@/components/ui/form"
 import { useToast } from "@/components/ui/toast"
 import { useGo } from "@/lib/routes"
 import { ApiError, getSignInOptions, setRole, signIn, signUp, startGoogle, useData } from "@/lib/api"
+import { hasCode, NO_CODE } from "@/lib/safe"
 import { refreshSession, safeNext } from "@/lib/session"
 
 type Change = { target: { value: string } }
@@ -209,7 +210,7 @@ export function SignUp() {
   const submit = async (e: { preventDefault: () => void }) => {
     e.preventDefault()
     const next = {
-      name: form.name.trim() ? undefined : tr("Enter your name"),
+      name: !form.name.trim() ? tr("Enter your name") : hasCode(form.name) ? tr(NO_CODE) : undefined,
       email: validEmail(form.email) ? undefined : tr("Enter an email like name@example.com"),
       password: form.password.length >= 15 ? undefined : tr("Use at least 15 characters"),
     }
@@ -233,7 +234,7 @@ export function SignUp() {
   return (
     <Frame title={tr("Create your account")} text={tr("Then pick an area and see how it scores.")}>
       <form noValidate onSubmit={submit} className="grid gap-4">
-        <Input label={tr("Name")} autoComplete="name" value={form.name} error={errors.name} onChange={(e: Change) => setForm({ ...form, name: e.target.value })} />
+        <Input label={tr("Name")} autoComplete="name" maxLength={80} value={form.name} error={errors.name} onChange={(e: Change) => setForm({ ...form, name: e.target.value })} />
         <Input label={tr("Email")} type="email" autoComplete="email" value={form.email} error={errors.email} onChange={(e: Change) => setForm({ ...form, email: e.target.value })} />
         <Input label={tr("Password")} type="password" autoComplete="new-password" hint={tr("At least 15 characters. A short sentence is easy to remember.")} value={form.password} error={errors.password} onChange={(e: Change) => setForm({ ...form, password: e.target.value })} />
         <div>
