@@ -2,6 +2,8 @@
 
 **Owners:** Sophat Panhaseth (design) + Eang Lang (implementation) · **Delivers by:** screens at A, real data at B, full flow at C
 
+**Status (24 Dec):** built in PR 7. Changed from this file: adding a listing needs a landlord or broker account. Simulate and report facility are not built.
+
 ## Goal
 A clear, fast, mobile-friendly map app that makes the demo story obvious to a non-technical judge.
 

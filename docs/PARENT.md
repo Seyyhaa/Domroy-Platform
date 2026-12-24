@@ -122,13 +122,17 @@ Replaces the old `type` and `usage` fields and the `approved` status.
 **API (v1)**
 | Method | Path | Returns |
 |---|---|---|
-| GET | `/api/hexes?vertical=clinic` | hex array |
-| GET | `/api/analyze?lat=&lon=&radius=` | metrics for a point |
+| GET | `/api/hexes?vertical=clinic` | hex array. `/api/hexes.geojson` has the shapes for the map |
+| GET | `/api/sangkats` | Sangkat names in English and Khmer, Khan and label position |
+| GET | `/api/analyze?lat=&lon=&radius=` | metrics of the hexagon that holds the point. Looked up, never added up again |
 | GET | `/api/recommend?vertical=&limit=5` | the Top 5 sites from `top5.json`, in their order, with numbers, status and explanation |
 | GET | `/api/explain?engine=&id=` | evidence object and explanation text (LLM or fallback) |
 | GET | `/api/listings?h3_id=` or `?sangkat_id=` | active listings in that cell or Sangkat (plus filters below) |
 | POST | `/api/listings` | create listing (landlord or broker account) |
-| PATCH | `/api/listings/:id` | set status active/inactive |
+| PATCH | `/api/listings/:id` | change a listing or set status active/inactive (owner or admin) |
+| GET | `/api/me`, `/api/me/listings` | the signed-in account and its listings |
+| PATCH | `/api/me/role` | choose user, landlord or broker |
+| any | `/api/auth/*` | sign up, sign in, sign out (Better Auth) |
 | POST | `/api/reports` | report missing/closed facility (SHOULD) |
 | GET | `/api/place-types` | business types users can pick: coffee shop, restaurant, pharmacy (no score) (SHOULD) |
 | GET | `/api/suitability?type=coffee_shop&limit=5` | hexes with the highest business score, with competitor count (SHOULD) |
@@ -184,11 +188,12 @@ Provider is swappable through env vars `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY
 | Child | Owner | Status |
 |---|---|---|
 | `01_data.md` | Lean Sokkong | done and frozen 23 Dec |
-| `02_backend.md` | Eang Lang | in progress: scaffold and `/api/health` merged (PR 1) |
-| `03_frontend.md` | Sophat Panhaseth + Eang Lang | todo |
+| `02_backend.md` | Eang Lang | built 24 Dec (PR 7): data, accounts, listings. `/api/reports` not built |
+| `03_frontend.md` | Sophat Panhaseth + Eang Lang | built 24 Dec (PR 7); Khmer text needs a reader |
 | `04_scoring_ai.md` | Lean Sokkong | scores done and frozen 23 Dec; live AI text in the app open |
 | `05_playbook_pitch.md` | Kruy Seyha | todo |
 | `06_next_steps.md` | Kruy Seyha | plan to the deadlines and beyond, 24 Dec |
+| `07_deploy.md` | Eang Lang | steps to put it online, todo |
 
 ## 9. Schedule and integration checkpoints
 | Date | Priority | Checkpoint test |
