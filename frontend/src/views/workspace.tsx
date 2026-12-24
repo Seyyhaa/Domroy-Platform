@@ -4,39 +4,32 @@ import { tr } from "@/lib/i18n"
 import Link from "next/link"
 import { useState } from "react"
 import { LuArrowLeft, LuPencil, LuTrash2, LuX } from "react-icons/lu"
-import { AssistantChat } from "@/components/app/assistant"
 import { Empty, Page, Panel, textLink } from "@/components/app/parts"
 import { ArrowRightIcon, BuildingIcon, FileIcon, FolderIcon, PinIcon } from "@/components/home/icons"
 import { Button, LinkButton } from "@/components/ui/button"
 import { ConfirmDialog, Dialog } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/form"
 import { useToast } from "@/components/ui/toast"
-import { analyze, areaById, categoryById, localName, placeOf, priceOf, radiusLabel, reportTitle } from "@/data/engine"
+import { listingLine, localName, radiusLabel, reportTitle, useScores } from "@/data/engine"
+import { getListings, useData, type Listing } from "@/lib/api"
+import { useSession } from "@/lib/session"
 import { useGo } from "@/lib/routes"
-import { allListings, dateLabel, newId, placeName, selectPlace, today, toggleSavedArea, update, useStore, type ItemRef, type Project, type State } from "@/lib/store"
+import { dateLabel, newId, placeName, selectPlace, today, toggleSavedArea, update, useStore, type ItemRef, type Project, type State } from "@/lib/store"
 
 type Change = { target: { value: string } }
-
-export function AssistantPage() {
-  return (
-    <Page
-      title={tr("AI Assistant")}
-      text={tr("Ask about a location in plain words. This demo answers from sample data with fixed rules, not a live AI.")}
-    >
-      <div className="h-[max(480px,calc(100dvh-280px))] overflow-hidden rounded-lg border border-line bg-bg">
-        <AssistantChat className="h-full" />
-      </div>
-    </Page>
-  )
-}
 
 export function Overview() {
   const go = useGo()
   const s = useStore()
-  const { user, recent, savedAreas, reports, projects, category, language, savedProperties } = s
+  const user = useSession()
+  const { recent, savedAreas, reports, projects, category, language, savedProperties } = s
   const row =
     "flex min-h-14 w-full items-center justify-between gap-4 border-t border-line py-2.5 text-left transition-colors hover:text-link"
-  const properties = allListings(s).filter((l) => savedProperties.includes(l.id))
+  const listings = useData("listings", () => getListings())
+  const properties = (listings.data ?? []).filter((l) => savedProperties.includes(l.id))
+  const areaScore = useScores(savedAreas.map((place) => ({ place, category })))
+  const latest = reports.slice(0, 4)
+  const reportScore = useScores(latest)
   const stats = [
     { label: tr("Reports saved"), value: reports.length, href: "/reports", icon: FileIcon },
     { label: tr("Saved areas"), value: savedAreas.length, href: "/explore", icon: PinIcon },
@@ -83,20 +76,13 @@ export function Overview() {
                     type="button"
                     className={row}
                     onClick={() => {
-                      const a = r.placeId ? areaById(r.placeId) : undefined
-                      const kept = savedAreas.find((p) => p.id === r.placeId)
-                      if (a) selectPlace(placeOf(a))
-                      else if (kept) selectPlace(kept)
-                      else if (r.placeId?.startsWith("at-")) {
-                        const [, x, y] = r.placeId.split("-").map(Number)
-                        selectPlace({ id: r.placeId, name: r.label, x, y, radius: 1000 })
-                      }
+                      if (r.place) selectPlace(r.place)
                       go(r.route)
                     }}
                   >
                     <strong className="font-medium text-ink">{localName({ name: r.label })}</strong>
                     <span className="rounded-md bg-panel px-2.5 py-0.5 text-xs font-medium text-muted">
-                      {r.placeId ? tr("Location") : tr("Property")}
+                      {r.place ? tr("Location") : tr("Property")}
                     </span>
                   </button>
                 </li>
@@ -110,7 +96,7 @@ export function Overview() {
         <Panel title={tr("Saved areas")} action={<Link href="/explore" className={textLink}>{tr("Open map")}</Link>}>
           {savedAreas.length ? (
             <ul>
-              {savedAreas.map((p) => (
+              {savedAreas.map((p, i) => (
                 <li key={p.id} className="flex items-center gap-2 border-t border-line">
                   <button
                     type="button"
@@ -126,9 +112,9 @@ export function Overview() {
                     </span>
                     <span
                       className="grid size-9 place-items-center rounded-md bg-panel font-heading text-sm font-bold text-ink"
-                      title={tr("Score for a {0}", categoryById(category).one)}
+                      title={tr("Room to compete")}
                     >
-                      {analyze(p, category).score}
+                      {areaScore(i)}
                     </span>
                   </button>
                   <Button variant="icon" aria-label={tr("Remove {0}", localName(p))} onClick={() => toggleSavedArea(p)}>
@@ -145,7 +131,7 @@ export function Overview() {
         <Panel title={tr("Latest reports")} action={<Link href="/reports" className={textLink}>{tr("All reports")}</Link>}>
           {reports.length ? (
             <ul>
-              {reports.slice(0, 4).map((r) => (
+              {latest.map((r, i) => (
                 <li key={r.id}>
                   <Link href={`/reports/${r.id}`} className={row}>
                     <span>
@@ -155,7 +141,7 @@ export function Overview() {
                       </span>
                     </span>
                     <span className="grid size-9 place-items-center rounded-md bg-panel font-heading text-sm font-bold text-ink">
-                      {analyze(r.place, r.category, r.budget).score}
+                      {reportScore(i)}
                     </span>
                   </Link>
                 </li>
@@ -172,8 +158,8 @@ export function Overview() {
               {properties.map((l) => (
                 <li key={l.id}>
                   <Link href={`/marketplace/${l.id}`} className={row}>
-                    <strong className="font-medium text-ink">{tr(l.title)}</strong>
-                    <span className="font-heading text-sm font-bold text-ink">{priceOf(l).price}</span>
+                    <strong className="font-medium text-ink">{listingLine(l).title}</strong>
+                    <span className="font-heading text-sm font-bold text-ink">{listingLine(l).price}</span>
                   </Link>
                 </li>
               ))}
@@ -187,14 +173,14 @@ export function Overview() {
   )
 }
 
-const itemInfo = (i: ItemRef, s: State, go: (path: string) => void) => {
+const itemInfo = (i: ItemRef, s: State, listings: Listing[], go: (path: string) => void) => {
   if (i.kind === "report") {
     const r = s.reports.find((x) => x.id === i.id)
     return r && { title: reportTitle(r), detail: tr("Report · {0}", dateLabel(r.created)), open: () => go(`/reports/${r.id}`) }
   }
   if (i.kind === "property") {
-    const l = allListings(s).find((x) => x.id === i.id)
-    return l && { title: tr(l.title), detail: tr("Property · {0} {1}", priceOf(l).price, priceOf(l).per), open: () => go(`/marketplace/${l.id}`) }
+    const l = listings.find((x) => x.id === i.id)
+    return l && { title: listingLine(l).title, detail: tr("Property · {0}", listingLine(l).price), open: () => go(`/marketplace/${l.id}`) }
   }
   return (
     i.place && {
@@ -275,11 +261,12 @@ export function ProjectDetail({ id }: { id: string }) {
   const go = useGo()
   const s = useStore()
   const project = s.projects.find((p) => p.id === id)
+  const { data: listings = [], loading } = useData("listings", () => getListings())
   const [open, setOpen] = useState<"rename" | "delete" | "add" | null>(null)
   const toast = useToast()
   if (!project)
     return (
-      <Page sample={false} title={tr("Project not found")}>
+      <Page title={tr("Project not found")}>
         <Empty title={tr("This project isn't here")} text={tr("It may have been deleted.")} action={<LinkButton href="/projects">{tr("All projects")}</LinkButton>} />
       </Page>
     )
@@ -288,7 +275,7 @@ export function ProjectDetail({ id }: { id: string }) {
   const options: ItemRef[] = [
     ...s.reports.map((r) => ({ kind: "report" as const, id: r.id })),
     ...s.savedAreas.map((place) => ({ kind: "area" as const, id: place.id, place })),
-    ...allListings(s).filter((l) => s.savedProperties.includes(l.id)).map((l) => ({ kind: "property" as const, id: l.id })),
+    ...listings.filter((l) => s.savedProperties.includes(l.id)).map((l) => ({ kind: "property" as const, id: l.id })),
   ].filter((o) => !project.items.some((i) => same(i, o)))
 
   return (
@@ -317,7 +304,7 @@ export function ProjectDetail({ id }: { id: string }) {
         <Panel className="p-0 sm:p-0">
           <ul className="divide-y divide-line">
             {project.items.map((i) => {
-              const info = itemInfo(i, s, go)
+              const info = itemInfo(i, s, listings, go)
               return (
                 <li key={i.kind + i.id} className="flex items-center gap-2 px-4 sm:px-6">
                   <button
@@ -326,8 +313,8 @@ export function ProjectDetail({ id }: { id: string }) {
                     disabled={!info}
                     className="min-h-16 flex-1 py-3 text-left hover:[&_strong]:text-link"
                   >
-                    <strong className="font-semibold text-ink">{info?.title ?? tr("Removed item")}</strong>
-                    <span className="block text-sm text-muted">{info?.detail ?? tr("This item was deleted")}</span>
+                    <strong className="font-semibold text-ink">{info?.title ?? (loading ? "..." : tr("Removed item"))}</strong>
+                    <span className="block text-sm text-muted">{info?.detail ?? (loading ? "" : tr("This item was deleted"))}</span>
                   </button>
                   <Button
                     variant="icon"
@@ -363,7 +350,7 @@ export function ProjectDetail({ id }: { id: string }) {
           {options.length ? (
             <ul className="max-h-[50dvh] divide-y divide-line overflow-y-auto">
               {options.map((o) => {
-                const info = itemInfo(o, s, go)!
+                const info = itemInfo(o, s, listings, go)!
                 return (
                   <li key={o.kind + o.id} className="flex items-center justify-between gap-4 py-2.5">
                     <span>

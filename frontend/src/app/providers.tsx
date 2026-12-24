@@ -1,7 +1,7 @@
 "use client"
 
 import { Fragment, useEffect, useLayoutEffect, type ReactNode } from "react"
-import { FloatingChat } from "@/components/app/chat-widget"
+import { FloatingThida } from "@/components/app/thida"
 import { ToastProvider } from "@/components/ui/toast"
 import { setActiveLanguage } from "@/lib/i18n"
 import { getState, useStore } from "@/lib/store"
@@ -35,7 +35,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <ThemeSync />
       <LanguageProvider>
         {children}
-        <FloatingChat />
+        <FloatingThida />
       </LanguageProvider>
     </ToastProvider>
   )

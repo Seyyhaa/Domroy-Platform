@@ -49,7 +49,7 @@ function Frame({ title, text, children }: { title: string; text: string; childre
             {tr("Location intelligence for Cambodia")}
           </p>
           <h2 className="mb-6 text-2xl font-extrabold tracking-tight text-ink">
-            {tr("See who is left out, and where a new clinic or school would help most.")}
+            {tr("One clear score for any location in Phnom Penh.")}
           </h2>
           <MapPreview />
         </div>
@@ -66,6 +66,10 @@ const problem = (e: unknown) => tr(e instanceof ApiError ? (e.status === 429 ? "
 
 const FormError = ({ children }: { children: string }) => (
   <p role="alert" className="rounded-lg border border-acc px-4 py-3 text-sm font-medium empty:hidden">{children}</p>
+)
+
+const Note = ({ children }: { children: string }) => (
+  <p className="mt-6 rounded-lg border border-line bg-panel px-4 py-3 text-xs leading-relaxed text-muted">{children}</p>
 )
 
 export function SignIn() {
@@ -97,10 +101,11 @@ export function SignIn() {
     }
   }
   return (
-    <Frame title={tr("Sign in")} text={tr("Add and manage your listings. The map works without an account.")}>
+    <Frame title={tr("Sign in")} text={tr("Get back to your listings.")}>
       <form noValidate onSubmit={submit} className="grid gap-4">
         <Input label={tr("Email")} type="email" autoComplete="email" value={form.email} error={errors.email} onChange={(e: Change) => setForm({ ...form, email: e.target.value })} />
         <Input label={tr("Password")} type="password" autoComplete="current-password" value={form.password} error={errors.password} onChange={(e: Change) => setForm({ ...form, password: e.target.value })} />
+        <Link href="/forgot-password" className={`${textLink} justify-self-end text-sm`}>{tr("Forgot password?")}</Link>
         <FormError>{failed}</FormError>
         <Button type="submit" disabled={busy}>
           {busy ? (
@@ -116,6 +121,7 @@ export function SignIn() {
       <p className="mt-6 text-sm text-muted">
         {tr("New to Domroy?")}{" "}<Link href={`/sign-up${query}`} className={textLink}>{tr("Create an account")}</Link>
       </p>
+      <Note>{tr("You only need an account to add listings. The map and the marketplace are open to everyone.")}</Note>
     </Frame>
   )
 }
@@ -154,7 +160,7 @@ export function SignUp() {
     go(nextPage())
   }
   return (
-    <Frame title={tr("Create your account")} text={tr("You only need one to add listings. The map is open to everyone.")}>
+    <Frame title={tr("Create your account")} text={tr("Then pick an area and see how it scores.")}>
       <form noValidate onSubmit={submit} className="grid gap-4">
         <Input label={tr("Name")} autoComplete="name" value={form.name} error={errors.name} onChange={(e: Change) => setForm({ ...form, name: e.target.value })} />
         <Input label={tr("Email")} type="email" autoComplete="email" value={form.email} error={errors.email} onChange={(e: Change) => setForm({ ...form, email: e.target.value })} />
@@ -177,6 +183,19 @@ export function SignUp() {
       </form>
       <p className="mt-6 text-sm text-muted">
         {tr("Already have an account?")}{" "}<Link href={`/sign-in${query}`} className={textLink}>{tr("Sign in")}</Link>
+      </p>
+      <Note>{tr("You only need an account to add listings. The map and the marketplace are open to everyone.")}</Note>
+    </Frame>
+  )
+}
+
+/** There is no email service yet, so this page says what to do and never pretends to send something. */
+export function ForgotPassword() {
+  return (
+    <Frame title={tr("Reset your password")} text={tr("Domroy can't send emails yet.")}>
+      <p className="rounded-lg border border-line bg-panel px-4 py-3 text-sm">{tr("Please make a new account with another email, or ask the Domroy team for help. The map works without an account.")}</p>
+      <p className="mt-6 text-sm">
+        <Link href="/sign-in" className={textLink}>{tr("Back to sign in")}</Link>
       </p>
     </Frame>
   )

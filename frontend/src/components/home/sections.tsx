@@ -1,24 +1,29 @@
 import { tr } from "@/lib/i18n"
-import facts from "@/data/facts.json"
-import { getStatic, useData, type Top5 } from "@/lib/api"
-import { count } from "@/lib/labels"
-import { useStore } from "@/lib/store"
 import Link from "next/link"
-import { type MouseEvent, type ReactNode } from "react"
+import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from "react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { ListingPicture, pictureKind } from "@/components/app/parts"
 import { LanguageToggle } from "@/components/ui/language-toggle"
+import example from "@/data/example.json"
+import facts from "@/data/facts.json"
+import { getListings, getSangkats, useData, type Listing } from "@/lib/api"
+import { count, listingPrice, listingTitle, meters, propertyName, sangkatName } from "@/lib/labels"
+import { useStore } from "@/lib/store"
 import HomeButton from "./home-button"
 import {
   ArrowRightIcon,
   BuildingIcon,
   ChartIcon,
   CheckIcon,
+  FileIcon,
   KeyIcon,
   LayersIcon,
   LogoMark,
+  MinusIcon,
   PinIcon,
   QuestionIcon,
   SearchIcon,
-  ShieldIcon,
   SparkIcon,
   StoreIcon,
   TargetIcon,
@@ -87,7 +92,7 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 /* ---------------- Hero ---------------- */
-export function Hero() {
+export function Hero({ signedIn }: { signedIn: boolean }) {
   return (
     <section id="top" className="relative overflow-hidden bg-deep on-navy">
       <div
@@ -100,20 +105,20 @@ export function Hero() {
             {tr("Know the location before you commit")}
           </h1>
           <p className="hero-fade mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted">
-            {tr("Domroy turns open data into a map of who is left out: where a new clinic or school would reach the most people, and where a new shop has room.")}
+            {tr("Search any area in Phnom Penh, see who lives there, who competes and what is nearby, then find a property that fits. One clear score, with the sources behind it.")}
           </p>
           <div className="hero-fade mt-8 flex flex-wrap items-center gap-6">
             <HomeButton href="/explore">
-              {tr("Open the map")}
+              {signedIn ? tr("Open your workspace") : tr("Explore a location")}
               <ArrowRightIcon size={18} />
             </HomeButton>
-            <TextLink href="#top-site">{tr("See why one place comes first")}</TextLink>
+            <TextLink href="#reports">{tr("See a sample report")}</TextLink>
           </div>
-          <dl className="hero-stats mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-line pt-6">
+          <dl className="hero-stats mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6">
             {[
-              [count(facts.beyond_clinic), tr("People over 1 km from a clinic")],
-              [count(facts.health_places + facts.education_places), tr("Health and education places")],
-              [String(facts.hexes), tr("Areas scored")],
+              [String(facts.sangkats), tr("Sangkats")],
+              [count(facts.places), tr("Places mapped")],
+              [count(facts.hexes), tr("Areas scored")],
             ].map(([v, l]) => (
               <div key={l}>
                 <dt className="text-sm text-muted">{l}</dt>
@@ -133,9 +138,9 @@ export function Hero() {
 /* ---------------- Problem ---------------- */
 export function Problem() {
   const items = [
-    { icon: LayersIcon, title: tr("Data is scattered"), text: tr("Population, clinics, schools and shops are published in different places and formats.") },
-    { icon: QuestionIcon, title: tr("The gaps are hard to see"), text: tr("{0} people live more than 1 km from a clinic or hospital. A list of clinics doesn't show where they are.", count(facts.beyond_clinic)) },
-    { icon: BuildingIcon, title: tr("Listings lack context"), text: tr("A listing shows the room, not who lives nearby or who already competes there.") },
+    { icon: LayersIcon, title: tr("Data is scattered"), text: tr("Population, clinics, schools and shops are published in different places, if they exist at all.") },
+    { icon: QuestionIcon, title: tr("Competitors are unknown"), text: tr("You find out who is next door after you sign the lease, not before.") },
+    { icon: BuildingIcon, title: tr("Listings lack context"), text: tr("A listing shows the room, not the street, the customers or the risks around it.") },
   ]
   return (
     <section className="py-24 lg:py-32">
@@ -143,7 +148,7 @@ export function Problem() {
         <SectionHead
           eyebrow={tr("The problem")}
           title={tr("Choosing a location in Cambodia is mostly guesswork")}
-          text={tr("Open data that could help exists, but it is spread out and hard to compare.")}
+          text={tr("Most decisions rely on a site visit and a hunch. A wrong choice can cost a year of rent.")}
           scrubTitle
         />
         <ul className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
@@ -171,10 +176,10 @@ export function Problem() {
 /* ---------------- Features ---------------- */
 export function Features() {
   const items = [
-    { icon: PinIcon, title: tr("Healthcare and education gaps"), text: tr("See where people live more than 1 km from a clinic or a school, for every part of the city."), href: "/explore" },
-    { icon: SparkIcon, title: tr("Top 5 with reasons"), text: tr("Five places for a new clinic or school, each with the people it would reach and why it was chosen."), href: "/explore?layer=school" },
-    { icon: TargetIcon, title: tr("Room for a new shop"), text: tr("Compare residents per shop and see the closest coffee shops and restaurants."), href: "/explore?layer=coffee_shop" },
-    { icon: BuildingIcon, title: tr("Property marketplace"), text: tr("Look for places to rent or buy in the same area. Listings never change a score."), href: "/marketplace" },
+    { icon: PinIcon, title: tr("Location intelligence"), text: tr("Population, competitors, clinics and schools for any area, on one map."), href: "/explore" },
+    { icon: SparkIcon, title: tr("AI analysis"), text: tr("A score for your business type, with plain reasons and the data sources behind it."), href: "/analysis" },
+    { icon: TargetIcon, title: tr("Competitor intelligence"), text: tr("See the competitors in your radius from open data, with their distance and source."), href: "/competitors" },
+    { icon: BuildingIcon, title: tr("Property marketplace"), text: tr("Shops, shophouses and other places for rent or sale, next to the open data about their area."), href: "/marketplace" },
   ]
   return (
     <section id="features" className="scroll-mt-16 bg-panel py-24 lg:py-32">
@@ -206,9 +211,9 @@ export function Features() {
 /* ---------------- How it works ---------------- */
 export function HowItWorks() {
   const steps = [
-    { icon: SearchIcon, title: tr("Choose what to look for"), text: tr("Healthcare, education, coffee shops or restaurants.") },
-    { icon: ChartIcon, title: tr("Open an area"), text: tr("See its score, the numbers behind it and the places nearby, within 500 m, 1 km or 2 km.") },
-    { icon: KeyIcon, title: tr("Look for a place"), text: tr("Check the listings in the same area, in their own panel.") },
+    { icon: SearchIcon, title: tr("Find an area"), text: tr("Search a place or draw a radius of 500m, 1km or 2km on the map.") },
+    { icon: ChartIcon, title: tr("Analyze it for your business"), text: tr("Pick a business type. Get a score with strengths and weaknesses.") },
+    { icon: KeyIcon, title: tr("Act on the results"), text: tr("Find a property nearby or share the report with partners.") },
   ]
   return (
     <section id="how-it-works" className="scroll-mt-16 py-24 lg:py-32">
@@ -233,46 +238,101 @@ export function HowItWorks() {
   )
 }
 
-/* ---------------- The first place in the Top 5, with its real reasons ---------------- */
-export function TopSite() {
+/* ---------------- Sample report ---------------- */
+export function SampleReport() {
   const { language } = useStore()
-  const { data } = useData("home-top5", () => getStatic<Top5>("top5.json"))
-  const site = data?.clinic[0]
+  const place = sangkatName(example, language)
+  const map = `/explore?layer=coffee_shop&hex=${example.hex_id}`
+  const bars = [
+    { label: tr("Demand"), value: example.demand_score },
+    { label: tr("Room to compete"), value: example.room_score },
+    { label: tr("Healthcare gap"), value: example.health_gap },
+    { label: tr("Education gap"), value: example.school_gap },
+  ]
   return (
-    <section id="top-site" className="scroll-mt-16 bg-panel py-24 lg:py-32">
+    <section id="reports" className="scroll-mt-16 bg-panel py-24 lg:py-32">
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <SectionHead
-            eyebrow={tr("Explained, not guessed")}
-            title={tr("Every place in the Top 5 comes with its reasons")}
-            text={tr("The score is a count of people, so you can check it. AI only helped to word the explanation, and a script checks its numbers.")}
+            eyebrow={tr("Reports")}
+            title={tr("A report you can actually read")}
+            text={tr("The summary comes first, then the details. Every number comes from open data, so you can check it yourself.")}
           />
           <ul data-anim="stagger" className="mt-8 space-y-3 text-ink">
-            {[tr("Five clinics in the right places would reach {0} people", count(facts.top5_clinic)), tr("Five schools would reach {0} children", count(facts.top5_school)), tr("Listings and payments never change a score")].map((t) => (
+            {[tr("Score summary on the first page"), tr("Strengths and weaknesses in plain language"), tr("Print-friendly A4, easy to share")].map((t) => (
               <li key={t} className="flex items-center gap-3">
-                <CheckIcon size={18} className="shrink-0 text-link" />
+                <CheckIcon size={18} className="text-link" />
                 {t}
               </li>
             ))}
           </ul>
           <div data-anim="fade" className="mt-10">
-            <TextLink href="/methodology">{tr("Read the data and method")}</TextLink>
+            <HomeButton href={map}>
+              {tr("Open this area on the map")}
+              <ArrowRightIcon size={18} />
+            </HomeButton>
           </div>
         </div>
-        <article data-anim="report" className="min-h-80 rounded-lg border border-line bg-bg p-6 shadow-[0_40px_80px_-48px_rgb(0_0_0/0.5)] sm:p-8">
-          {site && (
-            <>
-              <p className="text-sm text-muted">{tr("Number 1 for a new clinic")}</p>
-              <h3 className="mt-1 text-2xl font-bold text-ink">{site.sangkat}, {site.khan}</h3>
-              <ul className="mt-6 grid gap-3" lang={language}>
-                {(language === "km" ? site.explanation_km : site.explanation_en).map((t) => (
-                  <li key={t} className="flex gap-3"><CheckIcon size={18} className="mt-1 shrink-0 text-link" />{t}</li>
+
+        <article
+          data-anim="report"
+          className="rounded-lg border border-line bg-bg p-6 shadow-[0_40px_80px_-48px_rgb(0_0_0/0.5)] sm:p-8"
+          aria-label={tr("Sample report preview")}
+        >
+          <header className="flex items-start justify-between gap-4 border-b border-line pb-6">
+            <div>
+              <p className="flex items-center gap-2 text-sm text-muted">
+                <FileIcon size={16} />{" "}{tr("Location report · Open data")}
+              </p>
+              <h3 className="mt-2 text-xl font-bold text-ink">{tr("Coffee shop in {0}, 1 km radius", place)}</h3>
+            </div>
+            <div className="text-right">
+              <p className="font-heading text-4xl font-extrabold leading-none text-ink">
+                <span data-anim="count">{example.room_score}</span>
+              </p>
+              <p className="text-xs text-muted">{tr("out of 100")}</p>
+            </div>
+          </header>
+          <dl data-anim="bar-x" className="mt-6 space-y-4">
+            {bars.map((b) => (
+              <div key={b.label}>
+                <div className="flex justify-between text-sm">
+                  <dt className="text-muted">{b.label}</dt>
+                  <dd className="font-semibold tabular-nums text-ink">{b.value}</dd>
+                </div>
+                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-panel">
+                  <div data-bar className="h-full rounded-full bg-link" style={{ width: `${b.value}%` }} />
+                </div>
+              </div>
+            ))}
+          </dl>
+          <div data-anim="stagger" className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div>
+              <h4 className="text-sm font-bold text-ink">{tr("Strengths")}</h4>
+              <ul className="mt-3 space-y-2 text-sm text-muted">
+                {[tr("{0} people live within {1}", count(example.people), tr("1 km")), tr("{0} residents per shop, counting yours", count(example.residents_per_shop)), tr("{0} schools and {1} health places nearby", example.schools, example.health_places)].map((t) => (
+                  <li key={t} className="flex gap-2">
+                    <CheckIcon size={16} className="mt-0.5 shrink-0 text-link" />
+                    {t}
+                  </li>
                 ))}
               </ul>
-              {language === "km" && !data.meta.khmer_approved_by && <p className="mt-3 text-xs text-muted">{tr("Draft translation")}</p>}
-              <div className="mt-6 border-t border-line pt-4"><TextLink href={`/explore?layer=clinic&hex=${site.hex_id}`}>{tr("See it on the map")}</TextLink></div>
-            </>
-          )}
+            </div>
+            <div>
+              <h4 className="text-sm font-bold text-ink">{tr("Weaknesses")}</h4>
+              <ul className="mt-3 space-y-2 text-sm text-muted">
+                {[tr("{0} direct competitors nearby", example.competitors), tr("The closest one is {0} away", meters(example.nearest_m)), tr("No open data about rent or foot traffic")].map((t) => (
+                  <li key={t} className="flex gap-2">
+                    <MinusIcon size={16} className="mt-0.5 shrink-0 text-acc" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <p className="mt-8 border-t border-line pt-4 text-xs text-muted">
+            {tr("Sources: WorldPop, © OpenStreetMap contributors, Overture Maps Foundation. Updated {0}.", facts.data_date)}
+          </p>
         </article>
       </Container>
     </section>
@@ -282,10 +342,10 @@ export function TopSite() {
 /* ---------------- Who it's for ---------------- */
 export function Audience() {
   const groups = [
-    { icon: LayersIcon, title: tr("Government and NGOs"), problem: tr("Which areas are left out?"), fix: tr("See how many people a new clinic or school would reach.") },
-    { icon: ShieldIcon, title: tr("Clinic and school operators"), problem: tr("Where should the next one open?"), fix: tr("Start from five places with reasons you can check.") },
-    { icon: StoreIcon, title: tr("Small business owners"), problem: tr("Opening a café or restaurant?"), fix: tr("Compare residents and competitors before signing a lease.") },
-    { icon: KeyIcon, title: tr("Landlords and brokers"), problem: tr("Have a place to offer?"), fix: tr("List it where people already compare areas.") },
+    { icon: StoreIcon, title: tr("Business owners"), problem: tr("Opening a café, clinic or shop?"), fix: tr("Compare areas before signing a lease.") },
+    { icon: LayersIcon, title: tr("Franchise and retail teams"), problem: tr("Planning your next 10 branches?"), fix: tr("Rank areas with the same criteria every time.") },
+    { icon: KeyIcon, title: tr("Property agents"), problem: tr("Listings that look like every other?"), fix: tr("Show tenants the open data about the area.") },
+    { icon: ChartIcon, title: tr("Investors"), problem: tr("Need evidence, not opinions?"), fix: tr("Reports with sources for every number.") },
   ]
   return (
     <section id="solutions" className="scroll-mt-16 py-24 lg:py-32">
@@ -310,6 +370,110 @@ export function Audience() {
   )
 }
 
+/* ---------------- Property preview ---------------- */
+/** The newest listing of up to three kinds, so the cards don't look the same. */
+function firstOfEachKind(listings: Listing[]) {
+  const kinds = new Map<string | null, Listing>()
+  for (const l of listings) if (!kinds.has(pictureKind(l))) kinds.set(pictureKind(l), l)
+  return [...kinds.values()].slice(0, 3)
+}
+
+export function PropertyPreview() {
+  const { language } = useStore()
+  const listings = useData("listings", () => getListings())
+  const sangkats = useData("sangkats", getSangkats)
+  const state = listings.loading ? "loading" : "ready"
+  const listRef = useRef<HTMLUListElement>(null)
+  const properties = firstOfEachKind(listings.data ?? [])
+  const areaLabel = (l: Listing) => sangkatName(sangkats.data?.find((s) => s.sangkat_id === l.sangkat_id), language)
+
+  useLayoutEffect(() => {
+    if (state !== "ready" || !listRef.current) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const items = Array.from(listRef.current.querySelectorAll<HTMLElement>("[data-prop-card]"))
+    if (!items.length) return
+    const ctx = gsap.context(() => {
+      gsap.set(items, { clipPath: "inset(100% 0% 0% 0% round 8px)", y: 40 })
+      ScrollTrigger.batch(items, {
+        start: "top 90%",
+        once: true,
+        onEnter: (els) =>
+          gsap.to(els, {
+            clipPath: "inset(0% 0% 0% 0% round 8px)",
+            y: 0,
+            duration: 1.1,
+            ease: "expo.out",
+            stagger: 0.12,
+            clearProps: "clipPath,transform",
+          }),
+      })
+    }, listRef)
+    ScrollTrigger.refresh()
+    return () => ctx.revert()
+  }, [state])
+
+  return (
+    <section className="bg-panel py-24 lg:py-32">
+      <Container>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHead eyebrow={tr("Marketplace")} title={tr("Properties next to the data about their area")} />
+          <TextLink href="/marketplace">{tr("Browse marketplace")}</TextLink>
+        </div>
+        <p className="mt-4 text-sm text-muted">{tr("Demo data: invented examples with example photos. The areas are real.")}</p>
+
+        <ul ref={listRef} className="mt-8 grid gap-6 md:grid-cols-3" aria-busy={state === "loading"}>
+          {state === "loading" &&
+            [0, 1, 2].map((i) => (
+              <li key={i} className="overflow-hidden rounded-lg border border-line bg-bg" aria-hidden="true">
+                <div className="aspect-[4/3] animate-pulse bg-line" />
+                <div className="space-y-3 p-6">
+                  <div className="h-4 w-2/3 animate-pulse rounded bg-line" />
+                  <div className="h-4 w-1/3 animate-pulse rounded bg-line" />
+                </div>
+              </li>
+            ))}
+
+          {state === "ready" && properties.length === 0 && (
+            <li className="col-span-full rounded-lg border border-dashed border-line bg-bg p-12 text-center">
+              <p className="font-semibold text-ink">{listings.error ? tr("The listings can't load right now") : tr("No properties yet")}</p>
+              <p className="mt-1 text-muted">{listings.error ? tr(listings.error.message) : tr("Add the first one in the marketplace.")}</p>
+            </li>
+          )}
+
+          {state === "ready" &&
+            properties.map((p) => (
+              <li key={p.id} data-prop-card>
+                <Link
+                  href={`/marketplace/${p.id}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-bg transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-32px_rgb(0_0_0/0.4)]"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <ListingPicture listing={p} className="size-full transition-transform duration-500 group-hover:scale-[1.04]" />
+                    <span className="absolute left-4 top-4 rounded-md bg-bg/90 px-3 py-1 text-xs font-semibold text-ink backdrop-blur">
+                      {propertyName(p.property_type)}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <h3 className="font-semibold text-ink">{listingTitle(p)}</h3>
+                      <p className="shrink-0 font-heading font-bold text-ink">{listingPrice(p)}</p>
+                    </div>
+                    <div className="mt-auto flex items-center gap-3 pt-3 text-sm text-muted">
+                      <span>{areaLabel(p)}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{count(p.size_m2)} m²</span>
+                      <span className="ml-auto">{p.is_demo ? tr("Demo data") : tr("Not verified")}</span>
+                    </div>
+                  </div>
+                </Link>
+              </li>
+            ))}
+        </ul>
+      </Container>
+    </section>
+  )
+}
+
 /* ---------------- Final CTA ---------------- */
 export function FinalCta() {
   return (
@@ -325,11 +489,11 @@ export function FinalCta() {
             {tr("Start with one location")}
           </h2>
           <p className="relative mx-auto mt-4 max-w-lg text-lg text-muted">
-            {tr("Open the map and see who is left out near you. No account needed.")}
+            {tr("Search an area you are already considering and see its score in a few minutes.")}
           </p>
           <div className="relative mt-10">
             <HomeButton href="/explore">
-              {tr("Open the map")}
+              {tr("Get Started")}
               <ArrowRightIcon size={18} />
             </HomeButton>
           </div>
@@ -342,13 +506,38 @@ export function FinalCta() {
 /* ---------------- Footer ---------------- */
 export function Footer() {
   const cols: { title: string; links: [string, string][] }[] = [
-    { title: tr("Product"), links: [[tr("Explore map"), "/explore"], [tr("Marketplace"), "/marketplace"], [tr("Add property"), "/my-properties/new"]] },
-    { title: tr("Trust"), links: [[tr("Data and method"), "/methodology"], [tr("Top 5"), "#top-site"]] },
+    {
+      title: tr("Product"),
+      links: [
+        [tr("Explore map"), "/explore"],
+        [tr("Location analysis"), "/analysis"],
+        [tr("Competitors"), "/competitors"],
+        [tr("Reports"), "/reports"],
+      ],
+    },
+    {
+      title: tr("Solutions"),
+      links: [
+        [tr("Business owners"), "#solutions"],
+        [tr("Franchise teams"), "#solutions"],
+        [tr("Property agents"), "#solutions"],
+        [tr("Investors"), "#solutions"],
+      ],
+    },
+    {
+      title: tr("Company"),
+      links: [
+        [tr("About"), "#about"],
+        [tr("Contact"), "/assistant"],
+        [tr("Privacy"), "#top"],
+        [tr("Data and method"), "/methodology"],
+      ],
+    },
   ]
 
   return (
     <footer id="about" data-anim="footer" className="scroll-mt-16 border-t border-line">
-      <Container className="grid gap-12 py-16 lg:grid-cols-[1.4fr_repeat(2,1fr)]">
+      <Container className="grid gap-12 py-16 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <LogoMark className="text-ink" />
           <p className="mt-4 max-w-xs leading-relaxed text-muted">
@@ -375,7 +564,7 @@ export function Footer() {
       </Container>
       <Container className="flex flex-wrap justify-between gap-4 border-t border-line py-8 text-sm text-muted">
         <p>{tr("© 2026 Domroy. All rights reserved.")}</p>
-        <p>{tr("Open data, updated {0}", facts.data_date)}</p>
+        <p>{tr("Data: © OpenStreetMap contributors, Overture Maps Foundation, WorldPop, Open Development Cambodia")}</p>
       </Container>
     </footer>
   )

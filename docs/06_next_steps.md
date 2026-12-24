@@ -25,7 +25,7 @@ Labels used below: **MUST** = before 25 Dec 20:00. **SHOULD** = only if every MU
 
 ### Invented content that has to go
 
-These are in the frontend now and break the rules in PARENT sections 1a, 6 and 6b.
+**Done on 24 December.** The original screens are back in their original design, on the open data. This table shows what was wrong before.
 
 | Now | File | Change |
 |---|---|---|
@@ -209,9 +209,10 @@ One file, `src/lib/api.ts`, makes every request and holds the response types. No
 | Sign in, Sign up | **MUST** | Section 5 |
 | Methodology and limits | **MUST** | New page from PARENT section 1b |
 | Homepage | **MUST** | Remove foot traffic, ratings and "verified"; use the real figures |
-| Competitors, Compare | SHOULD | Real coffee shops and restaurants. **Hide if not connected** |
-| Analysis, Overview | SHOULD | Rebuild on `/api/analyze`. **Hide if not connected** |
-| Assistant, Reports, Projects | LATER | **Hide.** They depend on invented numbers |
+| Competitors, Compare | SHOULD | **Done**, original design with open data |
+| Analysis, Overview | SHOULD | **Done**, original design with open data |
+| Reports, Projects | LATER | **Done**, original design with open data |
+| Assistant | DONE | Thida answers from the open data with fixed rules |
 | Settings | MUST | Keep language and theme, hide the rest |
 
 **Hide means:** remove the link and send the address to `/explore`. Keep the code.

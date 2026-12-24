@@ -1,19 +1,33 @@
 import "leaflet/dist/leaflet.css"
 import type L from "leaflet"
 import { useEffect } from "react"
-import { TileLayer, useMap } from "react-leaflet"
+import { Polygon, Polyline, TileLayer, useMap } from "react-leaflet"
+import { getStatic, useData } from "@/lib/api"
 import { useMedia } from "@/lib/use-media"
 import { useStore } from "@/lib/store"
 
 const key = process.env.NEXT_PUBLIC_CARTO_KEY
 export const PHNOM_PENH: L.LatLngTuple = [11.575, 104.87]
 
-/** The background map. CARTO needs a free key; without one the areas are drawn on a plain background. */
+type Line = [number, number][]
+/** The real rivers and main roads, for when there are no tiles. */
+function DrawnMap() {
+  const { data } = useData("basemap", () => getStatic<{ water: Line[][]; big_roads: Line[]; roads: Line[] }>("basemap.json"))
+  return data && (
+    <>
+      <Polyline positions={data.roads} interactive={false} className="dr-road" weight={2} />
+      <Polygon positions={data.water} interactive={false} className="dr-water" />
+      <Polyline positions={data.big_roads} interactive={false} className="dr-road" weight={5} />
+    </>
+  )
+}
+
+/** The background map. CARTO needs a free key; without one the open data of rivers and roads is drawn. */
 export function Tiles() {
   const { theme } = useStore()
   const systemDark = useMedia("(prefers-color-scheme: dark)")
-  if (!key) return null
-  const style = theme === "dark" || (theme === "system" && systemDark) ? "dark_all" : "light_all"
+  if (!key) return <DrawnMap />
+  const style = theme === "dark" || (theme === "system" && systemDark) ? "dark_all" : "rastertiles/voyager"
   return (
     <TileLayer
       key={style}

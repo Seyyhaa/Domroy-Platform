@@ -11,7 +11,7 @@ export const navLinks = [
   ["Features", "#features"],
   ["How It Works", "#how-it-works"],
   ["Solutions", "#solutions"],
-  ["Top 5", "#top-site"],
+  ["Reports", "#reports"],
   ["About", "#about"],
 ] as const
 
@@ -100,19 +100,20 @@ export function Navbar() {
                 <span className="hidden xl:inline">{user.name}</span>
               </span>
               <HomeButton href="/explore" className="whitespace-nowrap !px-4 !py-2 text-sm">
-                {tr("Open the map")}
+                {tr("Go to workspace")}
               </HomeButton>
             </>
           ) : (
             <>
               <Link
-                href="/sign-in"
+                href="/explore"
+               
                 className="rounded-lg px-4 py-2 text-sm font-semibold text-link hover:underline"
               >
                 {tr("Sign In")}
               </Link>
               <HomeButton href="/explore" className="whitespace-nowrap !px-4 !py-2 text-sm">
-                {tr("Open the map")}
+                {tr("Get Started")}
               </HomeButton>
             </>
           )}
@@ -151,15 +152,15 @@ export function Navbar() {
           <div className="mt-4 grid grid-cols-2 gap-3">
             {user ? (
               <HomeButton href="/explore" className="col-span-2">
-                {tr("Open the map")}
+                {tr("Go to workspace")}
               </HomeButton>
             ) : (
               <>
-                <HomeButton variant="ghost" href="/sign-in">
+                <HomeButton variant="ghost" href="/explore">
                   {tr("Sign In")}
                 </HomeButton>
                 <HomeButton href="/explore">
-                  {tr("Open the map")}
+                  {tr("Get Started")}
                 </HomeButton>
               </>
             )}

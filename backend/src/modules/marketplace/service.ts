@@ -20,6 +20,10 @@ export const publicListing = (doc: ListingDoc) => ({
   h3_id: doc.h3_id,
   sangkat_id: doc.sangkat_id,
   contact: doc.contact,
+  title: doc.title ?? "",
+  description: doc.description ?? "",
+  features: doc.features ?? [],
+  photos: (doc.photo_ids ?? []).map((id) => `/api/photos/${id.toHexString()}`),
   is_demo: doc.is_demo,
   status: doc.status,
   created_at: doc.created_at.toISOString(),
@@ -34,6 +38,17 @@ export function placeFromPin(shapes: SangkatShape[], lat: number, lon: number) {
   }
   const location: ListingDoc["location"] = { type: "Point", coordinates: [lon, lat] };
   return { location, h3_id: hexAt(lat, lon), sangkat_id };
+}
+
+const MAX_PHOTO_BYTES = 300 * 1024;
+/** The website sends small JPEG files. Anything else is refused. */
+function jpegFrom(text: string) {
+  const bytes = Buffer.from(text, "base64");
+  const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  if (!isJpeg || bytes.length > MAX_PHOTO_BYTES) {
+    throw new HttpError(400, "bad_photo", "Photos must be JPEG files under 300 KB.");
+  }
+  return bytes;
 }
 
 type KeyParts = Pick<
@@ -54,6 +69,25 @@ const duplicate = () =>
 
 export function marketplace(db: Db, shapes: SangkatShape[]) {
   const repo = listingRepo(db);
+
+  /** Finds a listing this person may change, or says why not. */
+  async function changeable(user: CurrentUser, id: string) {
+    const doc = await repo.find(id);
+    const isOwner = doc?.owner_id === user.id;
+    const isAdmin = user.role === "admin";
+    // Someone else's inactive listing looks the same as one that does not exist.
+    if (!doc || (!isOwner && !isAdmin && doc.status !== "active")) {
+      throw new HttpError(404, "not_found", "This listing does not exist.");
+    }
+    if (!isOwner && !isAdmin) {
+      throw new HttpError(403, "not_allowed", "You can only change your own listings.");
+    }
+    return { doc, isOwner, isAdmin };
+  }
+  const nextUpdate = (doc: ListingDoc) =>
+    new Date(Math.max(Date.now(), doc.updated_at.getTime() + 1));
+  const changed = () =>
+    new HttpError(409, "changed", "This listing just changed. Reload and try again.");
 
   return {
     search: async (query: ListingSearch) => (await repo.search(query)).map(publicListing),
@@ -85,7 +119,6 @@ export function marketplace(db: Db, shapes: SangkatShape[]) {
         owner_id: user.id,
         ...details,
         ...place,
-        status: "active",
         locked: false,
         is_demo: false,
         dedupe_key: dedupeKey({ owner_id: user.id, ...details, ...place }),
@@ -101,16 +134,7 @@ export function marketplace(db: Db, shapes: SangkatShape[]) {
     },
 
     async change(user: CurrentUser, id: string, input: ListingChange) {
-      const doc = await repo.find(id);
-      const isOwner = doc?.owner_id === user.id;
-      const isAdmin = user.role === "admin";
-      // Someone else's inactive listing looks the same as one that does not exist.
-      if (!doc || (!isOwner && !isAdmin && doc.status !== "active")) {
-        throw new HttpError(404, "not_found", "This listing does not exist.");
-      }
-      if (!isOwner && !isAdmin) {
-        throw new HttpError(403, "not_allowed", "You can only change your own listings.");
-      }
+      const { doc, isOwner, isAdmin } = await changeable(user, id);
       if (doc.locked && !isAdmin && input.status === "active") {
         throw new HttpError(403, "locked", "An admin took this listing down.");
       }
@@ -119,18 +143,63 @@ export function marketplace(db: Db, shapes: SangkatShape[]) {
         ...doc,
         ...details,
         ...(lat !== undefined && lon !== undefined && placeFromPin(shapes, lat, lon)),
-        updated_at: new Date(Math.max(Date.now(), doc.updated_at.getTime() + 1)),
+        updated_at: nextUpdate(doc),
       };
       if (isAdmin && input.status) next.locked = input.status === "inactive" && !isOwner;
       next.dedupe_key = dedupeKey(next);
       try {
         if (!(await repo.replace(next, doc.updated_at))) {
-          throw new HttpError(409, "changed", "This listing just changed. Reload and try again.");
+          throw changed();
         }
       } catch (error) {
         throw isDuplicate(error) ? duplicate() : error;
       }
       return publicListing(next);
+    },
+
+    async remove(user: CurrentUser, id: string) {
+      const { doc } = await changeable(user, id);
+      await repo.remove(doc._id);
+    },
+
+    /** Makes the listing show exactly these photos, in this order. */
+    async setPhotos(user: CurrentUser, id: string, wanted: string[]) {
+      const { doc } = await changeable(user, id);
+      const before = (doc.photo_ids ?? []).map((p) => p.toHexString());
+      const added = new Map<string, Buffer>();
+      const ids = wanted.map((item) => {
+        if (before.includes(item)) return item;
+        const photoId = new ObjectId().toHexString();
+        added.set(photoId, jpegFrom(item));
+        return photoId;
+      });
+      const next: ListingDoc = {
+        ...doc,
+        photo_ids: [...new Set(ids)].map((p) => new ObjectId(p)),
+        updated_at: nextUpdate(doc),
+      };
+      await repo.addPhotos(doc._id, added);
+      if (!(await repo.replace(next, doc.updated_at))) {
+        await repo.removePhotos(
+          doc._id,
+          [...added.keys()].map((p) => new ObjectId(p)),
+        );
+        throw changed();
+      }
+      const gone = before.filter((p) => !ids.includes(p)).map((p) => new ObjectId(p));
+      await repo.removePhotos(doc._id, gone);
+      return publicListing(next);
+    },
+
+    /** A photo is as private as its listing. */
+    async photo(id: string, user?: CurrentUser) {
+      const photo = await repo.findPhoto(id);
+      const doc = photo && (await repo.find(photo.listing_id.toHexString()));
+      const isPublic = doc?.status === "active";
+      if (!photo || !(isPublic || (user && (doc?.owner_id === user.id || user.role === "admin")))) {
+        throw new HttpError(404, "not_found", "This photo does not exist.");
+      }
+      return { bytes: Buffer.from(photo.data.buffer), isPublic };
     },
   };
 }

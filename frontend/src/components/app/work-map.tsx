@@ -1,37 +1,39 @@
 import { tr } from "@/lib/i18n"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { LuLocateFixed, LuMinus, LuPlus } from "react-icons/lu"
-import { MapBase } from "@/components/home/map-base"
+import { CityBase } from "./city-base"
 import { areas, localName, type Place } from "@/data/engine"
-import { MAP_H, MAP_W, UNITS_PER_KM, type Pt } from "@/data/geo"
+import { CITY, MAP_H, MAP_W, toMap, UNITS_PER_KM, type LatLon, type Pt } from "@/data/city"
 import { placeName, useStore } from "@/lib/store"
 import { cn } from "@/lib/utils"
 
-export type Marker = Pt & { id: string; label: string; kind: "direct" | "indirect" | "facility" | "property" }
+export type Marker = LatLon & { id: string; label: string; kind: "direct" | "indirect" | "facility" | "property" }
 type View = { k: number; x: number; y: number }
 const limit = (v: View): View => {
-  const k = Math.max(1, Math.min(5, v.k))
-  return { k, x: Math.max(MAP_W * (1 - k), Math.min(0, v.x)), y: Math.max(MAP_H * (1 - k), Math.min(0, v.y)) }
+  const k = Math.max(0.5, Math.min(5, v.k))
+  return { k, x: Math.max(MAP_W - CITY.right * k, Math.min(-CITY.left * k, v.x)), y: Math.max(MAP_H - CITY.bottom * k, Math.min(-CITY.top * k, v.y)) }
 }
 
-/** Set `full` where the map is the page; smaller maps let the page scroll past them. Drag to move, scroll or pinch to zoom, click to choose a point. Arrow keys and + or - also work. */
-export function WorkMap({ place, markers = [], active, onActive, onPick, onArea, drawing, heat, areaPins = true, full, className, controlsClass }: {
+/** A small map of one location. The page scrolls past it. Drag to move, pinch or Ctrl and scroll to zoom. Arrow keys and + or - also work. */
+export function WorkMap({ place: chosen, markers: places = [], active, onActive, areaPins = true, className }: {
   place?: Place | null; markers?: Marker[]; active?: string | null; onActive?: (id: string | null) => void
-  onPick?: (p: Pt) => void; onArea?: (id: string) => void; drawing?: Pt[] | null; heat?: boolean; areaPins?: boolean; full?: boolean; className?: string; controlsClass?: string
+  areaPins?: boolean; className?: string
 }) {
   const { language } = useStore()
+  const place = useMemo(() => chosen && { ...chosen, ...toMap(chosen) }, [chosen])
+  const markers = useMemo(() => places.map((m) => ({ ...m, ...toMap(m) })), [places])
+  const pins = useMemo(() => areas.map((a) => ({ ...a, ...toMap(a) })), [])
   const svg = useRef<SVGSVGElement>(null)
-  const layer = useRef<SVGGElement>(null)
   const pointers = useRef(new Map<number, Pt>())
   const press = useRef<{ start: Pt; moved: boolean; target: Element } | null>(null)
   /* Small maps open close to the chosen place. */
   const home = (): View => {
-    if (full || onPick || !place) return { k: 1, x: 0, y: 0 }
+    if (!place) return { k: 1, x: 0, y: 0 }
     const k = Math.max(1, Math.min(3, 1900 / place.radius))
     return limit({ k, x: MAP_W / 2 - place.x * k, y: MAP_H / 2 - place.y * k })
   }
   const [view, setView] = useState<View>(home)
-  useEffect(() => { if (!full && !onPick) setView(home()) }, [place?.id, place?.radius])
+  useEffect(() => { setView(home()) }, [place?.id, place?.radius])
 
   const toLocal = (el: SVGGraphicsElement | null, cx: number, cy: number): Pt => {
     const m = el?.getScreenCTM()
@@ -40,11 +42,11 @@ export function WorkMap({ place, markers = [], active, onActive, onPick, onArea,
     return { x: q.x, y: q.y }
   }
   const zoomAt = (factor: number, c: Pt = { x: MAP_W / 2, y: MAP_H / 2 }) =>
-    setView((v) => { const k = Math.max(1, Math.min(5, v.k * factor)); return limit({ k, x: c.x - ((c.x - v.x) / v.k) * k, y: c.y - ((c.y - v.y) / v.k) * k }) })
+    setView((v) => { const k = Math.max(0.5, Math.min(5, v.k * factor)); return limit({ k, x: c.x - ((c.x - v.x) / v.k) * k, y: c.y - ((c.y - v.y) / v.k) * k }) })
 
   useEffect(() => {
     const el = svg.current!
-    const wheel = (e: WheelEvent) => { if (!full && !e.ctrlKey) return; e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0016), toLocal(el, e.clientX, e.clientY)) }
+    const wheel = (e: WheelEvent) => { if (!e.ctrlKey) return; e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0016), toLocal(el, e.clientX, e.clientY)) }
     el.addEventListener("wheel", wheel, { passive: false })
     return () => el.removeEventListener("wheel", wheel)
   }, [])
@@ -79,10 +81,7 @@ export function WorkMap({ place, markers = [], active, onActive, onPick, onArea,
     press.current = null
     if (p.moved) return
     const marker = p.target.closest("[data-marker]")?.getAttribute("data-marker")
-    const area = p.target.closest("[data-area]")?.getAttribute("data-area")
-    if (marker && !drawing) return onActive?.(marker)
-    if (area && !drawing && onArea) return onArea(area)
-    onPick?.(toLocal(layer.current, e.clientX, e.clientY))
+    if (marker) onActive?.(marker)
   }
   const key = (e: { key: string; preventDefault: () => void }) => {
     const step: Record<string, [number, number]> = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }
@@ -93,26 +92,17 @@ export function WorkMap({ place, markers = [], active, onActive, onPick, onArea,
 
   const s = 1 / view.k
   const hot = markers.find((m) => m.id === active)
-  const poly = (pts: Pt[]) => pts.map((q) => `${q.x},${q.y}`).join(" ")
   return (
     <div className={cn("relative overflow-hidden bg-panel", className)}>
       <svg ref={svg} viewBox={`0 0 ${MAP_W} ${MAP_H}`} preserveAspectRatio="xMidYMid slice" tabIndex={0} role="application"
         aria-label={`${place ? `${localName(place)}. ` : ""}${tr("Map of Phnom Penh. Use arrow keys to move and plus or minus to zoom.")}`}
-        className={cn("block h-full w-full select-none", full ? "touch-none" : "touch-pan-y", onPick ? "cursor-crosshair" : "cursor-grab")}
+        className="block h-full w-full touch-pan-y cursor-grab select-none"
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={(e: PE) => { pointers.current.delete(e.pointerId); press.current = null }} onKeyDown={key}>
-        <g ref={layer} transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
-          <MapBase />
-          {heat && areas.map((a) => <circle key={a.id} cx={a.x} cy={a.y} r={30 + a.visitors * 0.75} className="fill-link" opacity={0.06 + (a.visitors / 100) * 0.26} />)}
-          {place && (place.polygon
-            ? <polygon points={poly(place.polygon)} className="fill-tint stroke-link" strokeWidth={2 * s} />
-            : <circle cx={place.x} cy={place.y} r={(place.radius / 1000) * UNITS_PER_KM} className="fill-tint stroke-link" strokeWidth={2 * s} />)}
+        <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
+          <CityBase />
+          {place && <circle cx={place.x} cy={place.y} r={(place.radius / 1000) * UNITS_PER_KM} className="fill-tint stroke-link" strokeWidth={2 * s} />}
           {place && <circle cx={place.x} cy={place.y} r={8 * s} className="fill-link stroke-bg" strokeWidth={3 * s} />}
-          {areaPins && areas.map((a) => (
-            <g key={a.id} data-area={a.id} className={onArea && !drawing ? "cursor-pointer" : undefined}>
-              <rect x={a.x - 60 * s} y={a.y - 34 * s} width={120 * s} height={44 * s} fill="transparent" />
-              <circle cx={a.x} cy={a.y} r={5 * s} className="fill-muted stroke-bg" strokeWidth={2 * s} />
-            </g>
-          ))}
+          {areaPins && pins.map((a) => <circle key={a.id} cx={a.x} cy={a.y} r={5 * s} className="fill-muted stroke-bg" strokeWidth={2 * s} />)}
           {markers.map((m) => {
             const r = (m.id === active ? 9 : 5.5) * s
             const common = { strokeWidth: 1.5 * s }
@@ -126,18 +116,15 @@ export function WorkMap({ place, markers = [], active, onActive, onPick, onArea,
               </g>
             )
           })}
-          {areaPins && areas.map((a) => (
-            <text key={a.id} data-area={a.id} x={a.x} y={a.y - 14 * s} textAnchor="middle" style={{ fontSize: `${16 * s}px`, strokeWidth: `${5 * s}px` }}
-                className={cn("fill-ink stroke-bg font-medium [paint-order:stroke] [stroke-linejoin:round]", onArea ? "cursor-pointer" : "pointer-events-none")}>{placeName(a, language)}</text>
+          {areaPins && pins.map((a) => (
+            <text key={a.id} x={a.x} y={a.y - 14 * s} textAnchor="middle" style={{ fontSize: `${16 * s}px`, strokeWidth: `${5 * s}px` }}
+                className="pointer-events-none fill-ink stroke-bg font-medium [paint-order:stroke] [stroke-linejoin:round]">{placeName(a, language)}</text>
           ))}
           {hot && <text x={hot.x} y={hot.y - 18 * s} textAnchor="middle" style={{ fontSize: `${15 * s}px`, strokeWidth: `${6 * s}px` }} className="pointer-events-none fill-ink stroke-bg font-semibold [paint-order:stroke] [stroke-linejoin:round]">{hot.label}</text>}
-          {drawing && drawing.length > 0 && <>
-            <polyline points={poly(drawing)} className="fill-tint stroke-link" strokeWidth={2.5 * s} strokeDasharray={`${8 * s} ${5 * s}`} />
-            {drawing.map((q, i) => <circle key={i} cx={q.x} cy={q.y} r={6 * s} className="fill-bg stroke-link" strokeWidth={3 * s} />)}
-          </>}
         </g>
       </svg>
-      <div className={cn("absolute right-3 bottom-3 grid overflow-hidden rounded-lg border border-line bg-bg", controlsClass)}>
+      <p className="pointer-events-none absolute bottom-1 left-2 text-[11px] text-muted">{tr("© OpenStreetMap contributors, Overture Maps")}</p>
+      <div className="absolute right-3 bottom-3 grid overflow-hidden rounded-lg border border-line bg-bg">
         {([[tr("Zoom in"), LuPlus, () => zoomAt(1.5)], [tr("Zoom out"), LuMinus, () => zoomAt(1 / 1.5)], [tr("Reset map"), LuLocateFixed, () => setView(home())]] as const).map(([name, Icon, act]) => (
           <button key={name} type="button" aria-label={name} onClick={act} className="grid size-11 place-items-center border-b border-line last:border-0 hover:bg-panel"><Icon className="size-5" /></button>
         ))}
