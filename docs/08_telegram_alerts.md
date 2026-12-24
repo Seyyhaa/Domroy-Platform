@@ -17,6 +17,9 @@ Without a token, the button is hidden and everything else works. The steps for t
 - Property listings are not announced: a room for rent is not a competitor.
 - Counts come from `data/places`, like "What is around here". For coffee shops and restaurants the score uses the frozen release, so its count can be different.
 
+- The button is below the competitors on the Explore map, for shop types only. A drawn area has no button.
+- Like the score, the radius is measured from the centre of the hexagon, not from the exact point someone tapped.
+
 ## When alerts arrive
 **Only when the team updates the places data.** Nothing does this automatically yet: run `make raw build market test` in `data/places`, check the reports and merge. The restart after the merge sends the alerts. Overture publishes about once a month.
 

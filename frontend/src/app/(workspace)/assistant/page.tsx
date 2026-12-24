@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
-import { AssistantPage } from "@/views/workspace"
+import { ThidaPage } from "@/components/app/thida"
 
-export const metadata: Metadata = { title: "AI assistant" }
+export const metadata: Metadata = { title: "Ask Thida" }
 
 export default function Page() {
-  return <AssistantPage />
+  return <ThidaPage />
 }

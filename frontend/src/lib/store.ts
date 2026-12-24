@@ -1,16 +1,14 @@
 import { getLanguage, type Language } from "@/lib/i18n"
 import { useSyncExternalStore } from "react"
-import { areas, localName, placeOf, sampleListings, type CategoryId, type Listing, type Place } from "@/data/engine"
+import { localName, type CategoryId, type Place } from "@/data/engine"
 
-export type Report = { id: string; title: string; place: Place; category: CategoryId; budget?: number; status: "Saved" | "Shared" | "Draft"; created: string }
+export type Report = { id: string; title: string; place: Place; category: CategoryId; type: { name: string; name_km?: string }; budget?: number; status: "Saved" | "Shared" | "Draft"; created: string }
 export type ItemRef = { kind: "report" | "property" | "area"; id: string; place?: Place }
 export type Project = { id: string; name: string; items: ItemRef[]; created: string }
-export type Search = { id: string; label: string; route: string; placeId?: string }
-export type Message = { from: "you" | "domroy"; text: string; sources?: string[]; link?: { label: string; route: string } }
-export type ListingDraft = { title: string; type: string; deal: string; price: string; size: string; description: string; features: string; areaId: string; x: number; y: number; photos: string[]; agent: string; contact: string }
+export type Search = { id: string; label: string; route: string; place?: Place }
 
+/** What a person chose or saved in this browser. Figures and listings are never kept here: they come from the API. */
 export type State = {
-  user: { name: string; email: string } | null
   theme: "system" | "light" | "dark"
   language: Language
   notifications: { reports: boolean; listings: boolean; tips: boolean }
@@ -24,31 +22,24 @@ export type State = {
   projects: Project[]
   savedAreas: Place[]
   savedProperties: string[]
-  myListings: Listing[]
-  draft: ListingDraft | null
   recent: Search[]
-  chat: Message[]
-  enquiries: { listingId: string; message: string; sent: string }[]
 }
 
-const area = (id: string) => placeOf(areas.find((a) => a.id === id)!)
-const initial = (): State => ({
-  user: null, theme: "system", language: "en", notifications: { reports: true, listings: true, tips: false }, sidebar: true,
-  place: area("bkk1"), category: "coffee", budget: "", analyzed: null, compare: ["bkk1", "toul-kork", "chroy-changvar"],
-  reports: [
-    { id: "sample", title: "Coffee shop in BKK1", place: area("bkk1"), category: "coffee", status: "Saved", created: "2026-12-21" },
-    { id: "sample2", title: "Pharmacy in Toul Kork", place: area("toul-kork"), category: "pharmacy", status: "Shared", created: "2026-12-18" },
-    { id: "sample3", title: "Gym in Olympic", place: area("olympic"), category: "gym", budget: 1200, status: "Draft", created: "2026-12-15" },
-  ],
-  projects: [{ id: "first", name: "First coffee shop", created: "2026-12-21", items: [{ kind: "report", id: "sample" }, { kind: "property", id: "p4" }] }],
-  savedAreas: [], savedProperties: [], myListings: [], draft: null, recent: [], chat: [], enquiries: [],
-})
+const initial: State = {
+  theme: "system", language: "en", notifications: { reports: true, listings: true, tips: false }, sidebar: true,
+  place: null, category: "coffee_shop", budget: "", analyzed: null, compare: ["bkk1", "toul-kork", "chroy-changvar"],
+  reports: [], projects: [], savedAreas: [], savedProperties: [], recent: [],
+}
 
 const KEY = "domroy-v1"
-/** What the server renders. The browser swaps in saved data right after the page loads. */
-const serverState = initial()
-let state: State = initial()
-if (typeof window !== "undefined") try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") } } catch { /* start with the sample state */ }
+/** Older versions saved invented reports, listings and map positions under the same key. Those are left out. */
+function saved(): Partial<State> {
+  const all = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<State> & { version?: number }
+  const keep = all.version === 2 ? Object.keys(initial) : ["theme", "language", "sidebar", "notifications"]
+  return Object.fromEntries(Object.entries(all).filter(([key]) => keep.includes(key)))
+}
+let state = initial
+if (typeof window !== "undefined") try { state = { ...initial, ...saved() } } catch { /* start with nothing saved */ }
 
 const listeners = new Set<() => void>()
 const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn) } }
@@ -58,10 +49,11 @@ export const getState = () => state
 export function update(change: Partial<State> | ((s: State) => Partial<State>)) {
   state = { ...state, ...(typeof change === "function" ? change(state) : change) }
   listeners.forEach((fn) => fn())
-  try { localStorage.setItem(KEY, JSON.stringify(state)); return true } catch { return false }
+  try { localStorage.setItem(KEY, JSON.stringify({ ...state, version: 2 })); return true } catch { return false }
 }
-export const resetAll = () => update({ ...initial(), user: state.user, theme: state.theme, language: state.language })
-export const useStore = () => useSyncExternalStore(subscribe, getState, () => serverState)
+export const resetAll = () => update({ ...initial, theme: state.theme, language: state.language })
+/** The server renders the defaults. The browser swaps in the saved choices right after the page loads. */
+export const useStore = () => useSyncExternalStore(subscribe, getState, () => initial)
 
 export const newId = () => Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36)
 export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` }
@@ -73,11 +65,10 @@ export const dateLabel = (iso: string) => {
   return new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
 }
 
-export const allListings = (s: State) => [...s.myListings, ...sampleListings]
 export const placeName = (p: { name: string; khmer?: string }, language: State["language"]) => (language === "km" ? localName(p) : p.name)
 export const addRecent = (item: Search) => update((s) => ({ recent: [item, ...s.recent.filter((r) => r.id !== item.id)].slice(0, 6) }))
 export const selectPlace = (place: Place) => {
-  addRecent({ id: place.id, label: place.name, route: "/explore", placeId: place.id })
+  addRecent({ id: place.id, label: place.name, route: "/explore", place })
   update({ place })
 }
 export const toggleSavedArea = (place: Place) =>

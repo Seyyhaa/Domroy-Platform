@@ -48,9 +48,8 @@ export function AlertControl({ hex, sangkat, type, radius }: { hex: HexProps; sa
   })
 
   return (
-    <div className="mt-4 border-t border-line pt-4">
-      <h3 className="text-sm font-bold">{tr("Tell me about new competitors")}</h3>
-      <p className="mt-1 text-xs text-muted">{tr("A Telegram message when an update of the open data adds one here.")}</p>
+    <div className="mt-4">
+      <p className="text-xs text-muted">{tr("Get a Telegram message when an update of the open data adds one here.")}</p>
       {signedOut ? <LinkButton variant="outline" className="mt-3" href={`/sign-in?next=${encodeURIComponent(`/explore?layer=${type}&hex=${hex.hex_id}`)}`}>{tr("Sign in for Telegram alerts")}</LinkButton> : (
         <>
           <Choice className="mt-3" label={tr("Alert area")} hideLabel value={scope} onChange={setScope} options={[{ value: "near", label: tr("Within {0}", radiusName(radius)) }, { value: "sangkat", label: sangkatName(sangkat, language) }]} />

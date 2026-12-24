@@ -37,9 +37,12 @@ export type BusinessDetail = BusinessArea & { nearest: NearPlace[] }
 export const propertyTypes = ["house", "apartment", "land", "shop_house", "commercial"] as const
 export type PropertyType = (typeof propertyTypes)[number]
 export type Deal = "rent" | "sale"
-export type ListingInput = { transaction_type: Deal; property_type: PropertyType; price_usd: number; size_m2: number; lat: number; lon: number; contact: string }
+export type ListingInput = { transaction_type: Deal; property_type: PropertyType; price_usd: number; size_m2: number; lat: number; lon: number; contact: string; title: string; description: string; features: string[] }
+export type ListingStatus = "active" | "inactive"
 export type Listing = ListingInput & {
-  id: string; h3_id: string; sangkat_id: string; is_demo: boolean; status: "active" | "inactive"; created_at: string; updated_at: string
+  /** Addresses of the photos people added, at most four. */
+  photos: string[]
+  id: string; h3_id: string; sangkat_id: string; is_demo: boolean; status: ListingStatus; created_at: string; updated_at: string
 }
 
 export class ApiError extends Error {
@@ -68,19 +71,30 @@ async function withCopy<T>(ask: (timeout: number) => Promise<T>, copy: string): 
   try { return await ask(5000) } catch { return request<T>(copy) }
 }
 
+/** Frozen answers never change during a visit, so every screen shares one request. */
+const answers = new Map<string, Promise<unknown>>()
+function once<T>(key: string, load: () => Promise<T>) {
+  const known = answers.get(key) as Promise<T> | undefined
+  if (known) return known
+  const answer = load()
+  answers.set(key, answer)
+  answer.catch(() => answers.delete(key))
+  return answer
+}
+
 /** The frozen files on this website, without asking the API. */
 export const getStatic = <T,>(file: string) => request<T>(`/data/${file}`)
 
-export const getHexes = () => withCopy((t) => request<HexMap>("/api/hexes.geojson", {}, t), "/data/hexes.geojson")
-export const getTop5 = () => withCopy(async (t): Promise<Top5> => {
+export const getHexes = () => once("hexes", () => withCopy((t) => request<HexMap>("/api/hexes.geojson", {}, t), "/data/hexes.geojson"))
+export const getTop5 = () => once("top5", () => withCopy(async (t): Promise<Top5> => {
   const [clinic, school] = await Promise.all((["clinic", "school"] as const).map((v) => request<{ meta: Top5["meta"]; sites: Site[] }>(`/api/recommend?vertical=${v}`, {}, t)))
   return { meta: clinic.meta, clinic: clinic.sites, school: school.sites }
-}, "/data/top5.json")
-export const getSangkats = async () => (await withCopy((t) => request<{ sangkats: Sangkat[] }>("/api/sangkats", {}, t), "/data/sangkats.json")).sangkats
+}, "/data/top5.json"))
+export const getSangkats = () => once("sangkats", async () => (await withCopy((t) => request<{ sangkats: Sangkat[] }>("/api/sangkats", {}, t), "/data/sangkats.json")).sangkats)
 
 export const getAnalysis = (hex: Pick<HexProps, "lat" | "lon">, radius: Radius) => request<AreaAnalysis>(`/api/analyze?lat=${hex.lat}&lon=${hex.lon}&radius=${radius}`)
 export const getExplanation = (hexId: string, vertical: Vertical) => request<{ text: string[] }>(`/api/explain?engine=infrastructure&vertical=${vertical}&id=${hexId}`)
-export const getPlaceTypes = () => request<PlaceTypes>("/api/place-types")
+export const getPlaceTypes = () => once("types", () => request<PlaceTypes>("/api/place-types"))
 /** One real place from open data, for a pin on the map. */
 export type MapPlace = { id: string; type: string; name: string | null; name_en: string | null; lat: number; lon: number; distance_m: number; sources: string[]; licences: string[] }
 /** The API sends at most this many pins for one type, closest first. */
@@ -94,7 +108,7 @@ export type AroundGroup = { id: string; name: string; name_km: string; types: Ar
 export const getAround = async (hex: Pick<HexProps, "lat" | "lon">, radius: Radius) =>
   (await request<{ groups: AroundGroup[] }>(`/api/nearby?lat=${hex.lat}&lon=${hex.lon}&radius=${radius}`)).groups
 
-export const getBusinessMap = async (type: string) => (await request<{ areas: BusinessArea[] }>(`/api/suitability?type=${encodeURIComponent(type)}&limit=1000`)).areas
+export const getBusinessMap = (type: string) => once(`room-${type}`, async () => (await request<{ areas: BusinessArea[] }>(`/api/suitability?type=${encodeURIComponent(type)}&limit=1000`)).areas)
 export const getBusiness = (hexId: string, type: string, radius: Radius) => request<BusinessDetail>(`/api/suitability/${hexId}?type=${encodeURIComponent(type)}&radius=${radius}`)
 
 export type ListingFilter = Partial<{ h3_id: string; sangkat_id: string; transaction_type: Deal; property_type: PropertyType; max_price: string }>
@@ -104,7 +118,10 @@ export const getListings = async (filter: ListingFilter = {}) => {
 }
 export const getListing = async (id: string) => (await request<{ listing: Listing }>(`/api/listings/${encodeURIComponent(id)}`)).listing
 export const getMyListings = async () => (await request<{ listings: Listing[] }>("/api/me/listings")).listings
-export const addListing = (listing: ListingInput) => send("POST", "/api/listings", listing)
+export const addListing = async (listing: ListingInput & Pick<Listing, "status">) => (await send<{ listing: Listing }>("POST", "/api/listings", listing)).listing
+export const deleteListing = (id: string) => send("DELETE", `/api/listings/${encodeURIComponent(id)}`)
+/** Takes the photos in order: an address from the API stays, and a new JPEG data URL is uploaded. */
+export const setListingPhotos = (id: string, photos: string[]) => send("PUT", `/api/listings/${encodeURIComponent(id)}/photos`, { photos: photos.map((p) => p.slice((p.startsWith("data:") ? p.indexOf(",") : p.lastIndexOf("/")) + 1)) })
 export const changeListing = (id: string, change: Partial<ListingInput & Pick<Listing, "status">>) => send("PATCH", `/api/listings/${encodeURIComponent(id)}`, change)
 
 /** Telegram alerts about new competitors. Without a bot on the server, every call answers 503. */
@@ -119,6 +136,7 @@ export const getMe = async () => (await request<{ user: User | null }>("/api/me"
 export const setRole = async (role: Exclude<Role, "admin">) => (await send<{ user: User }>("PATCH", "/api/me/role", { role })).user
 export const signIn = (email: string, password: string) => send("POST", "/api/auth/sign-in/email", { email, password })
 export const signUp = (name: string, email: string, password: string) => send("POST", "/api/auth/sign-up/email", { name, email, password })
+export const changeName = (name: string) => send("POST", "/api/auth/update-user", { name })
 export const signOut = () => send("POST", "/api/auth/sign-out")
 
 type State<T> = { key: string; data?: T; error?: ApiError }

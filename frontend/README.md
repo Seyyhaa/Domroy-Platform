@@ -24,16 +24,33 @@ Settings go in `.env.local`. Copy `.env.example`.
 
 - `src/app`: one folder per page. `(auth)` and `(workspace)` only group pages, they don't appear in the address
 - `src/app/globals.css`: color tokens, theme and map colors
-- `src/workspace`: the Explore map. `Workspace.tsx` is the screen, `panels.tsx` the side panels, `layers.ts` the score steps
+- `src/workspace`: the Explore map. `Workspace.tsx` is the screen, `LocationPanel.tsx` the card on the right, `data.ts` the areas and places, `layers.ts` the score steps
 - `src/views`: the other screens. Don't rename this folder to `pages`: Next.js would treat every file in it as a page
 - `src/components`: homepage, shared app parts and UI parts in shadcn/ui style
 - `src/lib/session.ts`: who is signed in
 
 A new shop type needs no change here: the list comes from `/api/place-types`.
 
-## Hidden screens
+## Only real data
 
-Overview, analysis, competitors, compare, assistant, reports and projects still run on **invented** data (`src/data/engine.ts`), so `next.config.ts` sends their addresses to the map. To bring one back, connect it to the API first, then remove it from `notReady`.
+The original design stays as it is. Only the data behind it is real. The score on Explore is the "room to compete" score of the chosen business, or the gap score when a gap layer is on. `scripts/example-area.mjs` writes the example area on the homepage from the open data.
+
+Overview, analysis, competitors, compare, reports and projects keep their original design and read everything through `src/data/engine.ts`, which only collects answers from the API. Scores are never calculated there. A figure without an open source shows "No data".
+
+- No open data has ratings, people passing by or an access score. Their blocks show the data source, people living nearby and "No data"
+- The small maps draw the real rivers and roads from `public/data/basemap.json`
+- The eight areas in `src/data/areas.json` are each measured from the middle of one Sangkat. The build checks them
+- The only invented content is the example listings. They come from the API with `is_demo` and always show "Demo data"
+
+## Thida, the assistant
+
+Thida answers in the chat on every page and at `/assistant`. She has no language model: fixed rules read the question and fixed sentences are filled with numbers from the API and the frozen data, so she can't invent a number.
+
+- `src/data/thida-words.ts`: the words and area names she understands. Add new ones here
+- `src/lib/thida.ts`: her answers. `src/lib/thida-chat.ts`: the conversation, kept in the browser tab only
+- `src/assets/thida.svg`: her picture, an original drawing
+
+A map screen calls `onShowOnMap` from `src/lib/map-link.ts` to move to the area she shows. Without it, the page loads again at that area.
 
 ## English and Khmer
 

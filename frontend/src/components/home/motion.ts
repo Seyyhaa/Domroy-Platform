@@ -77,10 +77,10 @@ export function useHomeMotion(root: RefObject<HTMLElement | null>) {
       /* Hero intro */
       /* Khmer has no spaces between words, so it can't be split. Its headlines move as one piece. */
       const khmer = getLanguage() === "km"
-      const heroTitle = khmer ? null : SplitText.create(q(".hero-title"), { type: "words", mask: "words" })
+      const heroTitle = khmer ? null : SplitText.create(q(".hero-title"), { type: "words", mask: "words", wordsClass: "split-word" })
       gsap
         .timeline({ defaults: { ease: "expo.out" } })
-        .from(heroTitle ? heroTitle.words : q(".hero-title"), heroTitle ? { yPercent: 110, duration: 1.1, stagger: 0.05 } : { y: 32, autoAlpha: 0, duration: 1.1 }, 0.08)
+        .from(heroTitle ? heroTitle.words : q(".hero-title"), heroTitle ? { yPercent: 125, duration: 1.1, stagger: 0.05 } : { y: 32, autoAlpha: 0, duration: 1.1 }, 0.08)
         .from(q(".hero-fade"), { y: 24, autoAlpha: 0, duration: 1, stagger: 0.1 }, 0.25)
         .from(q(".hero-stats > div"), { y: 20, autoAlpha: 0, duration: 0.9, stagger: 0.1 }, 0.55)
         .from(q(".hero-map-card"), { y: 40, scale: 0.97, autoAlpha: 0, duration: 1.25 }, 0.25)
@@ -90,7 +90,9 @@ export function useHomeMotion(root: RefObject<HTMLElement | null>) {
       if (desktop) {
         const hero = { trigger: q("#top")[0], start: "top top", end: "bottom top", scrub: true }
         gsap.to(q(".hero-copy"), { y: -64, ease: "none", scrollTrigger: hero })
-        gsap.to(q(".hero-map-card"), { y: -28, ease: "none", scrollTrigger: hero })
+        /* Moves the wrapper, not the card: the intro above already moves the card, and two
+           animations on one element left it 40px too low after scrolling back up. */
+        gsap.to(q(".hero-map"), { y: -28, ease: "none", scrollTrigger: hero })
       }
 
       /* Eyebrows & supporting paragraphs */
@@ -119,9 +121,9 @@ export function useHomeMotion(root: RefObject<HTMLElement | null>) {
           gsap.from(el, { y: 28, autoAlpha: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } })
           return
         }
-        const split = SplitText.create(el, { type: "words", mask: "words" })
+        const split = SplitText.create(el, { type: "words", mask: "words", wordsClass: "split-word" })
         gsap.from(split.words, {
-          yPercent: 110,
+          yPercent: 125,
           duration: 1,
           ease: "expo.out",
           stagger: 0.04,

@@ -15,6 +15,7 @@ import { businessRoutes } from "./modules/business/routes.js";
 import { explainRoutes } from "./modules/explain/routes.js";
 import { infrastructureRoutes } from "./modules/infrastructure/routes.js";
 import { marketplaceRoutes } from "./modules/marketplace/routes.js";
+import { PHOTO_BODY_LIMIT } from "./modules/marketplace/schema.js";
 
 /** Accounts and listings need a database. The map and scores do not. */
 export type Accounts = {
@@ -39,6 +40,7 @@ export function createApp({ data, accounts, log = false }: AppOptions): Express 
   if (accounts) app.all("/api/auth/*splat", toNodeHandler(accounts.auth));
   // Telegram's messages can be larger than the limit for everyone else.
   if (accounts?.alerts) app.use("/api/telegram/webhook", telegramWebhook(accounts.alerts));
+  app.put("/api/listings/:id/photos", express.json({ limit: PHOTO_BODY_LIMIT }));
   app.use(express.json({ limit: "20kb" }));
 
   // Used by the hosting provider and the team to check the API is up.
@@ -59,9 +61,16 @@ export function createApp({ data, accounts, log = false }: AppOptions): Express 
       });
     }
   } else {
-    app.use(["/api/auth", "/api/me", "/api/listings", "/api/alerts", "/api/telegram"], () => {
-      throw new HttpError(503, "no_database", "Accounts and listings are not available right now.");
-    });
+    app.use(
+      ["/api/auth", "/api/me", "/api/listings", "/api/photos", "/api/alerts", "/api/telegram"],
+      () => {
+        throw new HttpError(
+          503,
+          "no_database",
+          "Accounts and listings are not available right now.",
+        );
+      },
+    );
   }
 
   app.use(notFound);
