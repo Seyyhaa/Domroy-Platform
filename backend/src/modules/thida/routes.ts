@@ -2,7 +2,7 @@ import { Router, type Request } from "express";
 import { z } from "zod";
 import { hexId } from "../../data/params.js";
 import { HttpError, parse } from "../../middleware/errors.js";
-import { limitRequests, visitorKey } from "../../middleware/limits.js";
+import { limitRequests, personKey, visitorKey } from "../../middleware/limits.js";
 import { sameOrigin } from "../../middleware/origin.js";
 import type { Thida } from "./service.js";
 
@@ -10,7 +10,7 @@ export type ThidaOptions = {
   thida: Thida;
   siteUrl: string;
   ipHeader: string;
-  /** Questions one visitor may ask in a minute and in a day, and everyone together in a minute. */
+  /** Questions one person may ask in a minute and in a day, and everyone together in a minute. */
   limits?: { minute: number; day: number; everyone: number };
 };
 
@@ -31,7 +31,10 @@ const MINUTE = 60_000;
 const message = "That was a lot of questions. Please wait a little.";
 
 /** Thida's answers from the language model. Without a key, the website uses its fixed rules. */
-export function thidaRoutes(options?: ThidaOptions) {
+export function thidaRoutes(
+  options?: ThidaOptions,
+  personOf: (req: Request) => string | undefined = () => undefined,
+) {
   const router = Router();
   router.get("/thida", (_req, res) => {
     res.json({
@@ -47,8 +50,9 @@ export function thidaRoutes(options?: ThidaOptions) {
     return router;
   }
 
-  const { thida, siteUrl, ipHeader, limits = { minute: 20, day: 300, everyone: 30 } } = options;
-  const visitor = visitorKey(ipHeader);
+  const { thida, siteUrl, ipHeader, limits = { minute: 6, day: 60, everyone: 30 } } = options;
+  const network = visitorKey(ipHeader);
+  const visitor = (req: Request) => personKey(req, personOf, network);
   const limit = (windowMs: number, max: number, key: (req: Request) => string) =>
     limitRequests({ windowMs, max, key, message });
 

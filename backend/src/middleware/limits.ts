@@ -35,10 +35,14 @@ export function limitRequests({ windowMs, max, key, message, skip }: Limit): Req
   });
 }
 
+type PerMinute = { reads: number; photos: number; changes: number };
+
 export type VisitorLimits = {
   ipHeader: string;
-  /** Requests one visitor may send in a minute. */
-  perMinute?: { reads: number; photos: number; changes: number };
+  /** Requests one person may send in a minute, or one network when we don't know the person. */
+  perMinute?: PerMinute;
+  /** Requests of all checked people on one network together, in a minute. */
+  networkPerMinute?: PerMinute;
   /** Owners' phone numbers and emails that one visitor may open. */
   contacts?: { hour: number; day: number };
 };
@@ -59,28 +63,53 @@ export function contactLimits({
 }
 
 /**
- * Stops one visitor from flooding the API. People who share a network, such as the Wi-Fi of an
- * event, count as one visitor. The map needs about 20 reads to open and Compare about 40, so
- * these numbers let about 100 people on one Wi-Fi start in the same minute.
+ * Stops one visitor from flooding the API. People on the Wi-Fi of an event share one internet
+ * address. Each browser that passed the check in person.ts has its own limit, and all of them
+ * together have one that is enough for 250 people. Everyone else on that address shares one limit.
  */
-export function visitorLimits({
-  ipHeader,
-  perMinute = { reads: 4000, photos: 6000, changes: 300 },
-}: VisitorLimits): RequestHandler[] {
-  const kindOf = (req: Request): keyof typeof perMinute | undefined => {
+export function visitorLimits(
+  {
+    ipHeader,
+    perMinute = { reads: 600, photos: 1200, changes: 60 },
+    networkPerMinute = { reads: 12_000, photos: 20_000, changes: 1000 },
+  }: VisitorLimits,
+  personOf: (req: Request) => string | undefined = () => undefined,
+): RequestHandler[] {
+  const kindOf = (req: Request): keyof PerMinute | undefined => {
     // The hosting provider and Telegram have to get through. Telegram proves itself with a secret.
     if (req.path === "/api/health" || req.path === "/api/telegram/webhook") return undefined;
+    // The check itself has a limit in person.ts.
+    if (req.path === "/api/person") return undefined;
     if (!["GET", "HEAD", "OPTIONS"].includes(req.method)) return "changes";
     // One page of the marketplace can show a hundred photos.
     return req.path.startsWith("/api/photos/") ? "photos" : "reads";
   };
-  return (["reads", "photos", "changes"] as const).map((kind) =>
+  const network = visitorKey(ipHeader);
+  const message = "Too many requests. Please wait a minute and try again.";
+  return (["reads", "photos", "changes"] as const).flatMap((kind) => [
+    limitRequests({
+      windowMs: MINUTE,
+      max: networkPerMinute[kind],
+      key: network,
+      message,
+      skip: (req) => kindOf(req) !== kind || personOf(req) === undefined,
+    }),
     limitRequests({
       windowMs: MINUTE,
       max: perMinute[kind],
-      key: visitorKey(ipHeader),
-      message: "Too many requests. Please wait a minute and try again.",
+      key: (req) => personKey(req, personOf, network),
+      message,
       skip: (req) => kindOf(req) !== kind,
     }),
-  );
+  ]);
 }
+
+/** One person, or the network when we don't know the person. */
+export const personKey = (
+  req: Request,
+  personOf: (req: Request) => string | undefined,
+  network: (req: Request) => string,
+) => {
+  const id = personOf(req);
+  return id ? `person ${id}` : network(req);
+};

@@ -32,6 +32,8 @@ services:
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
       EMAIL_USER: ${EMAIL_USER:-}
       EMAIL_PASSWORD: ${EMAIL_PASSWORD:-}
       EMAIL_HOST: ${EMAIL_HOST:-}
@@ -80,6 +82,8 @@ services:
     ports: ["80:80", "443:443"]
     volumes: ["certificates:/var/lib/acme"]
     networks: [site]
+    # Every visitor needs a few open connections at the same time.
+    ulimits: { nofile: 32768 }
     depends_on: [web, api]
 
 networks:

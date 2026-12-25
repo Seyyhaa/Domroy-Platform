@@ -29,6 +29,11 @@ services:
       # From BotFather. Leave it empty to keep Telegram alerts off.
       - key: TELEGRAM_BOT_TOKEN
         sync: false
+      # From Cloudflare Turnstile. Keeps bots out. Steps: docs/12_security.md
+      - key: TURNSTILE_SITE_KEY
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
       # Free key from https://aistudio.google.com/apikey. Leave it empty and Thida uses her fixed rules.
       - key: LLM_API_KEY
         sync: false

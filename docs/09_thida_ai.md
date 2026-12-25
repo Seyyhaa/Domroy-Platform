@@ -39,7 +39,7 @@ The fixed rules answer when the key is missing, the model fails or takes over 45
 **What the check can't do:** it proves that a number is in the data, not that the sentence around it is right. The model can still mix up two areas, and a small free model does so more easily. The Khmer is not checked by a person.
 
 ## Limits in our API
-- One visitor, or everyone on one Wi-Fi: 20 questions a minute, 300 a day
+- One person: 6 questions a minute, 60 a day. Bots can't ask: `12_security.md`
 - All visitors together: 30 questions a minute
 - One question: 6 calls to the model, 4,000 tokens for each
 

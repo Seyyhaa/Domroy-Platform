@@ -1,5 +1,6 @@
 /** Every request to the API goes through this file. Contract: docs/PARENT.md section 5. */
 import { useCallback, useEffect, useState } from "react"
+import { checkPerson } from "./person"
 
 export type Vertical = "clinic" | "school"
 /** A kind of shop or business, such as "coffee_shop". The API lists them all. */
@@ -55,6 +56,17 @@ export class ApiError extends Error {
 const WAKE_UP = 75_000
 
 async function request<T>(path: string, init: RequestInit = {}, timeout = WAKE_UP): Promise<T> {
+  if (!path.startsWith("/api/")) return ask<T>(path, init, timeout)
+  await checkPerson({ must: init.method !== undefined })
+  try { return await ask<T>(path, init, timeout) } catch (e) {
+    /* The server doesn't know this browser yet, or its check is too old. */
+    if (!(e instanceof ApiError && e.code === "need_person")) throw e
+    await checkPerson({ must: true, again: true })
+    return ask<T>(path, init, timeout)
+  }
+}
+
+async function ask<T>(path: string, init: RequestInit, timeout: number): Promise<T> {
   let res: Response
   try {
     res = await fetch(path, { ...init, headers: init.body ? { "Content-Type": "application/json" } : undefined, signal: AbortSignal.timeout(timeout) })

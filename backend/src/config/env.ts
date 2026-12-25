@@ -23,6 +23,9 @@ const schema = z
     GOOGLE_CLIENT_ID: optional,
     GOOGLE_CLIENT_SECRET: optional,
     TELEGRAM_BOT_TOKEN: optional,
+    // Cloudflare Turnstile checks that a visitor is a person. It needs both.
+    TURNSTILE_SITE_KEY: optional,
+    TURNSTILE_SECRET_KEY: optional,
     // Thida's language model. Without a key she answers with fixed rules only.
     LLM_PROVIDER: optional,
     LLM_MODEL: optional,
@@ -56,6 +59,13 @@ const schema = z
         code: "custom",
         path: ["EMAIL_USER"],
         message: "set EMAIL_USER and EMAIL_PASSWORD together, or neither",
+      });
+    }
+    if (Boolean(env.TURNSTILE_SITE_KEY) !== Boolean(env.TURNSTILE_SECRET_KEY)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["TURNSTILE_SITE_KEY"],
+        message: "set TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY together, or neither",
       });
     }
     if (env.EMAIL_USER && !env.EMAIL_FROM && !env.EMAIL_USER.includes("@")) {

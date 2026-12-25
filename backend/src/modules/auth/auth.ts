@@ -94,13 +94,13 @@ export function createAuth(options: AuthOptions) {
     rateLimit: {
       enabled: rateLimit,
       window: 60,
-      max: 100,
+      max: 300,
       // Everyone on the Wi-Fi of one event counts as one visitor. Passwords have 15 characters or
-      // more, so 30 tries a minute do not help anyone to guess one.
+      // more, so 60 tries a minute do not help anyone to guess one.
       customRules: {
-        "/sign-in/email": { window: 60, max: 30 },
-        "/sign-in/social": { window: 60, max: 60 },
-        "/sign-up/email": { window: 3600, max: 100 },
+        "/sign-in/email": { window: 60, max: 60 },
+        "/sign-in/social": { window: 60, max: 120 },
+        "/sign-up/email": { window: 3600, max: 300 },
         "/delete-user": { window: 60, max: 5 },
         "/request-password-reset": { window: 3600, max: 10 },
         "/send-verification-email": { window: 3600, max: 10 },

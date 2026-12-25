@@ -49,23 +49,6 @@ describe("limits for one visitor", () => {
     expect(await statuses(app, 10, "/api/telegram/webhook", "post")).not.toContain(429);
   });
 
-  it("let 100 people on the Wi-Fi of one event open the map in the same minute", async () => {
-    const app = createApp({ data: openData, limits: { ipHeader: "x-forwarded-for" } });
-    const server = app.listen(0);
-    const seen = new Set<number>();
-    try {
-      for (let person = 0; person < 100; person++) {
-        const visit = Array.from({ length: 21 }, () =>
-          request(server).get("/api/place-types").set("X-Forwarded-For", "1.1.1.1"),
-        );
-        for (const answer of await Promise.all(visit)) seen.add(answer.status);
-      }
-    } finally {
-      server.close();
-    }
-    expect([...seen]).toEqual([200]);
-  }, 30_000);
-
   it("use the usual header when the setting is empty", () => {
     expect(readEnv({ CLIENT_IP_HEADER: "" }).CLIENT_IP_HEADER).toBe("x-forwarded-for");
   });

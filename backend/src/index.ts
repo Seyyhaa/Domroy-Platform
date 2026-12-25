@@ -1,8 +1,10 @@
 import "./config/load-env-file.js";
+import { randomBytes } from "node:crypto";
 import { createApp, type Accounts } from "./app.js";
 import { readEnv } from "./config/env.js";
 import { loadOpenData } from "./data/load.js";
 import { createDatabase, keepConnecting } from "./db/client.js";
+import { personCheck } from "./middleware/person.js";
 import { alertService } from "./modules/alerts/service.js";
 import { createTelegram } from "./modules/alerts/telegram.js";
 import { runAlerts } from "./modules/alerts/worker.js";
@@ -52,6 +54,14 @@ if (env.MONGODB_URI && env.BETTER_AUTH_SECRET) {
 
 const thida = createThida(env, data, accounts?.db);
 const limits = { ipHeader: env.CLIENT_IP_HEADER };
-createApp({ data, accounts, thida, limits, log: true }).listen(env.PORT, () => {
+const { TURNSTILE_SITE_KEY: siteKey, TURNSTILE_SECRET_KEY: secretKey } = env;
+if (!siteKey) console.warn("TURNSTILE_SITE_KEY is not set: only simple bots are kept out.");
+const person = personCheck({
+  secret: env.BETTER_AUTH_SECRET ?? randomBytes(32).toString("hex"),
+  siteUrl: env.BETTER_AUTH_URL,
+  ipHeader: env.CLIENT_IP_HEADER,
+  turnstile: siteKey && secretKey ? { siteKey, secretKey } : undefined,
+});
+createApp({ data, accounts, thida, limits, person, log: true }).listen(env.PORT, () => {
   console.log(`Domroy API listening on http://localhost:${env.PORT}`);
 });
