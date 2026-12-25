@@ -57,11 +57,13 @@ const WAKE_UP = 75_000
 
 async function request<T>(path: string, init: RequestInit = {}, timeout = WAKE_UP): Promise<T> {
   if (!path.startsWith("/api/")) return ask<T>(path, init, timeout)
-  await checkPerson({ must: init.method !== undefined })
+  /* Thida has fixed answers to fall back on, so nobody waits long for the check there. */
+  const must = init.method !== undefined && path !== "/api/thida"
+  await checkPerson({ must })
   try { return await ask<T>(path, init, timeout) } catch (e) {
     /* The server doesn't know this browser yet, or its check is too old. */
     if (!(e instanceof ApiError && e.code === "need_person")) throw e
-    await checkPerson({ must: true, again: true })
+    await checkPerson({ must: must || init.method === undefined, again: true })
     return ask<T>(path, init, timeout)
   }
 }

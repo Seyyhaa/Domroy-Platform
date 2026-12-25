@@ -24,7 +24,7 @@ const remember = (hours: number) => {
  * Looking waits a few seconds, and only once in a visit. "must" is for requests that the API refuses without the check.
  */
 export async function checkPerson({ must, again = false }: { must: boolean; again?: boolean }) {
-  if (typeof window === "undefined" || (!again && known()) || (!must && failed)) return
+  if (typeof window === "undefined" || (!again && (known() || (!must && failed)))) return
   if (!running) {
     started = Date.now()
     running = check().then(() => { failed = false }, () => { failed = true }).finally(() => { running = undefined })
