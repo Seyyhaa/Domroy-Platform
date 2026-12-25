@@ -59,12 +59,13 @@ export function contactLimits({
 }
 
 /**
- * Stops one visitor from flooding the API. People who share a network, such as an office,
- * can count as one visitor, so these numbers are far above what one person needs.
+ * Stops one visitor from flooding the API. People who share a network, such as the Wi-Fi of an
+ * event, count as one visitor. The map needs about 20 reads to open and Compare about 40, so
+ * these numbers let about 100 people on one Wi-Fi start in the same minute.
  */
 export function visitorLimits({
   ipHeader,
-  perMinute = { reads: 600, photos: 1200, changes: 60 },
+  perMinute = { reads: 4000, photos: 6000, changes: 300 },
 }: VisitorLimits): RequestHandler[] {
   const kindOf = (req: Request): keyof typeof perMinute | undefined => {
     // The hosting provider and Telegram have to get through. Telegram proves itself with a secret.

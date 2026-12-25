@@ -8,8 +8,8 @@ What Domroy does against attacks today, where it is in the code, and what it doe
 | Layer | What it does | Where |
 |---|---|---|
 | Cloudflare, with the tunnel | Takes in very large attacks before they reach our server. Our server has no open web port, so its web address can't be attacked directly | `compose.tunnel.yaml`, `11_aws_ec2.md` |
-| nginx, on our server | For each visitor: 100 pages or files a second, 40 API requests a second, and 300 answers at the same time. Short bursts may be higher. It also cuts off requests that are sent very slowly | `docker/nginx/limits.conf`, `site.conf` |
-| API | For each visitor: 600 reads a minute, 60 changes a minute, 10 sign-ins a minute, and more | `02_backend.md`, "Limits for one visitor" |
+| nginx, on our server | For each visitor: 100 pages or files a second, 80 API requests a second, and 300 answers at the same time. Short bursts may be higher. It also cuts off requests that are sent very slowly | `docker/nginx/limits.conf`, `site.conf` |
+| API | For each visitor: 4,000 reads a minute, 300 changes a minute, 30 sign-ins a minute, and more | `02_backend.md`, "Limits for one visitor" |
 | Thida | A limit for all visitors together, and for the paid models a limit in dollars a day | `09_thida_ai.md` |
 | Size | A request can be 20 KB, and 1.7 MB for photos | `backend/src/app.ts` |
 

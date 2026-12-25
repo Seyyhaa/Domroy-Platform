@@ -47,7 +47,7 @@ export function thidaRoutes(options?: ThidaOptions) {
     return router;
   }
 
-  const { thida, siteUrl, ipHeader, limits = { minute: 6, day: 60, everyone: 30 } } = options;
+  const { thida, siteUrl, ipHeader, limits = { minute: 20, day: 300, everyone: 30 } } = options;
   const visitor = visitorKey(ipHeader);
   const limit = (windowMs: number, max: number, key: (req: Request) => string) =>
     limitRequests({ windowMs, max, key, message });

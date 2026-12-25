@@ -52,16 +52,16 @@ Express, TypeScript (strict), MongoDB (free cluster) with a `2dsphere` index, Vi
 - Never set or return a "verified" flag
 
 ## Limits for one visitor
-The API answers `429 too_many` when one visitor (one internet address) sends too much. People on the same network count as one visitor, so the numbers are far above normal use.
+The API answers `429 too_many` when one visitor (one internet address) sends too much. People on the same network count as one visitor, so the numbers are far above normal use: about 100 people on one Wi-Fi can open the map in the same minute.
 
 | What | Limit | Where |
 |---|---|---|
-| Reading (map, scores, listings) | 600 a minute | `backend/src/middleware/limits.ts` |
-| Listing photos | 1,200 a minute | same file |
-| Every change: sign-in, listings, alerts, questions | 60 a minute | same file |
-| Sign-in | 10 a minute | `backend/src/modules/auth/auth.ts` |
-| New accounts | 20 an hour | same file |
-| Questions to Thida | 6 a minute, 60 a day | `backend/src/modules/thida/routes.ts` |
+| Reading (map, scores, listings) | 4,000 a minute | `backend/src/middleware/limits.ts` |
+| Listing photos | 6,000 a minute | same file |
+| Every change: sign-in, listings, alerts, questions | 300 a minute | same file |
+| Sign-in | 30 a minute, and 60 with Google | `backend/src/modules/auth/auth.ts` |
+| New accounts | 100 an hour | same file |
+| Questions to Thida | 20 a minute, 300 a day | `backend/src/modules/thida/routes.ts` |
 | Owners' contacts | 30 an hour, 100 a day | `backend/src/middleware/limits.ts` |
 | Reset links and confirm links | 10 an hour each, and 5 emails an hour to one address | `backend/src/modules/auth/auth.ts`, `mail/mailer.ts` |
 | Deleting an account | 5 tries a minute | `backend/src/modules/auth/auth.ts` |

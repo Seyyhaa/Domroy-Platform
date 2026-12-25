@@ -99,9 +99,9 @@ describe("sign-in", () => {
         .set({ Origin: siteUrl, "X-Forwarded-For": ip })
         .send({ email: "nobody@example.com", password });
     const answers = [];
-    for (let i = 0; i < 11; i++) answers.push((await attempt("203.0.113.7")).status);
-    expect(answers.slice(0, 10)).toEqual(Array(10).fill(401));
-    expect(answers[10]).toBe(429);
+    for (let i = 0; i < 31; i++) answers.push((await attempt("203.0.113.7")).status);
+    expect(answers.slice(0, 30)).toEqual(Array(30).fill(401));
+    expect(answers[30]).toBe(429);
     expect((await attempt("203.0.113.8")).status).toBe(401);
   });
 });
