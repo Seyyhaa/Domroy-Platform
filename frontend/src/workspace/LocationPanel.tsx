@@ -17,6 +17,8 @@ export type PanelData = {
   district: string
   /** null: there is no score for this area or this kind of business. */
   score: number | null
+  /** Shows the score in green. */
+  high: boolean
   verdict: string
   scoreTitle: string
   reasonsTitle: string
@@ -43,7 +45,7 @@ type Props = {
   onAnalyze: () => void
 }
 
-function Ring({ value }: { value: number }) {
+function Ring({ value, high }: { value: number; high: boolean }) {
   const r = 30
   const c = 2 * Math.PI * r
   return (
@@ -54,7 +56,7 @@ function Ring({ value }: { value: number }) {
         cy="38"
         r={r}
         fill="none"
-        stroke="var(--acc)"
+        stroke={high ? "var(--good)" : "var(--acc)"}
         strokeWidth="7"
         strokeLinecap="round"
         strokeDasharray={c}
@@ -176,7 +178,7 @@ export default function LocationPanel({
       {error && <div className="px-6 pb-5"><LoadError message={error.message} onRetry={error.retry} /></div>}
       {(!error || data.score !== null) && <div className="flex items-center gap-4 px-6 pb-5">
         <div className="relative grid place-items-center">
-          <Ring value={data.score ?? 0} />
+          <Ring value={data.score ?? 0} high={data.high} />
           <span className="absolute font-heading text-2xl font-extrabold text-ink">{data.score ?? "–"}</span>
         </div>
         <div>

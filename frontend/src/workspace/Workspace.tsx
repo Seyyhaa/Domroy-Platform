@@ -334,6 +334,8 @@ export default function Workspace() {
         name: selection.polygon ? tr("Custom area near {0}", sangkatLabel) : sangkatLabel,
         district: tr(sangkat?.khan ?? ""),
         score,
+        /* The top step, "A lot of room to compete". A large gap in clinics or schools is a need, so it stays coral. */
+        high: !vertical && score !== null && score > 75,
         verdict: verdict(),
         scoreTitle: scoreTitle(layer, type, language),
         reasonsTitle: site ? tr("Why this is number {0}", site.rank) : tr("Why this score"),
