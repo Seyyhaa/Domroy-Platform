@@ -11,6 +11,8 @@
   --panel: light-dark(#f2f5f9, #0f2442);
   --line: light-dark(#dde4ee, #1d3558);
   --acc: #ff6b57;
+  /* A high business score. The number and the words next to it say the same, for people who can't see the color. */
+  --good: light-dark(#15803d, #4ade80);
   --sky: #7fb6ff;
   /* Telegram's blue, a little darker so that white text on it is easy to read. */
   --telegram: #1a7bb0;

@@ -81,7 +81,7 @@ function Results({ a }: { a: Analysis }) {
           <div className="relative grid size-24 place-items-center">
             <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true" className="-rotate-90">
               <circle cx="48" cy="48" r="40" fill="none" stroke="var(--line)" strokeWidth="8" />
-              <circle cx="48" cy="48" r="40" fill="none" stroke="var(--acc)" strokeWidth="8" strokeLinecap={a.score ? "round" : "butt"} strokeDasharray={2 * Math.PI * 40} strokeDashoffset={2 * Math.PI * 40 * (1 - (a.score ?? 0) / 100)} className="transition-[stroke-dashoffset] duration-700" />
+              <circle cx="48" cy="48" r="40" fill="none" stroke={(a.score ?? 0) >= 75 ? "var(--good)" : "var(--acc)"} strokeWidth="8" strokeLinecap={a.score ? "round" : "butt"} strokeDasharray={2 * Math.PI * 40} strokeDashoffset={2 * Math.PI * 40 * (1 - (a.score ?? 0) / 100)} className="transition-[stroke-dashoffset] duration-700" />
             </svg>
             <p className="absolute text-center font-heading text-3xl leading-none font-extrabold">{a.score ?? "–"}<span className="mt-0.5 block font-sans text-[11px] font-medium text-muted">/ 100</span></p>
           </div>
